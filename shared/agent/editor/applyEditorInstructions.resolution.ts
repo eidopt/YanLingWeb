@@ -36,8 +36,6 @@ const GENERIC_NODE_ID_TOKENS = new Set([
   'section',
   'wrapper',
 ]);
-const MIN_NODE_ID_MATCH_SCORE = 0.6;
-const MIN_NODE_ID_MATCH_GAP = 0.15;
 
 function collectNodeIds(node: ThemeLayoutNode, output: string[] = []): string[] {
   output.push(node.id);
@@ -96,25 +94,6 @@ function scoreNodeIdMatch(requestedId: string, existingId: string): number {
   const containment = overlap / requestedTokens.length;
   const jaccard = overlap / union;
   return Math.max(jaccard, containment * 0.9);
-}
-
-function resolveNodeIdFromExistingIds(root: ThemeLayoutNode, requestedId: string): string | null {
-  const candidates = collectNodeIds(root)
-    .map((nodeId) => ({
-      nodeId,
-      score: scoreNodeIdMatch(requestedId, nodeId),
-    }))
-    .filter((candidate) => candidate.score >= MIN_NODE_ID_MATCH_SCORE)
-    .sort((left, right) => right.score - left.score);
-
-  if (candidates.length === 0) {
-    return null;
-  }
-  const [best, second] = candidates;
-  if (candidates.length > 1 && best.score - second.score < MIN_NODE_ID_MATCH_GAP) {
-    return null;
-  }
-  return best.nodeId;
 }
 
 function summarizeNodeForError(node: ThemeLayoutNode): string {
@@ -190,53 +169,6 @@ function findParentAndSiblings(
   return { siblingIds, parentAlias: parent.alias };
 }
 
-function searchNodeByProps(root: ThemeLayoutNode, query: string): string | null {
-  const queryNorm = normalizeNodeId(query);
-  if (!queryNorm || queryNorm.length < 2) {
-    return null;
-  }
-
-  let bestMatchNodeId: string | null = null;
-  let bestMatchScore = 0;
-
-  const walk = (node: ThemeLayoutNode) => {
-    const propText = [
-      node.props?.text,
-      node.props?.label,
-      node.props?.title,
-      node.props?.placeholder,
-      node.props?.name,
-      node.props?.activeTab,
-      node.alias,
-    ]
-      .filter((v): v is string => typeof v === 'string')
-      .join(' ');
-
-    const normPropText = normalizeNodeId(propText);
-    if (!normPropText) {
-      node.children?.forEach(walk);
-      return;
-    }
-
-    let score = 0;
-    if (normPropText.includes(queryNorm)) {
-      score = 0.85;
-    } else if (queryNorm.includes(normPropText) && normPropText.length >= 3) {
-      score = 0.7;
-    }
-
-    if (score > bestMatchScore) {
-      bestMatchNodeId = node.id;
-      bestMatchScore = score;
-    }
-
-    node.children?.forEach(walk);
-  };
-
-  walk(root);
-  return bestMatchNodeId;
-}
-
 export interface ResolveNodeIdMultiStrategyInput {
   root: ThemeLayoutNode;
   document: ThemeLayoutDocument;
@@ -250,65 +182,23 @@ export interface ResolveNodeIdMultiStrategyInput {
 
 export interface ResolveNodeIdMultiStrategyResult {
   resolvedId: string | null;
-  strategy: 'exact' | 'fuzzy_token' | 'prop_search' | 'semantic_role' | 'structural' | 'failed';
+  strategy: 'exact' | 'semantic_role' | 'failed';
   node?: ThemeLayoutNode;
   error?: NodeResolutionErrorInfo;
 }
 
 export function multiStrategyResolveNodeId(input: ResolveNodeIdMultiStrategyInput): ResolveNodeIdMultiStrategyResult {
-  const { root, document, instruction, requestedId, selectedNodeId, alias, parentId, resolveSemanticTarget } = input;
-
-  // semanticTarget first when no explicit nodeId — true one-of semantics
-  if (!requestedId && instruction.semanticTarget && resolveSemanticTarget) {
-    const semanticResult = resolveSemanticTarget(document, instruction.semanticTarget, selectedNodeId);
-    if (semanticResult) {
-      const semNode = findNode(root, semanticResult.nodeId);
-      if (semNode) {
-        return { resolvedId: semanticResult.nodeId, strategy: 'semantic_role', node: semNode };
-      }
-    }
+  const { root, document, instruction, requestedId, selectedNodeId, resolveSemanticTarget } = input;
+  const role = instruction.semanticTarget ?? instruction.target;
+  const pageId = document.pages.find((p) => p.layout === root)?.id ?? document.defaultPageId;
+  const id =
+    requestedId ??
+    (role &&
+      resolveSemanticTarget?.({ ...document, defaultPageId: pageId, layout: root }, role, selectedNodeId)?.nodeId);
+  const node = id ? findNode(root, id) : null;
+  if (node) {
+    return { node, resolvedId: node.id, strategy: requestedId ? 'exact' : 'semantic_role' };
   }
-
-  // requestedId-based strategies (exact → fuzzy → prop_search)
-  if (requestedId) {
-    const exact = findNode(root, requestedId);
-    if (exact) {
-      return { resolvedId: requestedId, strategy: 'exact', node: exact };
-    }
-
-    const fuzzy = resolveNodeIdFromExistingIds(root, requestedId);
-    if (fuzzy) {
-      return { resolvedId: fuzzy, strategy: 'fuzzy_token', node: findNode(root, fuzzy) ?? undefined };
-    }
-
-    const propMatch = searchNodeByProps(root, requestedId);
-    if (propMatch) {
-      return { resolvedId: propMatch, strategy: 'prop_search', node: findNode(root, propMatch) ?? undefined };
-    }
-
-    // Also try semanticTarget as fallback when requestedId failed all strategies
-    if (instruction.semanticTarget && resolveSemanticTarget) {
-      const semanticResult = resolveSemanticTarget(document, instruction.semanticTarget, selectedNodeId);
-      if (semanticResult) {
-        const semNode = findNode(root, semanticResult.nodeId);
-        if (semNode) {
-          return { resolvedId: semanticResult.nodeId, strategy: 'semantic_role', node: semNode };
-        }
-      }
-    }
-  }
-
-  if (parentId && alias) {
-    const parent = findNode(root, parentId);
-    if (parent?.children) {
-      const child = parent.children.find((c) => c.alias === alias);
-      if (child) {
-        return { resolvedId: child.id, strategy: 'structural', node: child };
-      }
-    }
-  }
-
-  const fallbackId = requestedId ?? instruction.semanticTarget ?? instruction.target ?? '';
-  const error = buildNodeResolutionError(root, fallbackId);
-  return { resolvedId: null, strategy: 'failed', error };
+  // Similarities are diagnostic suggestions only. Never execute against them.
+  return { resolvedId: null, strategy: 'failed', error: buildNodeResolutionError(root, requestedId ?? role ?? '') };
 }

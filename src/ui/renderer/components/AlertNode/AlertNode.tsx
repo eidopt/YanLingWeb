@@ -5,6 +5,7 @@ import type { AlertProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './AlertNode.module.css';
 import { useState } from 'react';
+import { Box, Button, Text } from 'ui/base';
 
 const ICON_MAP: Record<string, string> = {
   info: 'i',
@@ -26,14 +27,26 @@ export function AlertNode({ props, nodeLayoutStyle }: CoreNodeProps<AlertProps>)
   }
 
   return (
-    <div className={styles.alert} data-type={type} role="alert" style={nodeLayoutStyle}>
-      <span className={styles.icon}>{icon}</span>
-      {text ? <span className={styles.text}>{text}</span> : null}
-      {closable ? (
-        <button type="button" className={styles.close} aria-label="关闭提示" onClick={() => setDismissedKey(alertKey)}>
-          ×
-        </button>
+    <Box className={styles.alert} data-type={type} role="alert" style={nodeLayoutStyle}>
+      <Text as="span" className={styles.icon}>
+        {icon}
+      </Text>
+      {text ? (
+        <Text as="span" className={styles.text}>
+          {text}
+        </Text>
       ) : null}
-    </div>
+      {closable ? (
+        <Button
+          variant="embedded"
+          type="button"
+          className={styles.close}
+          aria-label="关闭提示"
+          onClick={() => setDismissedKey(alertKey)}
+        >
+          ×
+        </Button>
+      ) : null}
+    </Box>
   );
 }

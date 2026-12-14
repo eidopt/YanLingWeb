@@ -5,7 +5,7 @@ import { wechatQrViewContent as c } from './WechatQrView.content';
 import type { AuthResponseDto } from '@shared/types/user.types';
 import { useAppServices } from 'hooks/useAppServices';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Box, Button, Heading, Inline, Input, Stack, Text } from 'ui/base';
+import { Box, Button, Heading, Image, Inline, Input, Stack, Text, TextLink } from 'ui/base';
 
 const WECHAT_AUTH_CHANNEL = 'wechat_oauth';
 const QR_TTL_MS = 4.5 * 60 * 1000; // refresh before 5-min WeChat expiry
@@ -134,7 +134,7 @@ export function WechatQrView({ onSuccess, onBack }: WechatQrViewProps) {
 
         {!loading && !error && qrImageUrl && (
           <>
-            <img
+            <Image
               src={qrImageUrl}
               alt={c.qrAlt}
               width={200}
@@ -168,9 +168,9 @@ export function WechatQrView({ onSuccess, onBack }: WechatQrViewProps) {
 
       {/* Fallback: open in browser */}
       {qrUrl && (
-        <a href={qrUrl} target="_blank" rel="noopener noreferrer" className={styles.qrOpenLink}>
+        <TextLink href={qrUrl} target="_blank" rel="noopener noreferrer" className={styles.qrOpenLink}>
           {c.openInBrowser}
-        </a>
+        </TextLink>
       )}
 
       {/* Dev helper: simulate callback during development */}

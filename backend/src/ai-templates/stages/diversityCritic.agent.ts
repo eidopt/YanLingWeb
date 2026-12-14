@@ -1,5 +1,4 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
-import { STAGE_DIVERSITY_CRITIC_SYSTEM_PROMPT } from '@shared/agent/runtime';
+import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 
 import {
   AI_TEMPLATE_PIPELINE_PROVIDER,
@@ -13,17 +12,6 @@ import type {
   PipelineStageRecord,
   ReviseAction,
 } from '../orchestrator/pipeline.types';
-import { runStructuredStage } from '../orchestrator/runStage';
-import { SUBMIT_DIVERSITY_VERDICT_TOOL } from '../tools/submitDiversityVerdict.tool';
-
-const VALID_DIMENSIONS = new Set<DiversityConflict['dimension']>([
-  'archetype',
-  'heroMode',
-  'componentTemplate',
-  'color-hue',
-  'signature',
-  'structure',
-]);
 
 /**
  * PR-B.1: per-variant type guards for `ReviseAction`. Each entry says which
@@ -44,8 +32,8 @@ const VALID_REVISE_DIRECTIONS = new Set<
   NonNullable<Extract<ReviseAction, { direction: string }>['direction']>
 >(['row', 'column']);
 
-const ALL_ARCHETYPES = ['fresh', 'immersive', 'editorial', 'vibrant', 'dark-pro'] as const;
-const ALL_HERO_MODES = [
+export const ALL_ARCHETYPES = ['fresh', 'immersive', 'editorial', 'vibrant', 'dark-pro'] as const;
+export const ALL_HERO_MODES = [
   'date-strip',
   'function-grid',
   'cover-story',
@@ -56,30 +44,118 @@ const ALL_HERO_MODES = [
   'search-filter',
 ] as const;
 
+const HUE_PROXIMITY_DEGREES = 25;
+const MIN_CHROMATIC_SATURATION = 0.12;
+const SIGNATURE_SIMILARITY_THRESHOLD = 0.75;
+
+function parseHexHue(hexColor: string | undefined): number | null {
+  if (!hexColor) {
+    return null;
+  }
+  const trimmed = hexColor.trim();
+  if (!trimmed.startsWith('#')) {
+    return null;
+  }
+  const raw = trimmed.slice(1);
+  const full =
+    raw.length === 3
+      ? raw
+          .split('')
+          .map((ch) => ch + ch)
+          .join('')
+      : raw.slice(0, 6);
+  if (!/^[0-9a-f]{6}$/i.test(full)) {
+    return null;
+  }
+  const r = parseInt(full.slice(0, 2), 16) / 255;
+  const g = parseInt(full.slice(2, 4), 16) / 255;
+  const b = parseInt(full.slice(4, 6), 16) / 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const delta = max - min;
+  if (delta === 0) {
+    return null;
+  }
+  const lightness = (max + min) / 2;
+  const saturation = delta / (1 - Math.abs(2 * lightness - 1));
+  if (saturation < MIN_CHROMATIC_SATURATION) {
+    return null;
+  }
+  let hue = 0;
+  if (max === r) {
+    hue = ((g - b) / delta) % 6;
+  } else if (max === g) {
+    hue = (b - r) / delta + 2;
+  } else {
+    hue = (r - g) / delta + 4;
+  }
+  const degrees = Math.round(hue * 60);
+  return degrees < 0 ? degrees + 360 : degrees;
+}
+
+function circularHueDistance(a: number, b: number): number {
+  const diff = Math.abs(a - b) % 360;
+  return diff > 180 ? 360 - diff : diff;
+}
+
+function tokenizeSignature(text: string): Set<string> {
+  const normalized = text.trim().toLowerCase();
+  const tokens = new Set<string>();
+  for (const part of normalized.split(/[\s,.;:!?/\\|()[\]{}"'`+_-]+/)) {
+    if (part.length >= 2) {
+      tokens.add(part);
+    }
+  }
+  const cjkRuns = normalized.match(/[\u4e00-\u9fff]{2,}/g) ?? [];
+  for (const run of cjkRuns) {
+    for (let i = 0; i < run.length - 1; i += 1) {
+      tokens.add(run.slice(i, i + 2));
+    }
+  }
+  return tokens;
+}
+
+function jaccardSimilarity(a: ReadonlySet<string>, b: ReadonlySet<string>): number {
+  if (a.size === 0 || b.size === 0) {
+    return 0;
+  }
+  let intersection = 0;
+  for (const token of a) {
+    if (b.has(token)) {
+      intersection += 1;
+    }
+  }
+  const union = a.size + b.size - intersection;
+  return union === 0 ? 0 : intersection / union;
+}
+
 /**
- * Stage 2 — Diversity Critic
+ * Stage 2 — Diversity Critic (零成本纯程序化关卡)
  *
- * 两层防御：
- *  1. 程序化硬规则（archetype/heroMode/componentTemplate 重复上限）— 免费、快
- *  2. LLM 语义检查（diversitySignature 语义雷同）— 只在硬规则通过时调用
+ * 在 Stage 1 Designer 产出的 brief 阶段直接用确定性规则检查：
+ *  1. archetype / heroMode 饱和度配额
+ *  2. componentTemplate alias 冲突
+ *  3. 主色相 HSL 角度聚集冲突
+ *  4. diversitySignature 词法 / 2-gram 相似度冲突
  *
- * 任意一层触发冲突就 verdict=revise，把"明确的换什么"建议传回 Designer。
+ * 零 LLM token 消耗，亚毫秒完成；生成后的深层视觉/结构差异化由 Stage 4 Verifier(diversity) 把关。
  */
 @Injectable()
 export class DiversityCriticAgent {
   private readonly logger = new Logger(DiversityCriticAgent.name);
 
   constructor(
+    @Optional()
     @Inject(AI_TEMPLATE_PIPELINE_PROVIDER)
-    private readonly aiProvider: AiTemplatePipelineProvider,
+    private readonly _aiProvider?: AiTemplatePipelineProvider,
   ) {}
 
-  async run(
+  run(
     candidate: DesignerOutput,
     existing: ExistingTemplateSummary[],
     attempt: number,
-    ownerUserId?: string,
-    signal?: AbortSignal,
+    _ownerUserId?: string,
+    _signal?: AbortSignal,
   ): Promise<PipelineStageRecord<CriticVerdict>> {
     const start = Date.now();
     this.logger.debug(
@@ -87,80 +163,27 @@ export class DiversityCriticAgent {
         ` existing=${existing.length}`,
     );
 
-    const hardConflicts = this.findHardConflicts(candidate, existing);
-    if (hardConflicts.length > 0) {
-      const verdict: CriticVerdict = {
-        verdict: 'revise',
-        conflicts: hardConflicts,
-        suggestion: this.buildSuggestion(candidate, existing),
-      };
-      return {
-        attempt,
-        durationMs: Date.now() - start,
-        inputTokens: 0,
-        outputTokens: 0,
-        cacheHitTokens: 0,
-        output: verdict,
-      };
-    }
+    const conflicts = this.findConflicts(candidate, existing);
+    const verdict: CriticVerdict =
+      conflicts.length > 0
+        ? {
+            verdict: 'revise',
+            conflicts,
+            suggestion: this.buildSuggestion(candidate, existing),
+          }
+        : { verdict: 'pass', conflicts: [] };
 
-    // 没有硬冲突，跑 LLM 语义检查
-    if (existing.length === 0) {
-      const verdict: CriticVerdict = { verdict: 'pass', conflicts: [] };
-      return {
-        attempt,
-        durationMs: Date.now() - start,
-        inputTokens: 0,
-        outputTokens: 0,
-        cacheHitTokens: 0,
-        output: verdict,
-      };
-    }
-
-    // Critic 语义检查是辅助审查，用 lite 快模型提速。
-    const {
-      provider,
-      liteModel: model,
-      apiKeyConfigured,
-    } = this.aiProvider.getProviderForTemplatePipeline();
-    if (!apiKeyConfigured) {
-      // API key 未配置时退化为只看硬规则的判断。
-      this.logger.warn('AI_API_KEY is not configured; Critic skips LLM semantic checks');
-      return {
-        attempt,
-        durationMs: Date.now() - start,
-        inputTokens: 0,
-        outputTokens: 0,
-        cacheHitTokens: 0,
-        output: { verdict: 'pass', conflicts: [] },
-      };
-    }
-
-    const userMessage = this.buildUserMessage(candidate, existing);
-    const result = await runStructuredStage<CriticVerdict>({
-      provider,
-      model,
-      systemPrompt: STAGE_DIVERSITY_CRITIC_SYSTEM_PROMPT,
-      userMessage,
-      tool: SUBMIT_DIVERSITY_VERDICT_TOOL,
-      parse: (args) => this.parseVerdict(args),
-      aiProvider: this.aiProvider,
-      ownerUserId,
-      cacheKey: 'pipeline-critic',
-      signal,
-    });
-
-    return {
+    return Promise.resolve({
       attempt,
       durationMs: Date.now() - start,
-      inputTokens: result.usage.inputTokens,
-      outputTokens: result.usage.outputTokens,
-      cacheHitTokens: result.usage.cacheHitTokens,
-      output: result.output,
-    };
+      inputTokens: 0,
+      outputTokens: 0,
+      cacheHitTokens: 0,
+      output: verdict,
+    });
   }
 
-  private findHardConflicts(
+  private findConflicts(
     candidate: DesignerOutput,
     existing: ExistingTemplateSummary[],
   ): DiversityConflict[] {
@@ -218,84 +241,81 @@ export class DiversityCriticAgent {
       }
     }
 
+    const candidateHue = parseHexHue(
+      candidate.cssVars['--color-primary'] ?? candidate.cssVars['--accent'],
+    );
+    if (candidateHue !== null && existingInCategory.length >= 2) {
+      const hueEntries = existingInCategory
+        .map((e) => ({ item: e, hue: parseHexHue(e.primaryHue) }))
+        .filter(
+          (entry): entry is { item: ExistingTemplateSummary; hue: number } => entry.hue !== null,
+        );
+      const distinctHueBuckets = new Set(hueEntries.map((entry) => Math.floor(entry.hue / 30)));
+      const nearbyHue = hueEntries.filter(
+        (entry) => circularHueDistance(candidateHue, entry.hue) <= HUE_PROXIMITY_DEGREES,
+      );
+      if (nearbyHue.length >= 2 && distinctHueBuckets.size >= 2) {
+        for (const entry of nearbyHue) {
+          conflicts.push({
+            templateId: entry.item.templateId,
+            dimension: 'color-hue',
+            description:
+              `主色相(${candidateHue}°) 与 ${entry.item.templateId}(${entry.hue}°) 接近` +
+              `且同品类已聚集 ${nearbyHue.length} 个相近色系`,
+          });
+        }
+      }
+    }
+
+    const candidateTokens = tokenizeSignature(candidate.diversitySignature);
+    if (candidateTokens.size >= 3) {
+      for (const e of existingInCategory) {
+        const existingTokens = tokenizeSignature(e.diversitySignature);
+        const similarity = jaccardSimilarity(candidateTokens, existingTokens);
+        if (similarity >= SIGNATURE_SIMILARITY_THRESHOLD) {
+          conflicts.push({
+            templateId: e.templateId,
+            dimension: 'signature',
+            description:
+              `diversitySignature 与 ${e.templateId} 高度雷同 ` +
+              `(similarity=${similarity.toFixed(2)})`,
+          });
+        }
+      }
+    }
+
     return conflicts;
   }
 
   private buildSuggestion(candidate: DesignerOutput, existing: ExistingTemplateSummary[]): string {
-    const digest = existing.map((e) => `${e.templateId}(${e.archetype}/${e.heroMode})`).join(', ');
-    return (
-      `请换一个 archetype 或 heroMode；当前 displayCategory` +
-      ` "${candidate.displayCategory}" 下已有: ${digest}`
+    const existingInCategory = existing.filter(
+      (e) => e.displayCategory === candidate.displayCategory,
     );
-  }
-
-  private buildUserMessage(candidate: DesignerOutput, existing: ExistingTemplateSummary[]): string {
-    const candidateSummary = {
-      templateId: candidate.templateId,
-      archetype: candidate.archetype,
-      variant: candidate.variant,
-      heroMode: candidate.heroMode,
-      displayCategory: candidate.displayCategory,
-      diversitySignature: candidate.diversitySignature,
-      componentTemplateAliases: candidate.componentTemplatesDraft.map((c) => c.alias),
-      primaryHue: candidate.cssVars['--color-primary'] ?? '#000000',
-    };
-    // 检查候选 brief 是否可能产出与已有模板结构相似的骨架
-    const structuralAlerts = existing
-      .filter((e) => e.layoutSignature && candidate.diversitySignature)
-      .map((e) => `  - ${e.templateId}: layout=${e.layoutSignature}`)
-      .join('\n');
-    return [
-      '判断候选 brief 是否与已生成模板雷同。重点对比：',
-      '1. diversitySignature 的语义相似度',
-      '2. 已有模板的 layoutSignature（渲染树骨架），防止结构雷同',
-      '只要语义雷同或骨架高度相似就 verdict=revise，并通过 suggestion 给出明确的换什么。',
-      '',
-      '候选：',
-      '```json',
-      JSON.stringify(candidateSummary, null, 2),
-      '```',
-      '',
-      '已生成模板摘要（含结构指纹）：',
-      '```json',
-      JSON.stringify(existing, null, 2),
-      '```',
-      '',
-      structuralAlerts ? '结构对比提示：已有模板的渲染树骨架：\n' + structuralAlerts : '',
-    ]
-      .filter(Boolean)
-      .join('\n');
-  }
-
-  private parseVerdict(args: Record<string, unknown>): CriticVerdict {
-    const verdict = args.verdict;
-    if (verdict !== 'pass' && verdict !== 'revise') {
-      throw new Error(`Critic verdict 字段必须是 "pass" 或 "revise"`);
-    }
-    const conflictsRaw = Array.isArray(args.conflicts) ? args.conflicts : [];
-    const conflicts: DiversityConflict[] = conflictsRaw.map((c, i) => {
-      if (!c || typeof c !== 'object') {
-        throw new Error(`Critic conflicts[${i}] 必须是对象`);
-      }
-      const item = c as Record<string, unknown>;
-      const str = (key: string): string => (typeof item[key] === 'string' ? item[key] : '');
-      const dim = str('dimension');
-      if (!VALID_DIMENSIONS.has(dim as DiversityConflict['dimension'])) {
-        throw new Error(`Critic conflicts[${i}].dimension "${dim}" 不在合法枚举内`);
-      }
-      return {
-        templateId: str('templateId'),
-        dimension: dim as DiversityConflict['dimension'],
-        description: str('description'),
-      };
-    });
-    const reviseActions = parseReviseActions(args.reviseActions, (msg) => this.logger.debug(msg));
-    return {
-      verdict,
-      conflicts,
-      suggestion: typeof args.suggestion === 'string' ? args.suggestion : undefined,
-      ...(reviseActions.length > 0 ? { reviseActions } : {}),
-    };
+    const minHeroCount = Math.min(
+      ...ALL_HERO_MODES.map(
+        (mode) => existingInCategory.filter((e) => e.heroMode === mode).length,
+      ),
+    );
+    const recommendedHeroes = ALL_HERO_MODES.filter(
+      (mode) => existingInCategory.filter((e) => e.heroMode === mode).length === minHeroCount,
+    );
+    const minArchCount = Math.min(
+      ...ALL_ARCHETYPES.map(
+        (arch) => existingInCategory.filter((e) => e.archetype === arch).length,
+      ),
+    );
+    const archQuota = Math.max(2, minArchCount + 1);
+    const recommendedArchs = ALL_ARCHETYPES.filter(
+      (arch) => existingInCategory.filter((e) => e.archetype === arch).length < archQuota,
+    );
+    const digest = existingInCategory
+      .map((e) => `${e.templateId}(${e.archetype}/${e.heroMode})`)
+      .join(', ');
+    return (
+      `推荐改用 archetype=[${recommendedArchs.join('/')}] 与 ` +
+      `heroMode=[${recommendedHeroes.join('/')}]；` +
+      `当前 displayCategory "${candidate.displayCategory}" 下已有: ${digest}`
+    );
   }
 }
 

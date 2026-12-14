@@ -1,7 +1,9 @@
+import type { MobileLayout } from '../theme-layout/mobileLayout';
+
 export type AgentMode = 'template_generation' | 'editor_edit';
 export type AgentRunStatus = 'passed' | 'failed' | 'errored';
 
-export interface LayoutNodeLayout {
+export interface LayoutNodeLayout extends MobileLayout {
   mode: 'flow' | 'grid' | 'absolute';
   flowRow?: number;
   order?: number;
@@ -88,6 +90,9 @@ export interface ThemeLayoutNodeSemanticMeta {
   slotKey?: string;
   patternKey?: string;
   aiRole?: string;
+  displayName?: string;
+  itemIndex?: number;
+  itemKey?: string;
   /** Explicit pageKind annotation (takes priority over inference) */
   pageKind?: string;
 }

@@ -6,6 +6,7 @@ import type {
   ApplyEditorAiEditInstructionsResult,
   EditorAiEditInstruction,
 } from 'ui/editor/services/aiEditInstructions';
+import { captureCanvasView } from 'ui/editor/services/canvasViewIndex';
 import {
   configureSemanticTargetDefinitions,
   type SemanticTargetDefinitionConfig,
@@ -315,6 +316,7 @@ export class EditorAiService {
           model,
           prompt,
           document,
+          viewIndex: captureCanvasView(document),
           pages,
           conversation: hasConversationContext(conversation) ? conversation : [],
           selectedNode,

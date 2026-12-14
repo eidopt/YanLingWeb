@@ -2,14 +2,14 @@
   display: flex;
   align-items: stretch;
   justify-content: space-around;
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--app-unit-0-5) var(--app-unit-0-75);
+  border-radius: var(--radius-panel, var(--app-unit-2-5));
   background: var(--panel-bg, var(--surface-muted, var(--tpl-surface-1)));
-  border-top: 1px solid var(--panel-border, var(--border-color, var(--tpl-neutral-200)));
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border: 1px solid var(--tpl-border-subtle);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
 }
 
 .item {
@@ -18,13 +18,20 @@
   align-items: center;
   justify-content: center;
   flex: 1;
-  padding: var(--app-unit-1) 0;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  border-radius: var(--app-unit-1-75);
+  padding: var(--app-unit-0-75) 0;
   gap: var(--app-unit-0-25);
   color: var(--text-muted-color, var(--tpl-text-secondary));
-  font-size: var(--app-unit-1);
+  font-size: var(--app-unit-1-5);
   cursor: pointer;
   user-select: none;
-  transition: color 160ms ease;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
 }
 
 .itemActive {
@@ -37,7 +44,7 @@
 }
 
 .label {
-  font-size: var(--app-unit-1);
+  font-size: var(--app-unit-1-5);
   font-weight: 600;
   line-height: 1.2;
 }

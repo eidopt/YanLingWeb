@@ -10,6 +10,7 @@ import {
 import type { EditorAiEditInstruction } from '../services/aiEditInstructions';
 import type { BuilderCanvas, LayoutBuilderTheme } from '../types';
 import { builderDocumentStateContent as c } from './useBuilderDocumentState.content';
+import { clearCopiedIdentity } from '@shared/theme-layout/nodeSemantics';
 import {
   cloneDocument,
   CONTAINER_ALIASES,
@@ -234,6 +235,7 @@ export function syncPageNavigation(canvases: BuilderCanvas[]) {
     let footers = findFooterTabs(canvas.document);
     if (!footers.length) {
       const clonedFooter = templateFooter ? structuredClone(templateFooter) : createDefaultFooterTabs(canvas);
+      clearCopiedIdentity(clonedFooter);
       clonedFooter.id = createFooterNodeId(canvas.document);
       clonedFooter.slot = 'footer';
       clonedFooter.layout = {
@@ -338,6 +340,12 @@ export function createCanvasFromAiPageInstruction(
   root.id = rootNodeId;
   root.props = {
     ...(root.props ?? {}),
+    ...(!props?.surface && !props?.chrome
+      ? {
+          surface: theme.layoutDocument.layout.props?.surface,
+          chrome: theme.layoutDocument.layout.props?.chrome,
+        }
+      : {}),
     ...(props ?? {}),
     title: getStringProp(props, 'title') || name,
   };
@@ -495,6 +503,7 @@ function cloneReferenceNode(
     id: nextId,
     interactions: rewriteInteractionTargets(node.interactions, options.referencePageId, options.pageId),
   };
+  clearCopiedIdentity(cloned);
   cloned.children = (node.children ?? [])
     .map((child) => cloneReferenceNode(child, { ...options, isRoot: false }))
     .filter((child): child is ThemeLayoutNode => Boolean(child));

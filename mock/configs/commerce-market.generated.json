@@ -10,23 +10,26 @@
       "pageKey": "commerce-home",
       "pageId": "commerce-home",
       "pageKind": "home",
-      "name": "每日集市",
+      "name": "小满鲜市",
+      "description": "小满鲜市",
       "rootNodeId": "commerce-home-screen",
       "isDefault": true
     },
     {
       "pageKey": "commerce-deals",
       "pageId": "commerce-deals",
-      "pageKind": "category",
-      "name": "分类会场",
+      "pageKind": "product",
+      "name": "限时购",
+      "description": "限时购",
       "rootNodeId": "commerce-deals-screen",
       "isDefault": false
     },
     {
       "pageKey": "commerce-cart",
       "pageId": "commerce-cart",
-      "pageKind": "unknown",
+      "pageKind": "product",
       "name": "购物车",
+      "description": "购物车",
       "rootNodeId": "commerce-cart-screen",
       "isDefault": false
     }
@@ -35,96 +38,105 @@
     {
       "regionKey": "commerce-home.item",
       "pageKey": "commerce-home",
-      "nodeId": "commerce-home-promo",
-      "name": "今日必抢",
-      "sectionKind": "panel",
+      "nodeId": "commerce-market-row-3",
+      "name": "湖畔花园  ⌄",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "commerce-home.item-2",
       "pageKey": "commerce-home",
-      "nodeId": "commerce-home-search",
-      "name": "搜索生鲜百货、居家用品",
-      "sectionKind": "search",
-      "replaceable": false
+      "nodeId": "commerce-market-row-10",
+      "name": "赣南直采   /   今日特惠",
+      "sectionKind": "row",
+      "replaceable": true
     },
     {
       "regionKey": "commerce-home.item-3",
       "pageKey": "commerce-home",
-      "nodeId": "commerce-home-categories",
-      "name": "推荐",
+      "nodeId": "commerce-market-row-13",
+      "name": "时令鲜果",
       "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "commerce-home.item-4",
       "pageKey": "commerce-home",
-      "nodeId": "commerce-home-feature-grid",
-      "name": "限时秒杀",
+      "nodeId": "commerce-market-grid-30",
+      "name": "烟台红富士",
       "sectionKind": "grid",
       "replaceable": true
     },
     {
-      "regionKey": "commerce-home.item-5",
+      "regionKey": "commerce-home.commerce-market-tabbar-31",
       "pageKey": "commerce-home",
-      "nodeId": "commerce-home-products",
-      "name": "热卖",
+      "nodeId": "commerce-market-tabbar-31",
+      "name": "commerce-market-tabbar-31",
+      "sectionKind": "tabbar",
+      "replaceable": false
+    },
+    {
+      "regionKey": "commerce-deals.k-12-00",
+      "pageKey": "commerce-deals",
+      "nodeId": "commerce-market-grid-38",
+      "name": "上午场   /   今日 12:00 结束",
       "sectionKind": "grid",
       "replaceable": true
     },
     {
       "regionKey": "commerce-deals.item",
       "pageKey": "commerce-deals",
-      "nodeId": "commerce-deals-nav",
-      "name": "返回首页",
+      "nodeId": "commerce-market-stack-57",
+      "name": "赣南脐橙",
+      "sectionKind": "stack",
+      "replaceable": true
+    },
+    {
+      "regionKey": "commerce-deals.commerce-market-tabbar-58",
+      "pageKey": "commerce-deals",
+      "nodeId": "commerce-market-tabbar-58",
+      "name": "commerce-market-tabbar-58",
+      "sectionKind": "tabbar",
+      "replaceable": false
+    },
+    {
+      "regionKey": "commerce-cart.k-3",
+      "pageKey": "commerce-cart",
+      "nodeId": "commerce-market-row-62",
+      "name": "湖畔花园 3 栋",
       "sectionKind": "row",
-      "replaceable": true
-    },
-    {
-      "regionKey": "commerce-deals.item-2",
-      "pageKey": "commerce-deals",
-      "nodeId": "commerce-deals-hero",
-      "name": "今晚加餐",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "commerce-deals.item-3",
-      "pageKey": "commerce-deals",
-      "nodeId": "commerce-deals-grid",
-      "name": "会员加价购",
-      "sectionKind": "grid",
       "replaceable": true
     },
     {
       "regionKey": "commerce-cart.item",
       "pageKey": "commerce-cart",
-      "nodeId": "commerce-cart-summary",
-      "name": "待结算商品",
-      "sectionKind": "panel",
+      "nodeId": "commerce-market-stack-75",
+      "name": "赣南脐橙",
+      "sectionKind": "stack",
       "replaceable": true
     },
     {
       "regionKey": "commerce-cart.item-2",
       "pageKey": "commerce-cart",
-      "nodeId": "commerce-cart-items",
-      "name": "茉莉酸奶",
+      "nodeId": "commerce-market-stack-88",
+      "name": "商品小计",
       "sectionKind": "stack",
       "replaceable": true
     },
     {
-      "regionKey": "commerce-cart.item-3",
+      "regionKey": "commerce-cart.commerce-market-tabbar-89",
       "pageKey": "commerce-cart",
-      "nodeId": "commerce-cart-actions",
-      "name": "继续凑单",
-      "sectionKind": "row",
-      "replaceable": true
+      "nodeId": "commerce-market-tabbar-89",
+      "name": "commerce-market-tabbar-89",
+      "sectionKind": "tabbar",
+      "replaceable": false
     }
   ],
   "slots": [
     {
       "slotKey": "commerce-home.commerce-home-screen.screen",
       "pageKey": "commerce-home",
+      "regionKey": "commerce-home",
       "nodeId": "commerce-home-screen",
       "component": "core.screen",
       "editableProps": [
@@ -134,92 +146,58 @@
         "surface",
         "chrome"
       ],
-      "label": "每日集市"
+      "aiRole": "page_header",
+      "label": "小满鲜市"
     },
     {
-      "slotKey": "commerce-home.commerce-home-promo.panel",
+      "slotKey": "commerce-home.commerce-market-row-3.row",
       "pageKey": "commerce-home",
       "regionKey": "commerce-home.item",
-      "nodeId": "commerce-home-promo",
-      "component": "core.panel",
+      "nodeId": "commerce-market-row-3",
+      "component": "core.row",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "wrap",
+        "justify",
+        "align",
+        "tone"
       ],
-      "label": "今日必抢"
+      "aiRole": "row",
+      "label": "湖畔花园  ⌄"
     },
     {
-      "slotKey": "commerce-home.commerce-home-promo-overline.text",
+      "slotKey": "commerce-home.commerce-market-text-1.text",
       "pageKey": "commerce-home",
       "regionKey": "commerce-home.item",
-      "nodeId": "commerce-home-promo-overline",
+      "nodeId": "commerce-market-text-1",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "今日必抢"
+      "aiRole": "text",
+      "label": "湖畔花园  ⌄"
     },
     {
-      "slotKey": "commerce-home.commerce-home-promo-title.text",
+      "slotKey": "commerce-home.commerce-market-text-2.text",
       "pageKey": "commerce-home",
       "regionKey": "commerce-home.item",
-      "nodeId": "commerce-home-promo-title",
+      "nodeId": "commerce-market-text-2",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "晚餐食材 1 小时达"
+      "aiRole": "text",
+      "label": "30 分钟送达"
     },
     {
-      "slotKey": "commerce-home.commerce-home-promo-body.text",
-      "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item",
-      "nodeId": "commerce-home-promo-body",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "新鲜直达，满 79 减 18，限时活动今天结束。"
-    },
-    {
-      "slotKey": "commerce-home.commerce-home-promo-action.button",
-      "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item",
-      "nodeId": "commerce-home-promo-action",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "去加购"
-    },
-    {
-      "slotKey": "commerce-home.commerce-home-search.search",
+      "slotKey": "commerce-home.commerce-market-row-10.row",
       "pageKey": "commerce-home",
       "regionKey": "commerce-home.item-2",
-      "nodeId": "commerce-home-search",
-      "component": "core.search",
-      "editableProps": [
-        "placeholder",
-        "value"
-      ],
-      "label": "搜索生鲜百货、居家用品"
-    },
-    {
-      "slotKey": "commerce-home.commerce-home-categories.row",
-      "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-3",
-      "nodeId": "commerce-home-categories",
+      "nodeId": "commerce-market-row-10",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -228,214 +206,27 @@
         "align",
         "tone"
       ],
-      "label": "推荐"
+      "aiRole": "row",
+      "label": "赣南直采   /   今日特惠"
     },
     {
-      "slotKey": "commerce-home.commerce-home-pill-recommend.button",
+      "slotKey": "commerce-home.commerce-market-grid-9.grid",
       "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-3",
-      "nodeId": "commerce-home-pill-recommend",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "推荐"
-    },
-    {
-      "slotKey": "commerce-home.commerce-home-pill-fresh.button",
-      "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-3",
-      "nodeId": "commerce-home-pill-fresh",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "生鲜"
-    },
-    {
-      "slotKey": "commerce-home.commerce-home-pill-snacks.button",
-      "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-3",
-      "nodeId": "commerce-home-pill-snacks",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "零食"
-    },
-    {
-      "slotKey": "commerce-home.commerce-home-pill-beauty.button",
-      "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-3",
-      "nodeId": "commerce-home-pill-beauty",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "美妆"
-    },
-    {
-      "slotKey": "commerce-home.commerce-home-feature-grid.grid",
-      "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-4",
-      "nodeId": "commerce-home-feature-grid",
+      "regionKey": "commerce-home.item-2",
+      "nodeId": "commerce-market-grid-9",
       "component": "core.grid",
       "editableProps": [
         "gap",
         "columns"
       ],
-      "label": "限时秒杀"
+      "aiRole": "grid",
+      "label": "赣南直采   /   今日特惠"
     },
     {
-      "slotKey": "commerce-home.commerce-home-feature-deals.panel",
+      "slotKey": "commerce-home.commerce-market-image-7.image",
       "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-4",
-      "nodeId": "commerce-home-feature-deals",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "限时秒杀"
-    },
-    {
-      "slotKey": "commerce-home.commerce-home-feature-deals-overline.text",
-      "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-4",
-      "nodeId": "commerce-home-feature-deals-overline",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "限时秒杀"
-    },
-    {
-      "slotKey": "commerce-home.commerce-home-feature-deals-title.text",
-      "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-4",
-      "nodeId": "commerce-home-feature-deals-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "分类会场"
-    },
-    {
-      "slotKey": "commerce-home.commerce-home-feature-deals-body.text",
-      "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-4",
-      "nodeId": "commerce-home-feature-deals-body",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "点击进入活动分发页。"
-    },
-    {
-      "slotKey": "commerce-home.commerce-home-feature-cart.panel",
-      "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-4",
-      "nodeId": "commerce-home-feature-cart",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "购物车"
-    },
-    {
-      "slotKey": "commerce-home.commerce-home-feature-cart-overline.text",
-      "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-4",
-      "nodeId": "commerce-home-feature-cart-overline",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "购物车"
-    },
-    {
-      "slotKey": "commerce-home.commerce-home-feature-cart-title.text",
-      "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-4",
-      "nodeId": "commerce-home-feature-cart-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "3 件待结算"
-    },
-    {
-      "slotKey": "commerce-home.commerce-home-feature-cart-body.text",
-      "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-4",
-      "nodeId": "commerce-home-feature-cart-body",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "查看购物车页。"
-    },
-    {
-      "slotKey": "commerce-home.commerce-home-products.grid",
-      "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-5",
-      "nodeId": "commerce-home-products",
-      "component": "core.grid",
-      "editableProps": [
-        "gap",
-        "columns"
-      ],
-      "label": "热卖"
-    },
-    {
-      "slotKey": "commerce-home.commerce-home-product-1.panel",
-      "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-5",
-      "nodeId": "commerce-home-product-1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "热卖"
-    },
-    {
-      "slotKey": "commerce-home.commerce-home-product-1-image.image",
-      "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-5",
-      "nodeId": "commerce-home-product-1-image",
+      "regionKey": "commerce-home.item-2",
+      "nodeId": "commerce-market-image-7",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -444,51 +235,69 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "commerce-home-product-1-image"
+      "aiRole": "image",
+      "label": "commerce-market-image-7"
     },
     {
-      "slotKey": "commerce-home.commerce-home-product-1-badge.tag",
+      "slotKey": "commerce-home.commerce-market-stack-8.stack",
       "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-5",
-      "nodeId": "commerce-home-product-1-badge",
-      "component": "core.tag",
+      "regionKey": "commerce-home.item-2",
+      "nodeId": "commerce-market-stack-8",
+      "component": "core.stack",
       "editableProps": [
-        "label",
-        "tone"
+        "gap",
+        "alignItems"
       ],
-      "label": "热卖"
+      "aiRole": "stack",
+      "label": "赣南直采   /   今日特惠"
     },
     {
-      "slotKey": "commerce-home.commerce-home-product-1-title.text",
+      "slotKey": "commerce-home.commerce-market-text-4.text",
       "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-5",
-      "nodeId": "commerce-home-product-1-title",
+      "regionKey": "commerce-home.item-2",
+      "nodeId": "commerce-market-text-4",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "茉莉酸奶"
+      "aiRole": "text",
+      "label": "赣南直采   /   今日特惠"
     },
     {
-      "slotKey": "commerce-home.commerce-home-product-1-body.text",
+      "slotKey": "commerce-home.commerce-market-text-5.text",
       "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-5",
-      "nodeId": "commerce-home-product-1-body",
+      "regionKey": "commerce-home.item-2",
+      "nodeId": "commerce-market-text-5",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "12 杯装 冷链次日达"
+      "aiRole": "section_header",
+      "label": "橙子正当季"
     },
     {
-      "slotKey": "commerce-home.commerce-home-product-1-price-row.row",
+      "slotKey": "commerce-home.commerce-market-text-6.text",
       "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-5",
-      "nodeId": "commerce-home-product-1-price-row",
+      "regionKey": "commerce-home.item-2",
+      "nodeId": "commerce-market-text-6",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "两件减 5 元    去限时购 ›"
+    },
+    {
+      "slotKey": "commerce-home.commerce-market-row-13.row",
+      "pageKey": "commerce-home",
+      "regionKey": "commerce-home.item-3",
+      "nodeId": "commerce-market-row-13",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -497,26 +306,28 @@
         "align",
         "tone"
       ],
-      "label": "¥8.90"
+      "aiRole": "row",
+      "label": "时令鲜果"
     },
     {
-      "slotKey": "commerce-home.commerce-home-product-1-price.text",
+      "slotKey": "commerce-home.commerce-market-text-11.text",
       "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-5",
-      "nodeId": "commerce-home-product-1-price",
+      "regionKey": "commerce-home.item-3",
+      "nodeId": "commerce-market-text-11",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "¥8.90"
+      "aiRole": "section_header",
+      "label": "时令鲜果"
     },
     {
-      "slotKey": "commerce-home.commerce-home-product-1-action.button",
+      "slotKey": "commerce-home.commerce-market-button-12.button",
       "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-5",
-      "nodeId": "commerce-home-product-1-action",
+      "regionKey": "commerce-home.item-3",
+      "nodeId": "commerce-market-button-12",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -525,26 +336,56 @@
         "disabled",
         "icon"
       ],
-      "label": "加购"
+      "aiRole": "secondary_action",
+      "label": "限时购  ›"
     },
     {
-      "slotKey": "commerce-home.commerce-home-product-2.panel",
+      "slotKey": "commerce-home.commerce-market-grid-30.grid",
       "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-5",
-      "nodeId": "commerce-home-product-2",
-      "component": "core.panel",
+      "regionKey": "commerce-home.item-4",
+      "nodeId": "commerce-market-grid-30",
+      "component": "core.grid",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "columns"
       ],
-      "label": "特惠"
+      "aiRole": "grid",
+      "label": "烟台红富士"
     },
     {
-      "slotKey": "commerce-home.commerce-home-product-2-image.image",
+      "slotKey": "commerce-home.commerce-market-row-21.row",
       "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-5",
-      "nodeId": "commerce-home-product-2-image",
+      "regionKey": "commerce-home.item-4",
+      "nodeId": "commerce-market-row-21",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "product_card",
+      "label": "烟台红富士"
+    },
+    {
+      "slotKey": "commerce-home.commerce-market-stack-20.stack",
+      "pageKey": "commerce-home",
+      "regionKey": "commerce-home.item-4",
+      "nodeId": "commerce-market-stack-20",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "烟台红富士"
+    },
+    {
+      "slotKey": "commerce-home.commerce-market-image-14.image",
+      "pageKey": "commerce-home",
+      "regionKey": "commerce-home.item-4",
+      "nodeId": "commerce-market-image-14",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -553,51 +394,42 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "commerce-home-product-2-image"
+      "aiRole": "product_image",
+      "label": "commerce-market-image-14"
     },
     {
-      "slotKey": "commerce-home.commerce-home-product-2-badge.tag",
+      "slotKey": "commerce-home.commerce-market-text-15.text",
       "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-5",
-      "nodeId": "commerce-home-product-2-badge",
-      "component": "core.tag",
-      "editableProps": [
-        "label",
-        "tone"
-      ],
-      "label": "特惠"
-    },
-    {
-      "slotKey": "commerce-home.commerce-home-product-2-title.text",
-      "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-5",
-      "nodeId": "commerce-home-product-2-title",
+      "regionKey": "commerce-home.item-4",
+      "nodeId": "commerce-market-text-15",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "抹茶威化卷"
+      "aiRole": "product_name",
+      "label": "烟台红富士"
     },
     {
-      "slotKey": "commerce-home.commerce-home-product-2-body.text",
+      "slotKey": "commerce-home.commerce-market-text-16.text",
       "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-5",
-      "nodeId": "commerce-home-product-2-body",
+      "regionKey": "commerce-home.item-4",
+      "nodeId": "commerce-market-text-16",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "会员专享组合装"
+      "aiRole": "text",
+      "label": "脆甜多汁 · 4 个"
     },
     {
-      "slotKey": "commerce-home.commerce-home-product-2-price-row.row",
+      "slotKey": "commerce-home.commerce-market-row-19.row",
       "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-5",
-      "nodeId": "commerce-home-product-2-price-row",
+      "regionKey": "commerce-home.item-4",
+      "nodeId": "commerce-market-row-19",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -606,50 +438,172 @@
         "align",
         "tone"
       ],
-      "label": "¥6.80"
+      "aiRole": "row",
+      "label": "¥15.9"
     },
     {
-      "slotKey": "commerce-home.commerce-home-product-2-price.text",
+      "slotKey": "commerce-home.commerce-market-text-17.text",
       "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-5",
-      "nodeId": "commerce-home-product-2-price",
+      "regionKey": "commerce-home.item-4",
+      "nodeId": "commerce-market-text-17",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "¥6.80"
+      "aiRole": "product_price",
+      "label": "¥15.9"
     },
     {
-      "slotKey": "commerce-home.commerce-home-product-2-action.button",
+      "slotKey": "commerce-home.commerce-market-text-18.text",
       "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-5",
-      "nodeId": "commerce-home-product-2-action",
-      "component": "core.button",
+      "regionKey": "commerce-home.item-4",
+      "nodeId": "commerce-market-text-18",
+      "component": "core.text",
       "editableProps": [
-        "label",
+        "text",
         "variant",
-        "active",
-        "disabled",
-        "icon"
+        "as"
       ],
-      "label": "加购"
+      "aiRole": "text",
+      "label": "选购"
     },
     {
-      "slotKey": "commerce-home.commerce-home-footer.tabs",
+      "slotKey": "commerce-home.commerce-market-row-29.row",
       "pageKey": "commerce-home",
-      "nodeId": "commerce-home-footer",
-      "component": "core.tabs",
+      "regionKey": "commerce-home.item-4",
+      "nodeId": "commerce-market-row-29",
+      "component": "core.row",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
       ],
-      "label": "commerce-home-footer"
+      "aiRole": "product_card",
+      "label": "库尔勒香梨"
+    },
+    {
+      "slotKey": "commerce-home.commerce-market-stack-28.stack",
+      "pageKey": "commerce-home",
+      "regionKey": "commerce-home.item-4",
+      "nodeId": "commerce-market-stack-28",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "库尔勒香梨"
+    },
+    {
+      "slotKey": "commerce-home.commerce-market-image-22.image",
+      "pageKey": "commerce-home",
+      "regionKey": "commerce-home.item-4",
+      "nodeId": "commerce-market-image-22",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "product_image",
+      "label": "commerce-market-image-22"
+    },
+    {
+      "slotKey": "commerce-home.commerce-market-text-23.text",
+      "pageKey": "commerce-home",
+      "regionKey": "commerce-home.item-4",
+      "nodeId": "commerce-market-text-23",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_name",
+      "label": "库尔勒香梨"
+    },
+    {
+      "slotKey": "commerce-home.commerce-market-text-24.text",
+      "pageKey": "commerce-home",
+      "regionKey": "commerce-home.item-4",
+      "nodeId": "commerce-market-text-24",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "清甜爽口 · 6 个"
+    },
+    {
+      "slotKey": "commerce-home.commerce-market-row-27.row",
+      "pageKey": "commerce-home",
+      "regionKey": "commerce-home.item-4",
+      "nodeId": "commerce-market-row-27",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "¥21.0"
+    },
+    {
+      "slotKey": "commerce-home.commerce-market-text-25.text",
+      "pageKey": "commerce-home",
+      "regionKey": "commerce-home.item-4",
+      "nodeId": "commerce-market-text-25",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥21.0"
+    },
+    {
+      "slotKey": "commerce-home.commerce-market-text-26.text",
+      "pageKey": "commerce-home",
+      "regionKey": "commerce-home.item-4",
+      "nodeId": "commerce-market-text-26",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "选购"
+    },
+    {
+      "slotKey": "commerce-home.commerce-market-tabbar-31.tabbar",
+      "pageKey": "commerce-home",
+      "regionKey": "commerce-home.commerce-market-tabbar-31",
+      "nodeId": "commerce-market-tabbar-31",
+      "component": "core.tabbar",
+      "editableProps": [
+        "items",
+        "active",
+        "icons"
+      ],
+      "aiRole": "page_footer_nav",
+      "label": "commerce-market-tabbar-31"
     },
     {
       "slotKey": "commerce-deals.commerce-deals-screen.screen",
       "pageKey": "commerce-deals",
+      "regionKey": "commerce-deals",
       "nodeId": "commerce-deals-screen",
       "component": "core.screen",
       "editableProps": [
@@ -659,13 +613,111 @@
         "surface",
         "chrome"
       ],
-      "label": "分类会场"
+      "aiRole": "page_header",
+      "label": "限时购"
     },
     {
-      "slotKey": "commerce-deals.commerce-deals-nav.row",
+      "slotKey": "commerce-deals.commerce-market-grid-38.grid",
+      "pageKey": "commerce-deals",
+      "regionKey": "commerce-deals.k-12-00",
+      "nodeId": "commerce-market-grid-38",
+      "component": "core.grid",
+      "editableProps": [
+        "gap",
+        "columns"
+      ],
+      "aiRole": "grid",
+      "label": "上午场   /   今日 12:00 结束"
+    },
+    {
+      "slotKey": "commerce-deals.commerce-market-image-36.image",
+      "pageKey": "commerce-deals",
+      "regionKey": "commerce-deals.k-12-00",
+      "nodeId": "commerce-market-image-36",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "commerce-market-image-36"
+    },
+    {
+      "slotKey": "commerce-deals.commerce-market-stack-37.stack",
+      "pageKey": "commerce-deals",
+      "regionKey": "commerce-deals.k-12-00",
+      "nodeId": "commerce-market-stack-37",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "上午场   /   今日 12:00 结束"
+    },
+    {
+      "slotKey": "commerce-deals.commerce-market-text-33.text",
+      "pageKey": "commerce-deals",
+      "regionKey": "commerce-deals.k-12-00",
+      "nodeId": "commerce-market-text-33",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "上午场   /   今日 12:00 结束"
+    },
+    {
+      "slotKey": "commerce-deals.commerce-market-text-34.text",
+      "pageKey": "commerce-deals",
+      "regionKey": "commerce-deals.k-12-00",
+      "nodeId": "commerce-market-text-34",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "两件减 5 元"
+    },
+    {
+      "slotKey": "commerce-deals.commerce-market-text-35.text",
+      "pageKey": "commerce-deals",
+      "regionKey": "commerce-deals.k-12-00",
+      "nodeId": "commerce-market-text-35",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "每人限享一次"
+    },
+    {
+      "slotKey": "commerce-deals.commerce-market-stack-57.stack",
       "pageKey": "commerce-deals",
       "regionKey": "commerce-deals.item",
-      "nodeId": "commerce-deals-nav",
+      "nodeId": "commerce-market-stack-57",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "赣南脐橙"
+    },
+    {
+      "slotKey": "commerce-deals.commerce-market-row-44.row",
+      "pageKey": "commerce-deals",
+      "regionKey": "commerce-deals.item",
+      "nodeId": "commerce-market-row-44",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -674,232 +726,272 @@
         "align",
         "tone"
       ],
-      "label": "返回首页"
+      "aiRole": "row",
+      "label": "赣南脐橙"
     },
     {
-      "slotKey": "commerce-deals.commerce-deals-back-home.button",
+      "slotKey": "commerce-deals.commerce-market-image-39.image",
       "pageKey": "commerce-deals",
       "regionKey": "commerce-deals.item",
-      "nodeId": "commerce-deals-back-home",
-      "component": "core.button",
+      "nodeId": "commerce-market-image-39",
+      "component": "core.image",
       "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
       ],
-      "label": "返回首页"
+      "aiRole": "image",
+      "label": "commerce-market-image-39"
     },
     {
-      "slotKey": "commerce-deals.commerce-deals-go-cart.tag",
+      "slotKey": "commerce-deals.commerce-market-stack-42.stack",
       "pageKey": "commerce-deals",
       "regionKey": "commerce-deals.item",
-      "nodeId": "commerce-deals-go-cart",
-      "component": "core.tag",
+      "nodeId": "commerce-market-stack-42",
+      "component": "core.stack",
       "editableProps": [
-        "label",
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "赣南脐橙"
+    },
+    {
+      "slotKey": "commerce-deals.commerce-market-text-40.text",
+      "pageKey": "commerce-deals",
+      "regionKey": "commerce-deals.item",
+      "nodeId": "commerce-market-text-40",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "赣南脐橙"
+    },
+    {
+      "slotKey": "commerce-deals.commerce-market-text-41.text",
+      "pageKey": "commerce-deals",
+      "regionKey": "commerce-deals.item",
+      "nodeId": "commerce-market-text-41",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "约 1 千克"
+    },
+    {
+      "slotKey": "commerce-deals.commerce-market-text-43.text",
+      "pageKey": "commerce-deals",
+      "regionKey": "commerce-deals.item",
+      "nodeId": "commerce-market-text-43",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥18.8"
+    },
+    {
+      "slotKey": "commerce-deals.commerce-market-row-50.row",
+      "pageKey": "commerce-deals",
+      "regionKey": "commerce-deals.item",
+      "nodeId": "commerce-market-row-50",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
         "tone"
       ],
-      "label": "去购物车"
+      "aiRole": "row",
+      "label": "烟台红富士"
     },
     {
-      "slotKey": "commerce-deals.commerce-deals-hero.panel",
+      "slotKey": "commerce-deals.commerce-market-image-45.image",
       "pageKey": "commerce-deals",
-      "regionKey": "commerce-deals.item-2",
-      "nodeId": "commerce-deals-hero",
-      "component": "core.panel",
+      "regionKey": "commerce-deals.item",
+      "nodeId": "commerce-market-image-45",
+      "component": "core.image",
       "editableProps": [
-        "tone",
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "commerce-market-image-45"
+    },
+    {
+      "slotKey": "commerce-deals.commerce-market-stack-48.stack",
+      "pageKey": "commerce-deals",
+      "regionKey": "commerce-deals.item",
+      "nodeId": "commerce-market-stack-48",
+      "component": "core.stack",
+      "editableProps": [
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "今晚加餐"
+      "aiRole": "stack",
+      "label": "烟台红富士"
     },
     {
-      "slotKey": "commerce-deals.commerce-deals-hero-overline.text",
+      "slotKey": "commerce-deals.commerce-market-text-46.text",
       "pageKey": "commerce-deals",
-      "regionKey": "commerce-deals.item-2",
-      "nodeId": "commerce-deals-hero-overline",
+      "regionKey": "commerce-deals.item",
+      "nodeId": "commerce-market-text-46",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "今晚加餐"
+      "aiRole": "text",
+      "label": "烟台红富士"
     },
     {
-      "slotKey": "commerce-deals.commerce-deals-hero-title.text",
+      "slotKey": "commerce-deals.commerce-market-text-47.text",
       "pageKey": "commerce-deals",
-      "regionKey": "commerce-deals.item-2",
-      "nodeId": "commerce-deals-hero-title",
+      "regionKey": "commerce-deals.item",
+      "nodeId": "commerce-market-text-47",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "满 79 元减 18 元"
+      "aiRole": "text",
+      "label": "脆甜多汁 · 4 个"
     },
     {
-      "slotKey": "commerce-deals.commerce-deals-hero-body.text",
+      "slotKey": "commerce-deals.commerce-market-text-49.text",
       "pageKey": "commerce-deals",
-      "regionKey": "commerce-deals.item-2",
-      "nodeId": "commerce-deals-hero-body",
+      "regionKey": "commerce-deals.item",
+      "nodeId": "commerce-market-text-49",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "活动限时，点击直接去结算。"
+      "aiRole": "product_price",
+      "label": "¥15.9"
     },
     {
-      "slotKey": "commerce-deals.commerce-deals-hero-action.button",
+      "slotKey": "commerce-deals.commerce-market-row-56.row",
       "pageKey": "commerce-deals",
-      "regionKey": "commerce-deals.item-2",
-      "nodeId": "commerce-deals-hero-action",
-      "component": "core.button",
+      "regionKey": "commerce-deals.item",
+      "nodeId": "commerce-market-row-56",
+      "component": "core.row",
       "editableProps": [
-        "label",
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "库尔勒香梨"
+    },
+    {
+      "slotKey": "commerce-deals.commerce-market-image-51.image",
+      "pageKey": "commerce-deals",
+      "regionKey": "commerce-deals.item",
+      "nodeId": "commerce-market-image-51",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "commerce-market-image-51"
+    },
+    {
+      "slotKey": "commerce-deals.commerce-market-stack-54.stack",
+      "pageKey": "commerce-deals",
+      "regionKey": "commerce-deals.item",
+      "nodeId": "commerce-market-stack-54",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "库尔勒香梨"
+    },
+    {
+      "slotKey": "commerce-deals.commerce-market-text-52.text",
+      "pageKey": "commerce-deals",
+      "regionKey": "commerce-deals.item",
+      "nodeId": "commerce-market-text-52",
+      "component": "core.text",
+      "editableProps": [
+        "text",
         "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "库尔勒香梨"
+    },
+    {
+      "slotKey": "commerce-deals.commerce-market-text-53.text",
+      "pageKey": "commerce-deals",
+      "regionKey": "commerce-deals.item",
+      "nodeId": "commerce-market-text-53",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "清甜爽口 · 6 个"
+    },
+    {
+      "slotKey": "commerce-deals.commerce-market-text-55.text",
+      "pageKey": "commerce-deals",
+      "regionKey": "commerce-deals.item",
+      "nodeId": "commerce-market-text-55",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥21.0"
+    },
+    {
+      "slotKey": "commerce-deals.commerce-market-tabbar-58.tabbar",
+      "pageKey": "commerce-deals",
+      "regionKey": "commerce-deals.commerce-market-tabbar-58",
+      "nodeId": "commerce-market-tabbar-58",
+      "component": "core.tabbar",
+      "editableProps": [
+        "items",
         "active",
-        "disabled",
-        "icon"
+        "icons"
       ],
-      "label": "去结算"
-    },
-    {
-      "slotKey": "commerce-deals.commerce-deals-grid.grid",
-      "pageKey": "commerce-deals",
-      "regionKey": "commerce-deals.item-3",
-      "nodeId": "commerce-deals-grid",
-      "component": "core.grid",
-      "editableProps": [
-        "gap",
-        "columns"
-      ],
-      "label": "会员加价购"
-    },
-    {
-      "slotKey": "commerce-deals.commerce-deals-info-1.panel",
-      "pageKey": "commerce-deals",
-      "regionKey": "commerce-deals.item-3",
-      "nodeId": "commerce-deals-info-1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "会员加价购"
-    },
-    {
-      "slotKey": "commerce-deals.commerce-deals-info-1-overline.text",
-      "pageKey": "commerce-deals",
-      "regionKey": "commerce-deals.item-3",
-      "nodeId": "commerce-deals-info-1-overline",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "会员加价购"
-    },
-    {
-      "slotKey": "commerce-deals.commerce-deals-info-1-title.text",
-      "pageKey": "commerce-deals",
-      "regionKey": "commerce-deals.item-3",
-      "nodeId": "commerce-deals-info-1-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "2 张券待使用"
-    },
-    {
-      "slotKey": "commerce-deals.commerce-deals-info-1-body.text",
-      "pageKey": "commerce-deals",
-      "regionKey": "commerce-deals.item-3",
-      "nodeId": "commerce-deals-info-1-body",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "去购物车查看优惠。"
-    },
-    {
-      "slotKey": "commerce-deals.commerce-deals-info-2.panel",
-      "pageKey": "commerce-deals",
-      "regionKey": "commerce-deals.item-3",
-      "nodeId": "commerce-deals-info-2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "回到首页"
-    },
-    {
-      "slotKey": "commerce-deals.commerce-deals-info-2-overline.text",
-      "pageKey": "commerce-deals",
-      "regionKey": "commerce-deals.item-3",
-      "nodeId": "commerce-deals-info-2-overline",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "回到首页"
-    },
-    {
-      "slotKey": "commerce-deals.commerce-deals-info-2-title.text",
-      "pageKey": "commerce-deals",
-      "regionKey": "commerce-deals.item-3",
-      "nodeId": "commerce-deals-info-2-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "继续逛新品"
-    },
-    {
-      "slotKey": "commerce-deals.commerce-deals-info-2-body.text",
-      "pageKey": "commerce-deals",
-      "regionKey": "commerce-deals.item-3",
-      "nodeId": "commerce-deals-info-2-body",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "保持在同一主题里。"
-    },
-    {
-      "slotKey": "commerce-deals.commerce-deals-footer.tabs",
-      "pageKey": "commerce-deals",
-      "nodeId": "commerce-deals-footer",
-      "component": "core.tabs",
-      "editableProps": [
-        "tabs",
-        "activeTab"
-      ],
-      "label": "commerce-deals-footer"
+      "aiRole": "page_footer_nav",
+      "label": "commerce-market-tabbar-58"
     },
     {
       "slotKey": "commerce-cart.commerce-cart-screen.screen",
       "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart",
       "nodeId": "commerce-cart-screen",
       "component": "core.screen",
       "editableProps": [
@@ -909,181 +1001,14 @@
         "surface",
         "chrome"
       ],
+      "aiRole": "page_header",
       "label": "购物车"
     },
     {
-      "slotKey": "commerce-cart.commerce-cart-summary.panel",
+      "slotKey": "commerce-cart.commerce-market-row-62.row",
       "pageKey": "commerce-cart",
-      "regionKey": "commerce-cart.item",
-      "nodeId": "commerce-cart-summary",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "待结算商品"
-    },
-    {
-      "slotKey": "commerce-cart.commerce-cart-overline.text",
-      "pageKey": "commerce-cart",
-      "regionKey": "commerce-cart.item",
-      "nodeId": "commerce-cart-overline",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "待结算商品"
-    },
-    {
-      "slotKey": "commerce-cart.commerce-cart-title.text",
-      "pageKey": "commerce-cart",
-      "regionKey": "commerce-cart.item",
-      "nodeId": "commerce-cart-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "3 件商品已加入购物车"
-    },
-    {
-      "slotKey": "commerce-cart.commerce-cart-body.text",
-      "pageKey": "commerce-cart",
-      "regionKey": "commerce-cart.item",
-      "nodeId": "commerce-cart-body",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "满减活动已生效，现在结算可节省 18 元。"
-    },
-    {
-      "slotKey": "commerce-cart.commerce-cart-items.stack",
-      "pageKey": "commerce-cart",
-      "regionKey": "commerce-cart.item-2",
-      "nodeId": "commerce-cart-items",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "茉莉酸奶"
-    },
-    {
-      "slotKey": "commerce-cart.commerce-cart-item-1.panel",
-      "pageKey": "commerce-cart",
-      "regionKey": "commerce-cart.item-2",
-      "nodeId": "commerce-cart-item-1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "茉莉酸奶"
-    },
-    {
-      "slotKey": "commerce-cart.commerce-cart-item-1-overline.text",
-      "pageKey": "commerce-cart",
-      "regionKey": "commerce-cart.item-2",
-      "nodeId": "commerce-cart-item-1-overline",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "茉莉酸奶"
-    },
-    {
-      "slotKey": "commerce-cart.commerce-cart-item-1-title.text",
-      "pageKey": "commerce-cart",
-      "regionKey": "commerce-cart.item-2",
-      "nodeId": "commerce-cart-item-1-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "12 杯装 已勾选"
-    },
-    {
-      "slotKey": "commerce-cart.commerce-cart-item-1-body.text",
-      "pageKey": "commerce-cart",
-      "regionKey": "commerce-cart.item-2",
-      "nodeId": "commerce-cart-item-1-body",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "冷链次日达，今晚 20:00 前送达。"
-    },
-    {
-      "slotKey": "commerce-cart.commerce-cart-item-2.panel",
-      "pageKey": "commerce-cart",
-      "regionKey": "commerce-cart.item-2",
-      "nodeId": "commerce-cart-item-2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "空气炸锅纸"
-    },
-    {
-      "slotKey": "commerce-cart.commerce-cart-item-2-overline.text",
-      "pageKey": "commerce-cart",
-      "regionKey": "commerce-cart.item-2",
-      "nodeId": "commerce-cart-item-2-overline",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "空气炸锅纸"
-    },
-    {
-      "slotKey": "commerce-cart.commerce-cart-item-2-title.text",
-      "pageKey": "commerce-cart",
-      "regionKey": "commerce-cart.item-2",
-      "nodeId": "commerce-cart-item-2-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "2 件组合装"
-    },
-    {
-      "slotKey": "commerce-cart.commerce-cart-item-2-body.text",
-      "pageKey": "commerce-cart",
-      "regionKey": "commerce-cart.item-2",
-      "nodeId": "commerce-cart-item-2-body",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "满减商品，继续凑单。"
-    },
-    {
-      "slotKey": "commerce-cart.commerce-cart-actions.row",
-      "pageKey": "commerce-cart",
-      "regionKey": "commerce-cart.item-3",
-      "nodeId": "commerce-cart-actions",
+      "regionKey": "commerce-cart.k-3",
+      "nodeId": "commerce-market-row-62",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1092,48 +1017,426 @@
         "align",
         "tone"
       ],
-      "label": "继续凑单"
+      "aiRole": "row",
+      "label": "湖畔花园 3 栋"
     },
     {
-      "slotKey": "commerce-cart.commerce-cart-continue.button",
+      "slotKey": "commerce-cart.commerce-market-text-60.text",
       "pageKey": "commerce-cart",
-      "regionKey": "commerce-cart.item-3",
-      "nodeId": "commerce-cart-continue",
-      "component": "core.button",
+      "regionKey": "commerce-cart.k-3",
+      "nodeId": "commerce-market-text-60",
+      "component": "core.text",
       "editableProps": [
-        "label",
+        "text",
         "variant",
-        "active",
-        "disabled",
-        "icon"
+        "as"
       ],
-      "label": "继续凑单"
+      "aiRole": "text",
+      "label": "湖畔花园 3 栋"
     },
     {
-      "slotKey": "commerce-cart.commerce-cart-home.button",
+      "slotKey": "commerce-cart.commerce-market-text-61.text",
       "pageKey": "commerce-cart",
-      "regionKey": "commerce-cart.item-3",
-      "nodeId": "commerce-cart-home",
-      "component": "core.button",
+      "regionKey": "commerce-cart.k-3",
+      "nodeId": "commerce-market-text-61",
+      "component": "core.text",
       "editableProps": [
-        "label",
+        "text",
         "variant",
-        "active",
-        "disabled",
-        "icon"
+        "as"
       ],
-      "label": "去结算"
+      "aiRole": "text",
+      "label": "免配送费"
     },
     {
-      "slotKey": "commerce-cart.commerce-cart-footer.tabs",
+      "slotKey": "commerce-cart.commerce-market-stack-75.stack",
       "pageKey": "commerce-cart",
-      "nodeId": "commerce-cart-footer",
-      "component": "core.tabs",
+      "regionKey": "commerce-cart.item",
+      "nodeId": "commerce-market-stack-75",
+      "component": "core.stack",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "gap",
+        "alignItems"
       ],
-      "label": "commerce-cart-footer"
+      "aiRole": "stack",
+      "label": "赣南脐橙"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-row-68.row",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item",
+      "nodeId": "commerce-market-row-68",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "赣南脐橙"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-image-63.image",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item",
+      "nodeId": "commerce-market-image-63",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "commerce-market-image-63"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-stack-66.stack",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item",
+      "nodeId": "commerce-market-stack-66",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "赣南脐橙"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-text-64.text",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item",
+      "nodeId": "commerce-market-text-64",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "赣南脐橙"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-text-65.text",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item",
+      "nodeId": "commerce-market-text-65",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "约 1 千克 × 1"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-text-67.text",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item",
+      "nodeId": "commerce-market-text-67",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥18.8"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-row-74.row",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item",
+      "nodeId": "commerce-market-row-74",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "烟台红富士"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-image-69.image",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item",
+      "nodeId": "commerce-market-image-69",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "commerce-market-image-69"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-stack-72.stack",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item",
+      "nodeId": "commerce-market-stack-72",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "烟台红富士"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-text-70.text",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item",
+      "nodeId": "commerce-market-text-70",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "烟台红富士"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-text-71.text",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item",
+      "nodeId": "commerce-market-text-71",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "脆甜多汁 · 4 个 × 1"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-text-73.text",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item",
+      "nodeId": "commerce-market-text-73",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥15.9"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-stack-88.stack",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item-2",
+      "nodeId": "commerce-market-stack-88",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "商品小计"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-row-78.row",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item-2",
+      "nodeId": "commerce-market-row-78",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "商品小计"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-text-76.text",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item-2",
+      "nodeId": "commerce-market-text-76",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "商品小计"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-text-77.text",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item-2",
+      "nodeId": "commerce-market-text-77",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥34.70"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-row-81.row",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item-2",
+      "nodeId": "commerce-market-row-81",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "活动优惠"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-text-79.text",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item-2",
+      "nodeId": "commerce-market-text-79",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "活动优惠"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-text-80.text",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item-2",
+      "nodeId": "commerce-market-text-80",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "− ¥5.00"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-row-84.row",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item-2",
+      "nodeId": "commerce-market-row-84",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "配送费"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-text-82.text",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item-2",
+      "nodeId": "commerce-market-text-82",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "配送费"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-text-83.text",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item-2",
+      "nodeId": "commerce-market-text-83",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "免配送费"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-row-87.row",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item-2",
+      "nodeId": "commerce-market-row-87",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "合计"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-text-85.text",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item-2",
+      "nodeId": "commerce-market-text-85",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "合计"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-text-86.text",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.item-2",
+      "nodeId": "commerce-market-text-86",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥29.70"
+    },
+    {
+      "slotKey": "commerce-cart.commerce-market-tabbar-89.tabbar",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.commerce-market-tabbar-89",
+      "nodeId": "commerce-market-tabbar-89",
+      "component": "core.tabbar",
+      "editableProps": [
+        "items",
+        "active",
+        "icons"
+      ],
+      "aiRole": "page_footer_nav",
+      "label": "commerce-market-tabbar-89"
     }
   ],
   "patterns": [
@@ -1141,13 +1444,13 @@
       "patternKey": "commerce-home.item.pattern",
       "pageKey": "commerce-home",
       "regionKey": "commerce-home.item",
-      "sourceRootNodeId": "commerce-home-promo-overline",
-      "parentNodeId": "commerce-home-promo",
+      "sourceRootNodeId": "commerce-market-text-1",
+      "parentNodeId": "commerce-market-row-3",
       "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "commerce-home-promo-overline",
-          "slotKey": "commerce-home.commerce-home-promo-overline.text",
+          "fieldKey": "commerce-market-text-1",
+          "slotKey": "commerce-home.commerce-market-text-1.text",
           "prop": "text"
         }
       ],
@@ -1157,15 +1460,30 @@
     {
       "patternKey": "commerce-home.item.pattern-2",
       "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-3",
-      "sourceRootNodeId": "commerce-home-pill-recommend",
-      "parentNodeId": "commerce-home-categories",
-      "itemAlias": "core.button",
+      "regionKey": "commerce-home.item-2",
+      "sourceRootNodeId": "commerce-market-grid-9",
+      "parentNodeId": "commerce-market-row-10",
+      "itemAlias": "core.grid",
       "fields": [
         {
-          "fieldKey": "label",
-          "slotKey": "commerce-home.commerce-home-pill-recommend.button",
-          "prop": "label"
+          "fieldKey": "src",
+          "slotKey": "commerce-home.commerce-market-image-7.image",
+          "prop": "src"
+        },
+        {
+          "fieldKey": "commerce-market-text-4",
+          "slotKey": "commerce-home.commerce-market-text-4.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "commerce-market-text-5",
+          "slotKey": "commerce-home.commerce-market-text-5.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "commerce-market-text-6",
+          "slotKey": "commerce-home.commerce-market-text-6.text",
+          "prop": "text"
         }
       ],
       "minItems": 0,
@@ -1174,24 +1492,14 @@
     {
       "patternKey": "commerce-home.item.pattern-3",
       "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-4",
-      "sourceRootNodeId": "commerce-home-feature-deals",
-      "parentNodeId": "commerce-home-feature-grid",
-      "itemAlias": "core.panel",
+      "regionKey": "commerce-home.item-3",
+      "sourceRootNodeId": "commerce-market-text-11",
+      "parentNodeId": "commerce-market-row-13",
+      "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "commerce-home-feature-deals-overline",
-          "slotKey": "commerce-home.commerce-home-feature-deals-overline.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "commerce-home-feature-deals-title",
-          "slotKey": "commerce-home.commerce-home-feature-deals-title.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "commerce-home-feature-deals-body",
-          "slotKey": "commerce-home.commerce-home-feature-deals-body.text",
+          "fieldKey": "commerce-market-text-11",
+          "slotKey": "commerce-home.commerce-market-text-11.text",
           "prop": "text"
         }
       ],
@@ -1201,40 +1509,62 @@
     {
       "patternKey": "commerce-home.item.pattern-4",
       "pageKey": "commerce-home",
-      "regionKey": "commerce-home.item-5",
-      "sourceRootNodeId": "commerce-home-product-1",
-      "parentNodeId": "commerce-home-products",
-      "itemAlias": "core.panel",
+      "regionKey": "commerce-home.item-4",
+      "sourceRootNodeId": "commerce-market-row-21",
+      "parentNodeId": "commerce-market-grid-30",
+      "itemAlias": "core.row",
       "fields": [
         {
           "fieldKey": "src",
-          "slotKey": "commerce-home.commerce-home-product-1-image.image",
+          "slotKey": "commerce-home.commerce-market-image-14.image",
           "prop": "src"
         },
         {
-          "fieldKey": "label",
-          "slotKey": "commerce-home.commerce-home-product-1-badge.tag",
-          "prop": "label"
-        },
-        {
-          "fieldKey": "commerce-home-product-1-title",
-          "slotKey": "commerce-home.commerce-home-product-1-title.text",
+          "fieldKey": "commerce-market-text-15",
+          "slotKey": "commerce-home.commerce-market-text-15.text",
           "prop": "text"
         },
         {
-          "fieldKey": "commerce-home-product-1-body",
-          "slotKey": "commerce-home.commerce-home-product-1-body.text",
+          "fieldKey": "commerce-market-text-16",
+          "slotKey": "commerce-home.commerce-market-text-16.text",
           "prop": "text"
         },
         {
-          "fieldKey": "commerce-home-product-1-price",
-          "slotKey": "commerce-home.commerce-home-product-1-price.text",
+          "fieldKey": "commerce-market-text-17",
+          "slotKey": "commerce-home.commerce-market-text-17.text",
           "prop": "text"
         },
         {
-          "fieldKey": "label",
-          "slotKey": "commerce-home.commerce-home-product-1-action.button",
-          "prop": "label"
+          "fieldKey": "commerce-market-text-18",
+          "slotKey": "commerce-home.commerce-market-text-18.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "commerce-deals.k-12-00.pattern",
+      "pageKey": "commerce-deals",
+      "regionKey": "commerce-deals.k-12-00",
+      "sourceRootNodeId": "commerce-market-stack-37",
+      "parentNodeId": "commerce-market-grid-38",
+      "itemAlias": "core.stack",
+      "fields": [
+        {
+          "fieldKey": "commerce-market-text-33",
+          "slotKey": "commerce-deals.commerce-market-text-33.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "commerce-market-text-34",
+          "slotKey": "commerce-deals.commerce-market-text-34.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "commerce-market-text-35",
+          "slotKey": "commerce-deals.commerce-market-text-35.text",
+          "prop": "text"
         }
       ],
       "minItems": 0,
@@ -1244,57 +1574,45 @@
       "patternKey": "commerce-deals.item.pattern",
       "pageKey": "commerce-deals",
       "regionKey": "commerce-deals.item",
-      "sourceRootNodeId": "commerce-deals-back-home",
-      "parentNodeId": "commerce-deals-nav",
-      "itemAlias": "core.button",
+      "sourceRootNodeId": "commerce-market-row-44",
+      "parentNodeId": "commerce-market-stack-57",
+      "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "label",
-          "slotKey": "commerce-deals.commerce-deals-back-home.button",
-          "prop": "label"
+          "fieldKey": "src",
+          "slotKey": "commerce-deals.commerce-market-image-39.image",
+          "prop": "src"
+        },
+        {
+          "fieldKey": "commerce-market-text-40",
+          "slotKey": "commerce-deals.commerce-market-text-40.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "commerce-market-text-41",
+          "slotKey": "commerce-deals.commerce-market-text-41.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "commerce-market-text-43",
+          "slotKey": "commerce-deals.commerce-market-text-43.text",
+          "prop": "text"
         }
       ],
       "minItems": 0,
       "maxItems": 50
     },
     {
-      "patternKey": "commerce-deals.item.pattern-2",
-      "pageKey": "commerce-deals",
-      "regionKey": "commerce-deals.item-2",
-      "sourceRootNodeId": "commerce-deals-hero-overline",
-      "parentNodeId": "commerce-deals-hero",
+      "patternKey": "commerce-cart.k-3.pattern",
+      "pageKey": "commerce-cart",
+      "regionKey": "commerce-cart.k-3",
+      "sourceRootNodeId": "commerce-market-text-60",
+      "parentNodeId": "commerce-market-row-62",
       "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "commerce-deals-hero-overline",
-          "slotKey": "commerce-deals.commerce-deals-hero-overline.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "commerce-deals.item.pattern-3",
-      "pageKey": "commerce-deals",
-      "regionKey": "commerce-deals.item-3",
-      "sourceRootNodeId": "commerce-deals-info-1",
-      "parentNodeId": "commerce-deals-grid",
-      "itemAlias": "core.panel",
-      "fields": [
-        {
-          "fieldKey": "commerce-deals-info-1-overline",
-          "slotKey": "commerce-deals.commerce-deals-info-1-overline.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "commerce-deals-info-1-title",
-          "slotKey": "commerce-deals.commerce-deals-info-1-title.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "commerce-deals-info-1-body",
-          "slotKey": "commerce-deals.commerce-deals-info-1-body.text",
+          "fieldKey": "commerce-market-text-60",
+          "slotKey": "commerce-cart.commerce-market-text-60.text",
           "prop": "text"
         }
       ],
@@ -1305,13 +1623,28 @@
       "patternKey": "commerce-cart.item.pattern",
       "pageKey": "commerce-cart",
       "regionKey": "commerce-cart.item",
-      "sourceRootNodeId": "commerce-cart-overline",
-      "parentNodeId": "commerce-cart-summary",
-      "itemAlias": "core.text",
+      "sourceRootNodeId": "commerce-market-row-68",
+      "parentNodeId": "commerce-market-stack-75",
+      "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "commerce-cart-overline",
-          "slotKey": "commerce-cart.commerce-cart-overline.text",
+          "fieldKey": "src",
+          "slotKey": "commerce-cart.commerce-market-image-63.image",
+          "prop": "src"
+        },
+        {
+          "fieldKey": "commerce-market-text-64",
+          "slotKey": "commerce-cart.commerce-market-text-64.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "commerce-market-text-65",
+          "slotKey": "commerce-cart.commerce-market-text-65.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "commerce-market-text-67",
+          "slotKey": "commerce-cart.commerce-market-text-67.text",
           "prop": "text"
         }
       ],
@@ -1322,41 +1655,19 @@
       "patternKey": "commerce-cart.item.pattern-2",
       "pageKey": "commerce-cart",
       "regionKey": "commerce-cart.item-2",
-      "sourceRootNodeId": "commerce-cart-item-1",
-      "parentNodeId": "commerce-cart-items",
-      "itemAlias": "core.panel",
+      "sourceRootNodeId": "commerce-market-row-78",
+      "parentNodeId": "commerce-market-stack-88",
+      "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "commerce-cart-item-1-overline",
-          "slotKey": "commerce-cart.commerce-cart-item-1-overline.text",
+          "fieldKey": "commerce-market-text-76",
+          "slotKey": "commerce-cart.commerce-market-text-76.text",
           "prop": "text"
         },
         {
-          "fieldKey": "commerce-cart-item-1-title",
-          "slotKey": "commerce-cart.commerce-cart-item-1-title.text",
+          "fieldKey": "commerce-market-text-77",
+          "slotKey": "commerce-cart.commerce-market-text-77.text",
           "prop": "text"
-        },
-        {
-          "fieldKey": "commerce-cart-item-1-body",
-          "slotKey": "commerce-cart.commerce-cart-item-1-body.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "commerce-cart.item.pattern-3",
-      "pageKey": "commerce-cart",
-      "regionKey": "commerce-cart.item-3",
-      "sourceRootNodeId": "commerce-cart-continue",
-      "parentNodeId": "commerce-cart-actions",
-      "itemAlias": "core.button",
-      "fields": [
-        {
-          "fieldKey": "label",
-          "slotKey": "commerce-cart.commerce-cart-continue.button",
-          "prop": "label"
         }
       ],
       "minItems": 0,
@@ -1368,13 +1679,13 @@
     "items": [
       {
         "key": "commerce-home",
-        "label": "每日集市",
+        "label": "小满鲜市",
         "pageKey": "commerce-home",
         "pageId": "commerce-home"
       },
       {
         "key": "commerce-deals",
-        "label": "分类会场",
+        "label": "限时购",
         "pageKey": "commerce-deals",
         "pageId": "commerce-deals"
       },
@@ -1393,18 +1704,14 @@
   },
   "styleProfile": {
     "colors": [
-      "#251304",
-      "#c2410c",
-      "#fce7d3",
-      "#fffdfa",
-      "linear-gradient(180deg, #fff6ec 0%, #ffe9d2 100%)",
-      "rgba(194, 65, 12, 0.1)",
-      "rgba(194, 65, 12, 0.14)",
-      "rgba(194, 65, 12, 0.26)",
-      "rgba(255, 255, 255, 0.92)"
+      "#18232e",
+      "#647182",
+      "#b63c0d",
+      "#fffdf9",
+      "#ffffff"
     ],
     "fontSizes": [
-      "1.1rem"
+      "10px"
     ],
     "fontWeights": [
       "var(--app-font-weight-regular)",
@@ -1421,7 +1728,7 @@
       "var(--app-space-12)"
     ],
     "radius": [
-      "1.1rem"
+      "10px"
     ],
     "shadows": [
       "var(--app-shadow-xs)",
@@ -1432,10 +1739,9 @@
     ],
     "commonLayoutPatterns": [
       "grid",
-      "panel",
       "row",
-      "search",
-      "stack"
+      "stack",
+      "tabbar"
     ]
   }
 }

@@ -1,3 +1,4 @@
+import { CONTAINER_ALIASES, CORE_ALIASES, CORE_BY_ALIAS } from '../../theme-layout/componentCatalog';
 import type {
   ThemeComponentDescriptor,
   ThemeLayoutDocument,
@@ -19,64 +20,7 @@ import {
   validateDataSelector,
 } from './themeLayoutValidator.shared';
 import { validateWidgetNode } from './themeLayoutValidator.widget';
-
-export const CORE_ALIASES = new Set([
-  'core.screen',
-  'core.panel',
-  'core.progress',
-  'core.stack',
-  'core.row',
-  'core.grid',
-  'core.text',
-  'core.button',
-  'core.search',
-  'core.tabs',
-  'core.tag',
-  'core.notice',
-  'core.image',
-  'core.html',
-  'core.widget',
-  'core.divider',
-  'core.spacer',
-  'core.input',
-  'core.navbar',
-  'core.tabbar',
-  'core.breadcrumb',
-  'core.pagination',
-  'core.avatar',
-  'core.badge',
-  'core.list',
-  'core.list-item',
-  'core.statistic',
-  'core.collapse',
-  'core.carousel',
-  'core.empty',
-  'core.skeleton',
-  'core.select',
-  'core.checkbox',
-  'core.radio',
-  'core.switch',
-  'core.rate',
-  'core.slider',
-  'core.datepicker',
-  'core.timepicker',
-  'core.form',
-  'core.upload',
-  'core.dialog',
-  'core.toast',
-  'core.alert',
-  'core.loading',
-  'core.drawer',
-  'core.video',
-  'core.audio',
-  'core.sidebar',
-  'core.toolbar',
-  'core.splitter',
-  'core.timeline',
-  'core.tooltip',
-  'core.tree',
-  'core.table',
-]);
+export { CORE_ALIASES };
 const CORE_IMAGE_PROP_TYPES = new Map([
   ['assetId', 'string'],
   ['src', 'string'],
@@ -98,26 +42,6 @@ const CORE_PROP_ALIASES = new Map([
   ['core.notice:variant', 'tone'],
 ]);
 
-const CONTAINER_ALIASES = new Set([
-  'core.screen',
-  'core.panel',
-  'core.stack',
-  'core.row',
-  'core.grid',
-  'core.html',
-  'core.navbar',
-  'core.list',
-  'core.list-item',
-  'core.dialog',
-  'core.drawer',
-  'core.collapse',
-  'core.sidebar',
-  'core.form',
-  'core.toolbar',
-  'core.splitter',
-  'core.timeline',
-  'core.tree',
-]);
 const LAYOUT_MODES = new Set(['flow', 'grid', 'absolute']);
 const VISIBILITY_ACTION_TARGET_ALIASES = new Set(['core.dialog', 'core.drawer']);
 const DATA_BINDING_TARGET_ALIASES = new Set(['core.list', 'core.table', 'core.widget']);
@@ -135,7 +59,7 @@ export function collectAliases(
 
 function descriptorForAlias(document: ThemeLayoutDocument, alias: string): ThemeComponentDescriptor | undefined {
   const components = Array.isArray(document.components) ? document.components : [];
-  return components.find((component) => component.alias === alias);
+  return CORE_BY_ALIAS.get(alias) ?? components.find((component) => component.alias === alias);
 }
 
 function validatePropValue(

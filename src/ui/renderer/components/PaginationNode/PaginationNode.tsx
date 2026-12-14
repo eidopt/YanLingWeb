@@ -4,6 +4,7 @@ import { asNumber } from '../../valueResolvers';
 import type { PaginationProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './PaginationNode.module.css';
+import { Box, Button, Text } from 'ui/base';
 
 function buildPages(current: number, total: number): (number | 'left-ellipsis' | 'right-ellipsis')[] {
   if (total <= 7) {
@@ -32,29 +33,36 @@ export function PaginationNode({ props, nodeLayoutStyle }: CoreNodeProps<Paginat
   const pages = buildPages(safeCurrent, safeTotal);
 
   return (
-    <nav className={styles.pagination} style={nodeLayoutStyle} aria-label="分页">
-      <button type="button" className={styles.btn} disabled={safeCurrent <= 1} aria-label="上一页">
+    <Box as="nav" className={styles.pagination} style={nodeLayoutStyle} aria-label="分页">
+      <Button variant="embedded" type="button" className={styles.btn} disabled={safeCurrent <= 1} aria-label="上一页">
         &lsaquo;
-      </button>
+      </Button>
       {pages.map((page) =>
         typeof page === 'string' ? (
-          <span key={page} className={styles.ellipsis}>
+          <Text as="span" key={page} className={styles.ellipsis}>
             &hellip;
-          </span>
+          </Text>
         ) : (
-          <button
+          <Button
+            variant="embedded"
             type="button"
             key={page}
             className={`${styles.btn} ${page === safeCurrent ? styles.active : ''}`}
             aria-current={page === safeCurrent ? 'page' : undefined}
           >
             {page}
-          </button>
+          </Button>
         ),
       )}
-      <button type="button" className={styles.btn} disabled={safeCurrent >= safeTotal} aria-label="下一页">
+      <Button
+        variant="embedded"
+        type="button"
+        className={styles.btn}
+        disabled={safeCurrent >= safeTotal}
+        aria-label="下一页"
+      >
         &rsaquo;
-      </button>
-    </nav>
+      </Button>
+    </Box>
   );
 }

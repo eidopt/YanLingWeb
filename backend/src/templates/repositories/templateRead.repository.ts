@@ -64,4 +64,9 @@ export interface TemplateReadRepository {
     ownerUserId: string,
     templateId: string,
   ): Promise<TemplateAccessibleIdentity | null>;
+
+  findAccessibleComponentTemplates?(
+    ownerUserId: string,
+    templateId: string,
+  ): Promise<Record<string, unknown> | null>;
 }

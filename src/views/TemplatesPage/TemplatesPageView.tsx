@@ -134,14 +134,15 @@ export function TemplatesPageView({
                   leadingIcon={<SearchIcon width={16} height={16} />}
                   trailingIcon={
                     search.length > 0 ? (
-                      <button
+                      <Button
+                        variant="embedded"
                         type="button"
                         className={styles.searchClear}
                         aria-label="清除搜索"
                         onClick={clearSearch}
                       >
                         <CloseIcon width={14} height={14} />
-                      </button>
+                      </Button>
                     ) : undefined
                   }
                   placeholder={`${c.searchPlaceholder} (${c.searchShortcut})`}

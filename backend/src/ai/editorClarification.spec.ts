@@ -178,3 +178,30 @@ describe('editor target binding', () => {
     });
   });
 });
+
+it('clarifies duplicate prices and locks a confirmed target despite a stale selection', () => {
+  const document = documentWith([textNode('left', '¥12'), textNode('right', '¥13')]);
+  const input = { document, prompt: '把商品价格调大' };
+  const clarification = buildEditorClarification(input);
+  expect(clarification?.options.map((o) => o.id)).toEqual(['left', 'right']);
+  expect(
+    bindEditorEditTarget({ ...input, clarificationChoice: clarification?.options[1] }),
+  ).toMatchObject({ nodeId: 'right', exact: true });
+  const viewIndex = {
+    pageId: document.defaultPageId,
+    rootId: document.layout.id,
+    nodes: ['left', 'right'].map((id, i) => ({
+      id,
+      alias: 'core.text',
+      bounds: { x: i * 150, y: 40, width: 60, height: 30, visible: true },
+    })),
+  };
+  expect(
+    bindEditorEditTarget({
+      ...input,
+      prompt: '把右边的价格调大',
+      viewIndex,
+      selectedNode: document.layout.children?.[0],
+    }),
+  ).toMatchObject({ nodeId: 'right', exact: true });
+});

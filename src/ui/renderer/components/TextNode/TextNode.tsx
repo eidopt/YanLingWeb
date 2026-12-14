@@ -5,7 +5,7 @@ import type { TextProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './TextNode.module.css';
 import { cx } from 'base/classname';
-import { createElement } from 'react';
+import { Text } from 'ui/base';
 
 const variantClassMap: Record<string, string> = {
   display: styles.textDisplay,
@@ -20,7 +20,7 @@ const variantClassMap: Record<string, string> = {
   subtitle: styles.textSubheading,
 };
 
-const tagMap: Record<string, string> = {
+const tagMap: Record<string, 'p' | 'h1' | 'h2' | 'h3' | 'span' | 'strong'> = {
   display: 'h1',
   heading: 'h2',
   subheading: 'h3',
@@ -38,5 +38,9 @@ export function TextNode({ props, nodeLayoutStyle }: CoreNodeProps<TextProps>) {
   const text = asString(props.text);
   const tagName = tagMap[variant] ?? 'p';
   const className = cx(styles.text, variantClassMap[variant] ?? styles.textBody);
-  return createElement(tagName as 'p', { className, style: nodeLayoutStyle }, text);
+  return (
+    <Text as={tagName} className={className} style={nodeLayoutStyle}>
+      {text}
+    </Text>
+  );
 }

@@ -1,6 +1,7 @@
 import { PREVIEW_VIEWPORT, TemplatePreview } from './TemplatePreview';
 import type { TemplateEntry } from './types';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { Box, Button, Checkbox, Text } from 'ui/base';
 import type { DynamicThemeScreenPreset } from 'ui/renderer';
 
 interface Props {
@@ -77,7 +78,8 @@ export function TemplateCard({ entry, onClick, checked, onCheck }: Props): React
     : entry.platformCategories?.map((platform) => PLATFORM_LABELS[platform] ?? platform).join(' / ');
 
   return (
-    <article
+    <Box
+      as="article"
       ref={ref}
       style={{
         minWidth: 0,
@@ -89,7 +91,7 @@ export function TemplateCard({ entry, onClick, checked, onCheck }: Props): React
         boxShadow: checked ? '0 0 0 2px rgba(22, 119, 255, 0.28)' : '0 1px 2px rgba(15, 23, 42, 0.06)',
       }}
     >
-      <label
+      <Box
         title="勾选后写入 import-skip-list.json，后端导入时会跳过"
         style={{
           position: 'absolute',
@@ -107,21 +109,16 @@ export function TemplateCard({ entry, onClick, checked, onCheck }: Props): React
         }}
         onClick={(event) => event.stopPropagation()}
       >
-        <input
-          type="checkbox"
+        <Checkbox
+          label={null}
           checked={checked}
           aria-label={`跳过导入 ${entry.themeName}`}
           onChange={() => onCheck(entry.id)}
-          style={{
-            width: 16,
-            height: 16,
-            cursor: 'pointer',
-            accentColor: '#1677ff',
-          }}
         />
-      </label>
+      </Box>
 
-      <button
+      <Button
+        variant="embedded"
         type="button"
         onClick={onClick}
         style={{
@@ -134,7 +131,7 @@ export function TemplateCard({ entry, onClick, checked, onCheck }: Props): React
           cursor: 'pointer',
         }}
       >
-        <div
+        <Box
           style={{
             height: THUMB_HEIGHT,
             background: '#eef3f8',
@@ -142,7 +139,7 @@ export function TemplateCard({ entry, onClick, checked, onCheck }: Props): React
             position: 'relative',
           }}
         >
-          <div
+          <Box
             style={{
               position: 'absolute',
               top: 0,
@@ -157,11 +154,11 @@ export function TemplateCard({ entry, onClick, checked, onCheck }: Props): React
             {visible ? (
               <TemplatePreview file={entry.file} device={device} />
             ) : (
-              <div style={{ width: viewport.width, height: viewport.height }} />
+              <Box style={{ width: viewport.width, height: viewport.height }} />
             )}
-          </div>
+          </Box>
 
-          <div
+          <Box
             style={{
               position: 'absolute',
               inset: 'auto 0 0',
@@ -171,7 +168,7 @@ export function TemplateCard({ entry, onClick, checked, onCheck }: Props): React
             }}
           />
 
-          <div
+          <Box
             style={{
               position: 'absolute',
               right: 8,
@@ -182,7 +179,8 @@ export function TemplateCard({ entry, onClick, checked, onCheck }: Props): React
             }}
           >
             {entry.variant && (
-              <span
+              <Text
+                as="span"
                 style={{
                   background: variantColor,
                   color: '#fff',
@@ -194,10 +192,11 @@ export function TemplateCard({ entry, onClick, checked, onCheck }: Props): React
                 }}
               >
                 {entry.variant}
-              </span>
+              </Text>
             )}
             {platformLabel && (
-              <span
+              <Text
+                as="span"
                 style={{
                   background: 'rgba(15, 23, 42, 0.78)',
                   color: '#fff',
@@ -209,13 +208,13 @@ export function TemplateCard({ entry, onClick, checked, onCheck }: Props): React
                 }}
               >
                 {platformLabel}
-              </span>
+              </Text>
             )}
-          </div>
-        </div>
+          </Box>
+        </Box>
 
-        <div style={{ padding: '10px 12px 12px' }}>
-          <div
+        <Box style={{ padding: '10px 12px 12px' }}>
+          <Box
             title={entry.themeName}
             style={{
               fontSize: 14,
@@ -228,8 +227,8 @@ export function TemplateCard({ entry, onClick, checked, onCheck }: Props): React
             }}
           >
             {entry.themeName}
-          </div>
-          <div
+          </Box>
+          <Box
             style={{
               marginTop: 3,
               fontSize: 12,
@@ -241,9 +240,9 @@ export function TemplateCard({ entry, onClick, checked, onCheck }: Props): React
           >
             {entry.categoryLabel ?? entry.category}
             {entry.subcategory ? ` / ${entry.subcategory}` : ''}
-          </div>
-        </div>
-      </button>
-    </article>
+          </Box>
+        </Box>
+      </Button>
+    </Box>
   );
 }

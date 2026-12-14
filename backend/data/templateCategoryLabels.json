@@ -19,7 +19,7 @@
     "finance": "暗夜投研终端"
   },
   "displayCategories": {
-    "commerce": "电商购物",
+    "commerce": "电商零售",
     "service": "本地服务",
     "general": "通用",
     "content": "内容资讯",
@@ -27,7 +27,7 @@
   },
   "platformCategories": {
     "mini-program": "小程序",
-    "mobile-app": "移动端 App"
+    "mobile-app": "移动应用"
   },
   "functionalCategories": {
     "commerce": "电商购物",

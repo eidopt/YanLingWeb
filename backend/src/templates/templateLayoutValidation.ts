@@ -6,6 +6,7 @@ import {
 } from '@shared/agent/contracts/validation';
 import { isThemeLayoutDocument } from '@shared/theme-layout/documentBoundary';
 import { migrateThemeLayoutDocument } from '@shared/theme-layout/migrations';
+import { annotatePage } from '@shared/theme-layout/nodeSemantics';
 import { withThemeLayoutStyleManifest } from '@shared/theme-layout/styleManifest';
 
 export interface TemplateLayoutValidationInput {
@@ -58,6 +59,8 @@ export function validateGeneratedTemplateLayout(
   const validation = validateThemeLayoutDocument(document, {
     componentTemplates,
     ...GENERATED_TEMPLATE_QUALITY_VALIDATION,
+    requireThemeContract: true,
+    requireMobileQuality: true,
   });
   const errors: GeneratedLayoutCheckIssue[] = validation.errors.map((e) => ({
     code: e.code,
@@ -169,5 +172,11 @@ export function prepareTemplateLayoutForPersistence({
     });
   }
 
-  return migrated;
+  const prepared = structuredClone(migrated);
+  for (const page of prepared.pages) {
+    annotatePage(page.layout, page.id);
+  }
+  prepared.layout =
+    prepared.pages.find((p) => p.id === prepared.defaultPageId)?.layout ?? prepared.layout;
+  return prepared;
 }

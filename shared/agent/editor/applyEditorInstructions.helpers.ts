@@ -1,3 +1,6 @@
+import { sanitizeInlineStyle } from '../../theme-layout/htmlSafety';
+import { mobileLayoutPatch } from '../../theme-layout/mobileLayout';
+import { clearCopiedIdentity } from '../../theme-layout/nodeSemantics';
 import type {
   LayoutNodeFrame,
   LayoutNodeLayout,
@@ -45,30 +48,9 @@ export interface ApplyOneResult {
   selectedNodeId?: string | null;
 }
 
-/** 容器别名列表 — 单⼀真源。
- *  所有容器检查均应从此处引⽤，确保前后端⾏为⼀致。
- *  注意 core.tabs 不在列表中：标签项通过 props.tabs 数组定义，不是⼦节点。 */
-export const CONTAINER_ALIASES = new Set([
-  'core.screen',
-  'core.panel',
-  'core.stack',
-  'core.row',
-  'core.grid',
-  'core.html',
-  'core.navbar',
-  'core.list',
-  'core.list-item',
-  'core.dialog',
-  'core.drawer',
-  'core.collapse',
-  'core.sidebar',
-  'core.form',
-  'core.toolbar',
-  'core.splitter',
-  'core.timeline',
-  'core.tree',
-]);
-export const FOOTER_ALIASES = new Set(['core.tabs']);
+import { CONTAINER_ALIASES, CORE_BY_ALIAS } from '../../theme-layout/componentCatalog';
+export { CONTAINER_ALIASES };
+export const FOOTER_ALIASES = new Set(['core.tabs', 'core.tabbar']);
 const SIZE_LAYOUT_KEYS = ['width', 'height', 'minWidth', 'minHeight', 'maxWidth', 'maxHeight'] as const;
 const ALIGN_VALUES = new Set(['auto', 'start', 'center', 'end', 'stretch']);
 
@@ -132,6 +114,9 @@ export function removeNode(node: ThemeLayoutNode, targetId: string): boolean {
 }
 
 export function descriptorForAlias(document: ThemeLayoutDocument, alias: string): ThemeComponentDescriptor | null {
+  if (alias.startsWith('core.')) {
+    return CORE_BY_ALIAS.get(alias) ?? null;
+  }
   return document.components.find((component) => component.alias === alias) ?? null;
 }
 
@@ -155,6 +140,7 @@ export function sanitizeLayoutPatch(layout: Partial<LayoutNodeLayout> | undefine
   if (!layout) {
     return next;
   }
+  Object.assign(next, mobileLayoutPatch({ ...layout }));
   if (layout.mode === 'flow' || layout.mode === 'grid' || layout.mode === 'absolute') {
     next.mode = layout.mode;
   }
@@ -236,6 +222,14 @@ function coercePropValue(
   name: string,
   value: unknown,
 ): { error?: string; value?: unknown } {
+  if (name === 'style' && descriptor.alias.startsWith('core.') && isPlainObject(value)) {
+    const safe = sanitizeInlineStyle(value);
+    const unsupported = Object.keys(value).filter((key) => !(key in safe));
+    if (unsupported.length) {
+      return { error: '不支持的样式字段 ' + unsupported.join(', ') };
+    }
+    return { value: safe };
+  }
   const fallbackType = descriptor.alias === 'core.image' ? CORE_IMAGE_PROP_FALLBACKS.get(name) : undefined;
   const prop =
     descriptor.props.find((item) => item.name === name) ?? (fallbackType ? { name, type: fallbackType } : undefined);
@@ -351,7 +345,7 @@ export function buildNode(
   }
   return {
     node: {
-      id: nodeId ?? `${alias.replace(/\./g, '-')}-${Math.random().toString(36).slice(2, 8)}`,
+      id: nodeId ?? uniqueNodeId(alias.replace(/\./g, '-'), collectDocumentNodeIds(document)),
       alias,
       layout: { mode: 'flow', width: '100%', ...sanitizeLayoutPatch(layout) },
       props: coerced.props,
@@ -510,6 +504,7 @@ export function cloneReferenceNode(
     id: nextId,
     interactions: rewriteInteractionTargets(node.interactions, options.referencePageId, options.pageId),
   };
+  clearCopiedIdentity(cloned);
   cloned.children = (node.children ?? [])
     .map((child) => cloneReferenceNode(child, { ...options, isRoot: false }))
     .filter((child): child is ThemeLayoutNode => Boolean(child));
@@ -541,6 +536,7 @@ export function clonePatternNode(
     ...(cloned.meta ?? {}),
     patternKey: cloned.meta?.patternKey,
   };
+  clearCopiedIdentity(cloned);
   cloned.children = (node.children ?? []).map((child) => clonePatternNode(child, options));
   if (!cloned.children.length && !CONTAINER_ALIASES.has(cloned.alias)) {
     delete cloned.children;

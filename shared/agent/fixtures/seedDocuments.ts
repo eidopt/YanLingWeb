@@ -66,22 +66,32 @@ export function createCommerceMarketDocument(): ThemeLayoutDocument {
       layout: { mode: 'flow', order: 3, width: '100%' },
       props: { text: '满 59 元免配送费', tone: 'info' },
     },
-    panelNode('home-product-panel', '商品卡片', [
-      textNode('home-card-title', '云南蓝莓 125g', 'title', 1),
-      textNode('home-card-subtitle', '冷链现摘，酸甜平衡', 'body', 2),
-      {
-        id: 'home-filter-tag',
-        alias: 'core.tag',
-        layout: { mode: 'flow', order: 3 },
-        props: { label: '限时', tone: 'deal' },
-      },
-      buttonNode('home-primary-button', '马上抢', 4),
-      buttonNode('home-duplicate-button', '马上抢', 5),
-    ], 4),
-    panelNode('home-service-card', '服务入口', [
-      textNode('home-service-title', '会员专享', 'title', 1),
-      buttonNode('home-service-button', '查看权益', 2),
-    ], 5),
+    panelNode(
+      'home-product-panel',
+      '商品卡片',
+      [
+        textNode('home-card-title', '云南蓝莓 125g', 'title', 1),
+        textNode('home-card-subtitle', '冷链现摘，酸甜平衡', 'body', 2),
+        {
+          id: 'home-filter-tag',
+          alias: 'core.tag',
+          layout: { mode: 'flow', order: 3 },
+          props: { label: '限时', tone: 'deal' },
+        },
+        { ...buttonNode('home-primary-button', '马上抢', 4), meta: { aiRole: 'primary_cta' } },
+        { ...buttonNode('home-duplicate-button', '马上抢', 5), meta: { aiRole: 'secondary_action' } },
+      ],
+      4,
+    ),
+    panelNode(
+      'home-service-card',
+      '服务入口',
+      [
+        textNode('home-service-title', '会员专享', 'title', 1),
+        { ...buttonNode('home-service-button', '查看权益', 2), meta: { aiRole: 'secondary_action' } },
+      ],
+      5,
+    ),
     footerTabs('首页'),
   ]);
 

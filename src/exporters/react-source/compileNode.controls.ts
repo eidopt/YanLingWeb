@@ -337,7 +337,7 @@ const compileDrawer: CaseHandler = ({ node, props, children, nextContext, contex
   };
 };
 
-export const controlsHandlers: Record<string, CaseHandler> = {
+export const controlsHandlers = {
   'core.button': compileButton,
   'core.tabs': compileTabs,
   'core.search': compileSearch,
@@ -355,4 +355,4 @@ export const controlsHandlers: Record<string, CaseHandler> = {
   'core.pagination': compilePagination,
   'core.dialog': compileDialog,
   'core.drawer': compileDrawer,
-};
+} satisfies Record<string, CaseHandler>;

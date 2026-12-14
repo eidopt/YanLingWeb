@@ -2,7 +2,7 @@
 
 import styles from './ReasoningPanel.module.css';
 import { useState } from 'react';
-import { Box, Text } from 'ui/base';
+import { Box, Button, Text } from 'ui/base';
 
 export interface ReasoningPanelProps {
   content: string;
@@ -17,16 +17,22 @@ export function ReasoningPanel({ content, defaultExpanded = false, label = 'AI �
   }
   return (
     <Box className={styles.container}>
-      <button type="button" onClick={() => setExpanded((v) => !v)} aria-expanded={expanded} className={styles.toggle}>
+      <Button
+        variant="embedded"
+        type="button"
+        onClick={() => setExpanded((v) => !v)}
+        aria-expanded={expanded}
+        className={styles.toggle}
+      >
         {expanded ? '▾' : '▸'} {label} ({content.length} 字)
-      </button>
+      </Button>
       {expanded ? (
         <Box className={styles.body}>
-          <pre className={styles.pre}>
+          <Text as="pre" className={styles.pre}>
             <Text as="span" size="xs" variant="muted">
               {content}
             </Text>
-          </pre>
+          </Text>
         </Box>
       ) : null}
     </Box>

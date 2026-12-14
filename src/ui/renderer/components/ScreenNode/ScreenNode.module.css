@@ -57,12 +57,12 @@
   --tag-deal-bg: var(--tpl-text-primary);
   --tag-deal-color: var(--tpl-color-danger);
 
-  width: min(100%, var(--app-unit-45));
-  min-height: var(--app-unit-80);
+  width: min(100%, var(--screen-width, var(--app-unit-45)));
+  font-family: var(--app-font-sans, system-ui), sans-serif;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   overflow: clip;
-  overflow-clip-margin: 100px;
   border-radius: var(--app-unit-3-5);
   background: var(--surface);
   box-shadow:
@@ -98,7 +98,7 @@
 
 .screenMobile {
   border: var(--app-unit-0-125) solid var(--tpl-border);
-  border-radius: var(--app-unit-4);
+  border-radius: var(--preview-phone-radius, var(--app-unit-4));
   background:
     radial-gradient(circle at top, color-mix(in srgb, var(--accent) 10%, transparent), transparent 36%), var(--surface);
   box-shadow:
@@ -254,20 +254,56 @@
   padding: 0 var(--app-unit-1-5);
   border-radius: var(--app-radius-pill);
   background: var(--panel-bg, var(--surface-muted, var(--tpl-surface-1)));
-  box-shadow:
-    inset 0 0 0 var(--app-unit-0-125) var(--panel-border, var(--border-color, var(--tpl-border))),
-    0 var(--app-unit-0-75) var(--app-unit-1-75) var(--tpl-ink-alpha-08);
+  justify-self: end;
+  box-shadow: inset 0 0 0 1px var(--tpl-border);
+  color: var(--text-heading-color);
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.wechat {
+  display: grid;
+  grid-template-columns: var(--app-unit-10) minmax(0, 1fr) var(--app-unit-10);
+  gap: 0;
+}
+
+.wechat .headerTitle {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .miniProgramCapsule {
-  min-width: var(--app-unit-7);
+  width: var(--app-unit-10);
+  box-sizing: border-box;
+  gap: var(--app-unit-1);
 }
 
-.miniProgramCapsule span {
-  width: var(--app-unit-0-75);
-  height: var(--app-unit-0-75);
-  border-radius: var(--app-radius-pill);
-  background: color-mix(in srgb, var(--text-heading-color, var(--text-base)) 64%, transparent);
+.miniProgramCapsule::after {
+  content: '';
+  width: 1px;
+  height: var(--app-unit-2);
+  background: var(--tpl-border);
+}
+
+.miniProgramCapsule span:first-child {
+  width: var(--app-unit-0-5);
+  height: var(--app-unit-0-5);
+  margin: 0 var(--app-unit-0-75);
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow:
+    var(--app-unit-0-75) 0,
+    calc(-1 * var(--app-unit-0-75)) 0;
+}
+
+.miniProgramCapsule span:last-child {
+  order: 1;
+  width: var(--app-unit-2);
+  height: var(--app-unit-2);
+  border: var(--app-unit-0-25) solid;
+  border-radius: 50%;
+  background: radial-gradient(circle, currentColor 35%, transparent 40%);
 }
 
 .miniProgramCapsuleLabel {
@@ -313,6 +349,7 @@
 }
 
 .viewportRow {
+  flex-shrink: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -333,9 +370,65 @@
 }
 
 .footer {
-  padding: 0 var(--app-unit-1-75) var(--app-unit-1-75);
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-unit-1);
+  padding: var(--app-unit-1) var(--app-unit-1-75) var(--app-unit-1-75);
 }
 
 .footerWeb {
   padding: 0 var(--app-unit-4) var(--app-unit-4);
+}
+
+.body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.webBody {
+  display: contents;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--panel-bg);
+}
+
+.floating {
+  position: absolute;
+  z-index: 3;
+  right: var(--app-unit-2);
+  bottom: var(--app-unit-2);
+  max-width: calc(100% - var(--app-unit-4));
+  display: grid;
+  gap: var(--app-unit-1);
+}
+
+.screenMobile .safeBottom {
+  padding-bottom: max(var(--app-unit-2), var(--safe-area-bottom, env(safe-area-inset-bottom, 0px)));
+}
+
+.screenMobile .statusBar {
+  padding-top: max(var(--app-unit-2), var(--safe-area-top, env(safe-area-inset-top, 0px)));
+}
+
+.viewport.reserveFloating {
+  padding-bottom: calc(
+    var(--floating-height, var(--app-unit-6)) + var(--app-unit-4) +
+      var(--safe-area-bottom, env(safe-area-inset-bottom, 0px))
+  );
+}
+
+.safeBottom + .floating {
+  bottom: max(var(--app-unit-2), var(--safe-area-bottom, env(safe-area-inset-bottom, 0px)));
+}
+
+.screen [data-layout-scroll='x'] > *,
+.screen [data-layout-scroll='y'] > * {
+  flex-shrink: 0;
 }

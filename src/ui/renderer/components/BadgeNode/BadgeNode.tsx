@@ -5,6 +5,7 @@ import type { BadgeProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './BadgeNode.module.css';
 import { cx } from 'base/classname';
+import { Box, Text } from 'ui/base';
 
 const toneClassMap: Record<string, string> = {
   neutral: styles.badgeNeutral,
@@ -29,14 +30,14 @@ export function BadgeNode({ props, nodeLayoutStyle }: CoreNodeProps<BadgeProps>)
   );
 
   if (dot) {
-    return <span className={cx(className, styles.dot)} style={nodeLayoutStyle} aria-label="新消息提示" />;
+    return <Box as="span" className={cx(className, styles.dot)} style={nodeLayoutStyle} aria-label="新消息提示" />;
   }
 
   if (text) {
     return (
-      <span className={cx(className, styles.pill)} style={nodeLayoutStyle}>
+      <Text as="span" className={cx(className, styles.pill)} style={nodeLayoutStyle}>
         {text}
-      </span>
+      </Text>
     );
   }
 
@@ -47,8 +48,8 @@ export function BadgeNode({ props, nodeLayoutStyle }: CoreNodeProps<BadgeProps>)
   const display = count > max ? `${max}+` : String(count);
 
   return (
-    <span className={cx(className, styles.pill)} style={nodeLayoutStyle}>
+    <Text as="span" className={cx(className, styles.pill)} style={nodeLayoutStyle}>
       {display}
-    </span>
+    </Text>
   );
 }

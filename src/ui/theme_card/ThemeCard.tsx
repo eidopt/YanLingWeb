@@ -38,7 +38,7 @@ export function ThemeCard({ theme, onClick, hoverLabel, className }: ThemeCardPr
       }}
     >
       <Box className={styles.cardPreview}>
-        <Box className={styles.cardThumb} style={theme.runtime.cssVars}>
+        <Box className={styles.cardThumb} data-theme-thumbnail="" style={theme.runtime.cssVars}>
           <Box className={styles.cardThumbInner}>
             <ThemePreview theme={theme} screenPreset="mobile" />
           </Box>

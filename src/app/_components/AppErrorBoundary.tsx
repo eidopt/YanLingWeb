@@ -1,6 +1,7 @@
 'use client';
 
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { Box, Button, Heading, Text } from 'ui/base';
 
 interface AppErrorBoundaryProps {
   children: ReactNode;
@@ -24,15 +25,15 @@ export class AppErrorBoundary extends Component<AppErrorBoundaryProps, AppErrorB
   render() {
     if (this.state.error) {
       return (
-        <main className="app-error-boundary" role="alert">
-          <section className="app-error-boundary__panel">
-            <h1>页面渲染失败</h1>
-            <p>当前模板或组件发生异常，请刷新页面后重试。</p>
-            <button type="button" onClick={() => window.location.reload()}>
+        <Box as="main" className="app-error-boundary" role="alert">
+          <Box as="section" className="app-error-boundary__panel">
+            <Heading as="h1">页面渲染失败</Heading>
+            <Text>当前模板或组件发生异常，请刷新页面后重试。</Text>
+            <Button type="button" onClick={() => window.location.reload()}>
               刷新
-            </button>
-          </section>
-        </main>
+            </Button>
+          </Box>
+        </Box>
       );
     }
 

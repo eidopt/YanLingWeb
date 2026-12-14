@@ -94,6 +94,14 @@ export class TemplateService {
       ...(record.cssAnimations && { cssAnimations: record.cssAnimations }),
     };
     const visualAssets = normalizeVisualAssets(record.visualAssets ?? record.agentConfig?.assets?.visualAssets);
+    const docComponentTemplates =
+      record.layoutDocument.componentTemplates &&
+      Object.keys(record.layoutDocument.componentTemplates).length > 0
+        ? record.layoutDocument.componentTemplates
+        : Object.keys(record.componentTemplates).length > 0
+          ? record.componentTemplates
+          : record.layoutDocument.componentTemplates;
+
     return {
       id: record.templateId,
       recordId: record.id,
@@ -116,7 +124,10 @@ export class TemplateService {
       tags: [...(record.tags ?? [])],
       createdAt: record.createdAt,
       updatedAt: record.updatedAt,
-      layoutDocument: normalizeThemeLayoutDocument(record.layoutDocument),
+      layoutDocument: normalizeThemeLayoutDocument({
+        ...record.layoutDocument,
+        ...(docComponentTemplates ? { componentTemplates: docComponentTemplates } : {}),
+      }),
       runtime,
       ...(visualAssets.length > 0 && { visualAssets }),
       ...(record.agentConfig && { agentConfig: record.agentConfig }),

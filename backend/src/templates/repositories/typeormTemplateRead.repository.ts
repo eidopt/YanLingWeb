@@ -135,4 +135,23 @@ export class TypeOrmTemplateReadRepository implements TemplateReadRepository {
       sourceTemplateId: template.sourceTemplateId,
     };
   }
+
+  async findAccessibleComponentTemplates(
+    ownerUserId: string,
+    templateId: string,
+  ): Promise<Record<string, unknown> | null> {
+    const template = await this.repo.findOne({
+      where: [
+        { templateId, ownerUserId },
+        { templateId, ownerUserId: IsNull(), isPublic: true },
+      ],
+      select: {
+        componentTemplates: true,
+      },
+    });
+    if (!template?.componentTemplates || Object.keys(template.componentTemplates).length === 0) {
+      return null;
+    }
+    return template.componentTemplates;
+  }
 }

@@ -118,15 +118,7 @@ export interface TemplateProfileBuildOptions {
   now?: () => number;
 }
 
-export interface ThemeLayoutNodeSemanticMeta {
-  pageKey?: string;
-  regionKey?: string;
-  slotKey?: string;
-  patternKey?: string;
-  aiRole?: string;
-  /** Explicit pageKind annotation (takes priority over inference) */
-  pageKind?: string;
-}
+export type ThemeLayoutNodeSemanticMeta = NonNullable<ThemeLayoutNode['meta']>;
 
 export type SemanticThemeLayoutNode = ThemeLayoutNode & {
   meta?: ThemeLayoutNodeSemanticMeta;
@@ -198,23 +190,4 @@ export const EDITABLE_PROPS_BY_ALIAS: Record<string, string[]> = {
 };
 
 export const SLOT_ALIASES = new Set(Object.keys(EDITABLE_PROPS_BY_ALIAS));
-export const CONTAINER_ALIASES = new Set([
-  'core.screen',
-  'core.panel',
-  'core.stack',
-  'core.row',
-  'core.grid',
-  'core.html',
-  'core.navbar',
-  'core.list',
-  'core.list-item',
-  'core.dialog',
-  'core.drawer',
-  'core.collapse',
-  'core.sidebar',
-  'core.form',
-  'core.toolbar',
-  'core.splitter',
-  'core.timeline',
-  'core.tree',
-]);
+export { CONTAINER_ALIASES } from '../../theme-layout/componentCatalog';

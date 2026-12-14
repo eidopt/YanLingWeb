@@ -126,7 +126,27 @@ export class TypeOrmUserAccountRepository implements UserAccountRepository {
   }
 
   async debitTokens(userId: string, totalTokens: number): Promise<number> {
+    const existing = await this.repo.findOne({
+      where: { id: userId },
+      select: { id: true, tokensBalance: true, isAdmin: true },
+    });
+    if (!existing) {
+      return 0;
+    }
     const amount = Math.max(0, Math.floor(totalTokens));
+    if (existing.isAdmin) {
+      if (amount > 0) {
+        await this.repo
+          .createQueryBuilder()
+          .update(User)
+          .set({
+            tokensUsed: () => `"tokensUsed" + ${amount}`,
+          })
+          .where('id = :userId', { userId })
+          .execute();
+      }
+      return Math.max(1, existing.tokensBalance);
+    }
     if (amount > 0) {
       const floor = this.scalarFloorFunction();
       await this.repo

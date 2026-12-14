@@ -4,6 +4,7 @@ import type { SseEventEnvelope, SseEventType } from '@shared/agent/contracts/sse
 import { BackendProxyProvider } from 'ai/core/providers/backendProxy.provider';
 import type { ProviderStreamEvent } from 'ai/core/providers/types';
 import { useEffect } from 'react';
+import { Box, Heading, Text } from 'ui/base';
 
 declare global {
   interface Window {
@@ -43,9 +44,9 @@ export default function SseConsumerPage() {
   }, []);
 
   return (
-    <div>
-      <h1>SSE Consumer Test Page</h1>
-      <p>Open console and run window.__startSseTest() to start.</p>
-    </div>
+    <Box>
+      <Heading as="h1">SSE Consumer Test Page</Heading>
+      <Text>Open console and run window.__startSseTest() to start.</Text>
+    </Box>
   );
 }

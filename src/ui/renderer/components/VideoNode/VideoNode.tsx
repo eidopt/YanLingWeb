@@ -4,6 +4,7 @@ import { asBoolean, asString } from '../../valueResolvers';
 import type { VideoProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './VideoNode.module.css';
+import { VideoPlayer } from 'ui/base';
 
 export function VideoNode({ props, nodeLayoutStyle }: CoreNodeProps<VideoProps>) {
   const src = asString(props.src);
@@ -12,7 +13,7 @@ export function VideoNode({ props, nodeLayoutStyle }: CoreNodeProps<VideoProps>)
   const controls = asBoolean(props.controls, true);
 
   return (
-    <video
+    <VideoPlayer
       className={styles.video}
       src={src || undefined}
       poster={poster}

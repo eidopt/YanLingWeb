@@ -1,15 +1,10 @@
 import type { FieldTone } from './formShared';
 import styles from './Label.module.css';
 import { cx } from 'base/classname';
-import type {
-  LabelHTMLAttributes,
-  ReactNode,
-} from 'react';
+import type { LabelHTMLAttributes, ReactNode } from 'react';
 
-export type LabelProps = Omit<
-  LabelHTMLAttributes<HTMLLabelElement>,
-  'style'
-> & {
+export type LabelProps = LabelHTMLAttributes<HTMLLabelElement> & {
+  embedded?: boolean;
   hint?: ReactNode;
   requiredIndicator?: boolean;
   size?: 'xs' | 'sm' | 'md';
@@ -19,6 +14,7 @@ export type LabelProps = Omit<
 export function Label({
   children,
   className,
+  embedded,
   hint,
   requiredIndicator = false,
   size = 'sm',
@@ -28,13 +24,16 @@ export function Label({
   return (
     <label
       {...props}
-      className={cx(styles.label, className)}
+      className={cx(embedded ? styles.fieldLabel : styles.label, className)}
       data-size={size}
       data-tone={tone}
     >
       {children}
       {requiredIndicator && (
-        <span aria-hidden="true" className={styles.required}> *</span>
+        <span aria-hidden="true" className={styles.required}>
+          {' '}
+          *
+        </span>
       )}
       {hint && <span className={styles.hint}>{hint}</span>}
     </label>

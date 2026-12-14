@@ -5,21 +5,19 @@ import type {
   DragEventHandler,
   KeyboardEventHandler,
   MouseEventHandler,
+  PointerEventHandler,
   ReactNode,
   Ref,
 } from 'react';
 
-export type DataAttributeProps = Partial<
-  Record<`data-${string}`, string | number | boolean | undefined>
->;
+export type DataAttributeProps = Partial<Record<`data-${string}`, string | number | boolean | undefined>>;
 
-export type SystemElementProps<TElement extends keyof HTMLElementTagNameMap> =
-  AriaAttributes &
+export type SystemElementProps<TElement extends keyof HTMLElementTagNameMap> = AriaAttributes &
   DataAttributeProps & {
     as?: TElement;
     children?: ReactNode;
     className?: string;
-    draggable?: boolean;
+    draggable?: boolean | 'true' | 'false';
     id?: string;
     onClick?: MouseEventHandler<HTMLElementTagNameMap[TElement]>;
     onDragEnd?: DragEventHandler<HTMLElementTagNameMap[TElement]>;
@@ -27,6 +25,7 @@ export type SystemElementProps<TElement extends keyof HTMLElementTagNameMap> =
     onDragOver?: DragEventHandler<HTMLElementTagNameMap[TElement]>;
     onDragStart?: DragEventHandler<HTMLElementTagNameMap[TElement]>;
     onDrop?: DragEventHandler<HTMLElementTagNameMap[TElement]>;
+    onPointerDown?: PointerEventHandler<HTMLElementTagNameMap[TElement]>;
     onKeyDown?: KeyboardEventHandler<HTMLElementTagNameMap[TElement]>;
     ref?: Ref<HTMLElementTagNameMap[TElement]>;
     role?: AriaRole;
@@ -62,7 +61,7 @@ export const GAP_TOKENS = {
   'u0-8': 'var(--app-unit-0-75)',
   'u0-875': 'var(--app-unit-0-75)',
   'u0-9': 'var(--app-unit-1)',
-  'u1': 'var(--app-unit-1)',
+  u1: 'var(--app-unit-1)',
   'u1-3': 'var(--app-unit-1-25)',
   'u1-4': 'var(--app-unit-1-5)',
   'u1-5': 'var(--app-unit-1-5)',
@@ -86,10 +85,7 @@ export const CONTAINER_MAX: Record<string, string> = {
   full: 'none',
 };
 
-export function resolveToken(
-  value: string | undefined,
-  tokens: Record<string, string>,
-) {
+export function resolveToken(value: string | undefined, tokens: Record<string, string>) {
   if (!value) {
     return undefined;
   }
@@ -97,9 +93,6 @@ export function resolveToken(
   return tokens[value] ?? value;
 }
 
-export function mergeStyle(
-  style: CSSProperties | undefined,
-  vars: SystemStyle,
-): SystemStyle {
+export function mergeStyle(style: CSSProperties | undefined, vars: SystemStyle): SystemStyle {
   return { ...vars, ...style };
 }

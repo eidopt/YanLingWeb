@@ -5,6 +5,7 @@ import type { ProgressProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './ProgressNode.module.css';
 import { cx } from 'base/classname';
+import { Box } from 'ui/base';
 
 const toneClassMap: Record<string, string> = {
   neutral: styles.progressNeutral,
@@ -28,7 +29,7 @@ export function ProgressNode({ props, nodeLayoutStyle }: CoreNodeProps<ProgressP
   const percent = clampPercent(value, max);
 
   return (
-    <div
+    <Box
       className={cx(styles.progress, toneClassMap[tone] ?? styles.progressAccent)}
       role="progressbar"
       aria-valuemin={0}
@@ -36,7 +37,7 @@ export function ProgressNode({ props, nodeLayoutStyle }: CoreNodeProps<ProgressP
       aria-valuenow={Math.min(max, Math.max(0, value))}
       style={nodeLayoutStyle}
     >
-      <span className={styles.fill} style={{ width: `${percent}%` }} />
-    </div>
+      <Box as="span" className={styles.fill} style={{ width: `${percent}%` }} />
+    </Box>
   );
 }

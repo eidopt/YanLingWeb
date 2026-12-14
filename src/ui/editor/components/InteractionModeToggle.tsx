@@ -4,34 +4,26 @@ import { EditIcon, PreviewIcon } from '../icons/DeviceIcons';
 import styles from '../ThemeLayoutBuilder.module.css';
 import { interactionModeToggleContent } from './InteractionModeToggle.content';
 import { cx } from 'base/classname';
-import { Box } from 'ui/base';
+import { Box, Button } from 'ui/base';
 
 interface InteractionModeToggleProps {
   mode: 'edit' | 'preview';
   onChange: (mode: 'edit' | 'preview') => void;
 }
 
-export function InteractionModeToggle({
-  mode,
-  onChange,
-}: InteractionModeToggleProps) {
+export function InteractionModeToggle({ mode, onChange }: InteractionModeToggleProps) {
   return (
     <Box
-      className={cx(
-        styles.segmentedSwitch,
-        mode === 'preview' && styles.segmentedSwitchSecondActive,
-      )}
+      className={cx(styles.segmentedSwitch, mode === 'preview' && styles.segmentedSwitchSecondActive)}
       role="tablist"
       aria-label={interactionModeToggleContent.tablistAriaLabel}
     >
       <Box as="span" className={styles.segmentedSwitchThumb} aria-hidden="true" />
-      <button
+      <Button
+        variant="embedded"
         type="button"
         role="tab"
-        className={cx(
-          styles.segmentedSwitchButton,
-          mode === 'edit' && styles.segmentedSwitchButtonActive,
-        )}
+        className={cx(styles.segmentedSwitchButton, mode === 'edit' && styles.segmentedSwitchButtonActive)}
         onClick={() => onChange('edit')}
         aria-selected={mode === 'edit'}
         aria-label={interactionModeToggleContent.editAriaLabel}
@@ -39,14 +31,12 @@ export function InteractionModeToggle({
         <Box as="span" className={styles.switchIcon}>
           <EditIcon />
         </Box>
-      </button>
-      <button
+      </Button>
+      <Button
+        variant="embedded"
         type="button"
         role="tab"
-        className={cx(
-          styles.segmentedSwitchButton,
-          mode === 'preview' && styles.segmentedSwitchButtonActive,
-        )}
+        className={cx(styles.segmentedSwitchButton, mode === 'preview' && styles.segmentedSwitchButtonActive)}
         onClick={() => onChange('preview')}
         aria-selected={mode === 'preview'}
         aria-label={interactionModeToggleContent.previewAriaLabel}
@@ -54,7 +44,7 @@ export function InteractionModeToggle({
         <Box as="span" className={styles.switchIcon}>
           <PreviewIcon />
         </Box>
-      </button>
+      </Button>
     </Box>
   );
 }

@@ -352,7 +352,7 @@ const compileTableNode: CaseHandler = ({ node, props, nextContext, context }) =>
   };
 };
 
-export const dataHandlers: Record<string, CaseHandler> = {
+export const dataHandlers = {
   'core.text': compileText,
   'core.tag': compileTag,
   'core.notice': compileNotice,
@@ -370,4 +370,4 @@ export const dataHandlers: Record<string, CaseHandler> = {
   'core.alert': compileAlert,
   'core.loading': compileLoading,
   'core.table': compileTableNode,
-};
+} satisfies Record<string, CaseHandler>;

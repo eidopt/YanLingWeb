@@ -30,6 +30,24 @@ export interface SaveEditorAiConversationInput {
   undoStack?: EditorAiConversationUndoStackRecord | null;
 }
 
+export interface EditorTurnState {
+  templateId: string | null;
+  providerLog: ProviderMessage[];
+  providerSession: EditorAiProviderSessionRecord | null;
+  lastPrefixHash: string | null;
+}
+
+export interface SaveEditorTurnStateInput {
+  model: string;
+  providerName: string;
+  providerMessages?: readonly ProviderMessage[];
+  previousResponseId?: string;
+  cacheContext?: {
+    prefixHash: string;
+    context: Omit<EditorAiCacheContextRecord, 'updatedAt'>;
+  };
+}
+
 const MAX_EDITOR_CONVERSATION_CONTEXT_CHARS = 500_000;
 const MAX_EDITOR_CONVERSATION_MESSAGE_CHARS = 40_000;
 const EDITOR_PROVIDER_SESSION_TTL_MS = 30 * 60_000;
@@ -129,6 +147,83 @@ export class EditorConversationService {
       undoStack: saved.undoStack ?? null,
       updatedAt: saved.updatedAt.toISOString(),
     };
+  }
+
+  async loadEditorTurnState(
+    ownerUserId: string,
+    conversationId: string | undefined,
+    model: string,
+    providerName: string,
+  ): Promise<EditorTurnState> {
+    const templateId = EditorConversationService.templateIdFromConversationId(conversationId);
+    if (!templateId) {
+      return { templateId: null, providerLog: [], providerSession: null, lastPrefixHash: null };
+    }
+    await this.ensureTemplateAccessible(ownerUserId, templateId);
+    const conversation = await this.conversations.findByOwnerAndTemplate(ownerUserId, templateId);
+    const providerLog = await this.compactionService.foldEditorProviderMessagesByTokenBudget(
+      conversation?.providerMessages ?? [],
+    );
+    const session = conversation?.providerSession;
+    const providerSession =
+      conversationId &&
+      this.isProviderSessionFresh(session) &&
+      session.provider === providerName &&
+      session.model === model &&
+      session.conversationId === conversationId
+        ? session
+        : null;
+    const rawHash = conversation?.lastPrefixHash ?? null;
+    const lastPrefixHash =
+      typeof rawHash === 'string' && /^[0-9a-f]{16}$/.test(rawHash) ? rawHash : null;
+    return {
+      templateId,
+      providerLog,
+      providerSession,
+      lastPrefixHash,
+    };
+  }
+
+  async saveEditorTurnState(
+    ownerUserId: string,
+    conversationId: string | undefined,
+    input: SaveEditorTurnStateInput,
+  ): Promise<void> {
+    const templateId = EditorConversationService.templateIdFromConversationId(conversationId);
+    if (!templateId || !conversationId) {
+      return;
+    }
+    await this.ensureTemplateAccessible(ownerUserId, templateId);
+    const existing = await this.conversations.findByOwnerAndTemplate(ownerUserId, templateId);
+    const conversation =
+      existing ??
+      this.conversations.create({
+        ownerUserId,
+        templateId,
+        messages: [],
+        providerMessages: [],
+      });
+
+    if (input.providerMessages !== undefined) {
+      conversation.providerMessages =
+        await this.compactionService.foldEditorProviderMessagesByTokenBudget(
+          input.providerMessages,
+        );
+    }
+    conversation.providerSession = this.buildProviderSessionRecord(
+      input.providerName,
+      input.model,
+      conversationId,
+      input.previousResponseId,
+    );
+    if (input.cacheContext && /^[0-9a-f]{16}$/.test(input.cacheContext.prefixHash)) {
+      conversation.lastPrefixHash = input.cacheContext.prefixHash;
+      conversation.cacheContext = {
+        ...input.cacheContext.context,
+        updatedAt: new Date().toISOString(),
+      };
+    }
+    await this.conversations.save(conversation);
   }
 
   async loadEditorProviderLog(

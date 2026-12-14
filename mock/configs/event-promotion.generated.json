@@ -1,9 +1,8 @@
 {
   "templateId": "event-promotion",
-  "templateVersion": "1",
+  "templateVersion": "2",
   "profileVersion": "1.0.0",
   "devices": [
-    "miniapp",
     "mobile"
   ],
   "pages": [
@@ -11,8 +10,8 @@
       "pageKey": "page-home",
       "pageId": "page-home",
       "pageKind": "home",
-      "name": "活动首页",
-      "description": "距离活动结束",
+      "name": "周末市集",
+      "description": "周末市集",
       "rootNodeId": "page-home-screen",
       "isDefault": true
     },
@@ -20,8 +19,8 @@
       "pageKey": "page-rules",
       "pageId": "page-rules",
       "pageKind": "unknown",
-      "name": "活动规则",
-      "description": "活动规则",
+      "name": "入场须知",
+      "description": "入场须知",
       "rootNodeId": "page-rules-screen",
       "isDefault": false
     },
@@ -29,8 +28,8 @@
       "pageKey": "page-products",
       "pageId": "page-products",
       "pageKind": "product",
-      "name": "活动商品",
-      "description": "活动商品",
+      "name": "选择门票",
+      "description": "选择门票",
       "rootNodeId": "page-products-screen",
       "isDefault": false
     },
@@ -38,8 +37,8 @@
       "pageKey": "page-success",
       "pageId": "page-success",
       "pageKind": "unknown",
-      "name": "参与成功",
-      "description": "领取成功！",
+      "name": "报名成功",
+      "description": "报名成功",
       "rootNodeId": "page-success-screen",
       "isDefault": false
     }
@@ -48,424 +47,183 @@
     {
       "regionKey": "page-home.item",
       "pageKey": "page-home",
-      "nodeId": "event-countdown-stage",
-      "name": "限时秒杀",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-home.k-199-40",
-      "pageKey": "page-home",
-      "nodeId": "event-coupon-strip",
-      "name": "满199减40",
-      "sectionKind": "row",
+      "nodeId": "event-promotion-grid-6",
+      "name": "南岸码头    ·    周末限定",
+      "sectionKind": "grid",
       "replaceable": true
     },
     {
       "regionKey": "page-home.item-2",
       "pageKey": "page-home",
-      "nodeId": "event-scene-grid",
-      "name": "爆品专区图标",
-      "sectionKind": "grid",
+      "nodeId": "event-promotion-stack-9",
+      "name": "在南岸码头，喝杯咖啡",
+      "sectionKind": "stack",
       "replaceable": true
     },
     {
       "regionKey": "page-home.item-3",
       "pageKey": "page-home",
-      "nodeId": "event-rank-card",
-      "name": "热度榜",
-      "sectionKind": "panel",
+      "nodeId": "event-promotion-stack-19",
+      "name": "开放时间",
+      "sectionKind": "stack",
       "replaceable": true
+    },
+    {
+      "regionKey": "page-home.item-4",
+      "pageKey": "page-home",
+      "nodeId": "event-promotion-text-20",
+      "name": "市集门票",
+      "sectionKind": "text",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-home.item-5",
+      "pageKey": "page-home",
+      "nodeId": "event-promotion-stack-33",
+      "name": "单人入场券",
+      "sectionKind": "stack",
+      "replaceable": true
+    },
+    {
+      "regionKey": "page-home.k-39",
+      "pageKey": "page-home",
+      "nodeId": "event-promotion-button-34",
+      "name": "选择门票  ·  ¥39 起",
+      "sectionKind": "button",
+      "replaceable": false
     },
     {
       "regionKey": "page-rules.item",
       "pageKey": "page-rules",
-      "nodeId": "page-rules-hero-banner",
-      "name": "活动规则",
-      "sectionKind": "biz-hero-banner",
-      "replaceable": false
+      "nodeId": "event-promotion-grid-39",
+      "name": "日落咖啡节",
+      "sectionKind": "grid",
+      "replaceable": true
     },
     {
       "regionKey": "page-rules.item-2",
       "pageKey": "page-rules",
-      "nodeId": "rules-header",
-      "name": "活动规则",
-      "sectionKind": "panel",
+      "nodeId": "event-promotion-stack-46",
+      "name": "入场时间",
+      "sectionKind": "stack",
       "replaceable": true
     },
     {
       "regionKey": "page-rules.item-3",
       "pageKey": "page-rules",
-      "nodeId": "rules-content",
-      "name": "一、活动时间",
-      "sectionKind": "panel",
-      "replaceable": true
+      "nodeId": "event-promotion-button-47",
+      "name": "返回首页",
+      "sectionKind": "button",
+      "replaceable": false
     },
     {
       "regionKey": "page-rules.item-4",
       "pageKey": "page-rules",
-      "nodeId": "page-rules-primary-action",
-      "name": "立即参与",
+      "nodeId": "event-promotion-button-48",
+      "name": "选择门票",
       "sectionKind": "button",
       "replaceable": false
     },
     {
       "regionKey": "page-products.item",
       "pageKey": "page-products",
-      "nodeId": "page-products-hero-banner",
-      "name": "活动商品",
-      "sectionKind": "biz-hero-banner",
-      "replaceable": false
+      "nodeId": "event-promotion-grid-54",
+      "name": "日落咖啡节",
+      "sectionKind": "grid",
+      "replaceable": true
     },
     {
       "regionKey": "page-products.item-2",
       "pageKey": "page-products",
-      "nodeId": "products-header",
-      "name": "活动商品",
-      "sectionKind": "panel",
+      "nodeId": "event-promotion-stack-67",
+      "name": "单人入场券",
+      "sectionKind": "stack",
       "replaceable": true
     },
     {
       "regionKey": "page-products.item-3",
       "pageKey": "page-products",
-      "nodeId": "products-tabs",
-      "name": "全部",
-      "sectionKind": "row",
-      "replaceable": true
+      "nodeId": "event-promotion-button-68",
+      "name": "入场须知",
+      "sectionKind": "button",
+      "replaceable": false
     },
     {
-      "regionKey": "page-products.item-4",
+      "regionKey": "page-products.k-39",
       "pageKey": "page-products",
-      "nodeId": "products-list",
-      "name": "业务视觉元素",
-      "sectionKind": "stack",
-      "replaceable": true
+      "nodeId": "event-promotion-button-69",
+      "name": "报名单人场  ·  ¥39",
+      "sectionKind": "button",
+      "replaceable": false
     },
     {
       "regionKey": "page-success.item",
       "pageKey": "page-success",
-      "nodeId": "page-success-hero-banner",
-      "name": "参与成功",
-      "sectionKind": "biz-hero-banner",
-      "replaceable": false
+      "nodeId": "event-promotion-stack-74",
+      "name": "报名成功",
+      "sectionKind": "stack",
+      "replaceable": true
     },
     {
       "regionKey": "page-success.item-2",
       "pageKey": "page-success",
-      "nodeId": "success-card",
-      "name": "图标",
-      "sectionKind": "panel",
+      "nodeId": "event-promotion-stack-87",
+      "name": "日落咖啡节   /   单人票",
+      "sectionKind": "stack",
       "replaceable": true
+    },
+    {
+      "regionKey": "page-success.item-3",
+      "pageKey": "page-success",
+      "nodeId": "event-promotion-button-88",
+      "name": "查看入场须知",
+      "sectionKind": "button",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-success.item-4",
+      "pageKey": "page-success",
+      "nodeId": "event-promotion-button-89",
+      "name": "返回活动首页",
+      "sectionKind": "button",
+      "replaceable": false
     }
   ],
   "slots": [
     {
       "slotKey": "page-home.page-home-screen.screen",
       "pageKey": "page-home",
+      "regionKey": "page-home",
       "nodeId": "page-home-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "活动首页"
+      "aiRole": "page_header",
+      "label": "周末市集"
     },
     {
-      "slotKey": "page-home.event-countdown-stage.panel",
+      "slotKey": "page-home.event-promotion-grid-6.grid",
       "pageKey": "page-home",
       "regionKey": "page-home.item",
-      "nodeId": "event-countdown-stage",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "限时秒杀"
-    },
-    {
-      "slotKey": "page-home.event-stage-tag.tag",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item",
-      "nodeId": "event-stage-tag",
-      "component": "core.tag",
-      "editableProps": [
-        "label",
-        "tone"
-      ],
-      "label": "限时秒杀"
-    },
-    {
-      "slotKey": "page-home.event-stage-title.text",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item",
-      "nodeId": "event-stage-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "今晚八点开抢"
-    },
-    {
-      "slotKey": "page-home.event-countdown-boxes.row",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item",
-      "nodeId": "event-countdown-boxes",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "02"
-    },
-    {
-      "slotKey": "page-home.event-time-0.panel",
-      "pageKey": "page-home",
-      "nodeId": "event-time-0",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "02"
-    },
-    {
-      "slotKey": "page-home.event-time-text-0.text",
-      "pageKey": "page-home",
-      "nodeId": "event-time-text-0",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "02"
-    },
-    {
-      "slotKey": "page-home.event-time-1.panel",
-      "pageKey": "page-home",
-      "nodeId": "event-time-1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "18"
-    },
-    {
-      "slotKey": "page-home.event-time-text-1.text",
-      "pageKey": "page-home",
-      "nodeId": "event-time-text-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "18"
-    },
-    {
-      "slotKey": "page-home.event-time-2.panel",
-      "pageKey": "page-home",
-      "nodeId": "event-time-2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "45"
-    },
-    {
-      "slotKey": "page-home.event-time-text-2.text",
-      "pageKey": "page-home",
-      "nodeId": "event-time-text-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "45"
-    },
-    {
-      "slotKey": "page-home.event-stage-action.button",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item",
-      "nodeId": "event-stage-action",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "订阅提醒"
-    },
-    {
-      "slotKey": "page-home.event-coupon-strip.row",
-      "pageKey": "page-home",
-      "regionKey": "page-home.k-199-40",
-      "nodeId": "event-coupon-strip",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "满199减40"
-    },
-    {
-      "slotKey": "page-home.event-coupon-0.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.k-199-40",
-      "nodeId": "event-coupon-0",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "满199减40"
-    },
-    {
-      "slotKey": "page-home.event-coupon-title-0.text",
-      "pageKey": "page-home",
-      "nodeId": "event-coupon-title-0",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "满199减40"
-    },
-    {
-      "slotKey": "page-home.event-coupon-sub-0.text",
-      "pageKey": "page-home",
-      "nodeId": "event-coupon-sub-0",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "立即领取"
-    },
-    {
-      "slotKey": "page-home.event-coupon-1.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.k-199-40",
-      "nodeId": "event-coupon-1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "新人礼券"
-    },
-    {
-      "slotKey": "page-home.event-coupon-title-1.text",
-      "pageKey": "page-home",
-      "nodeId": "event-coupon-title-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "新人礼券"
-    },
-    {
-      "slotKey": "page-home.event-coupon-sub-1.text",
-      "pageKey": "page-home",
-      "nodeId": "event-coupon-sub-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "立即领取"
-    },
-    {
-      "slotKey": "page-home.event-coupon-2.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.k-199-40",
-      "nodeId": "event-coupon-2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "免邮券"
-    },
-    {
-      "slotKey": "page-home.event-coupon-title-2.text",
-      "pageKey": "page-home",
-      "nodeId": "event-coupon-title-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "免邮券"
-    },
-    {
-      "slotKey": "page-home.event-coupon-sub-2.text",
-      "pageKey": "page-home",
-      "nodeId": "event-coupon-sub-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "立即领取"
-    },
-    {
-      "slotKey": "page-home.event-scene-grid.grid",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-2",
-      "nodeId": "event-scene-grid",
+      "nodeId": "event-promotion-grid-6",
       "component": "core.grid",
       "editableProps": [
         "gap",
         "columns"
       ],
-      "label": "爆品专区图标"
+      "aiRole": "grid",
+      "label": "南岸码头    ·    周末限定"
     },
     {
-      "slotKey": "page-home.event-scene-0.panel",
+      "slotKey": "page-home.event-promotion-image-4.image",
       "pageKey": "page-home",
-      "regionKey": "page-home.item-2",
-      "nodeId": "event-scene-0",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "爆品专区图标"
-    },
-    {
-      "slotKey": "page-home.event-scene-img-0.image",
-      "pageKey": "page-home",
-      "nodeId": "event-scene-img-0",
+      "regionKey": "page-home.item",
+      "nodeId": "event-promotion-image-4",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -474,168 +232,123 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "爆品专区图标"
+      "aiRole": "image",
+      "label": "event-promotion-image-4"
     },
     {
-      "slotKey": "page-home.event-scene-title-0.text",
+      "slotKey": "page-home.event-promotion-stack-5.stack",
       "pageKey": "page-home",
-      "nodeId": "event-scene-title-0",
+      "regionKey": "page-home.item",
+      "nodeId": "event-promotion-stack-5",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "南岸码头    ·    周末限定"
+    },
+    {
+      "slotKey": "page-home.event-promotion-text-1.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item",
+      "nodeId": "event-promotion-text-1",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "爆品专区"
+      "aiRole": "text",
+      "label": "南岸码头    ·    周末限定"
     },
     {
-      "slotKey": "page-home.event-scene-1.panel",
+      "slotKey": "page-home.event-promotion-text-2.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item",
+      "nodeId": "event-promotion-text-2",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "日落咖啡节"
+    },
+    {
+      "slotKey": "page-home.event-promotion-text-3.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item",
+      "nodeId": "event-promotion-text-3",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "06.12 — 06.13"
+    },
+    {
+      "slotKey": "page-home.event-promotion-stack-9.stack",
       "pageKey": "page-home",
       "regionKey": "page-home.item-2",
-      "nodeId": "event-scene-1",
-      "component": "core.panel",
+      "nodeId": "event-promotion-stack-9",
+      "component": "core.stack",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "会员专享图标"
+      "aiRole": "stack",
+      "label": "在南岸码头，喝杯咖啡"
     },
     {
-      "slotKey": "page-home.event-scene-img-1.image",
-      "pageKey": "page-home",
-      "nodeId": "event-scene-img-1",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "会员专享图标"
-    },
-    {
-      "slotKey": "page-home.event-scene-title-1.text",
-      "pageKey": "page-home",
-      "nodeId": "event-scene-title-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "会员专享"
-    },
-    {
-      "slotKey": "page-home.event-scene-2.panel",
+      "slotKey": "page-home.event-promotion-text-7.text",
       "pageKey": "page-home",
       "regionKey": "page-home.item-2",
-      "nodeId": "event-scene-2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "直播会场图标"
-    },
-    {
-      "slotKey": "page-home.event-scene-img-2.image",
-      "pageKey": "page-home",
-      "nodeId": "event-scene-img-2",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "直播会场图标"
-    },
-    {
-      "slotKey": "page-home.event-scene-title-2.text",
-      "pageKey": "page-home",
-      "nodeId": "event-scene-title-2",
+      "nodeId": "event-promotion-text-7",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "直播会场"
+      "aiRole": "section_header",
+      "label": "在南岸码头，喝杯咖啡"
     },
     {
-      "slotKey": "page-home.event-scene-3.panel",
+      "slotKey": "page-home.event-promotion-text-8.text",
       "pageKey": "page-home",
       "regionKey": "page-home.item-2",
-      "nodeId": "event-scene-3",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "门店活动图标"
-    },
-    {
-      "slotKey": "page-home.event-scene-img-3.image",
-      "pageKey": "page-home",
-      "nodeId": "event-scene-img-3",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "门店活动图标"
-    },
-    {
-      "slotKey": "page-home.event-scene-title-3.text",
-      "pageKey": "page-home",
-      "nodeId": "event-scene-title-3",
+      "nodeId": "event-promotion-text-8",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "门店活动"
+      "aiRole": "text",
+      "label": "24 家独立咖啡店，沿湖摆摊两天。"
     },
     {
-      "slotKey": "page-home.event-rank-card.panel",
+      "slotKey": "page-home.event-promotion-stack-19.stack",
       "pageKey": "page-home",
       "regionKey": "page-home.item-3",
-      "nodeId": "event-rank-card",
-      "component": "core.panel",
+      "nodeId": "event-promotion-stack-19",
+      "component": "core.stack",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "热度榜"
+      "aiRole": "stack",
+      "label": "开放时间"
     },
     {
-      "slotKey": "page-home.event-rank-title.text",
+      "slotKey": "page-home.event-promotion-row-12.row",
       "pageKey": "page-home",
       "regionKey": "page-home.item-3",
-      "nodeId": "event-rank-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "热度榜"
-    },
-    {
-      "slotKey": "page-home.event-rank-0.row",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-3",
-      "nodeId": "event-rank-0",
+      "nodeId": "event-promotion-row-12",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -644,36 +357,42 @@
         "align",
         "tone"
       ],
-      "label": "1. 空气炸锅"
+      "aiRole": "row",
+      "label": "开放时间"
     },
     {
-      "slotKey": "page-home.event-rank-name-0.text",
+      "slotKey": "page-home.event-promotion-text-10.text",
       "pageKey": "page-home",
-      "nodeId": "event-rank-name-0",
+      "regionKey": "page-home.item-3",
+      "nodeId": "event-promotion-text-10",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "1. 空气炸锅"
+      "aiRole": "text",
+      "label": "开放时间"
     },
     {
-      "slotKey": "page-home.event-rank-tag-0.tag",
-      "pageKey": "page-home",
-      "nodeId": "event-rank-tag-0",
-      "component": "core.tag",
-      "editableProps": [
-        "label",
-        "tone"
-      ],
-      "label": "98万热度"
-    },
-    {
-      "slotKey": "page-home.event-rank-1.row",
+      "slotKey": "page-home.event-promotion-text-11.text",
       "pageKey": "page-home",
       "regionKey": "page-home.item-3",
-      "nodeId": "event-rank-1",
+      "nodeId": "event-promotion-text-11",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "14:00 — 20:00"
+    },
+    {
+      "slotKey": "page-home.event-promotion-row-15.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-3",
+      "nodeId": "event-promotion-row-15",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -682,36 +401,42 @@
         "align",
         "tone"
       ],
-      "label": "2. 露营车"
+      "aiRole": "row",
+      "label": "市集地点"
     },
     {
-      "slotKey": "page-home.event-rank-name-1.text",
+      "slotKey": "page-home.event-promotion-text-13.text",
       "pageKey": "page-home",
-      "nodeId": "event-rank-name-1",
+      "regionKey": "page-home.item-3",
+      "nodeId": "event-promotion-text-13",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "2. 露营车"
+      "aiRole": "text",
+      "label": "市集地点"
     },
     {
-      "slotKey": "page-home.event-rank-tag-1.tag",
-      "pageKey": "page-home",
-      "nodeId": "event-rank-tag-1",
-      "component": "core.tag",
-      "editableProps": [
-        "label",
-        "tone"
-      ],
-      "label": "91万热度"
-    },
-    {
-      "slotKey": "page-home.event-rank-2.row",
+      "slotKey": "page-home.event-promotion-text-14.text",
       "pageKey": "page-home",
       "regionKey": "page-home.item-3",
-      "nodeId": "event-rank-2",
+      "nodeId": "event-promotion-text-14",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "南岸码头 · 草坪区"
+    },
+    {
+      "slotKey": "page-home.event-promotion-row-18.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-3",
+      "nodeId": "event-promotion-row-18",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -720,206 +445,428 @@
         "align",
         "tone"
       ],
-      "label": "3. 智能手表"
+      "aiRole": "row",
+      "label": "入场须知"
     },
     {
-      "slotKey": "page-home.event-rank-name-2.text",
+      "slotKey": "page-home.event-promotion-text-16.text",
       "pageKey": "page-home",
-      "nodeId": "event-rank-name-2",
+      "regionKey": "page-home.item-3",
+      "nodeId": "event-promotion-text-16",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "3. 智能手表"
+      "aiRole": "text",
+      "label": "入场须知"
     },
     {
-      "slotKey": "page-home.event-rank-tag-2.tag",
+      "slotKey": "page-home.event-promotion-text-17.text",
       "pageKey": "page-home",
-      "nodeId": "event-rank-tag-2",
-      "component": "core.tag",
+      "regionKey": "page-home.item-3",
+      "nodeId": "event-promotion-text-17",
+      "component": "core.text",
       "editableProps": [
-        "label",
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "查看  ›"
+    },
+    {
+      "slotKey": "page-home.event-promotion-text-20.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "event-promotion-text-20",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "市集门票"
+    },
+    {
+      "slotKey": "page-home.event-promotion-stack-33.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-5",
+      "nodeId": "event-promotion-stack-33",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "单人入场券"
+    },
+    {
+      "slotKey": "page-home.event-promotion-row-26.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-5",
+      "nodeId": "event-promotion-row-26",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
         "tone"
       ],
-      "label": "84万热度"
+      "aiRole": "row",
+      "label": "单人入场券"
     },
     {
-      "slotKey": "page-home.page-home-bottom-tabs.tabs",
+      "slotKey": "page-home.event-promotion-image-21.image",
       "pageKey": "page-home",
-      "nodeId": "page-home-bottom-tabs",
-      "component": "core.tabs",
+      "regionKey": "page-home.item-5",
+      "nodeId": "event-promotion-image-21",
+      "component": "core.image",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
       ],
-      "label": "page-home-bottom-tabs"
+      "aiRole": "image",
+      "label": "event-promotion-image-21"
+    },
+    {
+      "slotKey": "page-home.event-promotion-stack-24.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-5",
+      "nodeId": "event-promotion-stack-24",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "单人入场券"
+    },
+    {
+      "slotKey": "page-home.event-promotion-text-22.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-5",
+      "nodeId": "event-promotion-text-22",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "单人入场券"
+    },
+    {
+      "slotKey": "page-home.event-promotion-text-23.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-5",
+      "nodeId": "event-promotion-text-23",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "含一杯手冲咖啡"
+    },
+    {
+      "slotKey": "page-home.event-promotion-text-25.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-5",
+      "nodeId": "event-promotion-text-25",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥39"
+    },
+    {
+      "slotKey": "page-home.event-promotion-row-32.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-5",
+      "nodeId": "event-promotion-row-32",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "双人入场券"
+    },
+    {
+      "slotKey": "page-home.event-promotion-image-27.image",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-5",
+      "nodeId": "event-promotion-image-27",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "event-promotion-image-27"
+    },
+    {
+      "slotKey": "page-home.event-promotion-stack-30.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-5",
+      "nodeId": "event-promotion-stack-30",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "双人入场券"
+    },
+    {
+      "slotKey": "page-home.event-promotion-text-28.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-5",
+      "nodeId": "event-promotion-text-28",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "双人入场券"
+    },
+    {
+      "slotKey": "page-home.event-promotion-text-29.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-5",
+      "nodeId": "event-promotion-text-29",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "含两杯手冲咖啡"
+    },
+    {
+      "slotKey": "page-home.event-promotion-text-31.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-5",
+      "nodeId": "event-promotion-text-31",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "已售罄"
+    },
+    {
+      "slotKey": "page-home.event-promotion-button-34.button",
+      "pageKey": "page-home",
+      "regionKey": "page-home.k-39",
+      "nodeId": "event-promotion-button-34",
+      "component": "core.button",
+      "editableProps": [
+        "label",
+        "variant",
+        "active",
+        "disabled",
+        "icon"
+      ],
+      "aiRole": "primary_cta",
+      "label": "选择门票  ·  ¥39 起"
     },
     {
       "slotKey": "page-rules.page-rules-screen.screen",
       "pageKey": "page-rules",
+      "regionKey": "page-rules",
       "nodeId": "page-rules-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "活动规则"
+      "aiRole": "page_header",
+      "label": "入场须知"
     },
     {
-      "slotKey": "page-rules.rules-header.panel",
+      "slotKey": "page-rules.event-promotion-grid-39.grid",
+      "pageKey": "page-rules",
+      "regionKey": "page-rules.item",
+      "nodeId": "event-promotion-grid-39",
+      "component": "core.grid",
+      "editableProps": [
+        "gap",
+        "columns"
+      ],
+      "aiRole": "grid",
+      "label": "日落咖啡节"
+    },
+    {
+      "slotKey": "page-rules.event-promotion-image-37.image",
+      "pageKey": "page-rules",
+      "regionKey": "page-rules.item",
+      "nodeId": "event-promotion-image-37",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "event-promotion-image-37"
+    },
+    {
+      "slotKey": "page-rules.event-promotion-stack-38.stack",
+      "pageKey": "page-rules",
+      "regionKey": "page-rules.item",
+      "nodeId": "event-promotion-stack-38",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "日落咖啡节"
+    },
+    {
+      "slotKey": "page-rules.event-promotion-text-36.text",
+      "pageKey": "page-rules",
+      "regionKey": "page-rules.item",
+      "nodeId": "event-promotion-text-36",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "日落咖啡节"
+    },
+    {
+      "slotKey": "page-rules.event-promotion-stack-46.stack",
       "pageKey": "page-rules",
       "regionKey": "page-rules.item-2",
-      "nodeId": "rules-header",
-      "component": "core.panel",
+      "nodeId": "event-promotion-stack-46",
+      "component": "core.stack",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "活动规则"
+      "aiRole": "stack",
+      "label": "入场时间"
     },
     {
-      "slotKey": "page-rules.rules-title.text",
+      "slotKey": "page-rules.event-promotion-text-40.text",
       "pageKey": "page-rules",
       "regionKey": "page-rules.item-2",
-      "nodeId": "rules-title",
+      "nodeId": "event-promotion-text-40",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "活动规则"
+      "aiRole": "text",
+      "label": "入场时间"
     },
     {
-      "slotKey": "page-rules.rules-content.panel",
+      "slotKey": "page-rules.event-promotion-text-41.text",
+      "pageKey": "page-rules",
+      "regionKey": "page-rules.item-2",
+      "nodeId": "event-promotion-text-41",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "每日 14:00 开始入场，19:30 停止检票。"
+    },
+    {
+      "slotKey": "page-rules.event-promotion-text-42.text",
+      "pageKey": "page-rules",
+      "regionKey": "page-rules.item-2",
+      "nodeId": "event-promotion-text-42",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "门票使用"
+    },
+    {
+      "slotKey": "page-rules.event-promotion-text-43.text",
+      "pageKey": "page-rules",
+      "regionKey": "page-rules.item-2",
+      "nodeId": "event-promotion-text-43",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "凭报名成功页的入场编号，在南岸码头入口换取手环。每张门票限使用一次。"
+    },
+    {
+      "slotKey": "page-rules.event-promotion-text-44.text",
+      "pageKey": "page-rules",
+      "regionKey": "page-rules.item-2",
+      "nodeId": "event-promotion-text-44",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "交通提示"
+    },
+    {
+      "slotKey": "page-rules.event-promotion-text-45.text",
+      "pageKey": "page-rules",
+      "regionKey": "page-rules.item-2",
+      "nodeId": "event-promotion-text-45",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "乘坐 16 路公交至南岸站，下车步行约 5 分钟。"
+    },
+    {
+      "slotKey": "page-rules.event-promotion-button-47.button",
       "pageKey": "page-rules",
       "regionKey": "page-rules.item-3",
-      "nodeId": "rules-content",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "一、活动时间"
-    },
-    {
-      "slotKey": "page-rules.rule1.stack",
-      "pageKey": "page-rules",
-      "regionKey": "page-rules.item-3",
-      "nodeId": "rule1",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "一、活动时间"
-    },
-    {
-      "slotKey": "page-rules.rule1-title.text",
-      "pageKey": "page-rules",
-      "nodeId": "rule1-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "一、活动时间"
-    },
-    {
-      "slotKey": "page-rules.rule1-desc.text",
-      "pageKey": "page-rules",
-      "nodeId": "rule1-desc",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "2024年1月15日 00:00:00 至 2024年1月31日 23:59:59"
-    },
-    {
-      "slotKey": "page-rules.rule2.stack",
-      "pageKey": "page-rules",
-      "regionKey": "page-rules.item-3",
-      "nodeId": "rule2",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "二、参与条件"
-    },
-    {
-      "slotKey": "page-rules.rule2-title.text",
-      "pageKey": "page-rules",
-      "nodeId": "rule2-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "二、参与条件"
-    },
-    {
-      "slotKey": "page-rules.rule2-desc.text",
-      "pageKey": "page-rules",
-      "nodeId": "rule2-desc",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "所有注册用户均可参与，每人每天限领3张优惠券"
-    },
-    {
-      "slotKey": "page-rules.rule3.stack",
-      "pageKey": "page-rules",
-      "regionKey": "page-rules.item-3",
-      "nodeId": "rule3",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "三、优惠说明"
-    },
-    {
-      "slotKey": "page-rules.rule3-title.text",
-      "pageKey": "page-rules",
-      "nodeId": "rule3-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "三、优惠说明"
-    },
-    {
-      "slotKey": "page-rules.rule3-desc.text",
-      "pageKey": "page-rules",
-      "nodeId": "rule3-desc",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "优惠券可与平台其他优惠叠加使用，有效期为领取后7天"
-    },
-    {
-      "slotKey": "page-rules.page-rules-primary-action.button",
-      "pageKey": "page-rules",
-      "regionKey": "page-rules.item-4",
-      "nodeId": "page-rules-primary-action",
+      "nodeId": "event-promotion-button-47",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -928,142 +875,59 @@
         "disabled",
         "icon"
       ],
-      "label": "立即参与"
+      "aiRole": "secondary_action",
+      "label": "返回首页"
     },
     {
-      "slotKey": "page-rules.page-rules-bottom-tabs.tabs",
+      "slotKey": "page-rules.event-promotion-button-48.button",
       "pageKey": "page-rules",
-      "nodeId": "page-rules-bottom-tabs",
-      "component": "core.tabs",
+      "regionKey": "page-rules.item-4",
+      "nodeId": "event-promotion-button-48",
+      "component": "core.button",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "label",
+        "variant",
+        "active",
+        "disabled",
+        "icon"
       ],
-      "label": "page-rules-bottom-tabs"
+      "aiRole": "primary_cta",
+      "label": "选择门票"
     },
     {
       "slotKey": "page-products.page-products-screen.screen",
       "pageKey": "page-products",
+      "regionKey": "page-products",
       "nodeId": "page-products-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "活动商品"
+      "aiRole": "page_header",
+      "label": "选择门票"
     },
     {
-      "slotKey": "page-products.products-header.panel",
+      "slotKey": "page-products.event-promotion-grid-54.grid",
       "pageKey": "page-products",
-      "regionKey": "page-products.item-2",
-      "nodeId": "products-header",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "活动商品"
-    },
-    {
-      "slotKey": "page-products.products-title.text",
-      "pageKey": "page-products",
-      "regionKey": "page-products.item-2",
-      "nodeId": "products-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "活动商品"
-    },
-    {
-      "slotKey": "page-products.products-tabs.row",
-      "pageKey": "page-products",
-      "regionKey": "page-products.item-3",
-      "nodeId": "products-tabs",
-      "component": "core.row",
+      "regionKey": "page-products.item",
+      "nodeId": "event-promotion-grid-54",
+      "component": "core.grid",
       "editableProps": [
         "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
+        "columns"
       ],
-      "label": "全部"
+      "aiRole": "grid",
+      "label": "日落咖啡节"
     },
     {
-      "slotKey": "page-products.tab-all.text",
+      "slotKey": "page-products.event-promotion-image-52.image",
       "pageKey": "page-products",
-      "regionKey": "page-products.item-3",
-      "nodeId": "tab-all",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "全部"
-    },
-    {
-      "slotKey": "page-products.tab-hot.text",
-      "pageKey": "page-products",
-      "regionKey": "page-products.item-3",
-      "nodeId": "tab-hot",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "热销"
-    },
-    {
-      "slotKey": "page-products.tab-new.text",
-      "pageKey": "page-products",
-      "regionKey": "page-products.item-3",
-      "nodeId": "tab-new",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "新品"
-    },
-    {
-      "slotKey": "page-products.products-list.stack",
-      "pageKey": "page-products",
-      "regionKey": "page-products.item-4",
-      "nodeId": "products-list",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-products.product-card.row",
-      "pageKey": "page-products",
-      "regionKey": "page-products.item-4",
-      "nodeId": "product-card",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-products.pc-img.image",
-      "pageKey": "page-products",
-      "nodeId": "pc-img",
+      "regionKey": "page-products.item",
+      "nodeId": "event-promotion-image-52",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -1072,35 +936,68 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "image",
+      "label": "event-promotion-image-52"
     },
     {
-      "slotKey": "page-products.pc-info.stack",
+      "slotKey": "page-products.event-promotion-stack-53.stack",
       "pageKey": "page-products",
-      "nodeId": "pc-info",
+      "regionKey": "page-products.item",
+      "nodeId": "event-promotion-stack-53",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "限时特惠爆款商品名称"
+      "aiRole": "stack",
+      "label": "日落咖啡节"
     },
     {
-      "slotKey": "page-products.pc-name.text",
+      "slotKey": "page-products.event-promotion-text-50.text",
       "pageKey": "page-products",
-      "nodeId": "pc-name",
+      "regionKey": "page-products.item",
+      "nodeId": "event-promotion-text-50",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "限时特惠爆款商品名称"
+      "aiRole": "section_header",
+      "label": "日落咖啡节"
     },
     {
-      "slotKey": "page-products.pc-bottom.row",
+      "slotKey": "page-products.event-promotion-text-51.text",
       "pageKey": "page-products",
-      "nodeId": "pc-bottom",
+      "regionKey": "page-products.item",
+      "nodeId": "event-promotion-text-51",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "06.12 周六   ·   南岸码头"
+    },
+    {
+      "slotKey": "page-products.event-promotion-stack-67.stack",
+      "pageKey": "page-products",
+      "regionKey": "page-products.item-2",
+      "nodeId": "event-promotion-stack-67",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "单人入场券"
+    },
+    {
+      "slotKey": "page-products.event-promotion-row-60.row",
+      "pageKey": "page-products",
+      "regionKey": "page-products.item-2",
+      "nodeId": "event-promotion-row-60",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1109,24 +1006,172 @@
         "align",
         "tone"
       ],
-      "label": "¥199"
+      "aiRole": "row",
+      "label": "单人入场券"
     },
     {
-      "slotKey": "page-products.pc-price.text",
+      "slotKey": "page-products.event-promotion-image-55.image",
       "pageKey": "page-products",
-      "nodeId": "pc-price",
+      "regionKey": "page-products.item-2",
+      "nodeId": "event-promotion-image-55",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "event-promotion-image-55"
+    },
+    {
+      "slotKey": "page-products.event-promotion-stack-58.stack",
+      "pageKey": "page-products",
+      "regionKey": "page-products.item-2",
+      "nodeId": "event-promotion-stack-58",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "单人入场券"
+    },
+    {
+      "slotKey": "page-products.event-promotion-text-56.text",
+      "pageKey": "page-products",
+      "regionKey": "page-products.item-2",
+      "nodeId": "event-promotion-text-56",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "¥199"
+      "aiRole": "text",
+      "label": "单人入场券"
     },
     {
-      "slotKey": "page-products.pc-buy.button",
+      "slotKey": "page-products.event-promotion-text-57.text",
       "pageKey": "page-products",
-      "nodeId": "pc-buy",
+      "regionKey": "page-products.item-2",
+      "nodeId": "event-promotion-text-57",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "含一杯手冲咖啡"
+    },
+    {
+      "slotKey": "page-products.event-promotion-text-59.text",
+      "pageKey": "page-products",
+      "regionKey": "page-products.item-2",
+      "nodeId": "event-promotion-text-59",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥39"
+    },
+    {
+      "slotKey": "page-products.event-promotion-row-66.row",
+      "pageKey": "page-products",
+      "regionKey": "page-products.item-2",
+      "nodeId": "event-promotion-row-66",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "双人入场券"
+    },
+    {
+      "slotKey": "page-products.event-promotion-image-61.image",
+      "pageKey": "page-products",
+      "regionKey": "page-products.item-2",
+      "nodeId": "event-promotion-image-61",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "event-promotion-image-61"
+    },
+    {
+      "slotKey": "page-products.event-promotion-stack-64.stack",
+      "pageKey": "page-products",
+      "regionKey": "page-products.item-2",
+      "nodeId": "event-promotion-stack-64",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "双人入场券"
+    },
+    {
+      "slotKey": "page-products.event-promotion-text-62.text",
+      "pageKey": "page-products",
+      "regionKey": "page-products.item-2",
+      "nodeId": "event-promotion-text-62",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "双人入场券"
+    },
+    {
+      "slotKey": "page-products.event-promotion-text-63.text",
+      "pageKey": "page-products",
+      "regionKey": "page-products.item-2",
+      "nodeId": "event-promotion-text-63",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "含两杯手冲咖啡"
+    },
+    {
+      "slotKey": "page-products.event-promotion-text-65.text",
+      "pageKey": "page-products",
+      "regionKey": "page-products.item-2",
+      "nodeId": "event-promotion-text-65",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "已售罄"
+    },
+    {
+      "slotKey": "page-products.event-promotion-button-68.button",
+      "pageKey": "page-products",
+      "regionKey": "page-products.item-3",
+      "nodeId": "event-promotion-button-68",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -1135,61 +1180,59 @@
         "disabled",
         "icon"
       ],
-      "label": "抢购"
+      "aiRole": "secondary_action",
+      "label": "入场须知"
     },
     {
-      "slotKey": "page-products.page-products-bottom-tabs.tabs",
+      "slotKey": "page-products.event-promotion-button-69.button",
       "pageKey": "page-products",
-      "nodeId": "page-products-bottom-tabs",
-      "component": "core.tabs",
+      "regionKey": "page-products.k-39",
+      "nodeId": "event-promotion-button-69",
+      "component": "core.button",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "label",
+        "variant",
+        "active",
+        "disabled",
+        "icon"
       ],
-      "label": "page-products-bottom-tabs"
+      "aiRole": "primary_cta",
+      "label": "报名单人场  ·  ¥39"
     },
     {
       "slotKey": "page-success.page-success-screen.screen",
       "pageKey": "page-success",
+      "regionKey": "page-success",
       "nodeId": "page-success-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "参与成功"
+      "aiRole": "page_header",
+      "label": "报名成功"
     },
     {
-      "slotKey": "page-success.success-card.panel",
+      "slotKey": "page-success.event-promotion-stack-74.stack",
       "pageKey": "page-success",
-      "regionKey": "page-success.item-2",
-      "nodeId": "success-card",
-      "component": "core.panel",
+      "regionKey": "page-success.item",
+      "nodeId": "event-promotion-stack-74",
+      "component": "core.stack",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "图标"
+      "aiRole": "stack",
+      "label": "报名成功"
     },
     {
-      "slotKey": "page-success.success-icon.panel",
+      "slotKey": "page-success.event-promotion-image-71.image",
       "pageKey": "page-success",
-      "regionKey": "page-success.item-2",
-      "nodeId": "success-icon",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-success.check-icon.image",
-      "pageKey": "page-success",
-      "nodeId": "check-icon",
+      "regionKey": "page-success.item",
+      "nodeId": "event-promotion-image-71",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -1198,76 +1241,96 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "图标"
+      "aiRole": "image",
+      "label": "event-promotion-image-71"
     },
     {
-      "slotKey": "page-success.success-title.text",
+      "slotKey": "page-success.event-promotion-text-72.text",
       "pageKey": "page-success",
-      "regionKey": "page-success.item-2",
-      "nodeId": "success-title",
+      "regionKey": "page-success.item",
+      "nodeId": "event-promotion-text-72",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "领取成功！"
+      "aiRole": "section_header",
+      "label": "报名成功"
     },
     {
-      "slotKey": "page-success.success-desc.text",
+      "slotKey": "page-success.event-promotion-text-73.text",
       "pageKey": "page-success",
-      "regionKey": "page-success.item-2",
-      "nodeId": "success-desc",
+      "regionKey": "page-success.item",
+      "nodeId": "event-promotion-text-73",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "优惠券已放入您的卡包"
+      "aiRole": "text",
+      "label": "请在入口出示以下编号"
     },
     {
-      "slotKey": "page-success.coupon-detail.panel",
+      "slotKey": "page-success.event-promotion-stack-87.stack",
       "pageKey": "page-success",
       "regionKey": "page-success.item-2",
-      "nodeId": "coupon-detail",
-      "component": "core.panel",
+      "nodeId": "event-promotion-stack-87",
+      "component": "core.stack",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "¥50"
+      "aiRole": "stack",
+      "label": "日落咖啡节   /   单人票"
     },
     {
-      "slotKey": "page-success.cd-amount.text",
-      "pageKey": "page-success",
-      "nodeId": "cd-amount",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "¥50"
-    },
-    {
-      "slotKey": "page-success.cd-condition.text",
-      "pageKey": "page-success",
-      "nodeId": "cd-condition",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "满200可用 · 有效期7天"
-    },
-    {
-      "slotKey": "page-success.success-btns.row",
+      "slotKey": "page-success.event-promotion-stack-77.stack",
       "pageKey": "page-success",
       "regionKey": "page-success.item-2",
-      "nodeId": "success-btns",
+      "nodeId": "event-promotion-stack-77",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "日落咖啡节   /   单人票"
+    },
+    {
+      "slotKey": "page-success.event-promotion-text-75.text",
+      "pageKey": "page-success",
+      "regionKey": "page-success.item-2",
+      "nodeId": "event-promotion-text-75",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "日落咖啡节   /   单人票"
+    },
+    {
+      "slotKey": "page-success.event-promotion-text-76.text",
+      "pageKey": "page-success",
+      "regionKey": "page-success.item-2",
+      "nodeId": "event-promotion-text-76",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "0612 0836"
+    },
+    {
+      "slotKey": "page-success.event-promotion-row-80.row",
+      "pageKey": "page-success",
+      "regionKey": "page-success.item-2",
+      "nodeId": "event-promotion-row-80",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1276,12 +1339,130 @@
         "align",
         "tone"
       ],
-      "label": "去使用"
+      "aiRole": "row",
+      "label": "日期"
     },
     {
-      "slotKey": "page-success.btn-use.button",
+      "slotKey": "page-success.event-promotion-text-78.text",
       "pageKey": "page-success",
-      "nodeId": "btn-use",
+      "regionKey": "page-success.item-2",
+      "nodeId": "event-promotion-text-78",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "日期"
+    },
+    {
+      "slotKey": "page-success.event-promotion-text-79.text",
+      "pageKey": "page-success",
+      "regionKey": "page-success.item-2",
+      "nodeId": "event-promotion-text-79",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "06.12 周六"
+    },
+    {
+      "slotKey": "page-success.event-promotion-row-83.row",
+      "pageKey": "page-success",
+      "regionKey": "page-success.item-2",
+      "nodeId": "event-promotion-row-83",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "地点"
+    },
+    {
+      "slotKey": "page-success.event-promotion-text-81.text",
+      "pageKey": "page-success",
+      "regionKey": "page-success.item-2",
+      "nodeId": "event-promotion-text-81",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "地点"
+    },
+    {
+      "slotKey": "page-success.event-promotion-text-82.text",
+      "pageKey": "page-success",
+      "regionKey": "page-success.item-2",
+      "nodeId": "event-promotion-text-82",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "南岸码头 · 草坪区"
+    },
+    {
+      "slotKey": "page-success.event-promotion-row-86.row",
+      "pageKey": "page-success",
+      "regionKey": "page-success.item-2",
+      "nodeId": "event-promotion-row-86",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "入场时间"
+    },
+    {
+      "slotKey": "page-success.event-promotion-text-84.text",
+      "pageKey": "page-success",
+      "regionKey": "page-success.item-2",
+      "nodeId": "event-promotion-text-84",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "入场时间"
+    },
+    {
+      "slotKey": "page-success.event-promotion-text-85.text",
+      "pageKey": "page-success",
+      "regionKey": "page-success.item-2",
+      "nodeId": "event-promotion-text-85",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "14:00 — 19:30"
+    },
+    {
+      "slotKey": "page-success.event-promotion-button-88.button",
+      "pageKey": "page-success",
+      "regionKey": "page-success.item-3",
+      "nodeId": "event-promotion-button-88",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -1290,12 +1471,14 @@
         "disabled",
         "icon"
       ],
-      "label": "去使用"
+      "aiRole": "secondary_action",
+      "label": "查看入场须知"
     },
     {
-      "slotKey": "page-success.btn-back.button",
+      "slotKey": "page-success.event-promotion-button-89.button",
       "pageKey": "page-success",
-      "nodeId": "btn-back",
+      "regionKey": "page-success.item-4",
+      "nodeId": "event-promotion-button-89",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -1304,18 +1487,8 @@
         "disabled",
         "icon"
       ],
-      "label": "返回活动"
-    },
-    {
-      "slotKey": "page-success.page-success-bottom-tabs.tabs",
-      "pageKey": "page-success",
-      "nodeId": "page-success-bottom-tabs",
-      "component": "core.tabs",
-      "editableProps": [
-        "tabs",
-        "activeTab"
-      ],
-      "label": "page-success-bottom-tabs"
+      "aiRole": "primary_cta",
+      "label": "返回活动首页"
     }
   ],
   "patterns": [
@@ -1323,45 +1496,23 @@
       "patternKey": "page-home.item.pattern",
       "pageKey": "page-home",
       "regionKey": "page-home.item",
-      "sourceRootNodeId": "event-countdown-boxes",
-      "parentNodeId": "event-countdown-stage",
-      "itemAlias": "core.row",
+      "sourceRootNodeId": "event-promotion-stack-5",
+      "parentNodeId": "event-promotion-grid-6",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "event-time-text-0",
-          "slotKey": "page-home.event-time-text-0.text",
+          "fieldKey": "event-promotion-text-1",
+          "slotKey": "page-home.event-promotion-text-1.text",
           "prop": "text"
         },
         {
-          "fieldKey": "event-time-text-1",
-          "slotKey": "page-home.event-time-text-1.text",
+          "fieldKey": "event-promotion-text-2",
+          "slotKey": "page-home.event-promotion-text-2.text",
           "prop": "text"
         },
         {
-          "fieldKey": "event-time-text-2",
-          "slotKey": "page-home.event-time-text-2.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-home.k-199-40.pattern",
-      "pageKey": "page-home",
-      "regionKey": "page-home.k-199-40",
-      "sourceRootNodeId": "event-coupon-0",
-      "parentNodeId": "event-coupon-strip",
-      "itemAlias": "core.panel",
-      "fields": [
-        {
-          "fieldKey": "event-coupon-title-0",
-          "slotKey": "page-home.event-coupon-title-0.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "event-coupon-sub-0",
-          "slotKey": "page-home.event-coupon-sub-0.text",
+          "fieldKey": "event-promotion-text-3",
+          "slotKey": "page-home.event-promotion-text-3.text",
           "prop": "text"
         }
       ],
@@ -1372,18 +1523,13 @@
       "patternKey": "page-home.item.pattern-2",
       "pageKey": "page-home",
       "regionKey": "page-home.item-2",
-      "sourceRootNodeId": "event-scene-0",
-      "parentNodeId": "event-scene-grid",
-      "itemAlias": "core.panel",
+      "sourceRootNodeId": "event-promotion-text-7",
+      "parentNodeId": "event-promotion-stack-9",
+      "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-home.event-scene-img-0.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "event-scene-title-0",
-          "slotKey": "page-home.event-scene-title-0.text",
+          "fieldKey": "event-promotion-text-7",
+          "slotKey": "page-home.event-promotion-text-7.text",
           "prop": "text"
         }
       ],
@@ -1394,19 +1540,51 @@
       "patternKey": "page-home.item.pattern-3",
       "pageKey": "page-home",
       "regionKey": "page-home.item-3",
-      "sourceRootNodeId": "event-rank-0",
-      "parentNodeId": "event-rank-card",
+      "sourceRootNodeId": "event-promotion-row-12",
+      "parentNodeId": "event-promotion-stack-19",
       "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "event-rank-name-0",
-          "slotKey": "page-home.event-rank-name-0.text",
+          "fieldKey": "event-promotion-text-10",
+          "slotKey": "page-home.event-promotion-text-10.text",
           "prop": "text"
         },
         {
-          "fieldKey": "label",
-          "slotKey": "page-home.event-rank-tag-0.tag",
-          "prop": "label"
+          "fieldKey": "event-promotion-text-11",
+          "slotKey": "page-home.event-promotion-text-11.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-home.item.pattern-4",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-5",
+      "sourceRootNodeId": "event-promotion-row-26",
+      "parentNodeId": "event-promotion-stack-33",
+      "itemAlias": "core.row",
+      "fields": [
+        {
+          "fieldKey": "src",
+          "slotKey": "page-home.event-promotion-image-21.image",
+          "prop": "src"
+        },
+        {
+          "fieldKey": "event-promotion-text-22",
+          "slotKey": "page-home.event-promotion-text-22.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "event-promotion-text-23",
+          "slotKey": "page-home.event-promotion-text-23.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "event-promotion-text-25",
+          "slotKey": "page-home.event-promotion-text-25.text",
+          "prop": "text"
         }
       ],
       "minItems": 0,
@@ -1415,14 +1593,14 @@
     {
       "patternKey": "page-rules.item.pattern",
       "pageKey": "page-rules",
-      "regionKey": "page-rules.item-2",
-      "sourceRootNodeId": "rules-title",
-      "parentNodeId": "rules-header",
-      "itemAlias": "core.text",
+      "regionKey": "page-rules.item",
+      "sourceRootNodeId": "event-promotion-stack-38",
+      "parentNodeId": "event-promotion-grid-39",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "rules-title",
-          "slotKey": "page-rules.rules-title.text",
+          "fieldKey": "event-promotion-text-36",
+          "slotKey": "page-rules.event-promotion-text-36.text",
           "prop": "text"
         }
       ],
@@ -1432,19 +1610,14 @@
     {
       "patternKey": "page-rules.item.pattern-2",
       "pageKey": "page-rules",
-      "regionKey": "page-rules.item-3",
-      "sourceRootNodeId": "rule1",
-      "parentNodeId": "rules-content",
-      "itemAlias": "core.stack",
+      "regionKey": "page-rules.item-2",
+      "sourceRootNodeId": "event-promotion-text-40",
+      "parentNodeId": "event-promotion-stack-46",
+      "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "rule1-title",
-          "slotKey": "page-rules.rule1-title.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "rule1-desc",
-          "slotKey": "page-rules.rule1-desc.text",
+          "fieldKey": "event-promotion-text-40",
+          "slotKey": "page-rules.event-promotion-text-40.text",
           "prop": "text"
         }
       ],
@@ -1454,14 +1627,19 @@
     {
       "patternKey": "page-products.item.pattern",
       "pageKey": "page-products",
-      "regionKey": "page-products.item-2",
-      "sourceRootNodeId": "products-title",
-      "parentNodeId": "products-header",
-      "itemAlias": "core.text",
+      "regionKey": "page-products.item",
+      "sourceRootNodeId": "event-promotion-stack-53",
+      "parentNodeId": "event-promotion-grid-54",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "products-title",
-          "slotKey": "page-products.products-title.text",
+          "fieldKey": "event-promotion-text-50",
+          "slotKey": "page-products.event-promotion-text-50.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "event-promotion-text-51",
+          "slotKey": "page-products.event-promotion-text-51.text",
           "prop": "text"
         }
       ],
@@ -1471,47 +1649,30 @@
     {
       "patternKey": "page-products.item.pattern-2",
       "pageKey": "page-products",
-      "regionKey": "page-products.item-3",
-      "sourceRootNodeId": "tab-all",
-      "parentNodeId": "products-tabs",
-      "itemAlias": "core.text",
-      "fields": [
-        {
-          "fieldKey": "tab-all",
-          "slotKey": "page-products.tab-all.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-products.item.pattern-3",
-      "pageKey": "page-products",
-      "regionKey": "page-products.item-4",
-      "sourceRootNodeId": "product-card",
-      "parentNodeId": "products-list",
+      "regionKey": "page-products.item-2",
+      "sourceRootNodeId": "event-promotion-row-60",
+      "parentNodeId": "event-promotion-stack-67",
       "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-products.pc-img.image",
-          "prop": "alt"
+          "fieldKey": "src",
+          "slotKey": "page-products.event-promotion-image-55.image",
+          "prop": "src"
         },
         {
-          "fieldKey": "pc-name",
-          "slotKey": "page-products.pc-name.text",
+          "fieldKey": "event-promotion-text-56",
+          "slotKey": "page-products.event-promotion-text-56.text",
           "prop": "text"
         },
         {
-          "fieldKey": "pc-price",
-          "slotKey": "page-products.pc-price.text",
+          "fieldKey": "event-promotion-text-57",
+          "slotKey": "page-products.event-promotion-text-57.text",
           "prop": "text"
         },
         {
-          "fieldKey": "label",
-          "slotKey": "page-products.pc-buy.button",
-          "prop": "label"
+          "fieldKey": "event-promotion-text-59",
+          "slotKey": "page-products.event-promotion-text-59.text",
+          "prop": "text"
         }
       ],
       "minItems": 0,
@@ -1520,15 +1681,37 @@
     {
       "patternKey": "page-success.item.pattern",
       "pageKey": "page-success",
-      "regionKey": "page-success.item-2",
-      "sourceRootNodeId": "success-icon",
-      "parentNodeId": "success-card",
-      "itemAlias": "core.panel",
+      "regionKey": "page-success.item",
+      "sourceRootNodeId": "event-promotion-image-71",
+      "parentNodeId": "event-promotion-stack-74",
+      "itemAlias": "core.image",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-success.check-icon.image",
-          "prop": "alt"
+          "fieldKey": "src",
+          "slotKey": "page-success.event-promotion-image-71.image",
+          "prop": "src"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-success.item.pattern-2",
+      "pageKey": "page-success",
+      "regionKey": "page-success.item-2",
+      "sourceRootNodeId": "event-promotion-stack-77",
+      "parentNodeId": "event-promotion-stack-87",
+      "itemAlias": "core.stack",
+      "fields": [
+        {
+          "fieldKey": "event-promotion-text-75",
+          "slotKey": "page-success.event-promotion-text-75.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "event-promotion-text-76",
+          "slotKey": "page-success.event-promotion-text-76.text",
+          "prop": "text"
         }
       ],
       "minItems": 0,
@@ -1540,25 +1723,25 @@
     "items": [
       {
         "key": "page-home",
-        "label": "活动首页",
+        "label": "周末市集",
         "pageKey": "page-home",
         "pageId": "page-home"
       },
       {
         "key": "page-rules",
-        "label": "活动规则",
+        "label": "入场须知",
         "pageKey": "page-rules",
         "pageId": "page-rules"
       },
       {
         "key": "page-products",
-        "label": "活动商品",
+        "label": "选择门票",
         "pageKey": "page-products",
         "pageId": "page-products"
       },
       {
         "key": "page-success",
-        "label": "参与成功",
+        "label": "报名成功",
         "pageKey": "page-success",
         "pageId": "page-success"
       }
@@ -1566,33 +1749,49 @@
   },
   "constraints": {
     "devices": [
-      "miniapp",
       "mobile"
     ]
   },
   "styleProfile": {
     "colors": [
-      "#be185d",
-      "#9d174d",
-      "#f9a8d4",
-      "#2e1a26",
-      "#6b5a64",
-      "#f0dde6",
-      "#fdf5f8",
+      "#18232e",
+      "#647182",
+      "#983811",
+      "#faf3e7",
       "#ffffff"
     ],
-    "fontSizes": [],
-    "fontWeights": [],
-    "spacing": [],
-    "radius": [],
-    "shadows": [],
+    "fontSizes": [
+      "10px"
+    ],
+    "fontWeights": [
+      "var(--app-font-weight-regular)",
+      "var(--app-font-weight-medium)",
+      "var(--app-font-weight-bold)"
+    ],
+    "spacing": [
+      "var(--app-space-1)",
+      "var(--app-space-2)",
+      "var(--app-space-3)",
+      "var(--app-space-4)",
+      "var(--app-space-6)",
+      "var(--app-space-8)",
+      "var(--app-space-12)"
+    ],
+    "radius": [
+      "10px"
+    ],
+    "shadows": [
+      "var(--app-shadow-xs)",
+      "var(--app-shadow-sm)",
+      "var(--app-shadow-md)",
+      "var(--app-shadow-lg)",
+      "var(--app-shadow-brand-md)"
+    ],
     "commonLayoutPatterns": [
-      "panel",
-      "row",
-      "grid",
-      "biz-hero-banner",
       "button",
-      "stack"
+      "grid",
+      "stack",
+      "text"
     ]
   }
 }

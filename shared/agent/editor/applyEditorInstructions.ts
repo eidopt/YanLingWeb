@@ -1,9 +1,11 @@
+import { mergeNodeProps } from '../../theme-layout/mobileLayout';
 import {
   compileSemanticEditorInstruction,
   isSemanticEditorInstruction,
   type SemanticEditorInstruction,
 } from '../compiler/semanticInstructionCompiler';
 import type { LayoutNodeFrame, LayoutNodeLayout, ThemeLayoutDocument, ThemeLayoutNodeInteractions } from '../types';
+import { applyMobileNodeDefaults, newMobileLayoutIssues } from '../validation/mobileLayout';
 import { validateThemeLayoutDocument } from '../validation/themeLayoutValidator';
 import {
   type ApplyOneResult,
@@ -202,17 +204,26 @@ function applyOneInstruction(
   }
 
   if (instruction.type === 'insert_node') {
-    // semanticTarget as parentId takes priority over root default
-    let effectiveParentId = instruction.parentId;
-    if (!effectiveParentId && instruction.semanticTarget && options?.resolveSemanticTarget) {
-      const semResult = options.resolveSemanticTarget(document, instruction.semanticTarget, options.selectedNodeId);
-      if (semResult) {
-        effectiveParentId = semResult.nodeId;
-      }
+    const role = instruction.semanticTarget ?? instruction.target;
+    const effectiveParentId =
+      instruction.parentId ??
+      (role
+        ? options?.resolveSemanticTarget?.(
+            { ...document, layout: page.layout, defaultPageId: page.id },
+            role,
+            options.selectedNodeId,
+          )?.nodeId
+        : undefined);
+    if (!effectiveParentId) {
+      return { document, error: 'Missing or ambiguous insertion target. Search for an exact parentId.' };
     }
-    // Fall back to root only if neither parentId nor semanticTarget resolved
-    effectiveParentId ??= page.layout.id;
-
+    const insertId = instruction.nodeId;
+    if (insertId && document.pages.some((p) => findNode(p.layout, insertId))) {
+      return { document, error: 'Duplicate nodeId: ' + instruction.nodeId };
+    }
+    if (instruction.alias === 'core.screen') {
+      return { document, error: 'Use create_page for a new screen.' };
+    }
     const parentResolution = multiStrategyResolveNodeId({
       root: page.layout,
       document,
@@ -234,7 +245,8 @@ function applyOneInstruction(
       const validContainers = [...CONTAINER_ALIASES].join(', ');
       return {
         document,
-        error: `Node ${parentResolution.resolvedId} (${parent.alias}) cannot receive children. ` +
+        error:
+          `Node ${parentResolution.resolvedId} (${parent.alias}) cannot receive children. ` +
           `Valid container aliases: ${validContainers}. Pick one of these as parentId.`,
       };
     }
@@ -246,6 +258,7 @@ function applyOneInstruction(
       built.node.layout.mode = 'absolute';
       built.node.frame = { position: 'absolute', ...sanitizeFramePatch(instruction.frame) };
     }
+    applyMobileNodeDefaults(page.layout, built.node, parent);
     parent.children ??= [];
     if (instruction.targetId && instruction.position && instruction.position !== 'inside_end') {
       const targetResolution = multiStrategyResolveNodeId({
@@ -313,7 +326,7 @@ function applyOneInstruction(
     if (coerced.errors.length > 0) {
       return { document, error: coerced.errors.join('; ') };
     }
-    target.props = { ...(target.props ?? {}), ...coerced.props };
+    target.props = mergeNodeProps(target.props, coerced.props);
     syncRootLayout(document);
     return {
       document,
@@ -376,11 +389,25 @@ function applyOneInstruction(
     if (!parent || !CONTAINER_ALIASES.has(parent.alias)) {
       return { document, error: `Invalid target parent: ${parentId ?? ''}` };
     }
+    if (findNode(target, parent.id)) {
+      return { document, error: 'Cannot move into a descendant' };
+    }
+    if (
+      instruction.targetId &&
+      (instruction.targetId === nodeId || !parent.children?.some((c) => c.id === instruction.targetId))
+    ) {
+      return { document, error: 'Invalid move target' };
+    }
     if (!removeNode(page.layout, nodeId)) {
       return { document, error: `Node not found: ${instruction.nodeId}` };
     }
     parent.children ??= [];
-    parent.children.push(target);
+    const anchor = parent.children.findIndex((c) => c.id === instruction.targetId);
+    if (anchor >= 0 && (instruction.position === 'before' || instruction.position === 'after')) {
+      parent.children.splice(anchor + (instruction.position === 'after' ? 1 : 0), 0, target);
+    } else {
+      parent.children.push(target);
+    }
     normalizeChildOrder(parent);
     syncRootLayout(document);
     return {
@@ -431,10 +458,9 @@ export function applyEditorAiEditInstructions(
 
   if (errors.length > 0) {
     return {
-      applied,
-      document: currentDocument,
+      applied: [],
+      document: cloneDocument(document),
       errors,
-      selectedNodeId,
     };
   }
 
@@ -447,11 +473,16 @@ export function applyEditorAiEditInstructions(
     failOnUnknownProps: false,
   });
 
-  if (!validation.valid) {
+  const mobileErrors = currentDocument.pages.flatMap((page) =>
+    newMobileLayoutIssues(document.pages.find((previous) => previous.id === page.id)?.layout, page.layout),
+  );
+  if (!validation.valid || mobileErrors.length) {
     return {
       applied,
       document: cloneDocument(document),
-      errors: validation.errors.map((error) => `Validation ${error.path}: ${error.message}`),
+      errors: (validation.valid ? mobileErrors : validation.errors).map(
+        (error) => `Validation ${error.path}: ${error.message}`,
+      ),
       selectedNodeId,
       rollbackReason: 'validation',
     };

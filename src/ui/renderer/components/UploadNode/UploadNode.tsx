@@ -4,6 +4,7 @@ import { asBoolean, asString } from '../../valueResolvers';
 import type { UploadProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './UploadNode.module.css';
+import { Box, Input, Text } from 'ui/base';
 
 export function UploadNode({ props, nodeLayoutStyle }: CoreNodeProps<UploadProps>) {
   const accept = asString(props.accept);
@@ -11,17 +12,16 @@ export function UploadNode({ props, nodeLayoutStyle }: CoreNodeProps<UploadProps
   const actionLabel = asString(props.actionLabel, '点击上传');
 
   return (
-    <div className={styles.upload} style={nodeLayoutStyle}>
-      <div className={styles.area}>
-        <span className={styles.icon}>+</span>
-        <span className={styles.label}>{actionLabel}</span>
-        <input
-          type="file"
-          className={styles.fileInput}
-          accept={accept || undefined}
-          multiple={multiple}
-        />
-      </div>
-    </div>
+    <Box className={styles.upload} style={nodeLayoutStyle}>
+      <Box className={styles.area}>
+        <Text as="span" className={styles.icon}>
+          +
+        </Text>
+        <Text as="span" className={styles.label}>
+          {actionLabel}
+        </Text>
+        <Input embedded type="file" className={styles.fileInput} accept={accept || undefined} multiple={multiple} />
+      </Box>
+    </Box>
   );
 }

@@ -5,6 +5,7 @@ import type { SliderProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './SliderNode.module.css';
 import { type CSSProperties, useState } from 'react';
+import { Box, Input } from 'ui/base';
 
 type RangeValue = [number, number];
 
@@ -51,10 +52,11 @@ export function SliderNode({ props, nodeLayoutStyle }: CoreNodeProps<SliderProps
     } as CSSProperties;
 
     return (
-      <div className={styles.field} style={nodeLayoutStyle}>
-        <div className={styles.rangeWrap} style={rangeStyle}>
-          <div className={styles.rangeTrack} />
-          <input
+      <Box className={styles.field} style={nodeLayoutStyle}>
+        <Box className={styles.rangeWrap} style={rangeStyle}>
+          <Box className={styles.rangeTrack} />
+          <Input
+            embedded
             type="range"
             className={`${styles.slider} ${styles.rangeInput} ${styles.rangeInputStart}`}
             aria-label="范围起点"
@@ -67,7 +69,8 @@ export function SliderNode({ props, nodeLayoutStyle }: CoreNodeProps<SliderProps
               setLocalRange({ key: rangeKey, value: [nextStart, end] });
             }}
           />
-          <input
+          <Input
+            embedded
             type="range"
             className={`${styles.slider} ${styles.rangeInput} ${styles.rangeInputEnd}`}
             aria-label="范围终点"
@@ -80,14 +83,14 @@ export function SliderNode({ props, nodeLayoutStyle }: CoreNodeProps<SliderProps
               setLocalRange({ key: rangeKey, value: [start, nextEnd] });
             }}
           />
-        </div>
-      </div>
+        </Box>
+      </Box>
     );
   }
 
   return (
-    <div className={styles.field} style={nodeLayoutStyle}>
-      <input type="range" className={styles.slider} defaultValue={value} min={min} max={max} step={step} />
-    </div>
+    <Box className={styles.field} style={nodeLayoutStyle}>
+      <Input embedded type="range" className={styles.slider} defaultValue={value} min={min} max={max} step={step} />
+    </Box>
   );
 }

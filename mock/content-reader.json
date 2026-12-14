@@ -1,9 +1,9 @@
 {
   "templateId": "content-reader",
   "name": "内容阅读",
-  "tagline": "适用于文章阅读、博客详情、新闻资讯等场景的小程序模板，包含文章列表、文章详情、评论区页面",
-  "description": "适用于文章阅读、博客详情、新闻资讯等场景的小程序模板，包含文章列表、文章详情、评论区页面",
-  "accent": "#0369a1",
+  "tagline": "为长文阅读留出舒适的行距与留白",
+  "description": "内容阅读 · 为长文阅读留出舒适的行距与留白，包含日常来信、旅行手记、读者留言。",
+  "accent": "#855030",
   "category": "content-reader",
   "displayCategory": "general",
   "categoryLabel": "内容阅读",
@@ -31,11 +31,10 @@
     "reading"
   ],
   "traits": [
-    "文章",
+    "杂志",
     "阅读",
-    "博客",
-    "资讯",
-    "评论"
+    "文章",
+    "留言"
   ],
   "tags": [
     "文章",
@@ -45,209 +44,94 @@
     "评论"
   ],
   "cssVars": {
-    "--color-primary": "#0369a1",
-    "--color-primary-dark": "#075985",
-    "--color-primary-light": "#e0f2fe",
-    "--color-text-primary": "#16222e",
-    "--color-text-secondary": "#55626e",
-    "--color-border": "#dde5ec",
-    "--color-background": "#f5f8fa",
-    "--color-surface": "#ffffff",
-    "--color-bg": "#f5f8fa",
+    "--screen-width": "100%",
+    "--accent": "#855030",
+    "--color-primary": "#855030",
+    "--color-bg": "#fcf9f4",
+    "--color-background": "#fcf9f4",
     "--color-card": "#ffffff",
-    "--text-base": "#16222e",
-    "--radius-base": "0.5rem",
-    "--accent": "#0369a1"
+    "--text-base": "#18232e",
+    "--text-muted-color": "#647182",
+    "--radius-base": "10px",
+    "--panel-bg": "#ffffff",
+    "--surface": "#fcf9f4"
   },
   "cssAnimations": {},
-  "componentTemplates": {
-    "biz-hero-banner": {
-      "root": {
-        "alias": "core.panel",
-        "props": {
-          "tone": "accent",
-          "gap": 12,
-          "style": {
-            "width": "100%",
-            "padding": "28px 24px",
-            "color": "#fff",
-            "borderRadius": "0 0 28px 28px",
-            "background": "linear-gradient(135deg, var(--color-primary), var(--color-primary-dark, var(--color-primary)))",
-            "boxShadow": "0 16px 36px rgba(15,23,42,0.18)"
-          }
-        },
-        "children": [
-          {
-            "alias": "core.tag",
-            "props": {
-              "label": {
-                "$bind": "badge"
-              },
-              "tone": "member",
-              "style": {
-                "alignSelf": "flex-start",
-                "background": "rgba(255,255,255,0.22)",
-                "color": "#fff"
-              }
-            }
-          },
-          {
-            "alias": "core.text",
-            "props": {
-              "text": {
-                "$bind": "title"
-              },
-              "variant": "display",
-              "style": {
-                "color": "#fff"
-              }
-            }
-          },
-          {
-            "alias": "core.text",
-            "props": {
-              "text": {
-                "$bind": "subtitle"
-              },
-              "variant": "body",
-              "style": {
-                "color": "rgba(255,255,255,0.86)"
-              }
-            }
-          },
-          {
-            "alias": "core.button",
-            "props": {
-              "label": {
-                "$bind": "actionLabel"
-              },
-              "variant": "secondary",
-              "style": {
-                "width": "100%",
-                "marginTop": "8px"
-              }
-            }
-          }
-        ]
-      }
-    }
-  },
+  "componentTemplates": {},
   "layoutDocument": {
-    "version": 1,
+    "version": 2,
+    "schemaVersion": 1,
     "themeId": "content-reader",
     "themeName": "内容阅读",
-    "description": "适用于文章阅读、博客详情、新闻资讯等场景的小程序模板，包含文章列表、文章详情、评论区页面",
+    "description": "内容阅读 · 为长文阅读留出舒适的行距与留白，包含日常来信、旅行手记、读者留言。",
     "components": [
       {
-        "alias": "core.button",
-        "name": "按钮",
-        "kind": "component",
-        "description": "按钮组件",
+        "alias": "core.screen",
+        "name": "Screen",
+        "kind": "layout",
+        "description": "Page root",
         "props": [
-          {
-            "name": "label",
-            "type": "string",
-            "label": "显示文字"
-          },
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          },
-          {
-            "name": "variant",
-            "type": "string",
-            "label": "文字层级"
-          },
-          {
-            "name": "active",
-            "type": "string",
-            "label": "选中"
-          },
-          {
-            "name": "disabled",
-            "type": "string",
-            "label": "禁用"
-          },
-          {
-            "name": "icon",
-            "type": "string",
-            "label": "图标"
-          }
-        ]
-      },
-      {
-        "alias": "core.image",
-        "name": "图片",
-        "kind": "component",
-        "description": "图片组件",
-        "props": [
-          {
-            "name": "alt",
-            "type": "string",
-            "label": "替代文本"
-          },
-          {
-            "name": "iconColor",
-            "type": "string",
-            "label": "图标颜色"
-          },
-          {
-            "name": "objectFit",
-            "type": "string",
-            "label": "图片填充方式"
-          },
-          {
-            "name": "src",
-            "type": "string",
-            "label": "图片地址"
-          },
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          },
           {
             "name": "title",
             "type": "string",
-            "label": "标题"
+            "label": "页面标题"
+          },
+          {
+            "name": "statusTime",
+            "type": "string",
+            "label": "状态栏时间"
+          },
+          {
+            "name": "headerActionLabel",
+            "type": "string",
+            "label": "顶栏操作文案"
+          },
+          {
+            "name": "surface",
+            "type": "string",
+            "enum": [
+              "mini-program",
+              "mobile-app",
+              "web"
+            ],
+            "label": "平台形态"
+          },
+          {
+            "name": "chrome",
+            "type": "string",
+            "enum": [
+              "wechat",
+              "app",
+              "none"
+            ],
+            "label": "外壳样式"
           }
         ]
       },
       {
-        "alias": "core.panel",
-        "name": "面板容器",
+        "alias": "core.stack",
+        "name": "Stack",
         "kind": "layout",
-        "description": "面板容器组件",
+        "description": "Vertical container",
         "props": [
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          },
-          {
-            "name": "tone",
-            "type": "string",
-            "label": "风格"
-          },
           {
             "name": "gap",
             "type": "string",
             "label": "间距"
+          },
+          {
+            "name": "alignItems",
+            "type": "string",
+            "label": "纵向对齐"
           }
         ]
       },
       {
         "alias": "core.row",
-        "name": "横向容器",
+        "name": "Row",
         "kind": "layout",
-        "description": "横向容器组件",
+        "description": "Horizontal container",
         "props": [
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          },
           {
             "name": "gap",
             "type": "string",
@@ -255,8 +139,8 @@
           },
           {
             "name": "wrap",
-            "type": "string",
-            "label": "换行"
+            "type": "boolean",
+            "label": "自动换行"
           },
           {
             "name": "justify",
@@ -271,79 +155,15 @@
           {
             "name": "tone",
             "type": "string",
-            "label": "风格"
-          }
-        ]
-      },
-      {
-        "alias": "core.screen",
-        "name": "页面画布",
-        "kind": "layout",
-        "description": "页面画布组件",
-        "props": [
-          {
-            "name": "title",
-            "type": "string",
-            "label": "标题"
-          }
-        ]
-      },
-      {
-        "alias": "core.stack",
-        "name": "纵向容器",
-        "kind": "layout",
-        "description": "纵向容器组件",
-        "props": [
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          },
-          {
-            "name": "gap",
-            "type": "string",
-            "label": "间距"
-          },
-          {
-            "name": "alignItems",
-            "type": "string",
-            "label": "对齐方式"
-          }
-        ]
-      },
-      {
-        "alias": "core.text",
-        "name": "文本",
-        "kind": "component",
-        "description": "文本组件",
-        "props": [
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          },
-          {
-            "name": "text",
-            "type": "string",
-            "label": "显示内容"
-          },
-          {
-            "name": "variant",
-            "type": "string",
-            "label": "文字层级"
-          },
-          {
-            "name": "as",
-            "type": "string",
-            "label": "标签"
+            "label": "色调"
           }
         ]
       },
       {
         "alias": "core.grid",
-        "name": "网格容器",
+        "name": "Grid",
         "kind": "layout",
-        "description": "网格容器 组件",
+        "description": "Grid container",
         "props": [
           {
             "name": "gap",
@@ -354,213 +174,98 @@
             "name": "columns",
             "type": "number",
             "label": "列数"
-          },
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
           }
         ]
       },
       {
-        "alias": "core.tag",
-        "name": "标签",
+        "alias": "core.text",
+        "name": "Text",
         "kind": "component",
-        "description": "标签 组件",
-        "props": [
-          {
-            "name": "label",
-            "type": "string",
-            "label": "显示文字"
-          },
-          {
-            "name": "tone",
-            "type": "string",
-            "label": "风格"
-          },
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          }
-        ]
-      },
-      {
-        "alias": "core.tabs",
-        "name": "标签导航",
-        "kind": "component",
-        "description": "标签导航 组件",
-        "props": [
-          {
-            "name": "tabs",
-            "type": "string",
-            "label": "标签项"
-          },
-          {
-            "name": "activeTab",
-            "type": "string",
-            "label": "当前标签"
-          },
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          }
-        ]
-      },
-      {
-        "alias": "core.search",
-        "name": "搜索框",
-        "kind": "component",
-        "description": "搜索框 组件",
-        "props": [
-          {
-            "name": "placeholder",
-            "type": "string",
-            "label": "占位文本"
-          },
-          {
-            "name": "value",
-            "type": "number",
-            "label": "值"
-          },
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          }
-        ]
-      },
-      {
-        "alias": "core.input",
-        "name": "输入框",
-        "kind": "component",
-        "description": "输入框 组件",
-        "props": [
-          {
-            "name": "placeholder",
-            "type": "string",
-            "label": "占位文本"
-          },
-          {
-            "name": "label",
-            "type": "string",
-            "label": "显示文字"
-          },
-          {
-            "name": "type",
-            "type": "string",
-            "label": "类型"
-          },
-          {
-            "name": "value",
-            "type": "number",
-            "label": "值"
-          },
-          {
-            "name": "disabled",
-            "type": "string",
-            "label": "禁用"
-          },
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          }
-        ]
-      },
-      {
-        "alias": "core.notice",
-        "name": "提示",
-        "kind": "component",
-        "description": "提示 组件",
+        "description": "Text node",
         "props": [
           {
             "name": "text",
             "type": "string",
-            "label": "显示内容"
+            "label": "文本内容"
           },
           {
-            "name": "tone",
+            "name": "variant",
             "type": "string",
-            "label": "风格"
+            "enum": [
+              "display",
+              "heading",
+              "subheading",
+              "body",
+              "caption",
+              "price",
+              "overline",
+              "eyebrow",
+              "title",
+              "subtitle"
+            ],
+            "label": "文字样式"
           },
           {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
+            "name": "as",
+            "type": "string",
+            "label": "渲染标签"
           }
         ]
       },
       {
-        "alias": "core.progress",
-        "name": "进度条",
+        "alias": "core.button",
+        "name": "Button",
         "kind": "component",
-        "description": "进度条 组件",
+        "description": "Action button",
         "props": [
           {
-            "name": "value",
-            "type": "number",
-            "label": "值"
-          },
-          {
-            "name": "max",
-            "type": "number",
-            "label": "最大值"
-          },
-          {
-            "name": "tone",
+            "name": "label",
             "type": "string",
-            "label": "风格"
+            "label": "按钮文案"
           },
           {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
+            "name": "variant",
+            "type": "string",
+            "enum": [
+              "primary",
+              "secondary",
+              "link",
+              "pill"
+            ],
+            "label": "按钮样式"
+          },
+          {
+            "name": "active",
+            "type": "boolean",
+            "label": "选中状态"
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "label": "禁用"
+          },
+          {
+            "name": "icon",
+            "type": "string",
+            "label": "图标"
           }
         ]
       },
       {
-        "alias": "core.divider",
-        "name": "分隔线",
+        "alias": "core.image",
+        "name": "Image",
         "kind": "component",
-        "description": "分隔线 组件",
+        "description": "Image placeholder",
         "props": [
           {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          }
-        ]
-      },
-      {
-        "alias": "core.spacer",
-        "name": "空白",
-        "kind": "component",
-        "description": "空白 组件",
-        "props": [
-          {
-            "name": "size",
+            "name": "src",
             "type": "string",
-            "label": "尺寸"
+            "label": "图片地址"
           },
           {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          }
-        ]
-      },
-      {
-        "alias": "biz-hero-banner",
-        "name": "业务头图",
-        "kind": "component",
-        "description": "业务头图组件",
-        "props": [
-          {
-            "name": "badge",
+            "name": "alt",
             "type": "string",
-            "label": "徽标"
+            "label": "替代文本"
           },
           {
             "name": "title",
@@ -568,14 +273,52 @@
             "label": "标题"
           },
           {
-            "name": "subtitle",
+            "name": "iconColor",
             "type": "string",
-            "label": "副标题"
+            "label": "占位底色"
           },
           {
-            "name": "actionLabel",
+            "name": "objectFit",
             "type": "string",
-            "label": "行动按钮文案"
+            "enum": [
+              "cover",
+              "contain",
+              "fill"
+            ],
+            "label": "填充方式"
+          }
+        ]
+      },
+      {
+        "alias": "core.input",
+        "name": "Input",
+        "kind": "component",
+        "description": "Input",
+        "props": [
+          {
+            "name": "placeholder",
+            "type": "string",
+            "label": "占位提示"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "label": "字段标签"
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "label": "输入类型"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "label": "输入值"
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "label": "禁用"
           }
         ]
       }
@@ -584,2439 +327,2151 @@
     "pages": [
       {
         "id": "page-list",
-        "name": "阅读首页",
-        "description": "今日阅读与书架",
+        "name": "日常来信",
+        "description": "日常来信",
         "layout": {
           "id": "page-list-screen",
           "alias": "core.screen",
+          "props": {
+            "title": "日常来信",
+            "surface": "mini-program",
+            "chrome": "wechat",
+            "statusTime": "9:41",
+            "style": {
+              "background": "#fcf9f4"
+            }
+          },
           "layout": {
             "mode": "flow",
             "order": 0
           },
-          "props": {
-            "title": "阅读首页",
-            "style": {
-              "background": "#f7f4ef"
-            }
-          },
           "children": [
             {
-              "id": "reader-daily-cover",
-              "alias": "core.panel",
-              "layout": {
-                "mode": "flow",
-                "order": 0,
-                "width": "100%"
-              },
-              "props": {
-                "style": {
-                  "margin": "20rpx 24rpx 0",
-                  "padding": "32rpx 28rpx",
-                  "borderRadius": "32rpx",
-                  "minHeight": "300rpx",
-                  "background": "linear-gradient(160deg,#111827,#334155)",
-                  "color": "#fff"
-                }
-              },
-              "children": [
-                {
-                  "id": "reader-daily-tag",
-                  "alias": "core.tag",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0
-                  },
-                  "props": {
-                    "label": "今日精选",
-                    "tone": "new",
-                    "style": {
-                      "alignSelf": "flex-start",
-                      "background": "#facc15",
-                      "color": "#1f2937"
-                    }
-                  },
-                  "children": []
-                },
-                {
-                  "id": "reader-daily-title",
-                  "alias": "core.text",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 1
-                  },
-                  "props": {
-                    "text": "把碎片时间变成一本杂志",
-                    "variant": "display",
-                    "style": {
-                      "color": "#fff",
-                      "marginTop": "40rpx"
-                    }
-                  },
-                  "children": []
-                },
-                {
-                  "id": "reader-daily-desc",
-                  "alias": "core.text",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 2
-                  },
-                  "props": {
-                    "text": "三篇深度长文 · 预计阅读 18 分钟",
-                    "variant": "body",
-                    "style": {
-                      "color": "rgba(255,255,255,0.78)"
-                    }
-                  },
-                  "children": []
-                },
-                {
-                  "id": "reader-daily-action",
-                  "alias": "core.button",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 3
-                  },
-                  "props": {
-                    "label": "开始阅读",
-                    "variant": "primary",
-                    "style": {
-                      "marginTop": "24rpx",
-                      "background": "#facc15",
-                      "color": "#111827"
-                    }
-                  },
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "reader-chip-row",
+              "id": "content-reader-row-3",
               "alias": "core.row",
+              "props": {
+                "gap": "12px",
+                "justify": "space-between",
+                "align": "center",
+                "style": {
+                  "borderBottom": "2px solid #392f26",
+                  "paddingBottom": "10px"
+                }
+              },
               "layout": {
                 "mode": "flow",
                 "order": 1,
                 "width": "100%"
               },
-              "props": {
-                "style": {
-                  "padding": "20rpx 24rpx 0",
-                  "gap": "12rpx",
-                  "overflowX": "auto"
-                }
-              },
               "children": [
                 {
-                  "id": "reader-chip-0",
-                  "alias": "core.button",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0
-                  },
+                  "id": "content-reader-text-1",
+                  "alias": "core.text",
                   "props": {
-                    "label": "推荐",
-                    "variant": "primary",
+                    "text": "周末读物",
+                    "variant": "heading",
                     "style": {
-                      "minWidth": "112rpx"
+                      "fontSize": "22px",
+                      "fontWeight": 700,
+                      "color": "#18232e",
+                      "lineHeight": 1.4,
+                      "textWrap": "balance",
+                      "fontFamily": "serif"
                     }
                   },
-                  "children": []
-                },
-                {
-                  "id": "reader-chip-1",
-                  "alias": "core.button",
                   "layout": {
                     "mode": "flow",
                     "order": 1
                   },
-                  "props": {
-                    "label": "商业",
-                    "variant": "pill",
-                    "style": {
-                      "minWidth": "112rpx"
-                    }
-                  },
-                  "children": []
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-list.content-reader-text-1.text",
+                    "regionKey": "page-list.item",
+                    "aiRole": "section_header",
+                    "displayName": "周末读物"
+                  }
                 },
                 {
-                  "id": "reader-chip-2",
-                  "alias": "core.button",
+                  "id": "content-reader-text-2",
+                  "alias": "core.text",
+                  "props": {
+                    "text": "第 028 期",
+                    "variant": "caption",
+                    "style": {
+                      "fontSize": "13px",
+                      "fontWeight": 600,
+                      "color": "#855030",
+                      "lineHeight": 1.4
+                    }
+                  },
                   "layout": {
                     "mode": "flow",
                     "order": 2
                   },
-                  "props": {
-                    "label": "科技",
-                    "variant": "pill",
-                    "style": {
-                      "minWidth": "112rpx"
-                    }
-                  },
-                  "children": []
-                },
-                {
-                  "id": "reader-chip-3",
-                  "alias": "core.button",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 3
-                  },
-                  "props": {
-                    "label": "生活",
-                    "variant": "pill",
-                    "style": {
-                      "minWidth": "112rpx"
-                    }
-                  },
-                  "children": []
-                },
-                {
-                  "id": "reader-chip-4",
-                  "alias": "core.button",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 4
-                  },
-                  "props": {
-                    "label": "设计",
-                    "variant": "pill",
-                    "style": {
-                      "minWidth": "112rpx"
-                    }
-                  },
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "reader-book-shelf",
-              "alias": "core.panel",
-              "layout": {
-                "mode": "flow",
-                "order": 2,
-                "width": "100%"
-              },
-              "props": {
-                "style": {
-                  "margin": "20rpx 24rpx 0",
-                  "padding": "24rpx",
-                  "borderRadius": "24rpx",
-                  "background": "#fff"
-                }
-              },
-              "children": [
-                {
-                  "id": "reader-shelf-head",
-                  "alias": "core.row",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0,
-                    "width": "100%"
-                  },
-                  "props": {
-                    "style": {
-                      "justifyContent": "space-between"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "reader-shelf-title",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "text": "书架式阅读",
-                        "variant": "heading",
-                        "style": {}
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "reader-shelf-count",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "text": "12 篇",
-                        "variant": "caption",
-                        "style": {
-                          "color": "#55626e"
-                        }
-                      },
-                      "children": []
-                    }
-                  ]
-                },
-                {
-                  "id": "reader-shelf-row",
-                  "alias": "core.row",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 1,
-                    "width": "100%"
-                  },
-                  "props": {
-                    "style": {
-                      "gap": "16rpx",
-                      "marginTop": "18rpx",
-                      "overflowX": "auto"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "reader-book-0",
-                      "alias": "core.panel",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0,
-                        "width": "auto"
-                      },
-                      "props": {
-                        "style": {
-                          "minWidth": "168rpx",
-                          "height": "220rpx",
-                          "padding": "18rpx",
-                          "borderRadius": "20rpx",
-                          "background": "#fde68a",
-                          "display": "flex",
-                          "alignItems": "flex-end"
-                        }
-                      },
-                      "children": [
-                        {
-                          "id": "reader-book-title-0",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 0
-                          },
-                          "props": {
-                            "text": "城市更新",
-                            "variant": "subheading",
-                            "style": {
-                              "color": "#111827"
-                            }
-                          },
-                          "children": []
-                        }
-                      ]
-                    },
-                    {
-                      "id": "reader-book-1",
-                      "alias": "core.panel",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1,
-                        "width": "auto"
-                      },
-                      "props": {
-                        "style": {
-                          "minWidth": "168rpx",
-                          "height": "220rpx",
-                          "padding": "18rpx",
-                          "borderRadius": "20rpx",
-                          "background": "#bfdbfe",
-                          "display": "flex",
-                          "alignItems": "flex-end"
-                        }
-                      },
-                      "children": [
-                        {
-                          "id": "reader-book-title-1",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 0
-                          },
-                          "props": {
-                            "text": "产品增长",
-                            "variant": "subheading",
-                            "style": {
-                              "color": "#111827"
-                            }
-                          },
-                          "children": []
-                        }
-                      ]
-                    },
-                    {
-                      "id": "reader-book-2",
-                      "alias": "core.panel",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 2,
-                        "width": "auto"
-                      },
-                      "props": {
-                        "style": {
-                          "minWidth": "168rpx",
-                          "height": "220rpx",
-                          "padding": "18rpx",
-                          "borderRadius": "20rpx",
-                          "background": "#fecdd3",
-                          "display": "flex",
-                          "alignItems": "flex-end"
-                        }
-                      },
-                      "children": [
-                        {
-                          "id": "reader-book-title-2",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 0
-                          },
-                          "props": {
-                            "text": "长期主义",
-                            "variant": "subheading",
-                            "style": {
-                              "color": "#111827"
-                            }
-                          },
-                          "children": []
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "reader-news-list",
-              "alias": "core.stack",
-              "layout": {
-                "mode": "flow",
-                "order": 3,
-                "width": "100%"
-              },
-              "props": {
-                "style": {
-                  "padding": "20rpx 24rpx",
-                  "gap": "14rpx"
-                }
-              },
-              "children": [
-                {
-                  "id": "reader-article-0",
-                  "alias": "core.row",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0,
-                    "width": "100%"
-                  },
-                  "props": {
-                    "style": {
-                      "padding": "18rpx",
-                      "borderRadius": "20rpx",
-                      "background": "#fff",
-                      "gap": "16rpx",
-                      "alignItems": "center"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "reader-article-img-0",
-                      "alias": "core.image",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "alt": "消费品牌门店",
-                        "title": "文章封面",
-                        "iconColor": "#0f172a",
-                        "objectFit": "cover",
-                        "style": {
-                          "width": "96rpx",
-                          "height": "96rpx",
-                          "borderRadius": "18rpx"
-                        },
-                        "src": "https://live.staticflickr.com/1548/25559006720_6d76820082_b.jpg"
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "reader-article-copy-0",
-                      "alias": "core.stack",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1,
-                        "width": "auto"
-                      },
-                      "props": {
-                        "style": {
-                          "flex": 1,
-                          "gap": "6rpx"
-                        }
-                      },
-                      "children": [
-                        {
-                          "id": "reader-article-title-0",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 0
-                          },
-                          "props": {
-                            "text": "早报：消费品牌的新渠道",
-                            "variant": "subheading",
-                            "style": {}
-                          },
-                          "children": []
-                        },
-                        {
-                          "id": "reader-article-meta-0",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 1
-                          },
-                          "props": {
-                            "text": "8 分钟 · 2 个章节",
-                            "variant": "caption",
-                            "style": {
-                              "color": "#55626e"
-                            }
-                          },
-                          "children": []
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "id": "reader-article-1",
-                  "alias": "core.row",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 1,
-                    "width": "100%"
-                  },
-                  "props": {
-                    "style": {
-                      "padding": "18rpx",
-                      "borderRadius": "20rpx",
-                      "background": "#fff",
-                      "gap": "16rpx",
-                      "alignItems": "center"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "reader-article-img-1",
-                      "alias": "core.image",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "alt": "编辑工作台",
-                        "title": "文章封面",
-                        "iconColor": "#2563eb",
-                        "objectFit": "cover",
-                        "style": {
-                          "width": "96rpx",
-                          "height": "96rpx",
-                          "borderRadius": "18rpx"
-                        },
-                        "src": "https://live.staticflickr.com/2465/3602646778_d7d1b91079.jpg"
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "reader-article-copy-1",
-                      "alias": "core.stack",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1,
-                        "width": "auto"
-                      },
-                      "props": {
-                        "style": {
-                          "flex": 1,
-                          "gap": "6rpx"
-                        }
-                      },
-                      "children": [
-                        {
-                          "id": "reader-article-title-1",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 0
-                          },
-                          "props": {
-                            "text": "访谈：从编辑视角看内容产品",
-                            "variant": "subheading",
-                            "style": {}
-                          },
-                          "children": []
-                        },
-                        {
-                          "id": "reader-article-meta-1",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 1
-                          },
-                          "props": {
-                            "text": "11 分钟 · 3 个章节",
-                            "variant": "caption",
-                            "style": {
-                              "color": "#55626e"
-                            }
-                          },
-                          "children": []
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "id": "reader-article-2",
-                  "alias": "core.row",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 2,
-                    "width": "100%"
-                  },
-                  "props": {
-                    "style": {
-                      "padding": "18rpx",
-                      "borderRadius": "20rpx",
-                      "background": "#fff",
-                      "gap": "16rpx",
-                      "alignItems": "center"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "reader-article-img-2",
-                      "alias": "core.image",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "alt": "通勤阅读",
-                        "title": "文章封面",
-                        "iconColor": "#db2777",
-                        "objectFit": "cover",
-                        "style": {
-                          "width": "96rpx",
-                          "height": "96rpx",
-                          "borderRadius": "18rpx"
-                        },
-                        "src": "https://live.staticflickr.com/2730/4444228243_4dd70dc356_b.jpg"
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "reader-article-copy-2",
-                      "alias": "core.stack",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1,
-                        "width": "auto"
-                      },
-                      "props": {
-                        "style": {
-                          "flex": 1,
-                          "gap": "6rpx"
-                        }
-                      },
-                      "children": [
-                        {
-                          "id": "reader-article-title-2",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 0
-                          },
-                          "props": {
-                            "text": "收藏：适合通勤阅读的专题",
-                            "variant": "subheading",
-                            "style": {}
-                          },
-                          "children": []
-                        },
-                        {
-                          "id": "reader-article-meta-2",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 1
-                          },
-                          "props": {
-                            "text": "14 分钟 · 4 个章节",
-                            "variant": "caption",
-                            "style": {
-                              "color": "#55626e"
-                            }
-                          },
-                          "children": []
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "page-list-bottom-tabs",
-              "alias": "core.tabs",
-              "slot": "footer",
-              "layout": {
-                "mode": "flow",
-                "order": 999,
-                "width": "100%"
-              },
-              "props": {
-                "tabs": [
-                  "文章列表",
-                  "文章详情",
-                  "评论区"
-                ],
-                "activeTab": "文章列表"
-              },
-              "interactions": {
-                "onTabClick": {
-                  "文章列表": {
-                    "type": "navigate",
-                    "targetPageId": "page-list"
-                  },
-                  "文章详情": {
-                    "type": "navigate",
-                    "targetPageId": "page-detail"
-                  },
-                  "评论区": {
-                    "type": "navigate",
-                    "targetPageId": "page-comments"
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-list.content-reader-text-2.text",
+                    "regionKey": "page-list.item",
+                    "aiRole": "text",
+                    "displayName": "第 028 期"
                   }
                 }
-              },
-              "children": []
-            }
-          ]
-        }
-      },
-      {
-        "id": "page-detail",
-        "name": "文章详情",
-        "description": "2024年最值得关注的技术趋势",
-        "layout": {
-          "id": "page-detail-screen",
-          "alias": "core.screen",
-          "layout": {
-            "mode": "flow",
-            "order": 1
-          },
-          "props": {
-            "title": "文章详情",
-            "style": {
-              "background": "var(--color-background, #f5f8fa)"
-            }
-          },
-          "children": [
-            {
-              "id": "page-detail-hero-banner",
-              "alias": "biz-hero-banner",
-              "layout": {
-                "mode": "flow",
-                "order": 0,
-                "width": "100%"
-              },
-              "props": {
-                "badge": "内容阅读",
-                "title": "文章详情",
-                "subtitle": "2024年最值得关注的技术趋势",
-                "actionLabel": "继续阅读"
-              },
-              "children": []
+              ],
+              "meta": {
+                "regionKey": "page-list.item",
+                "slotKey": "page-list.content-reader-row-3.row",
+                "aiRole": "row",
+                "displayName": "row"
+              }
             },
             {
-              "id": "detail-header",
-              "alias": "core.panel",
-              "layout": {
-                "mode": "flow",
-                "order": 1,
-                "width": "100%"
-              },
-              "props": {
-                "style": {
-                  "padding": "24rpx 32rpx",
-                  "background": "#fff"
-                }
-              },
-              "children": [
-                {
-                  "id": "detail-title",
-                  "alias": "core.text",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0
-                  },
-                  "props": {
-                    "text": "2024年最值得关注的技术趋势",
-                    "style": {
-                      "fontSize": "40rpx",
-                      "fontWeight": "bold",
-                      "color": "var(--color-text-primary)",
-                      "lineHeight": "1.5"
-                    },
-                    "variant": "heading"
-                  },
-                  "children": []
-                },
-                {
-                  "id": "detail-meta",
-                  "alias": "core.row",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 1
-                  },
-                  "props": {
-                    "style": {
-                      "marginTop": "20rpx",
-                      "gap": "24rpx",
-                      "alignItems": "center"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "detail-avatar",
-                      "alias": "core.image",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "style": {
-                          "width": "56rpx",
-                          "height": "56rpx",
-                          "borderRadius": "50%"
-                        },
-                        "alt": "科技观察作者头像",
-                        "title": "业务视觉元素",
-                        "iconColor": "#0369a1",
-                        "objectFit": "cover",
-                        "src": "https://i.pravatar.cc/150?img=26"
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "detail-author-info",
-                      "alias": "core.stack",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "style": {
-                          "gap": "4rpx"
-                        }
-                      },
-                      "children": [
-                        {
-                          "id": "detail-author",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 0
-                          },
-                          "props": {
-                            "text": "科技观察",
-                            "style": {
-                              "fontSize": "26rpx",
-                              "fontWeight": "bold",
-                              "color": "var(--color-text-primary)"
-                            },
-                            "variant": "heading"
-                          },
-                          "children": []
-                        },
-                        {
-                          "id": "detail-date",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 1
-                          },
-                          "props": {
-                            "text": "2024-01-15 阅读 1.2k",
-                            "style": {
-                              "fontSize": "22rpx",
-                              "color": "var(--color-text-secondary)"
-                            },
-                            "variant": "caption"
-                          },
-                          "children": []
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "detail-cover",
+              "id": "content-reader-image-4",
               "alias": "core.image",
+              "props": {
+                "src": "/template-assets/generated/mobile/lake.avif",
+                "alt": "夕阳下的帆船",
+                "objectFit": "cover",
+                "style": {
+                  "height": "214px",
+                  "width": "100%",
+                  "borderRadius": "2px",
+                  "flexShrink": 0,
+                  "background": "transparent"
+                }
+              },
               "layout": {
                 "mode": "flow",
                 "order": 2,
                 "width": "100%"
               },
-              "props": {
-                "style": {
-                  "width": "100%",
-                  "height": "400rpx"
-                },
-                "alt": "技术趋势封面",
-                "title": "业务视觉元素",
-                "iconColor": "#0369a1",
-                "objectFit": "cover",
-                "src": "https://live.staticflickr.com/7227/7389234452_8b58c65c48_b.jpg"
-              },
-              "children": []
+              "children": [],
+              "meta": {
+                "regionKey": "page-list.content-reader-image-4",
+                "slotKey": "page-list.content-reader-image-4.image",
+                "aiRole": "image",
+                "displayName": "夕阳下的帆船"
+              }
             },
             {
-              "id": "detail-content",
-              "alias": "core.panel",
+              "id": "content-reader-stack-11",
+              "alias": "core.stack",
+              "props": {
+                "gap": "7px",
+                "alignItems": "stretch",
+                "style": {}
+              },
               "layout": {
                 "mode": "flow",
                 "order": 3,
                 "width": "100%"
               },
-              "props": {
-                "style": {
-                  "padding": "32rpx"
-                }
-              },
               "children": [
                 {
-                  "id": "detail-p1",
+                  "id": "content-reader-text-5",
                   "alias": "core.text",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0
-                  },
                   "props": {
-                    "text": "在快速发展的科技领域，每年都会出现新的技术趋势和创新。2024年，我们见证了人工智能、边缘计算、第三代互联网等技术的快速发展，这些技术正在深刻改变着我们的生活方式和工作模式。",
+                    "text": "旅行手记     /     沈青",
+                    "variant": "caption",
                     "style": {
-                      "fontSize": "28rpx",
-                      "color": "var(--color-text-primary)",
-                      "lineHeight": "1.8",
-                      "marginBottom": "24rpx"
-                    },
-                    "variant": "body"
+                      "fontSize": "13px",
+                      "fontWeight": 600,
+                      "color": "#855030",
+                      "lineHeight": 1.4
+                    }
                   },
-                  "children": []
-                },
-                {
-                  "id": "detail-p2",
-                  "alias": "core.text",
                   "layout": {
                     "mode": "flow",
                     "order": 1
                   },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-list.content-reader-text-5.text",
+                    "regionKey": "page-list.item-2",
+                    "aiRole": "text",
+                    "displayName": "旅行手记     /     沈青"
+                  }
+                },
+                {
+                  "id": "content-reader-text-6",
+                  "alias": "core.text",
                   "props": {
-                    "text": "人工智能已经从实验室走向了实际应用。从智能助手到自动驾驶，从医疗诊断到金融风控，智能正在各个领域展现出巨大的潜力。特别是大语言模型的突破，让智能的理解和生成能力达到了新的高度。",
+                    "text": "湖边，一段没有目的地的散步",
+                    "variant": "heading",
                     "style": {
-                      "fontSize": "28rpx",
-                      "color": "var(--color-text-primary)",
-                      "lineHeight": "1.8",
-                      "marginBottom": "24rpx"
-                    },
-                    "variant": "body"
+                      "fontSize": "23px",
+                      "fontWeight": 700,
+                      "color": "#30281f",
+                      "lineHeight": 1.4,
+                      "textWrap": "balance",
+                      "fontFamily": "serif"
+                    }
                   },
-                  "children": []
+                  "layout": {
+                    "mode": "flow",
+                    "order": 2
+                  },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-list.content-reader-text-6.text",
+                    "regionKey": "page-list.item-2",
+                    "aiRole": "section_header",
+                    "displayName": "湖边，一段没有目的地的散步"
+                  }
+                },
+                {
+                  "id": "content-reader-text-7",
+                  "alias": "core.text",
+                  "props": {
+                    "text": "离开熟悉的街区，沿着水边一直走。",
+                    "variant": "body",
+                    "style": {
+                      "fontSize": "15px",
+                      "fontWeight": 400,
+                      "color": "#647182",
+                      "lineHeight": 1.4
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 3
+                  },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-list.content-reader-text-7.text",
+                    "regionKey": "page-list.item-2",
+                    "aiRole": "text",
+                    "displayName": "离开熟悉的街区，沿着水边一直走。"
+                  }
+                },
+                {
+                  "id": "content-reader-row-10",
+                  "alias": "core.row",
+                  "props": {
+                    "gap": "12px",
+                    "justify": "space-between",
+                    "align": "center",
+                    "style": {}
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 4,
+                    "width": "100%"
+                  },
+                  "children": [
+                    {
+                      "id": "content-reader-text-8",
+                      "alias": "core.text",
+                      "props": {
+                        "text": "阅读约 6 分钟",
+                        "variant": "caption",
+                        "style": {
+                          "fontSize": "13px",
+                          "fontWeight": 400,
+                          "color": "#647182",
+                          "lineHeight": 1.4
+                        }
+                      },
+                      "layout": {
+                        "mode": "flow",
+                        "order": 1
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-list.content-reader-text-8.text",
+                        "regionKey": "page-list.item-2",
+                        "aiRole": "text",
+                        "displayName": "阅读约 6 分钟"
+                      }
+                    },
+                    {
+                      "id": "content-reader-button-9",
+                      "alias": "core.button",
+                      "props": {
+                        "label": "阅读全文  ›",
+                        "variant": "link",
+                        "style": {
+                          "minHeight": "44px",
+                          "fontSize": "13px",
+                          "boxShadow": "none",
+                          "borderRadius": "12px"
+                        }
+                      },
+                      "layout": {
+                        "mode": "flow",
+                        "order": 2
+                      },
+                      "children": [],
+                      "interactions": {
+                        "onClick": {
+                          "type": "navigate",
+                          "targetPageId": "page-detail"
+                        }
+                      },
+                      "meta": {
+                        "slotKey": "page-list.content-reader-button-9.button",
+                        "regionKey": "page-list.item-2",
+                        "aiRole": "secondary_action",
+                        "displayName": "阅读全文  ›"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "slotKey": "page-list.content-reader-row-10.row",
+                    "regionKey": "page-list.item-2",
+                    "aiRole": "row",
+                    "displayName": "row"
+                  }
                 }
-              ]
+              ],
+              "meta": {
+                "regionKey": "page-list.item-2",
+                "slotKey": "page-list.content-reader-stack-11.stack",
+                "aiRole": "stack",
+                "displayName": "stack"
+              }
             },
             {
-              "id": "detail-actions",
+              "id": "content-reader-row-14",
               "alias": "core.row",
+              "props": {
+                "gap": "12px",
+                "justify": "space-between",
+                "align": "center",
+                "style": {
+                  "borderTop": "1px solid #d9d3c9",
+                  "paddingTop": "16px"
+                }
+              },
               "layout": {
                 "mode": "flow",
                 "order": 4,
                 "width": "100%"
               },
-              "props": {
-                "style": {
-                  "justifyContent": "space-around",
-                  "padding": "24rpx 32rpx",
-                  "background": "#fff",
-                  "borderTop": "1rpx solid var(--color-border)"
-                }
-              },
               "children": [
                 {
-                  "id": "action-like",
-                  "alias": "core.row",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0
-                  },
+                  "id": "content-reader-text-12",
+                  "alias": "core.text",
                   "props": {
+                    "text": "往期来信",
+                    "variant": "body",
                     "style": {
-                      "alignItems": "center",
-                      "gap": "8rpx"
+                      "fontSize": "16px",
+                      "fontWeight": 700,
+                      "color": "#18232e",
+                      "lineHeight": 1.4
                     }
                   },
-                  "children": [
-                    {
-                      "id": "like-icon",
-                      "alias": "core.image",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "alt": "图标",
-                        "title": "图标",
-                        "objectFit": "contain",
-                        "iconColor": "var(--color-text-secondary)",
-                        "src": "/template-assets/generated/content-reader/like-icon.avif",
-                        "style": {
-                          "width": "18px",
-                          "height": "18px",
-                          "flexShrink": "0"
-                        }
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "like-text",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "text": "点赞",
-                        "style": {
-                          "fontSize": "24rpx",
-                          "color": "var(--color-text-secondary)"
-                        },
-                        "variant": "caption"
-                      },
-                      "children": []
-                    }
-                  ]
-                },
-                {
-                  "id": "action-fav",
-                  "alias": "core.row",
                   "layout": {
                     "mode": "flow",
                     "order": 1
                   },
-                  "props": {
-                    "style": {
-                      "alignItems": "center",
-                      "gap": "8rpx"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "fav-icon",
-                      "alias": "core.image",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "alt": "图标",
-                        "title": "图标",
-                        "objectFit": "contain",
-                        "iconColor": "var(--color-text-secondary)",
-                        "src": "/template-assets/generated/content-reader/fav-icon.avif",
-                        "style": {
-                          "width": "18px",
-                          "height": "18px",
-                          "flexShrink": "0"
-                        }
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "fav-text",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "text": "收藏",
-                        "style": {
-                          "fontSize": "24rpx",
-                          "color": "var(--color-text-secondary)"
-                        },
-                        "variant": "caption"
-                      },
-                      "children": []
-                    }
-                  ]
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-list.content-reader-text-12.text",
+                    "regionKey": "page-list.item-3",
+                    "aiRole": "text",
+                    "displayName": "往期来信"
+                  }
                 },
                 {
-                  "id": "action-share",
-                  "alias": "core.row",
+                  "id": "content-reader-text-13",
+                  "alias": "core.text",
+                  "props": {
+                    "text": "自然笔记",
+                    "variant": "caption",
+                    "style": {
+                      "fontSize": "13px",
+                      "fontWeight": 400,
+                      "color": "#647182",
+                      "lineHeight": 1.4
+                    }
+                  },
                   "layout": {
                     "mode": "flow",
                     "order": 2
                   },
-                  "props": {
-                    "style": {
-                      "alignItems": "center",
-                      "gap": "8rpx"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "share-icon",
-                      "alias": "core.image",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "alt": "图标",
-                        "title": "图标",
-                        "objectFit": "contain",
-                        "iconColor": "var(--color-text-secondary)",
-                        "src": "/template-assets/generated/content-reader/share-icon.avif",
-                        "style": {
-                          "width": "18px",
-                          "height": "18px",
-                          "flexShrink": "0"
-                        }
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "share-text",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "text": "分享",
-                        "style": {
-                          "fontSize": "24rpx",
-                          "color": "var(--color-text-secondary)"
-                        },
-                        "variant": "caption"
-                      },
-                      "children": []
-                    }
-                  ]
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-list.content-reader-text-13.text",
+                    "regionKey": "page-list.item-3",
+                    "aiRole": "text",
+                    "displayName": "自然笔记"
+                  }
                 }
-              ]
+              ],
+              "meta": {
+                "regionKey": "page-list.item-3",
+                "slotKey": "page-list.content-reader-row-14.row",
+                "aiRole": "row",
+                "displayName": "row"
+              }
             },
             {
-              "id": "page-detail-primary-action",
-              "alias": "core.button",
+              "id": "content-reader-row-19",
+              "alias": "core.row",
+              "props": {
+                "gap": "12px",
+                "justify": "space-between",
+                "align": "center",
+                "style": {
+                  "minHeight": "48px",
+                  "padding": "12px 0"
+                }
+              },
               "layout": {
                 "mode": "flow",
                 "order": 5,
                 "width": "100%"
               },
-              "props": {
-                "variant": "primary",
-                "label": "继续阅读",
-                "style": {
-                  "width": "100%"
-                }
-              },
-              "children": []
-            },
-            {
-              "id": "page-detail-bottom-tabs",
-              "alias": "core.tabs",
-              "slot": "footer",
-              "layout": {
-                "mode": "flow",
-                "order": 999,
-                "width": "100%"
-              },
-              "props": {
-                "tabs": [
-                  "文章列表",
-                  "文章详情",
-                  "评论区"
-                ],
-                "activeTab": "文章详情"
-              },
-              "interactions": {
-                "onTabClick": {
-                  "文章列表": {
-                    "type": "navigate",
-                    "targetPageId": "page-list"
+              "children": [
+                {
+                  "id": "content-reader-image-15",
+                  "alias": "core.image",
+                  "props": {
+                    "src": "/template-assets/generated/mobile/mountains.avif",
+                    "alt": "从山谷寄来的明信片",
+                    "objectFit": "cover",
+                    "style": {
+                      "height": "72px",
+                      "width": "80px",
+                      "borderRadius": "9px",
+                      "flexShrink": 0,
+                      "background": "transparent"
+                    }
                   },
-                  "文章详情": {
-                    "type": "navigate",
-                    "targetPageId": "page-detail"
+                  "layout": {
+                    "mode": "flow",
+                    "order": 1,
+                    "width": "80px"
                   },
-                  "评论区": {
-                    "type": "navigate",
-                    "targetPageId": "page-comments"
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-list.content-reader-image-15.image",
+                    "regionKey": "page-list.item-4",
+                    "aiRole": "image",
+                    "displayName": "从山谷寄来的明信片"
+                  }
+                },
+                {
+                  "id": "content-reader-stack-18",
+                  "alias": "core.stack",
+                  "props": {
+                    "gap": "4px",
+                    "alignItems": "stretch",
+                    "style": {
+                      "flex": "1",
+                      "minWidth": "0px"
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 2,
+                    "width": "100%"
+                  },
+                  "children": [
+                    {
+                      "id": "content-reader-text-16",
+                      "alias": "core.text",
+                      "props": {
+                        "text": "从山谷寄来的明信片",
+                        "variant": "body",
+                        "style": {
+                          "fontSize": "16px",
+                          "fontWeight": 700,
+                          "color": "#18232e",
+                          "lineHeight": 1.4
+                        }
+                      },
+                      "layout": {
+                        "mode": "flow",
+                        "order": 1
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-list.content-reader-text-16.text",
+                        "regionKey": "page-list.item-4",
+                        "aiRole": "text",
+                        "displayName": "从山谷寄来的明信片"
+                      }
+                    },
+                    {
+                      "id": "content-reader-text-17",
+                      "alias": "core.text",
+                      "props": {
+                        "text": "第 027 期",
+                        "variant": "caption",
+                        "style": {
+                          "fontSize": "13px",
+                          "fontWeight": 400,
+                          "color": "#647182",
+                          "lineHeight": 1.4
+                        }
+                      },
+                      "layout": {
+                        "mode": "flow",
+                        "order": 2
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-list.content-reader-text-17.text",
+                        "regionKey": "page-list.item-4",
+                        "aiRole": "text",
+                        "displayName": "第 027 期"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "slotKey": "page-list.content-reader-stack-18.stack",
+                    "regionKey": "page-list.item-4",
+                    "aiRole": "stack",
+                    "displayName": "stack"
                   }
                 }
+              ],
+              "meta": {
+                "regionKey": "page-list.item-4",
+                "slotKey": "page-list.content-reader-row-19.row",
+                "aiRole": "row",
+                "displayName": "row"
+              }
+            },
+            {
+              "id": "content-reader-row-24",
+              "alias": "core.row",
+              "props": {
+                "gap": "12px",
+                "justify": "space-between",
+                "align": "center",
+                "style": {
+                  "minHeight": "48px",
+                  "padding": "12px 0"
+                }
               },
-              "children": []
+              "layout": {
+                "mode": "flow",
+                "order": 6,
+                "width": "100%"
+              },
+              "children": [
+                {
+                  "id": "content-reader-image-20",
+                  "alias": "core.image",
+                  "props": {
+                    "src": "/template-assets/generated/mobile/city.avif",
+                    "alt": "一座城的清晨",
+                    "objectFit": "cover",
+                    "style": {
+                      "height": "72px",
+                      "width": "80px",
+                      "borderRadius": "9px",
+                      "flexShrink": 0,
+                      "background": "transparent"
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 1,
+                    "width": "80px"
+                  },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-list.content-reader-image-20.image",
+                    "regionKey": "page-list.item-5",
+                    "aiRole": "image",
+                    "displayName": "一座城的清晨"
+                  }
+                },
+                {
+                  "id": "content-reader-stack-23",
+                  "alias": "core.stack",
+                  "props": {
+                    "gap": "4px",
+                    "alignItems": "stretch",
+                    "style": {
+                      "flex": "1",
+                      "minWidth": "0px"
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 2,
+                    "width": "100%"
+                  },
+                  "children": [
+                    {
+                      "id": "content-reader-text-21",
+                      "alias": "core.text",
+                      "props": {
+                        "text": "一座城的清晨",
+                        "variant": "body",
+                        "style": {
+                          "fontSize": "16px",
+                          "fontWeight": 700,
+                          "color": "#18232e",
+                          "lineHeight": 1.4
+                        }
+                      },
+                      "layout": {
+                        "mode": "flow",
+                        "order": 1
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-list.content-reader-text-21.text",
+                        "regionKey": "page-list.item-5",
+                        "aiRole": "text",
+                        "displayName": "一座城的清晨"
+                      }
+                    },
+                    {
+                      "id": "content-reader-text-22",
+                      "alias": "core.text",
+                      "props": {
+                        "text": "第 026 期",
+                        "variant": "caption",
+                        "style": {
+                          "fontSize": "13px",
+                          "fontWeight": 400,
+                          "color": "#647182",
+                          "lineHeight": 1.4
+                        }
+                      },
+                      "layout": {
+                        "mode": "flow",
+                        "order": 2
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-list.content-reader-text-22.text",
+                        "regionKey": "page-list.item-5",
+                        "aiRole": "text",
+                        "displayName": "第 026 期"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "slotKey": "page-list.content-reader-stack-23.stack",
+                    "regionKey": "page-list.item-5",
+                    "aiRole": "stack",
+                    "displayName": "stack"
+                  }
+                }
+              ],
+              "meta": {
+                "regionKey": "page-list.item-5",
+                "slotKey": "page-list.content-reader-row-24.row",
+                "aiRole": "row",
+                "displayName": "row"
+              }
             }
-          ]
+          ],
+          "meta": {
+            "slotKey": "page-list.page-list-screen.screen",
+            "regionKey": "page-list",
+            "aiRole": "page_header",
+            "displayName": "日常来信"
+          }
+        }
+      },
+      {
+        "id": "page-detail",
+        "name": "旅行手记",
+        "description": "旅行手记",
+        "layout": {
+          "id": "page-detail-screen",
+          "alias": "core.screen",
+          "props": {
+            "title": "旅行手记",
+            "surface": "mini-program",
+            "chrome": "wechat",
+            "statusTime": "9:41",
+            "style": {
+              "background": "#fcf9f4"
+            }
+          },
+          "layout": {
+            "mode": "flow",
+            "order": 0
+          },
+          "children": [
+            {
+              "id": "content-reader-text-26",
+              "alias": "core.text",
+              "props": {
+                "text": "日常来信   /   第 028 期",
+                "variant": "caption",
+                "style": {
+                  "fontSize": "13px",
+                  "fontWeight": 600,
+                  "color": "#855030",
+                  "lineHeight": 1.4
+                }
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 1
+              },
+              "children": [],
+              "meta": {
+                "regionKey": "page-detail.k-028",
+                "slotKey": "page-detail.content-reader-text-26.text",
+                "aiRole": "text",
+                "displayName": "日常来信   /   第 028 期"
+              }
+            },
+            {
+              "id": "content-reader-text-27",
+              "alias": "core.text",
+              "props": {
+                "text": "湖边，一段没有目的地的散步",
+                "variant": "heading",
+                "style": {
+                  "fontSize": "24px",
+                  "fontWeight": 700,
+                  "color": "#30281f",
+                  "lineHeight": 1.4,
+                  "textWrap": "balance",
+                  "fontFamily": "serif"
+                }
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 2
+              },
+              "children": [],
+              "meta": {
+                "regionKey": "page-detail.item",
+                "slotKey": "page-detail.content-reader-text-27.text",
+                "aiRole": "section_header",
+                "displayName": "湖边，一段没有目的地的散步"
+              }
+            },
+            {
+              "id": "content-reader-text-28",
+              "alias": "core.text",
+              "props": {
+                "text": "沈青   ·   6 分钟阅读",
+                "variant": "caption",
+                "style": {
+                  "fontSize": "13px",
+                  "fontWeight": 400,
+                  "color": "#647182",
+                  "lineHeight": 1.4
+                }
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 3
+              },
+              "children": [],
+              "meta": {
+                "regionKey": "page-detail.k-6",
+                "slotKey": "page-detail.content-reader-text-28.text",
+                "aiRole": "text",
+                "displayName": "沈青   ·   6 分钟阅读"
+              }
+            },
+            {
+              "id": "content-reader-image-29",
+              "alias": "core.image",
+              "props": {
+                "src": "/template-assets/generated/mobile/lake.avif",
+                "alt": "黄昏的湖岸",
+                "objectFit": "cover",
+                "style": {
+                  "height": "236px",
+                  "width": "100%",
+                  "borderRadius": "3px",
+                  "flexShrink": 0,
+                  "background": "transparent"
+                }
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 4,
+                "width": "100%"
+              },
+              "children": [],
+              "meta": {
+                "regionKey": "page-detail.content-reader-image-29",
+                "slotKey": "page-detail.content-reader-image-29.image",
+                "aiRole": "image",
+                "displayName": "黄昏的湖岸"
+              }
+            },
+            {
+              "id": "content-reader-text-30",
+              "alias": "core.text",
+              "props": {
+                "text": "沿着湖岸走到尽头，城市的声音慢慢低了下去。风从水面吹过来，帆船在远处转了一个弯。",
+                "variant": "body",
+                "style": {
+                  "fontSize": "16px",
+                  "fontWeight": 400,
+                  "color": "#34404a",
+                  "lineHeight": 1.9
+                }
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 5
+              },
+              "children": [],
+              "meta": {
+                "regionKey": "page-detail.item-2",
+                "slotKey": "page-detail.content-reader-text-30.text",
+                "aiRole": "text",
+                "displayName": "沿着湖岸走到尽头，城市的声音慢慢低了下去。风从水面吹过来，帆船在远处转了一个弯。"
+              }
+            },
+            {
+              "id": "content-reader-text-31",
+              "alias": "core.text",
+              "props": {
+                "text": "码头旁的小店还开着，老板把两把藤椅搬到了门外。我买了杯热茶，坐下来等最后一班渡船。",
+                "variant": "body",
+                "style": {
+                  "fontSize": "16px",
+                  "fontWeight": 400,
+                  "color": "#34404a",
+                  "lineHeight": 1.9
+                }
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 6
+              },
+              "children": [],
+              "meta": {
+                "regionKey": "page-detail.item-3",
+                "slotKey": "page-detail.content-reader-text-31.text",
+                "aiRole": "text",
+                "displayName": "码头旁的小店还开着，老板把两把藤椅搬到了门外。我买了杯热茶，坐下来等最后一班渡船。"
+              }
+            },
+            {
+              "id": "content-reader-text-32",
+              "alias": "core.text",
+              "props": {
+                "text": "有时候，一天里最值得记住的，恰好是没有安排的那几个小时。",
+                "variant": "body",
+                "style": {
+                  "fontSize": "16px",
+                  "fontWeight": 400,
+                  "color": "#34404a",
+                  "lineHeight": 1.9
+                }
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 7
+              },
+              "children": [],
+              "meta": {
+                "regionKey": "page-detail.item-4",
+                "slotKey": "page-detail.content-reader-text-32.text",
+                "aiRole": "text",
+                "displayName": "有时候，一天里最值得记住的，恰好是没有安排的那几个小时。"
+              }
+            },
+            {
+              "id": "content-reader-row-35",
+              "alias": "core.row",
+              "props": {
+                "gap": "12px",
+                "justify": "space-between",
+                "align": "center",
+                "style": {}
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 8,
+                "width": "100%"
+              },
+              "children": [
+                {
+                  "id": "content-reader-button-33",
+                  "alias": "core.button",
+                  "props": {
+                    "label": "返回书架",
+                    "variant": "link",
+                    "style": {
+                      "minHeight": "44px",
+                      "fontSize": "13px",
+                      "boxShadow": "none",
+                      "borderRadius": "12px"
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 1
+                  },
+                  "children": [],
+                  "interactions": {
+                    "onClick": {
+                      "type": "navigate",
+                      "targetPageId": "page-list"
+                    }
+                  },
+                  "meta": {
+                    "slotKey": "page-detail.content-reader-button-33.button",
+                    "regionKey": "page-detail.item-5",
+                    "aiRole": "secondary_action",
+                    "displayName": "返回书架"
+                  }
+                },
+                {
+                  "id": "content-reader-button-34",
+                  "alias": "core.button",
+                  "props": {
+                    "label": "读者留言  2",
+                    "variant": "link",
+                    "style": {
+                      "minHeight": "44px",
+                      "fontSize": "13px",
+                      "boxShadow": "none",
+                      "borderRadius": "12px"
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 2
+                  },
+                  "children": [],
+                  "interactions": {
+                    "onClick": {
+                      "type": "navigate",
+                      "targetPageId": "page-comments"
+                    }
+                  },
+                  "meta": {
+                    "slotKey": "page-detail.content-reader-button-34.button",
+                    "regionKey": "page-detail.item-5",
+                    "aiRole": "secondary_action",
+                    "displayName": "读者留言  2"
+                  }
+                }
+              ],
+              "slot": "footer",
+              "meta": {
+                "regionKey": "page-detail.item-5",
+                "slotKey": "page-detail.content-reader-row-35.row",
+                "aiRole": "row",
+                "displayName": "row"
+              }
+            }
+          ],
+          "meta": {
+            "slotKey": "page-detail.page-detail-screen.screen",
+            "regionKey": "page-detail",
+            "aiRole": "page_header",
+            "displayName": "旅行手记"
+          }
         }
       },
       {
         "id": "page-comments",
-        "name": "评论区",
-        "description": "评论 (128)",
+        "name": "读者留言",
+        "description": "读者留言",
         "layout": {
           "id": "page-comments-screen",
           "alias": "core.screen",
+          "props": {
+            "title": "读者留言",
+            "surface": "mini-program",
+            "chrome": "wechat",
+            "statusTime": "9:41",
+            "style": {
+              "background": "#fcf9f4"
+            }
+          },
           "layout": {
             "mode": "flow",
-            "order": 2
-          },
-          "props": {
-            "title": "评论区",
-            "style": {
-              "background": "var(--color-background, #f5f8fa)"
-            }
+            "order": 0
           },
           "children": [
             {
-              "id": "page-comments-hero-banner",
-              "alias": "biz-hero-banner",
-              "layout": {
-                "mode": "flow",
-                "order": 0,
-                "width": "100%"
-              },
+              "id": "content-reader-grid-40",
+              "alias": "core.grid",
               "props": {
-                "badge": "内容阅读",
-                "title": "评论区",
-                "subtitle": "评论 (128)",
-                "actionLabel": "继续阅读"
+                "columns": 1,
+                "gap": "0px"
               },
-              "children": []
-            },
-            {
-              "id": "comment-header",
-              "alias": "core.panel",
               "layout": {
                 "mode": "flow",
                 "order": 1,
                 "width": "100%"
               },
-              "props": {
-                "style": {
-                  "padding": "24rpx 32rpx",
-                  "background": "#fff",
-                  "borderBottom": "1rpx solid var(--color-border)"
-                }
-              },
               "children": [
                 {
-                  "id": "comment-title",
-                  "alias": "core.text",
+                  "id": "content-reader-image-38",
+                  "alias": "core.image",
+                  "props": {
+                    "src": "/template-assets/generated/mobile/lake.avif",
+                    "alt": "湖边",
+                    "objectFit": "cover",
+                    "style": {
+                      "height": "128px",
+                      "width": "100%",
+                      "borderRadius": "4px",
+                      "flexShrink": 0,
+                      "background": "transparent"
+                    }
+                  },
                   "layout": {
                     "mode": "flow",
-                    "order": 0
+                    "order": 1,
+                    "width": "100%",
+                    "gridRow": "1",
+                    "gridColumn": "1"
                   },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-comments.content-reader-image-38.image",
+                    "regionKey": "page-comments.item",
+                    "aiRole": "image",
+                    "displayName": "湖边",
+                    "itemKey": "content-reader-image-38",
+                    "itemIndex": 0
+                  }
+                },
+                {
+                  "id": "content-reader-stack-39",
+                  "alias": "core.stack",
                   "props": {
-                    "text": "评论 (128)",
+                    "gap": "4px",
+                    "alignItems": "stretch",
                     "style": {
-                      "fontSize": "32rpx",
-                      "fontWeight": "bold",
-                      "color": "var(--color-text-primary)"
-                    },
-                    "variant": "heading"
+                      "minHeight": "128px",
+                      "padding": "16px",
+                      "justifyContent": "flex-end",
+                      "borderRadius": "4px",
+                      "background": "linear-gradient(0deg,rgba(9,15,23,.81),transparent 93%)"
+                    }
                   },
-                  "children": []
+                  "layout": {
+                    "mode": "flow",
+                    "order": 2,
+                    "width": "100%",
+                    "gridRow": "1",
+                    "gridColumn": "1"
+                  },
+                  "children": [
+                    {
+                      "id": "content-reader-text-37",
+                      "alias": "core.text",
+                      "props": {
+                        "text": "湖边，一段没有目的地的散步",
+                        "variant": "heading",
+                        "style": {
+                          "fontSize": "19px",
+                          "fontWeight": 750,
+                          "color": "#ffffff",
+                          "lineHeight": 1.23,
+                          "textWrap": "balance"
+                        }
+                      },
+                      "layout": {
+                        "mode": "flow",
+                        "order": 1
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-comments.content-reader-text-37.text",
+                        "regionKey": "page-comments.item",
+                        "aiRole": "section_header",
+                        "displayName": "湖边，一段没有目的地的散步",
+                        "itemKey": "content-reader-stack-39",
+                        "itemIndex": 1
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "slotKey": "page-comments.content-reader-stack-39.stack",
+                    "regionKey": "page-comments.item",
+                    "aiRole": "stack",
+                    "displayName": "stack",
+                    "itemKey": "content-reader-stack-39",
+                    "itemIndex": 1
+                  }
                 }
-              ]
+              ],
+              "meta": {
+                "regionKey": "page-comments.item",
+                "slotKey": "page-comments.content-reader-grid-40.grid",
+                "aiRole": "grid",
+                "displayName": "grid"
+              }
             },
             {
-              "id": "comment-list",
-              "alias": "core.stack",
+              "id": "content-reader-row-43",
+              "alias": "core.row",
+              "props": {
+                "gap": "12px",
+                "justify": "space-between",
+                "align": "center",
+                "style": {
+                  "minHeight": "32px"
+                }
+              },
               "layout": {
                 "mode": "flow",
                 "order": 2,
                 "width": "100%"
               },
-              "props": {
-                "style": {
-                  "padding": "24rpx 32rpx",
-                  "gap": "24rpx"
-                }
-              },
               "children": [
                 {
-                  "id": "comment-1",
-                  "alias": "core.panel",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0
-                  },
+                  "id": "content-reader-text-41",
+                  "alias": "core.text",
                   "props": {
+                    "text": "读者留言",
+                    "variant": "body",
                     "style": {
-                      "padding": "20rpx",
-                      "borderRadius": "12rpx",
-                      "background": "var(--color-background)"
+                      "fontSize": "17px",
+                      "fontWeight": 700,
+                      "color": "#18232e",
+                      "lineHeight": 1.4
                     }
                   },
-                  "children": [
-                    {
-                      "id": "c1-header",
-                      "alias": "core.row",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "style": {
-                          "gap": "12rpx",
-                          "alignItems": "center",
-                          "marginBottom": "12rpx"
-                        }
-                      },
-                      "children": [
-                        {
-                          "id": "c1-avatar",
-                          "alias": "core.image",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 0
-                          },
-                          "props": {
-                            "style": {
-                              "width": "56rpx",
-                              "height": "56rpx",
-                              "borderRadius": "50%"
-                            },
-                            "alt": "热心网友头像",
-                            "title": "业务视觉元素",
-                            "iconColor": "#0369a1",
-                            "objectFit": "cover",
-                            "src": "https://i.pravatar.cc/150?img=9"
-                          },
-                          "children": []
-                        },
-                        {
-                          "id": "c1-name",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 1
-                          },
-                          "props": {
-                            "text": "热心网友",
-                            "style": {
-                              "fontSize": "26rpx",
-                              "fontWeight": "bold"
-                            },
-                            "variant": "heading"
-                          },
-                          "children": []
-                        },
-                        {
-                          "id": "c1-time",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 2
-                          },
-                          "props": {
-                            "text": "30分钟前",
-                            "style": {
-                              "fontSize": "22rpx",
-                              "color": "var(--color-text-secondary)"
-                            },
-                            "variant": "caption"
-                          },
-                          "children": []
-                        }
-                      ]
-                    },
-                    {
-                      "id": "c1-content",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "text": "写得非常详细，对技术趋势的分析很到位！",
-                        "style": {
-                          "fontSize": "26rpx",
-                          "color": "var(--color-text-primary)",
-                          "lineHeight": "1.6"
-                        },
-                        "variant": "body"
-                      },
-                      "children": []
-                    }
-                  ]
-                },
-                {
-                  "id": "comment-2",
-                  "alias": "core.panel",
                   "layout": {
                     "mode": "flow",
                     "order": 1
                   },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-comments.content-reader-text-41.text",
+                    "regionKey": "page-comments.item-2",
+                    "aiRole": "text",
+                    "displayName": "读者留言"
+                  }
+                },
+                {
+                  "id": "content-reader-text-42",
+                  "alias": "core.text",
                   "props": {
+                    "text": "共 2 条",
+                    "variant": "caption",
                     "style": {
-                      "padding": "20rpx",
-                      "borderRadius": "12rpx",
-                      "background": "var(--color-background)"
+                      "fontSize": "13px",
+                      "fontWeight": 400,
+                      "color": "#647182",
+                      "lineHeight": 1.4
                     }
                   },
-                  "children": [
-                    {
-                      "id": "c2-header",
-                      "alias": "core.row",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "style": {
-                          "gap": "12rpx",
-                          "alignItems": "center",
-                          "marginBottom": "12rpx"
-                        }
-                      },
-                      "children": [
-                        {
-                          "id": "c2-avatar",
-                          "alias": "core.image",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 0
-                          },
-                          "props": {
-                            "style": {
-                              "width": "56rpx",
-                              "height": "56rpx",
-                              "borderRadius": "50%"
-                            },
-                            "alt": "技术爱好者头像",
-                            "title": "业务视觉元素",
-                            "iconColor": "#0369a1",
-                            "objectFit": "cover",
-                            "src": "https://i.pravatar.cc/150?img=16"
-                          },
-                          "children": []
-                        },
-                        {
-                          "id": "c2-name",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 1
-                          },
-                          "props": {
-                            "text": "技术爱好者",
-                            "style": {
-                              "fontSize": "26rpx",
-                              "fontWeight": "bold"
-                            },
-                            "variant": "heading"
-                          },
-                          "children": []
-                        },
-                        {
-                          "id": "c2-time",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 2
-                          },
-                          "props": {
-                            "text": "1小时前",
-                            "style": {
-                              "fontSize": "22rpx",
-                              "color": "var(--color-text-secondary)"
-                            },
-                            "variant": "caption"
-                          },
-                          "children": []
-                        }
-                      ]
-                    },
-                    {
-                      "id": "c2-content",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "text": "期待更多关于智能应用的深度文章！",
-                        "style": {
-                          "fontSize": "26rpx",
-                          "color": "var(--color-text-primary)",
-                          "lineHeight": "1.6"
-                        },
-                        "variant": "body"
-                      },
-                      "children": []
-                    }
-                  ]
+                  "layout": {
+                    "mode": "flow",
+                    "order": 2
+                  },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-comments.content-reader-text-42.text",
+                    "regionKey": "page-comments.item-2",
+                    "aiRole": "text",
+                    "displayName": "共 2 条"
+                  }
                 }
-              ]
+              ],
+              "meta": {
+                "regionKey": "page-comments.item-2",
+                "slotKey": "page-comments.content-reader-row-43.row",
+                "aiRole": "row",
+                "displayName": "row"
+              }
             },
             {
-              "id": "comment-input",
-              "alias": "core.panel",
+              "id": "content-reader-row-48",
+              "alias": "core.row",
+              "props": {
+                "gap": "12px",
+                "justify": "space-between",
+                "align": "center",
+                "style": {
+                  "minHeight": "48px",
+                  "padding": "12px 0"
+                }
+              },
               "layout": {
                 "mode": "flow",
                 "order": 3,
                 "width": "100%"
               },
-              "props": {
-                "style": {
-                  "position": "fixed",
-                  "bottom": 0,
-                  "left": 0,
-                  "right": 0,
-                  "padding": "16rpx 32rpx",
-                  "background": "#fff",
-                  "borderTop": "1rpx solid var(--color-border)",
-                  "display": "flex",
-                  "alignItems": "center",
-                  "gap": "16rpx"
-                }
-              },
               "children": [
                 {
-                  "id": "input-box",
-                  "alias": "core.panel",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0
-                  },
+                  "id": "content-reader-image-44",
+                  "alias": "core.image",
                   "props": {
+                    "src": "/template-assets/generated/mobile/coast.avif",
+                    "alt": "海盐头像",
+                    "objectFit": "cover",
                     "style": {
-                      "flex": 1,
-                      "padding": "16rpx 24rpx",
-                      "borderRadius": "36rpx",
-                      "background": "var(--color-background)",
-                      "fontSize": "26rpx",
-                      "color": "var(--color-text-secondary)"
+                      "height": "36px",
+                      "width": "36px",
+                      "borderRadius": "18px",
+                      "flexShrink": 0,
+                      "background": "transparent"
                     }
                   },
-                  "children": [
-                    {
-                      "id": "input-placeholder",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "text": "写下你的评论...",
-                        "style": {
-                          "fontSize": "26rpx",
-                          "color": "var(--color-text-secondary)"
-                        },
-                        "variant": "body"
-                      },
-                      "children": []
-                    }
-                  ]
-                },
-                {
-                  "id": "send-btn",
-                  "alias": "core.button",
                   "layout": {
                     "mode": "flow",
                     "order": 1,
+                    "width": "36px"
+                  },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-comments.content-reader-image-44.image",
+                    "regionKey": "page-comments.item-3",
+                    "aiRole": "image",
+                    "displayName": "海盐头像"
+                  }
+                },
+                {
+                  "id": "content-reader-stack-47",
+                  "alias": "core.stack",
+                  "props": {
+                    "gap": "4px",
+                    "alignItems": "stretch",
+                    "style": {
+                      "flex": "1",
+                      "minWidth": "0px"
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 2,
                     "width": "100%"
                   },
-                  "props": {
-                    "variant": "primary",
-                    "style": {
-                      "padding": "16rpx 32rpx",
-                      "borderRadius": "36rpx",
-                      "background": "var(--color-primary)",
-                      "color": "#fff",
-                      "fontSize": "26rpx"
+                  "children": [
+                    {
+                      "id": "content-reader-text-45",
+                      "alias": "core.text",
+                      "props": {
+                        "text": "海盐",
+                        "variant": "body",
+                        "style": {
+                          "fontSize": "16px",
+                          "fontWeight": 700,
+                          "color": "#18232e",
+                          "lineHeight": 1.4
+                        }
+                      },
+                      "layout": {
+                        "mode": "flow",
+                        "order": 1
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-comments.content-reader-text-45.text",
+                        "regionKey": "page-comments.item-3",
+                        "aiRole": "text",
+                        "displayName": "海盐"
+                      }
                     },
-                    "label": "发送"
-                  },
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "page-comments-bottom-tabs",
-              "alias": "core.tabs",
-              "slot": "footer",
-              "layout": {
-                "mode": "flow",
-                "order": 999,
-                "width": "100%"
-              },
-              "props": {
-                "tabs": [
-                  "文章列表",
-                  "文章详情",
-                  "评论区"
-                ],
-                "activeTab": "评论区"
-              },
-              "interactions": {
-                "onTabClick": {
-                  "文章列表": {
-                    "type": "navigate",
-                    "targetPageId": "page-list"
-                  },
-                  "文章详情": {
-                    "type": "navigate",
-                    "targetPageId": "page-detail"
-                  },
-                  "评论区": {
-                    "type": "navigate",
-                    "targetPageId": "page-comments"
+                    {
+                      "id": "content-reader-text-46",
+                      "alias": "core.text",
+                      "props": {
+                        "text": "上周也去了，日落时的湖面特别美。",
+                        "variant": "caption",
+                        "style": {
+                          "fontSize": "13px",
+                          "fontWeight": 400,
+                          "color": "#647182",
+                          "lineHeight": 1.4
+                        }
+                      },
+                      "layout": {
+                        "mode": "flow",
+                        "order": 2
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-comments.content-reader-text-46.text",
+                        "regionKey": "page-comments.item-3",
+                        "aiRole": "text",
+                        "displayName": "上周也去了，日落时的湖面特别美。"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "slotKey": "page-comments.content-reader-stack-47.stack",
+                    "regionKey": "page-comments.item-3",
+                    "aiRole": "stack",
+                    "displayName": "stack"
                   }
                 }
+              ],
+              "meta": {
+                "regionKey": "page-comments.item-3",
+                "slotKey": "page-comments.content-reader-row-48.row",
+                "aiRole": "row",
+                "displayName": "row"
+              }
+            },
+            {
+              "id": "content-reader-row-53",
+              "alias": "core.row",
+              "props": {
+                "gap": "12px",
+                "justify": "space-between",
+                "align": "center",
+                "style": {
+                  "minHeight": "48px",
+                  "padding": "12px 0"
+                }
               },
-              "children": []
+              "layout": {
+                "mode": "flow",
+                "order": 4,
+                "width": "100%"
+              },
+              "children": [
+                {
+                  "id": "content-reader-image-49",
+                  "alias": "core.image",
+                  "props": {
+                    "src": "/template-assets/generated/mobile/mountains.avif",
+                    "alt": "阿禾头像",
+                    "objectFit": "cover",
+                    "style": {
+                      "height": "36px",
+                      "width": "36px",
+                      "borderRadius": "18px",
+                      "flexShrink": 0,
+                      "background": "transparent"
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 1,
+                    "width": "36px"
+                  },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-comments.content-reader-image-49.image",
+                    "regionKey": "page-comments.item-4",
+                    "aiRole": "image",
+                    "displayName": "阿禾头像"
+                  }
+                },
+                {
+                  "id": "content-reader-stack-52",
+                  "alias": "core.stack",
+                  "props": {
+                    "gap": "4px",
+                    "alignItems": "stretch",
+                    "style": {
+                      "flex": "1",
+                      "minWidth": "0px"
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 2,
+                    "width": "100%"
+                  },
+                  "children": [
+                    {
+                      "id": "content-reader-text-50",
+                      "alias": "core.text",
+                      "props": {
+                        "text": "阿禾",
+                        "variant": "body",
+                        "style": {
+                          "fontSize": "16px",
+                          "fontWeight": 700,
+                          "color": "#18232e",
+                          "lineHeight": 1.4
+                        }
+                      },
+                      "layout": {
+                        "mode": "flow",
+                        "order": 1
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-comments.content-reader-text-50.text",
+                        "regionKey": "page-comments.item-4",
+                        "aiRole": "text",
+                        "displayName": "阿禾"
+                      }
+                    },
+                    {
+                      "id": "content-reader-text-51",
+                      "alias": "core.text",
+                      "props": {
+                        "text": "想知道最后一班渡船几点开。",
+                        "variant": "caption",
+                        "style": {
+                          "fontSize": "13px",
+                          "fontWeight": 400,
+                          "color": "#647182",
+                          "lineHeight": 1.4
+                        }
+                      },
+                      "layout": {
+                        "mode": "flow",
+                        "order": 2
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-comments.content-reader-text-51.text",
+                        "regionKey": "page-comments.item-4",
+                        "aiRole": "text",
+                        "displayName": "想知道最后一班渡船几点开。"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "slotKey": "page-comments.content-reader-stack-52.stack",
+                    "regionKey": "page-comments.item-4",
+                    "aiRole": "stack",
+                    "displayName": "stack"
+                  }
+                }
+              ],
+              "meta": {
+                "regionKey": "page-comments.item-4",
+                "slotKey": "page-comments.content-reader-row-53.row",
+                "aiRole": "row",
+                "displayName": "row"
+              }
+            },
+            {
+              "id": "content-reader-input-54",
+              "alias": "core.input",
+              "props": {
+                "label": "写留言",
+                "placeholder": "分享你的想法",
+                "style": {
+                  "minHeight": "44px"
+                }
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 5,
+                "width": "100%"
+              },
+              "children": [],
+              "meta": {
+                "regionKey": "page-comments.item-5",
+                "slotKey": "page-comments.content-reader-input-54.input",
+                "aiRole": "form_field",
+                "displayName": "写留言"
+              }
+            },
+            {
+              "id": "content-reader-button-55",
+              "alias": "core.button",
+              "props": {
+                "label": "返回文章",
+                "variant": "link",
+                "style": {
+                  "minHeight": "44px",
+                  "fontSize": "13px",
+                  "boxShadow": "none",
+                  "borderRadius": "12px"
+                }
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 6
+              },
+              "children": [],
+              "interactions": {
+                "onClick": {
+                  "type": "navigate",
+                  "targetPageId": "page-detail"
+                }
+              },
+              "slot": "footer",
+              "meta": {
+                "regionKey": "page-comments.item-6",
+                "slotKey": "page-comments.content-reader-button-55.button",
+                "aiRole": "secondary_action",
+                "displayName": "返回文章"
+              }
             }
-          ]
+          ],
+          "meta": {
+            "slotKey": "page-comments.page-comments-screen.screen",
+            "regionKey": "page-comments",
+            "aiRole": "page_header",
+            "displayName": "读者留言"
+          }
         }
       }
     ],
     "layout": {
       "id": "page-list-screen",
       "alias": "core.screen",
+      "props": {
+        "title": "日常来信",
+        "surface": "mini-program",
+        "chrome": "wechat",
+        "statusTime": "9:41",
+        "style": {
+          "background": "#fcf9f4"
+        }
+      },
       "layout": {
         "mode": "flow",
         "order": 0
       },
-      "props": {
-        "title": "阅读首页",
-        "style": {
-          "background": "#f7f4ef"
-        }
-      },
       "children": [
         {
-          "id": "reader-daily-cover",
-          "alias": "core.panel",
-          "layout": {
-            "mode": "flow",
-            "order": 0,
-            "width": "100%"
-          },
-          "props": {
-            "style": {
-              "margin": "20rpx 24rpx 0",
-              "padding": "32rpx 28rpx",
-              "borderRadius": "32rpx",
-              "minHeight": "300rpx",
-              "background": "linear-gradient(160deg,#111827,#334155)",
-              "color": "#fff"
-            }
-          },
-          "children": [
-            {
-              "id": "reader-daily-tag",
-              "alias": "core.tag",
-              "layout": {
-                "mode": "flow",
-                "order": 0
-              },
-              "props": {
-                "label": "今日精选",
-                "tone": "new",
-                "style": {
-                  "alignSelf": "flex-start",
-                  "background": "#facc15",
-                  "color": "#1f2937"
-                }
-              },
-              "children": []
-            },
-            {
-              "id": "reader-daily-title",
-              "alias": "core.text",
-              "layout": {
-                "mode": "flow",
-                "order": 1
-              },
-              "props": {
-                "text": "把碎片时间变成一本杂志",
-                "variant": "display",
-                "style": {
-                  "color": "#fff",
-                  "marginTop": "40rpx"
-                }
-              },
-              "children": []
-            },
-            {
-              "id": "reader-daily-desc",
-              "alias": "core.text",
-              "layout": {
-                "mode": "flow",
-                "order": 2
-              },
-              "props": {
-                "text": "三篇深度长文 · 预计阅读 18 分钟",
-                "variant": "body",
-                "style": {
-                  "color": "rgba(255,255,255,0.78)"
-                }
-              },
-              "children": []
-            },
-            {
-              "id": "reader-daily-action",
-              "alias": "core.button",
-              "layout": {
-                "mode": "flow",
-                "order": 3
-              },
-              "props": {
-                "label": "开始阅读",
-                "variant": "primary",
-                "style": {
-                  "marginTop": "24rpx",
-                  "background": "#facc15",
-                  "color": "#111827"
-                }
-              },
-              "children": []
-            }
-          ]
-        },
-        {
-          "id": "reader-chip-row",
+          "id": "content-reader-row-3",
           "alias": "core.row",
+          "props": {
+            "gap": "12px",
+            "justify": "space-between",
+            "align": "center",
+            "style": {
+              "borderBottom": "2px solid #392f26",
+              "paddingBottom": "10px"
+            }
+          },
           "layout": {
             "mode": "flow",
             "order": 1,
             "width": "100%"
           },
-          "props": {
-            "style": {
-              "padding": "20rpx 24rpx 0",
-              "gap": "12rpx",
-              "overflowX": "auto"
-            }
-          },
           "children": [
             {
-              "id": "reader-chip-0",
-              "alias": "core.button",
-              "layout": {
-                "mode": "flow",
-                "order": 0
-              },
+              "id": "content-reader-text-1",
+              "alias": "core.text",
               "props": {
-                "label": "推荐",
-                "variant": "primary",
+                "text": "周末读物",
+                "variant": "heading",
                 "style": {
-                  "minWidth": "112rpx"
+                  "fontSize": "22px",
+                  "fontWeight": 700,
+                  "color": "#18232e",
+                  "lineHeight": 1.4,
+                  "textWrap": "balance",
+                  "fontFamily": "serif"
                 }
               },
-              "children": []
-            },
-            {
-              "id": "reader-chip-1",
-              "alias": "core.button",
               "layout": {
                 "mode": "flow",
                 "order": 1
               },
-              "props": {
-                "label": "商业",
-                "variant": "pill",
-                "style": {
-                  "minWidth": "112rpx"
-                }
-              },
-              "children": []
+              "children": [],
+              "meta": {
+                "slotKey": "page-list.content-reader-text-1.text",
+                "regionKey": "page-list.item",
+                "aiRole": "section_header",
+                "displayName": "周末读物"
+              }
             },
             {
-              "id": "reader-chip-2",
-              "alias": "core.button",
+              "id": "content-reader-text-2",
+              "alias": "core.text",
+              "props": {
+                "text": "第 028 期",
+                "variant": "caption",
+                "style": {
+                  "fontSize": "13px",
+                  "fontWeight": 600,
+                  "color": "#855030",
+                  "lineHeight": 1.4
+                }
+              },
               "layout": {
                 "mode": "flow",
                 "order": 2
               },
-              "props": {
-                "label": "科技",
-                "variant": "pill",
-                "style": {
-                  "minWidth": "112rpx"
-                }
-              },
-              "children": []
-            },
-            {
-              "id": "reader-chip-3",
-              "alias": "core.button",
-              "layout": {
-                "mode": "flow",
-                "order": 3
-              },
-              "props": {
-                "label": "生活",
-                "variant": "pill",
-                "style": {
-                  "minWidth": "112rpx"
-                }
-              },
-              "children": []
-            },
-            {
-              "id": "reader-chip-4",
-              "alias": "core.button",
-              "layout": {
-                "mode": "flow",
-                "order": 4
-              },
-              "props": {
-                "label": "设计",
-                "variant": "pill",
-                "style": {
-                  "minWidth": "112rpx"
-                }
-              },
-              "children": []
+              "children": [],
+              "meta": {
+                "slotKey": "page-list.content-reader-text-2.text",
+                "regionKey": "page-list.item",
+                "aiRole": "text",
+                "displayName": "第 028 期"
+              }
             }
-          ]
+          ],
+          "meta": {
+            "regionKey": "page-list.item",
+            "slotKey": "page-list.content-reader-row-3.row",
+            "aiRole": "row",
+            "displayName": "row"
+          }
         },
         {
-          "id": "reader-book-shelf",
-          "alias": "core.panel",
+          "id": "content-reader-image-4",
+          "alias": "core.image",
+          "props": {
+            "src": "/template-assets/generated/mobile/lake.avif",
+            "alt": "夕阳下的帆船",
+            "objectFit": "cover",
+            "style": {
+              "height": "214px",
+              "width": "100%",
+              "borderRadius": "2px",
+              "flexShrink": 0,
+              "background": "transparent"
+            }
+          },
           "layout": {
             "mode": "flow",
             "order": 2,
             "width": "100%"
           },
-          "props": {
-            "style": {
-              "margin": "20rpx 24rpx 0",
-              "padding": "24rpx",
-              "borderRadius": "24rpx",
-              "background": "#fff"
-            }
-          },
-          "children": [
-            {
-              "id": "reader-shelf-head",
-              "alias": "core.row",
-              "layout": {
-                "mode": "flow",
-                "order": 0,
-                "width": "100%"
-              },
-              "props": {
-                "style": {
-                  "justifyContent": "space-between"
-                }
-              },
-              "children": [
-                {
-                  "id": "reader-shelf-title",
-                  "alias": "core.text",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0
-                  },
-                  "props": {
-                    "text": "书架式阅读",
-                    "variant": "heading",
-                    "style": {}
-                  },
-                  "children": []
-                },
-                {
-                  "id": "reader-shelf-count",
-                  "alias": "core.text",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 1
-                  },
-                  "props": {
-                    "text": "12 篇",
-                    "variant": "caption",
-                    "style": {
-                      "color": "#55626e"
-                    }
-                  },
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "reader-shelf-row",
-              "alias": "core.row",
-              "layout": {
-                "mode": "flow",
-                "order": 1,
-                "width": "100%"
-              },
-              "props": {
-                "style": {
-                  "gap": "16rpx",
-                  "marginTop": "18rpx",
-                  "overflowX": "auto"
-                }
-              },
-              "children": [
-                {
-                  "id": "reader-book-0",
-                  "alias": "core.panel",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0,
-                    "width": "auto"
-                  },
-                  "props": {
-                    "style": {
-                      "minWidth": "168rpx",
-                      "height": "220rpx",
-                      "padding": "18rpx",
-                      "borderRadius": "20rpx",
-                      "background": "#fde68a",
-                      "display": "flex",
-                      "alignItems": "flex-end"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "reader-book-title-0",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "text": "城市更新",
-                        "variant": "subheading",
-                        "style": {
-                          "color": "#111827"
-                        }
-                      },
-                      "children": []
-                    }
-                  ]
-                },
-                {
-                  "id": "reader-book-1",
-                  "alias": "core.panel",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 1,
-                    "width": "auto"
-                  },
-                  "props": {
-                    "style": {
-                      "minWidth": "168rpx",
-                      "height": "220rpx",
-                      "padding": "18rpx",
-                      "borderRadius": "20rpx",
-                      "background": "#bfdbfe",
-                      "display": "flex",
-                      "alignItems": "flex-end"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "reader-book-title-1",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "text": "产品增长",
-                        "variant": "subheading",
-                        "style": {
-                          "color": "#111827"
-                        }
-                      },
-                      "children": []
-                    }
-                  ]
-                },
-                {
-                  "id": "reader-book-2",
-                  "alias": "core.panel",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 2,
-                    "width": "auto"
-                  },
-                  "props": {
-                    "style": {
-                      "minWidth": "168rpx",
-                      "height": "220rpx",
-                      "padding": "18rpx",
-                      "borderRadius": "20rpx",
-                      "background": "#fecdd3",
-                      "display": "flex",
-                      "alignItems": "flex-end"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "reader-book-title-2",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "text": "长期主义",
-                        "variant": "subheading",
-                        "style": {
-                          "color": "#111827"
-                        }
-                      },
-                      "children": []
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
+          "children": [],
+          "meta": {
+            "regionKey": "page-list.content-reader-image-4",
+            "slotKey": "page-list.content-reader-image-4.image",
+            "aiRole": "image",
+            "displayName": "夕阳下的帆船"
+          }
         },
         {
-          "id": "reader-news-list",
+          "id": "content-reader-stack-11",
           "alias": "core.stack",
+          "props": {
+            "gap": "7px",
+            "alignItems": "stretch",
+            "style": {}
+          },
           "layout": {
             "mode": "flow",
             "order": 3,
             "width": "100%"
           },
-          "props": {
-            "style": {
-              "padding": "20rpx 24rpx",
-              "gap": "14rpx"
+          "children": [
+            {
+              "id": "content-reader-text-5",
+              "alias": "core.text",
+              "props": {
+                "text": "旅行手记     /     沈青",
+                "variant": "caption",
+                "style": {
+                  "fontSize": "13px",
+                  "fontWeight": 600,
+                  "color": "#855030",
+                  "lineHeight": 1.4
+                }
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 1
+              },
+              "children": [],
+              "meta": {
+                "slotKey": "page-list.content-reader-text-5.text",
+                "regionKey": "page-list.item-2",
+                "aiRole": "text",
+                "displayName": "旅行手记     /     沈青"
+              }
+            },
+            {
+              "id": "content-reader-text-6",
+              "alias": "core.text",
+              "props": {
+                "text": "湖边，一段没有目的地的散步",
+                "variant": "heading",
+                "style": {
+                  "fontSize": "23px",
+                  "fontWeight": 700,
+                  "color": "#30281f",
+                  "lineHeight": 1.4,
+                  "textWrap": "balance",
+                  "fontFamily": "serif"
+                }
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 2
+              },
+              "children": [],
+              "meta": {
+                "slotKey": "page-list.content-reader-text-6.text",
+                "regionKey": "page-list.item-2",
+                "aiRole": "section_header",
+                "displayName": "湖边，一段没有目的地的散步"
+              }
+            },
+            {
+              "id": "content-reader-text-7",
+              "alias": "core.text",
+              "props": {
+                "text": "离开熟悉的街区，沿着水边一直走。",
+                "variant": "body",
+                "style": {
+                  "fontSize": "15px",
+                  "fontWeight": 400,
+                  "color": "#647182",
+                  "lineHeight": 1.4
+                }
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 3
+              },
+              "children": [],
+              "meta": {
+                "slotKey": "page-list.content-reader-text-7.text",
+                "regionKey": "page-list.item-2",
+                "aiRole": "text",
+                "displayName": "离开熟悉的街区，沿着水边一直走。"
+              }
+            },
+            {
+              "id": "content-reader-row-10",
+              "alias": "core.row",
+              "props": {
+                "gap": "12px",
+                "justify": "space-between",
+                "align": "center",
+                "style": {}
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 4,
+                "width": "100%"
+              },
+              "children": [
+                {
+                  "id": "content-reader-text-8",
+                  "alias": "core.text",
+                  "props": {
+                    "text": "阅读约 6 分钟",
+                    "variant": "caption",
+                    "style": {
+                      "fontSize": "13px",
+                      "fontWeight": 400,
+                      "color": "#647182",
+                      "lineHeight": 1.4
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 1
+                  },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-list.content-reader-text-8.text",
+                    "regionKey": "page-list.item-2",
+                    "aiRole": "text",
+                    "displayName": "阅读约 6 分钟"
+                  }
+                },
+                {
+                  "id": "content-reader-button-9",
+                  "alias": "core.button",
+                  "props": {
+                    "label": "阅读全文  ›",
+                    "variant": "link",
+                    "style": {
+                      "minHeight": "44px",
+                      "fontSize": "13px",
+                      "boxShadow": "none",
+                      "borderRadius": "12px"
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 2
+                  },
+                  "children": [],
+                  "interactions": {
+                    "onClick": {
+                      "type": "navigate",
+                      "targetPageId": "page-detail"
+                    }
+                  },
+                  "meta": {
+                    "slotKey": "page-list.content-reader-button-9.button",
+                    "regionKey": "page-list.item-2",
+                    "aiRole": "secondary_action",
+                    "displayName": "阅读全文  ›"
+                  }
+                }
+              ],
+              "meta": {
+                "slotKey": "page-list.content-reader-row-10.row",
+                "regionKey": "page-list.item-2",
+                "aiRole": "row",
+                "displayName": "row"
+              }
             }
+          ],
+          "meta": {
+            "regionKey": "page-list.item-2",
+            "slotKey": "page-list.content-reader-stack-11.stack",
+            "aiRole": "stack",
+            "displayName": "stack"
+          }
+        },
+        {
+          "id": "content-reader-row-14",
+          "alias": "core.row",
+          "props": {
+            "gap": "12px",
+            "justify": "space-between",
+            "align": "center",
+            "style": {
+              "borderTop": "1px solid #d9d3c9",
+              "paddingTop": "16px"
+            }
+          },
+          "layout": {
+            "mode": "flow",
+            "order": 4,
+            "width": "100%"
           },
           "children": [
             {
-              "id": "reader-article-0",
-              "alias": "core.row",
+              "id": "content-reader-text-12",
+              "alias": "core.text",
+              "props": {
+                "text": "往期来信",
+                "variant": "body",
+                "style": {
+                  "fontSize": "16px",
+                  "fontWeight": 700,
+                  "color": "#18232e",
+                  "lineHeight": 1.4
+                }
+              },
               "layout": {
                 "mode": "flow",
-                "order": 0,
-                "width": "100%"
+                "order": 1
               },
-              "props": {
-                "style": {
-                  "padding": "18rpx",
-                  "borderRadius": "20rpx",
-                  "background": "#fff",
-                  "gap": "16rpx",
-                  "alignItems": "center"
-                }
-              },
-              "children": [
-                {
-                  "id": "reader-article-img-0",
-                  "alias": "core.image",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0
-                  },
-                  "props": {
-                    "alt": "消费品牌门店",
-                    "title": "文章封面",
-                    "iconColor": "#0f172a",
-                    "objectFit": "cover",
-                    "style": {
-                      "width": "96rpx",
-                      "height": "96rpx",
-                      "borderRadius": "18rpx"
-                    },
-                    "src": "https://live.staticflickr.com/1548/25559006720_6d76820082_b.jpg"
-                  },
-                  "children": []
-                },
-                {
-                  "id": "reader-article-copy-0",
-                  "alias": "core.stack",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 1,
-                    "width": "auto"
-                  },
-                  "props": {
-                    "style": {
-                      "flex": 1,
-                      "gap": "6rpx"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "reader-article-title-0",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "text": "早报：消费品牌的新渠道",
-                        "variant": "subheading",
-                        "style": {}
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "reader-article-meta-0",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "text": "8 分钟 · 2 个章节",
-                        "variant": "caption",
-                        "style": {
-                          "color": "#55626e"
-                        }
-                      },
-                      "children": []
-                    }
-                  ]
-                }
-              ]
+              "children": [],
+              "meta": {
+                "slotKey": "page-list.content-reader-text-12.text",
+                "regionKey": "page-list.item-3",
+                "aiRole": "text",
+                "displayName": "往期来信"
+              }
             },
             {
-              "id": "reader-article-1",
-              "alias": "core.row",
+              "id": "content-reader-text-13",
+              "alias": "core.text",
+              "props": {
+                "text": "自然笔记",
+                "variant": "caption",
+                "style": {
+                  "fontSize": "13px",
+                  "fontWeight": 400,
+                  "color": "#647182",
+                  "lineHeight": 1.4
+                }
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 2
+              },
+              "children": [],
+              "meta": {
+                "slotKey": "page-list.content-reader-text-13.text",
+                "regionKey": "page-list.item-3",
+                "aiRole": "text",
+                "displayName": "自然笔记"
+              }
+            }
+          ],
+          "meta": {
+            "regionKey": "page-list.item-3",
+            "slotKey": "page-list.content-reader-row-14.row",
+            "aiRole": "row",
+            "displayName": "row"
+          }
+        },
+        {
+          "id": "content-reader-row-19",
+          "alias": "core.row",
+          "props": {
+            "gap": "12px",
+            "justify": "space-between",
+            "align": "center",
+            "style": {
+              "minHeight": "48px",
+              "padding": "12px 0"
+            }
+          },
+          "layout": {
+            "mode": "flow",
+            "order": 5,
+            "width": "100%"
+          },
+          "children": [
+            {
+              "id": "content-reader-image-15",
+              "alias": "core.image",
+              "props": {
+                "src": "/template-assets/generated/mobile/mountains.avif",
+                "alt": "从山谷寄来的明信片",
+                "objectFit": "cover",
+                "style": {
+                  "height": "72px",
+                  "width": "80px",
+                  "borderRadius": "9px",
+                  "flexShrink": 0,
+                  "background": "transparent"
+                }
+              },
               "layout": {
                 "mode": "flow",
                 "order": 1,
-                "width": "100%"
+                "width": "80px"
               },
-              "props": {
-                "style": {
-                  "padding": "18rpx",
-                  "borderRadius": "20rpx",
-                  "background": "#fff",
-                  "gap": "16rpx",
-                  "alignItems": "center"
-                }
-              },
-              "children": [
-                {
-                  "id": "reader-article-img-1",
-                  "alias": "core.image",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0
-                  },
-                  "props": {
-                    "alt": "编辑工作台",
-                    "title": "文章封面",
-                    "iconColor": "#2563eb",
-                    "objectFit": "cover",
-                    "style": {
-                      "width": "96rpx",
-                      "height": "96rpx",
-                      "borderRadius": "18rpx"
-                    },
-                    "src": "https://live.staticflickr.com/2465/3602646778_d7d1b91079.jpg"
-                  },
-                  "children": []
-                },
-                {
-                  "id": "reader-article-copy-1",
-                  "alias": "core.stack",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 1,
-                    "width": "auto"
-                  },
-                  "props": {
-                    "style": {
-                      "flex": 1,
-                      "gap": "6rpx"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "reader-article-title-1",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "text": "访谈：从编辑视角看内容产品",
-                        "variant": "subheading",
-                        "style": {}
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "reader-article-meta-1",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "text": "11 分钟 · 3 个章节",
-                        "variant": "caption",
-                        "style": {
-                          "color": "#55626e"
-                        }
-                      },
-                      "children": []
-                    }
-                  ]
-                }
-              ]
+              "children": [],
+              "meta": {
+                "slotKey": "page-list.content-reader-image-15.image",
+                "regionKey": "page-list.item-4",
+                "aiRole": "image",
+                "displayName": "从山谷寄来的明信片"
+              }
             },
             {
-              "id": "reader-article-2",
-              "alias": "core.row",
+              "id": "content-reader-stack-18",
+              "alias": "core.stack",
+              "props": {
+                "gap": "4px",
+                "alignItems": "stretch",
+                "style": {
+                  "flex": "1",
+                  "minWidth": "0px"
+                }
+              },
               "layout": {
                 "mode": "flow",
                 "order": 2,
                 "width": "100%"
               },
-              "props": {
-                "style": {
-                  "padding": "18rpx",
-                  "borderRadius": "20rpx",
-                  "background": "#fff",
-                  "gap": "16rpx",
-                  "alignItems": "center"
-                }
-              },
               "children": [
                 {
-                  "id": "reader-article-img-2",
-                  "alias": "core.image",
+                  "id": "content-reader-text-16",
+                  "alias": "core.text",
+                  "props": {
+                    "text": "从山谷寄来的明信片",
+                    "variant": "body",
+                    "style": {
+                      "fontSize": "16px",
+                      "fontWeight": 700,
+                      "color": "#18232e",
+                      "lineHeight": 1.4
+                    }
+                  },
                   "layout": {
                     "mode": "flow",
-                    "order": 0
+                    "order": 1
                   },
-                  "props": {
-                    "alt": "通勤阅读",
-                    "title": "文章封面",
-                    "iconColor": "#db2777",
-                    "objectFit": "cover",
-                    "style": {
-                      "width": "96rpx",
-                      "height": "96rpx",
-                      "borderRadius": "18rpx"
-                    },
-                    "src": "https://live.staticflickr.com/2730/4444228243_4dd70dc356_b.jpg"
-                  },
-                  "children": []
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-list.content-reader-text-16.text",
+                    "regionKey": "page-list.item-4",
+                    "aiRole": "text",
+                    "displayName": "从山谷寄来的明信片"
+                  }
                 },
                 {
-                  "id": "reader-article-copy-2",
-                  "alias": "core.stack",
+                  "id": "content-reader-text-17",
+                  "alias": "core.text",
+                  "props": {
+                    "text": "第 027 期",
+                    "variant": "caption",
+                    "style": {
+                      "fontSize": "13px",
+                      "fontWeight": 400,
+                      "color": "#647182",
+                      "lineHeight": 1.4
+                    }
+                  },
                   "layout": {
                     "mode": "flow",
-                    "order": 1,
-                    "width": "auto"
+                    "order": 2
                   },
-                  "props": {
-                    "style": {
-                      "flex": 1,
-                      "gap": "6rpx"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "reader-article-title-2",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "text": "收藏：适合通勤阅读的专题",
-                        "variant": "subheading",
-                        "style": {}
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "reader-article-meta-2",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "text": "14 分钟 · 4 个章节",
-                        "variant": "caption",
-                        "style": {
-                          "color": "#55626e"
-                        }
-                      },
-                      "children": []
-                    }
-                  ]
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-list.content-reader-text-17.text",
+                    "regionKey": "page-list.item-4",
+                    "aiRole": "text",
+                    "displayName": "第 027 期"
+                  }
                 }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "page-list-bottom-tabs",
-          "alias": "core.tabs",
-          "slot": "footer",
-          "layout": {
-            "mode": "flow",
-            "order": 999,
-            "width": "100%"
-          },
-          "props": {
-            "tabs": [
-              "文章列表",
-              "文章详情",
-              "评论区"
-            ],
-            "activeTab": "文章列表"
-          },
-          "interactions": {
-            "onTabClick": {
-              "文章列表": {
-                "type": "navigate",
-                "targetPageId": "page-list"
-              },
-              "文章详情": {
-                "type": "navigate",
-                "targetPageId": "page-detail"
-              },
-              "评论区": {
-                "type": "navigate",
-                "targetPageId": "page-comments"
+              ],
+              "meta": {
+                "slotKey": "page-list.content-reader-stack-18.stack",
+                "regionKey": "page-list.item-4",
+                "aiRole": "stack",
+                "displayName": "stack"
               }
             }
-          },
-          "children": []
-        }
-      ]
-    },
-    "componentTemplates": {
-      "biz-hero-banner": {
-        "root": {
-          "alias": "core.panel",
+          ],
+          "meta": {
+            "regionKey": "page-list.item-4",
+            "slotKey": "page-list.content-reader-row-19.row",
+            "aiRole": "row",
+            "displayName": "row"
+          }
+        },
+        {
+          "id": "content-reader-row-24",
+          "alias": "core.row",
           "props": {
-            "tone": "accent",
-            "gap": 12,
+            "gap": "12px",
+            "justify": "space-between",
+            "align": "center",
             "style": {
-              "width": "100%",
-              "padding": "28px 24px",
-              "color": "#fff",
-              "borderRadius": "0 0 28px 28px",
-              "background": "linear-gradient(135deg, var(--color-primary), var(--color-primary-dark, var(--color-primary)))",
-              "boxShadow": "0 16px 36px rgba(15,23,42,0.18)"
+              "minHeight": "48px",
+              "padding": "12px 0"
             }
+          },
+          "layout": {
+            "mode": "flow",
+            "order": 6,
+            "width": "100%"
           },
           "children": [
             {
-              "alias": "core.tag",
+              "id": "content-reader-image-20",
+              "alias": "core.image",
               "props": {
-                "label": {
-                  "$bind": "badge"
-                },
-                "tone": "member",
+                "src": "/template-assets/generated/mobile/city.avif",
+                "alt": "一座城的清晨",
+                "objectFit": "cover",
                 "style": {
-                  "alignSelf": "flex-start",
-                  "background": "rgba(255,255,255,0.22)",
-                  "color": "#fff"
+                  "height": "72px",
+                  "width": "80px",
+                  "borderRadius": "9px",
+                  "flexShrink": 0,
+                  "background": "transparent"
                 }
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 1,
+                "width": "80px"
+              },
+              "children": [],
+              "meta": {
+                "slotKey": "page-list.content-reader-image-20.image",
+                "regionKey": "page-list.item-5",
+                "aiRole": "image",
+                "displayName": "一座城的清晨"
               }
             },
             {
-              "alias": "core.text",
+              "id": "content-reader-stack-23",
+              "alias": "core.stack",
               "props": {
-                "text": {
-                  "$bind": "title"
-                },
-                "variant": "display",
+                "gap": "4px",
+                "alignItems": "stretch",
                 "style": {
-                  "color": "#fff"
+                  "flex": "1",
+                  "minWidth": "0px"
                 }
-              }
-            },
-            {
-              "alias": "core.text",
-              "props": {
-                "text": {
-                  "$bind": "subtitle"
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 2,
+                "width": "100%"
+              },
+              "children": [
+                {
+                  "id": "content-reader-text-21",
+                  "alias": "core.text",
+                  "props": {
+                    "text": "一座城的清晨",
+                    "variant": "body",
+                    "style": {
+                      "fontSize": "16px",
+                      "fontWeight": 700,
+                      "color": "#18232e",
+                      "lineHeight": 1.4
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 1
+                  },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-list.content-reader-text-21.text",
+                    "regionKey": "page-list.item-5",
+                    "aiRole": "text",
+                    "displayName": "一座城的清晨"
+                  }
                 },
-                "variant": "body",
-                "style": {
-                  "color": "rgba(255,255,255,0.86)"
+                {
+                  "id": "content-reader-text-22",
+                  "alias": "core.text",
+                  "props": {
+                    "text": "第 026 期",
+                    "variant": "caption",
+                    "style": {
+                      "fontSize": "13px",
+                      "fontWeight": 400,
+                      "color": "#647182",
+                      "lineHeight": 1.4
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 2
+                  },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-list.content-reader-text-22.text",
+                    "regionKey": "page-list.item-5",
+                    "aiRole": "text",
+                    "displayName": "第 026 期"
+                  }
                 }
-              }
-            },
-            {
-              "alias": "core.button",
-              "props": {
-                "label": {
-                  "$bind": "actionLabel"
-                },
-                "variant": "secondary",
-                "style": {
-                  "width": "100%",
-                  "marginTop": "8px"
-                }
+              ],
+              "meta": {
+                "slotKey": "page-list.content-reader-stack-23.stack",
+                "regionKey": "page-list.item-5",
+                "aiRole": "stack",
+                "displayName": "stack"
               }
             }
-          ]
+          ],
+          "meta": {
+            "regionKey": "page-list.item-5",
+            "slotKey": "page-list.content-reader-row-24.row",
+            "aiRole": "row",
+            "displayName": "row"
+          }
         }
+      ],
+      "meta": {
+        "slotKey": "page-list.page-list-screen.screen",
+        "regionKey": "page-list",
+        "aiRole": "page_header",
+        "displayName": "日常来信"
       }
     },
     "cssVars": {
-      "--color-primary": "#0369a1",
-      "--color-primary-dark": "#075985",
-      "--color-primary-light": "#e0f2fe",
-      "--color-text-primary": "#16222e",
-      "--color-text-secondary": "#55626e",
-      "--color-border": "#dde5ec",
-      "--color-background": "#f5f8fa",
-      "--color-surface": "#ffffff",
-      "--color-bg": "#f5f8fa",
+      "--screen-width": "100%",
+      "--accent": "#855030",
+      "--color-primary": "#855030",
+      "--color-bg": "#fcf9f4",
+      "--color-background": "#fcf9f4",
       "--color-card": "#ffffff",
-      "--text-base": "#16222e",
-      "--radius-base": "0.5rem",
-      "--accent": "#0369a1"
+      "--text-base": "#18232e",
+      "--text-muted-color": "#647182",
+      "--radius-base": "10px",
+      "--panel-bg": "#ffffff",
+      "--surface": "#fcf9f4"
     },
     "style": {
       "cssVars": {
-        "--color-primary": "#0369a1",
-        "--color-primary-dark": "#075985",
-        "--color-primary-light": "#e0f2fe",
-        "--color-text-primary": "#16222e",
-        "--color-text-secondary": "#55626e",
-        "--color-border": "#dde5ec",
-        "--color-background": "#f5f8fa",
-        "--color-surface": "#ffffff",
-        "--color-bg": "#f5f8fa",
+        "--screen-width": "100%",
+        "--accent": "#855030",
+        "--color-primary": "#855030",
+        "--color-bg": "#fcf9f4",
+        "--color-background": "#fcf9f4",
         "--color-card": "#ffffff",
-        "--text-base": "#16222e",
-        "--radius-base": "0.5rem",
-        "--accent": "#0369a1"
+        "--text-base": "#18232e",
+        "--text-muted-color": "#647182",
+        "--radius-base": "10px",
+        "--panel-bg": "#ffffff",
+        "--surface": "#fcf9f4"
       }
     },
-    "schemaVersion": 1
+    "componentTemplates": {}
   }
 }

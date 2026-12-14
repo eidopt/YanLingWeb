@@ -2,6 +2,7 @@ import { TemplateCard } from './TemplateCard';
 import { PREVIEW_VIEWPORT, TemplatePreview } from './TemplatePreview';
 import type { TemplateEntry, TemplateIndex } from './types';
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
+import { Box, Button, Input, Text } from 'ui/base';
 import type { DynamicThemeScreenPreset } from 'ui/renderer';
 
 const SKIP_LIST_PATH = '/templates_json/import-skip-list.json';
@@ -152,13 +153,13 @@ export function App(): ReactNode {
   }, []);
 
   if (loading) {
-    return <div style={{ padding: 40, textAlign: 'center', color: '#64748b' }}>加载模板索引...</div>;
+    return <Box style={{ padding: 40, textAlign: 'center', color: '#64748b' }}>加载模板索引...</Box>;
   }
 
   if (selected) {
     const viewport = PREVIEW_VIEWPORT[device];
     return (
-      <div
+      <Box
         style={{
           height: '100vh',
           display: 'flex',
@@ -167,7 +168,8 @@ export function App(): ReactNode {
           color: '#0f172a',
         }}
       >
-        <header
+        <Box
+          as="header"
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -177,7 +179,8 @@ export function App(): ReactNode {
             background: '#fff',
           }}
         >
-          <button
+          <Button
+            variant="embedded"
             type="button"
             onClick={() => setSelected(null)}
             style={{
@@ -191,12 +194,17 @@ export function App(): ReactNode {
             }}
           >
             返回列表
-          </button>
-          <strong style={{ fontSize: 14 }}>{selected.themeName}</strong>
-          <span style={{ color: '#64748b', fontSize: 12 }}>{selected.id}</span>
-          <div style={{ marginLeft: 'auto', display: 'flex', gap: 6 }}>
+          </Button>
+          <Text as="strong" weight="bold" style={{ fontSize: 14 }}>
+            {selected.themeName}
+          </Text>
+          <Text as="span" style={{ color: '#64748b', fontSize: 12 }}>
+            {selected.id}
+          </Text>
+          <Box style={{ marginLeft: 'auto', display: 'flex', gap: 6 }}>
             {(Object.keys(DEVICE_LABELS) as DynamicThemeScreenPreset[]).map((preset) => (
-              <button
+              <Button
+                variant="embedded"
                 key={preset}
                 type="button"
                 onClick={() => setDevice(preset)}
@@ -212,12 +220,13 @@ export function App(): ReactNode {
                 }}
               >
                 {DEVICE_LABELS[preset]}
-              </button>
+              </Button>
             ))}
-          </div>
-        </header>
+          </Box>
+        </Box>
 
-        <main
+        <Box
+          as="main"
           style={{
             flex: 1,
             overflow: 'auto',
@@ -226,7 +235,7 @@ export function App(): ReactNode {
             padding: 20,
           }}
         >
-          <div
+          <Box
             style={{
               width: viewport.width,
               height: viewport.height,
@@ -237,14 +246,14 @@ export function App(): ReactNode {
             }}
           >
             <TemplatePreview file={selected.file} device={device} />
-          </div>
-        </main>
-      </div>
+          </Box>
+        </Box>
+      </Box>
     );
   }
 
   return (
-    <div
+    <Box
       style={{
         display: 'flex',
         height: '100vh',
@@ -253,7 +262,8 @@ export function App(): ReactNode {
         color: '#0f172a',
       }}
     >
-      <aside
+      <Box
+        as="aside"
         style={{
           width: 248,
           borderRight: '1px solid #dbe3ef',
@@ -264,19 +274,20 @@ export function App(): ReactNode {
           flexDirection: 'column',
         }}
       >
-        <div style={{ padding: 14, borderBottom: '1px solid #dbe3ef' }}>
-          <div style={{ fontSize: 16, fontWeight: 800 }}>模板 Schema 预览</div>
-          <div style={{ marginTop: 3, fontSize: 12, color: '#64748b' }}>
+        <Box style={{ padding: 14, borderBottom: '1px solid #dbe3ef' }}>
+          <Box style={{ fontSize: 16, fontWeight: 800 }}>模板 Schema 预览</Box>
+          <Box style={{ marginTop: 3, fontSize: 12, color: '#64748b' }}>
             共 {index?.total ?? 0} 个 / 跳过导入 {skipIds.size} 个
-          </div>
-        </div>
+          </Box>
+        </Box>
 
-        <nav style={{ flex: 1, overflow: 'auto', padding: '6px 0' }}>
+        <Box as="nav" style={{ flex: 1, overflow: 'auto', padding: '6px 0' }}>
           {categories.map((item) => {
             const active = item.name === category;
             return (
-              <div key={item.name}>
-                <button
+              <Box key={item.name}>
+                <Button
+                  variant="embedded"
                   type="button"
                   onClick={() => {
                     setCategory(item.name);
@@ -298,13 +309,16 @@ export function App(): ReactNode {
                     textAlign: 'left',
                   }}
                 >
-                  <span>{item.label ?? CATEGORY_LABELS[item.name] ?? item.name}</span>
-                  <span style={{ color: '#64748b', fontSize: 12 }}>{item.count}</span>
-                </button>
+                  <Text as="span">{item.label ?? CATEGORY_LABELS[item.name] ?? item.name}</Text>
+                  <Text as="span" style={{ color: '#64748b', fontSize: 12 }}>
+                    {item.count}
+                  </Text>
+                </Button>
 
                 {active &&
                   subcategories.map((name) => (
-                    <button
+                    <Button
+                      variant="embedded"
                       key={name}
                       type="button"
                       onClick={() => setSubcategory(name)}
@@ -323,19 +337,20 @@ export function App(): ReactNode {
                         textAlign: 'left',
                       }}
                     >
-                      <span>{name}</span>
-                      <span style={{ color: '#64748b', fontSize: 11 }}>
+                      <Text as="span">{name}</Text>
+                      <Text as="span" style={{ color: '#64748b', fontSize: 11 }}>
                         {item.items.filter((entry) => entry.subcategory === name).length}
-                      </span>
-                    </button>
+                      </Text>
+                    </Button>
                   ))}
-              </div>
+              </Box>
             );
           })}
-        </nav>
+        </Box>
 
-        <div style={{ padding: 12, borderTop: '1px solid #dbe3ef' }}>
-          <button
+        <Box style={{ padding: 12, borderTop: '1px solid #dbe3ef' }}>
+          <Button
+            variant="embedded"
             type="button"
             onClick={saveSkipList}
             disabled={saving}
@@ -353,9 +368,9 @@ export function App(): ReactNode {
             }}
           >
             {saving ? '保存中...' : '保存跳过列表'}
-          </button>
+          </Button>
           {message && (
-            <div
+            <Box
               style={{
                 marginTop: 6,
                 textAlign: 'center',
@@ -364,12 +379,13 @@ export function App(): ReactNode {
               }}
             >
               {message}
-            </div>
+            </Box>
           )}
-        </div>
-      </aside>
+        </Box>
+      </Box>
 
-      <main
+      <Box
+        as="main"
         style={{
           flex: 1,
           display: 'flex',
@@ -377,7 +393,7 @@ export function App(): ReactNode {
           overflow: 'hidden',
         }}
       >
-        <div
+        <Box
           style={{
             padding: '14px 20px',
             borderBottom: '1px solid #dbe3ef',
@@ -387,27 +403,21 @@ export function App(): ReactNode {
             alignItems: 'center',
           }}
         >
-          <input
-            type="search"
-            placeholder="搜索模板名称、ID、分类..."
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            style={{
-              flex: 1,
-              maxWidth: 460,
-              padding: '9px 12px',
-              border: '1px solid #cbd5e1',
-              borderRadius: 6,
-              fontSize: 13,
-              outline: 'none',
-              color: '#0f172a',
-              background: '#fff',
-            }}
-          />
-          <span style={{ fontSize: 12, color: '#64748b' }}>当前显示 {visibleItems.length} 个模板</span>
-        </div>
+          <Box style={{ flex: 1, maxWidth: 460 }}>
+            <Input
+              type="search"
+              aria-label="搜索模板"
+              placeholder="搜索模板名称、ID、分类..."
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          </Box>
+          <Text as="span" style={{ fontSize: 12, color: '#64748b' }}>
+            当前显示 {visibleItems.length} 个模板
+          </Text>
+        </Box>
 
-        <div
+        <Box
           style={{
             flex: 1,
             overflow: 'auto',
@@ -429,7 +439,7 @@ export function App(): ReactNode {
           ))}
 
           {visibleItems.length === 0 && (
-            <div
+            <Box
               style={{
                 gridColumn: '1 / -1',
                 textAlign: 'center',
@@ -438,10 +448,10 @@ export function App(): ReactNode {
               }}
             >
               没有匹配的模板
-            </div>
+            </Box>
           )}
-        </div>
-      </main>
-    </div>
+        </Box>
+      </Box>
+    </Box>
   );
 }

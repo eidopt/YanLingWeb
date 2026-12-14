@@ -5,6 +5,7 @@ import type { CarouselProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './CarouselNode.module.css';
 import { useEffect, useRef, useState } from 'react';
+import { Box, Image } from 'ui/base';
 
 export function CarouselNode({ props, nodeLayoutStyle }: CoreNodeProps<CarouselProps>) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -42,20 +43,20 @@ export function CarouselNode({ props, nodeLayoutStyle }: CoreNodeProps<CarouselP
   }, [activeIndex, autoplay]);
 
   return (
-    <div
+    <Box
       ref={containerRef}
       className={styles.carousel}
       style={{
-        ...nodeLayoutStyle,
         scrollSnapType: 'x mandatory',
         scrollBehavior: autoplay ? 'smooth' : undefined,
+        ...nodeLayoutStyle,
       }}
     >
       {images.map((src, index) => (
-        <div key={src} className={styles.slide} style={{ scrollSnapAlign: 'start' }}>
-          <img className={styles.image} src={src} alt={`Slide ${index + 1}`} />
-        </div>
+        <Box key={src} className={styles.slide} style={{ scrollSnapAlign: 'start' }}>
+          <Image className={styles.image} src={src} alt={`Slide ${index + 1}`} />
+        </Box>
       ))}
-    </div>
+    </Box>
   );
 }

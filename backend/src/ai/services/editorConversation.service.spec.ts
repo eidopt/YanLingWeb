@@ -293,5 +293,53 @@ describe('EditorConversationService repository boundary', () => {
         ).toBe(true);
       });
     });
+
+    describe('consolidated loadEditorTurnState and saveEditorTurnState', () => {
+      it('loads and saves turn state with single template and conversation lookups', async () => {
+        const { service, conversations, templates } = createService();
+        const findIdentitySpy = jest.spyOn(templates, 'findAccessibleIdentity');
+        const findConvSpy = jest.spyOn(conversations, 'findByOwnerAndTemplate');
+        const saveConvSpy = jest.spyOn(conversations, 'save');
+        const conversationId = 'editor-template-template-1';
+
+        await service.saveEditorTurnState('user-1', conversationId, {
+          model: 'gpt-test',
+          providerName: 'openai',
+          providerMessages: [{ role: 'user', content: '改标题' }],
+          previousResponseId: 'resp-1',
+          cacheContext: {
+            prefixHash: 'a1b2c3d4e5f60718',
+            context: {
+              provider: 'openai',
+              model: 'gpt-test',
+              cacheStrategy: 'response_id',
+              lastCompactionStrategy: null,
+              lastCacheHitRate: 0.75,
+            },
+          },
+        });
+
+        expect(findIdentitySpy).toHaveBeenCalledTimes(1);
+        expect(findConvSpy).toHaveBeenCalledTimes(1);
+        expect(saveConvSpy).toHaveBeenCalledTimes(1);
+
+        findIdentitySpy.mockClear();
+        findConvSpy.mockClear();
+
+        const loaded = await service.loadEditorTurnState(
+          'user-1',
+          conversationId,
+          'gpt-test',
+          'openai',
+        );
+
+        expect(findIdentitySpy).toHaveBeenCalledTimes(1);
+        expect(findConvSpy).toHaveBeenCalledTimes(1);
+        expect(loaded.templateId).toBe('template-1');
+        expect(loaded.providerLog).toEqual([{ role: 'user', content: '改标题' }]);
+        expect(loaded.providerSession?.previousResponseId).toBe('resp-1');
+        expect(loaded.lastPrefixHash).toBe('a1b2c3d4e5f60718');
+      });
+    });
   });
 });

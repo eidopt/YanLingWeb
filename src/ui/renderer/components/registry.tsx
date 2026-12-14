@@ -57,6 +57,7 @@ import type { CoreNodeProps } from './types';
 import { UploadNode } from './UploadNode/UploadNode';
 import { VideoNode } from './VideoNode/VideoNode';
 import { WidgetNode } from './WidgetNode/WidgetNode';
+import type { CoreAlias } from '@shared/theme-layout/componentCatalog';
 import type { ReactNode } from 'react';
 
 interface CoreComponentRenderContext extends CoreNodeProps {
@@ -139,7 +140,7 @@ export const CORE_COMPONENT_RENDERERS = {
   'core.upload': renderComponent(UploadNode),
   'core.video': renderComponent(VideoNode),
   'core.widget': renderRuntimeComponent(WidgetNode),
-} as const satisfies Record<string, CoreComponentRenderer>;
+} as const satisfies Record<CoreAlias, CoreComponentRenderer>;
 
 export type CoreComponentAlias = keyof typeof CORE_COMPONENT_RENDERERS;
 

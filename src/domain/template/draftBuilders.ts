@@ -159,6 +159,8 @@ function parseSizeField(value: string) {
 export function buildLayoutFromDraft(draft: NodeDraft): LayoutNodeLayout {
   return {
     mode: draft.layoutMode,
+    pin: draft.layoutMode !== 'absolute' && draft.slot !== 'footer' ? draft.pin : undefined,
+    scroll: draft.scroll,
     flowRow: draft.flowRow || undefined,
     order: parseNumericField(draft.order),
     width: parseSizeField(draft.width),
@@ -318,6 +320,8 @@ export function createDraftFromNode(
     parentId,
     slot: node.slot ?? 'body',
     layoutMode: node.layout.mode,
+    pin: node.layout.pin,
+    scroll: node.layout.scroll,
     flowRow: node.layout.flowRow ?? 0,
     order: toFieldString(node.layout.order),
     width: toFieldString(node.layout.width),

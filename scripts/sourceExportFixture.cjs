@@ -386,6 +386,7 @@ function prepareCompiler(workDir) {
         compilerOptions: {
           ignoreDeprecations: '6.0',
           module: 'commonjs',
+          types: ['node'],
           target: 'ES2022',
           lib: ['ES2022', 'DOM', 'DOM.Iterable'],
           jsx: 'react-jsx',

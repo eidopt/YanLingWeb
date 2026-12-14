@@ -1,5 +1,29 @@
 import type { ProviderTool } from '@shared/agent/contracts/provider';
 
+const nodeLayout = {
+  type: 'object',
+  description: '节点布局，宽高使用 px 或百分比字符串，pin/scroll 用 none 取消',
+  properties: {
+    pin: { type: 'string', enum: ['none', 'sticky', 'floating'] },
+    scroll: { type: 'string', enum: ['none', 'x', 'y'] },
+    width: { type: 'string' },
+    height: { type: 'string' },
+    minWidth: { type: 'string' },
+    maxWidth: { type: 'string' },
+    minHeight: { type: 'string' },
+    maxHeight: { type: 'string' },
+  },
+};
+
+const placement = {
+  layout: nodeLayout,
+  slot: {
+    type: 'string',
+    enum: ['body', 'footer'],
+    description: '仅 screen 直接子节点可固定到底部',
+  },
+};
+
 /** Step 1: 只输出页面 skeleton（容器层级），不包含叶子内容 */
 export const SUBMIT_PAGE_SKELETON_TOOL: ProviderTool = {
   name: 'submit_page_skeleton',
@@ -68,12 +92,15 @@ export const SUBMIT_NODE_CONTENT_TOOL: ProviderTool = {
                 type: 'object',
                 required: ['nodeId', 'alias', 'props'],
                 properties: {
+                  ...placement,
                   nodeId: { type: 'string', description: '节点 ID' },
                   alias: { type: 'string', description: '组件 alias' },
                   props: {
                     type: 'object',
                     description: [
-                      '组件属性。text:{text,variant}; button:{label,variant}; image:{alt};',
+                      '组件属性。text:{text,variant}; button:{label,variant};',
+                      'image:{alt,prompt,role} ' +
+                        '(prompt为30-45词英文具体场景描述, role为hero|card|banner|avatar|icon);',
                       'search:{placeholder}; tag:{label,tone}; panel:{tone,gap,title};',
                       'tabs:{tabs,activeTab}; notice:{text,tone}; input:{placeholder,label};',
                       'progress:{value,max,tone}; navbar:{title}; tabbar:{items,active};',
@@ -151,6 +178,7 @@ export const SUBMIT_SCHEMA_REPAIR_TOOL: ProviderTool = {
                 type: 'object',
                 required: ['nodeId', 'props'],
                 properties: {
+                  ...placement,
                   nodeId: { type: 'string' },
                   props: { type: 'object' },
                 },

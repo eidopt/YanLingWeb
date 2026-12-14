@@ -142,7 +142,7 @@ const compileAvatar: CaseHandler = ({ node, props, nextContext, context, classNa
   };
 };
 
-export const mediaHandlers: Record<string, CaseHandler> = {
+export const mediaHandlers = {
   'core.image': compileImage,
   'core.html': compileHtml,
   'core.widget': compileWidget,
@@ -150,4 +150,4 @@ export const mediaHandlers: Record<string, CaseHandler> = {
   'core.audio': compileAudio,
   'core.carousel': compileCarousel,
   'core.avatar': compileAvatar,
-};
+} satisfies Record<string, CaseHandler>;

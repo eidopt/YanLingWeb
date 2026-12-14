@@ -13,6 +13,7 @@ import {
 } from '@shared/agent/contracts/validation';
 import {
   applyEditorAiEditInstructions,
+  applyMobileDefaults,
   buildConversationContextMessages,
   buildEditorMinimalVolatileContext,
   buildEditorStablePrefixContext,
@@ -30,6 +31,7 @@ import {
 import { executeSemanticTool } from '@shared/agent/tools/semanticToolExecutor';
 import { assertSemanticToolName, isSemanticTool } from '@shared/agent/tools/semanticTools';
 import { migrateThemeLayoutDocument } from '@shared/theme-layout/migrations';
+import { MOBILE_LAYOUT_SPEC } from '@shared/theme-layout/mobileLayout';
 import { withThemeLayoutStyleManifest } from '@shared/theme-layout/styleManifest';
 
 import {
@@ -226,7 +228,9 @@ export class AgentRunnerService {
             }),
             args.cssVars,
           );
+          applyMobileDefaults(candidateDocument);
           const validation = validateThemeLayoutDocument(candidateDocument, {
+            requireMobileQuality: true,
             componentTemplates: args.componentTemplates,
             requireThemeContract: true,
           });
@@ -251,6 +255,7 @@ export class AgentRunnerService {
           role: 'system',
           content: [
             'You are evaluating a live template generation agent.',
+            MOBILE_LAYOUT_SPEC,
             'Call generate_template exactly once with a complete valid multi-page layoutDocument.',
             'Use only component aliases from the provided component catalog.',
             'Do not invent backend/payment/auth/realtime functionality;' +

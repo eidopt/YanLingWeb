@@ -7,125 +7,7 @@ export interface EditorSemanticTargetLandmark {
   label: string;
 }
 
-function stringifyPropValue(value: unknown): string {
-  if (value == null) {
-    return '';
-  }
-  if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
-    return String(value);
-  }
-  if (Array.isArray(value)) {
-    return `[${value.map(stringifyPropValue).filter(Boolean).join(', ')}]`;
-  }
-  return '{...}';
-}
-
-function labelFromProp(value: unknown, fallback: string): string {
-  return stringifyPropValue(value) || fallback;
-}
-
-function findNode(root: ThemeLayoutNode, nodeId: string): ThemeLayoutNode | null {
-  if (root.id === nodeId) {
-    return root;
-  }
-  for (const child of root.children ?? []) {
-    const found = findNode(child, nodeId);
-    if (found) {
-      return found;
-    }
-  }
-  return null;
-}
-
-function pushLandmark(
-  landmarks: EditorSemanticTargetLandmark[],
-  role: string,
-  node: ThemeLayoutNode,
-  label: string,
-): void {
-  landmarks.push({
-    role,
-    nodeId: node.id,
-    alias: node.alias,
-    label,
-  });
-}
-
-function isBodyContainer(node: ThemeLayoutNode): boolean {
-  return ['core.panel', 'core.stack', 'core.row', 'core.grid'].includes(node.alias);
-}
-
-function isHeadingText(node: ThemeLayoutNode): boolean {
-  if (node.alias !== 'core.text') {
-    return false;
-  }
-  const variant = node.props?.variant;
-  return ['display', 'heading', 'title', 'subheading'].includes(typeof variant === 'string' ? variant : '');
-}
-
-function walkLandmarks(
-  node: ThemeLayoutNode,
-  landmarks: EditorSemanticTargetLandmark[],
-  depth = 0,
-  rootIndex = 0,
-): void {
-  const props = node.props ?? {};
-
-  if (
-    (node.alias === 'core.tabs' && node.slot === 'footer') ||
-    node.alias === 'svc-bottom-bar' ||
-    node.alias === 'com-bottom-tabs'
-  ) {
-    pushLandmark(landmarks, 'page_footer_nav', node, labelFromProp(props.activeTab, 'footer tabs'));
-  }
-
-  if (node.alias === 'core.screen') {
-    const title = labelFromProp(props.title, 'root screen');
-    pushLandmark(landmarks, 'page_header', node, title);
-    pushLandmark(landmarks, 'main_content', node, title);
-  }
-
-  if (isHeadingText(node)) {
-    pushLandmark(landmarks, 'page_title', node, labelFromProp(props.text, 'page title'));
-    pushLandmark(landmarks, 'section_header', node, labelFromProp(props.text, 'section header'));
-  }
-
-  if (depth === 1 && node.slot !== 'footer' && isBodyContainer(node) && rootIndex <= 1) {
-    pushLandmark(landmarks, 'main_content', node, 'body container');
-  }
-
-  if (node.alias === 'core.search') {
-    pushLandmark(landmarks, 'search_box', node, labelFromProp(props.placeholder, 'search'));
-  }
-
-  if (node.alias === 'core.button' && props.variant === 'primary') {
-    pushLandmark(landmarks, 'primary_cta', node, labelFromProp(props.label, 'button'));
-  }
-
-  if (node.alias === 'core.button' && props.variant !== 'primary') {
-    pushLandmark(landmarks, 'primary_cta', node, labelFromProp(props.label, 'button'));
-  }
-
-  if (props.title && props.actionLabel) {
-    pushLandmark(landmarks, 'section_header', node, labelFromProp(props.title, 'section header'));
-  }
-
-  node.children?.forEach((child, index) => {
-    walkLandmarks(child, landmarks, depth + 1, depth === 0 ? index : rootIndex);
-  });
-}
-
-function dedupeLandmarks(landmarks: EditorSemanticTargetLandmark[]): EditorSemanticTargetLandmark[] {
-  const seen = new Set<string>();
-  return landmarks.filter((landmark) => {
-    const key = `${landmark.role}:${landmark.nodeId}`;
-    if (seen.has(key)) {
-      return false;
-    }
-    seen.add(key);
-    return true;
-  });
-}
+import { indexPage } from '../../theme-layout/nodeSemantics';
 
 function normalizeSemanticTarget(target: string): string {
   const normalized = target
@@ -149,14 +31,36 @@ function normalizeSemanticTarget(target: string): string {
 }
 
 export function listEditorSemanticTargetLandmarks(root: ThemeLayoutNode): EditorSemanticTargetLandmark[] {
+  const entries = indexPage(root, root.id);
   const landmarks: EditorSemanticTargetLandmark[] = [];
-  walkLandmarks(root, landmarks);
-
-  if (!landmarks.some((landmark) => landmark.role === 'page_title') && root.alias === 'core.screen') {
-    pushLandmark(landmarks, 'page_title', root, labelFromProp(root.props?.title, 'root screen'));
+  const add = (role: string, e: (typeof entries)[number]) =>
+    landmarks.push({ role, nodeId: e.node.id, alias: e.node.alias, label: e.label });
+  const header = entries.find((e) => e.node.alias === 'core.navbar' && e.node.props?.title) ?? entries[0];
+  const titles = entries.filter((e) => e.role === 'page_title');
+  if (!titles.length) {
+    add('page_title', header);
   }
-
-  return dedupeLandmarks(landmarks);
+  add('page_header', header);
+  add('main_content', entries[0]);
+  for (const e of entries) {
+    if (
+      [
+        'page_footer_nav',
+        'primary_cta',
+        'section_header',
+        'search_box',
+        'page_title',
+        'product_price',
+        'product_name',
+        'product_image',
+        'product_card',
+        'secondary_action',
+      ].includes(e.role)
+    ) {
+      add(e.role, e);
+    }
+  }
+  return landmarks;
 }
 
 export function formatEditorSemanticTargetLandmarks(root: ThemeLayoutNode): string {
@@ -178,10 +82,14 @@ export function resolveEditorSemanticTarget(
 ): { nodeId: string } | null {
   const role = normalizeSemanticTarget(target);
 
-  if (role === 'selected_node' && selectedNodeId && findNode(document.layout, selectedNodeId)) {
-    return { nodeId: selectedNodeId };
+  const entries = indexPage(document.layout, document.defaultPageId);
+  if (role === 'selected_node') {
+    return selectedNodeId && entries.some((e) => e.node.id === selectedNodeId) ? { nodeId: selectedNodeId } : null;
   }
-
-  const landmark = listEditorSemanticTargetLandmarks(document.layout).find((item) => item.role === role);
+  const landmarks = listEditorSemanticTargetLandmarks(document.layout).filter((item) => item.role === role);
+  const matches = landmarks.length
+    ? landmarks
+    : entries.filter((e) => e.role === role || e.slotKey === target).map((e) => ({ nodeId: e.node.id }));
+  const landmark = matches.length === 1 ? matches[0] : matches.find((item) => item.nodeId === selectedNodeId);
   return landmark ? { nodeId: landmark.nodeId } : null;
 }

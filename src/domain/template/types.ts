@@ -1,8 +1,4 @@
-import type {
-  LayoutNodeLayout,
-  ThemeComponentDescriptor,
-  ThemeLayoutNode,
-} from 'ui/layout/types';
+import type { LayoutNodeLayout, ThemeComponentDescriptor, ThemeLayoutNode } from 'ui/layout/types';
 
 export type DraftLayoutMode = LayoutNodeLayout['mode'];
 export type DropIndicatorPosition = 'before' | 'after';
@@ -14,6 +10,8 @@ export interface NodeDraft {
   parentId: string;
   slot: 'body' | 'footer';
   layoutMode: DraftLayoutMode;
+  pin?: LayoutNodeLayout['pin'];
+  scroll?: LayoutNodeLayout['scroll'];
   flowRow: number;
   order: string;
   width: string;
@@ -76,30 +74,8 @@ export type PointerInteraction =
       originHeight: number;
     };
 
-export const CONTAINER_ALIASES = new Set([
-  'core.screen',
-  'core.panel',
-  'core.stack',
-  'core.row',
-  'core.grid',
-  'core.html',
-  'core.navbar',
-  'core.list',
-  'core.list-item',
-  'core.dialog',
-  'core.drawer',
-  'core.collapse',
-  'core.sidebar',
-  'core.form',
-  'core.toolbar',
-  'core.splitter',
-  'core.timeline',
-  'core.tree',
-]);
-export const FOOTER_ALIASES = new Set([
-  'svc-bottom-bar',
-  'com-bottom-tabs',
-]);
+export { CONTAINER_ALIASES } from '@shared/theme-layout/componentCatalog';
+export const FOOTER_ALIASES = new Set(['svc-bottom-bar', 'com-bottom-tabs']);
 export const ALIGN_OPTIONS = ['auto', 'start', 'center', 'end', 'stretch'];
 
 export const HEIGHT_LOCKED_ALIASES = new Set([

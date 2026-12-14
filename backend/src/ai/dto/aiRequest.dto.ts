@@ -25,6 +25,10 @@ export class AiChatRequestDto {
   @IsObject()
   document?: object;
 
+  @IsOptional()
+  @IsObject()
+  viewIndex?: object;
+
   @ApiPropertyOptional({ type: 'array' })
   @IsOptional()
   @IsArray()

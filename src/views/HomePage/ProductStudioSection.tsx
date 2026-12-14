@@ -3,7 +3,7 @@
 import { homePageContent as c } from './HomePage.content';
 import styles from './ProductStudioSection.module.css';
 import { useState } from 'react';
-import { Box, Heading, Text } from 'ui/base';
+import { Box, Button, Heading, Text } from 'ui/base';
 import { PageButton, PageSection, ScrollReveal, SectionHeader } from 'ui/pages';
 
 interface ProductStudioSectionProps {
@@ -34,7 +34,8 @@ export function ProductStudioSection({ onCtaClick }: ProductStudioSectionProps) 
           {c.studio.tabs.map((tab, idx) => {
             const active = tab.id === activeTabId;
             return (
-              <button
+              <Button
+                variant="embedded"
                 key={tab.id}
                 type="button"
                 role="tab"
@@ -50,7 +51,7 @@ export function ProductStudioSection({ onCtaClick }: ProductStudioSectionProps) 
                     {tab.label}
                   </Text>
                 </Box>
-              </button>
+              </Button>
             );
           })}
         </Box>
@@ -68,16 +69,17 @@ export function ProductStudioSection({ onCtaClick }: ProductStudioSectionProps) 
                 </Text>
                 <Box className={styles.promptChoiceList}>
                   {promptTab.prompts.map((item, idx) => (
-                    <button
+                    <Button
+                      variant="embedded"
                       key={item.id}
                       type="button"
                       className={idx === selectedPromptIndex ? styles.choiceBtnActive : styles.choiceBtn}
                       onClick={() => setSelectedPromptIndex(idx)}
                     >
                       <Box as="span" className={styles.choiceDot} style={{ background: item.color }} />
-                      <span>{item.label}</span>
+                      <Text as="span">{item.label}</Text>
                       <Box as="small">{item.badge}</Box>
-                    </button>
+                    </Button>
                   ))}
                 </Box>
               </Box>
@@ -98,7 +100,8 @@ export function ProductStudioSection({ onCtaClick }: ProductStudioSectionProps) 
                   </Text>
                   <Box className={styles.swatchRow}>
                     {styleTab.swatches.map((swatch) => (
-                      <button
+                      <Button
+                        variant="embedded"
                         key={swatch.value}
                         type="button"
                         className={selectedSwatch === swatch.value ? styles.swatchBtnActive : styles.swatchBtn}
@@ -106,7 +109,7 @@ export function ProductStudioSection({ onCtaClick }: ProductStudioSectionProps) 
                       >
                         <Box as="i" style={{ background: swatch.value }} />
                         {swatch.label}
-                      </button>
+                      </Button>
                     ))}
                   </Box>
                 </Box>
@@ -117,14 +120,15 @@ export function ProductStudioSection({ onCtaClick }: ProductStudioSectionProps) 
                   </Text>
                   <Box className={styles.radiusRow}>
                     {styleTab.radii.map((radius) => (
-                      <button
+                      <Button
+                        variant="embedded"
                         key={radius.value}
                         type="button"
                         className={selectedRadius === radius.value ? styles.radiusBtnActive : styles.radiusBtn}
                         onClick={() => setSelectedRadius(radius.value)}
                       >
                         {radius.label}
-                      </button>
+                      </Button>
                     ))}
                   </Box>
                 </Box>
@@ -142,16 +146,17 @@ export function ProductStudioSection({ onCtaClick }: ProductStudioSectionProps) 
 
                 <Box className={styles.deviceList}>
                   {responsiveTab.devices.map((device) => (
-                    <button
+                    <Button
+                      variant="embedded"
                       key={device.id}
                       type="button"
                       className={selectedDevice === device.id ? styles.choiceBtnActive : styles.choiceBtn}
                       onClick={() => setSelectedDevice(device.id)}
                     >
                       <Box as="span" className={styles.choiceDot} style={{ background: 'var(--app-color-primary)' }} />
-                      <span>{device.label}</span>
+                      <Text as="span">{device.label}</Text>
                       <Box as="small">{device.cols} 列网格</Box>
-                    </button>
+                    </Button>
                   ))}
                 </Box>
               </Box>

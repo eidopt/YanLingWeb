@@ -36,7 +36,7 @@ export class UserQuotaService {
       return;
     }
     const user = await this.requireUser(userId);
-    if (user.userType !== 'normal') {
+    if (user.isAdmin || user.userType !== 'normal') {
       return;
     }
     const reserved = await this.users.consumeFreeChatQuota(userId, NORMAL_USER_FREE_CHAT_LIMIT);
@@ -51,7 +51,7 @@ export class UserQuotaService {
   async consumeFreeTemplateGenQuota(userId: string): Promise<void> {
     await this.assertTokenBalance(userId);
     const user = await this.requireUser(userId);
-    if (user.userType !== 'normal') {
+    if (user.isAdmin || user.userType !== 'normal') {
       return;
     }
     const reserved = await this.users.consumeFreeTemplateGenQuota(
@@ -73,6 +73,9 @@ export class UserQuotaService {
         code: 'ACCOUNT_DISABLED',
         message: '账号已停用，无法继续生成。',
       });
+    }
+    if (user.isAdmin) {
+      return;
     }
     if (user.tokensBalance <= 0) {
       throw new ForbiddenException({

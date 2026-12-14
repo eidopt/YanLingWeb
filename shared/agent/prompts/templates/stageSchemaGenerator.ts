@@ -26,7 +26,7 @@ const STAGE_SCHEMA_GENERATOR_TAIL = [
   '  float-card=悬浮shadow，split-diagonal=斜切，layered-stack=叠放',
   '- heroMode 必须在首页 layout.children 中真实展开，grid 设 columns、splitter 设 direction',
   '- 直接使用 core.* 组件拼装页面（如未在页面实例化 biz-* 节点，componentTemplateAliases 传 [] 即可）',
-  '- 图片要多：8-15 个 core.image，每个 product/card 都有图',
+  '- 图片精选关键位置：每页 2-3 个 core.image（全站控制在 6-12 个，关键封面/主卡片用 ai-image，上限 6 张）',
   '- visualAssets 与 core.image 一一对应（assetId），provider 自选',
   '- 人物默认亚洲/东亚',
   '',

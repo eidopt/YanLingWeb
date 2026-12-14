@@ -140,6 +140,149 @@ describe('QueryLoop recovery', () => {
     expect(provider.requests[0]?.maxTokens).toBeUndefined();
     expect(provider.requests[1]?.maxTokens).toBe(8192);
   });
+
+  it('skips microcompactMessages when cacheStrategy is set, and runs it when none', async () => {
+    const longOutput = 'A'.repeat(1200);
+    const makeMessages = (): ProviderMessage[] => {
+      const msgs: ProviderMessage[] = [{ role: 'user', content: 'start' }];
+      for (let i = 1; i <= 7; i += 1) {
+        msgs.push({
+          role: 'tool_call',
+          content: '',
+          toolCallId: `call-${i}`,
+          toolName: 'editor_search_nodes',
+          toolArguments: '{}',
+        });
+        msgs.push({
+          role: 'tool_result',
+          content: `${i}:${longOutput}`,
+          toolCallId: `call-${i}`,
+        });
+      }
+      return msgs;
+    };
+
+    const cachedProvider = new FakeProvider(
+      [[{ type: 'text_delta', text: 'ok' }, { type: 'done', stopReason: 'end_turn' }]],
+      { ...capabilities, cacheStrategy: 'prefix' },
+    );
+    await loop(cachedProvider, makeMessages());
+    const cachedFirstResult = cachedProvider.requests[0]?.messages.find(
+      (m) => m.role === 'tool_result' && m.toolCallId === 'call-1',
+    );
+    expect(typeof cachedFirstResult?.content).toBe('string');
+    const cachedText =
+      typeof cachedFirstResult?.content === 'string' ? cachedFirstResult.content : '';
+    expect(cachedText).not.toContain('[Tool result truncated');
+
+    const uncachedProvider = new FakeProvider(
+      [[{ type: 'text_delta', text: 'ok' }, { type: 'done', stopReason: 'end_turn' }]],
+      { ...capabilities, cacheStrategy: 'none' },
+    );
+    await loop(uncachedProvider, makeMessages());
+    const uncachedFirstResult = uncachedProvider.requests[0]?.messages.find(
+      (m) => m.role === 'tool_result' && m.toolCallId === 'call-1',
+    );
+    const uncachedText =
+      typeof uncachedFirstResult?.content === 'string' ? uncachedFirstResult.content : '';
+    expect(uncachedText).toContain('[Tool result truncated');
+  });
+
+  it('stores reasoningContent once and groups tool_call entries before tool_result', async () => {
+    const provider = new FakeProvider([
+      [
+        { type: 'text_delta', text: '我来批量修改' },
+        {
+          type: 'tool_call',
+          id: 'call-1',
+          name: 'editor_update_props',
+          arguments: '{"nodeId":"n1"}',
+        },
+        {
+          type: 'tool_call',
+          id: 'call-2',
+          name: 'editor_update_props',
+          arguments: '{"nodeId":"n2"}',
+        },
+        { type: 'done', stopReason: 'end_turn', reasoningContent: 'step-by-step reasoning' },
+      ],
+      [{ type: 'text_delta', text: '完成' }, { type: 'done', stopReason: 'end_turn' }],
+    ]);
+
+    const result = await loop(provider, [{ role: 'user', content: '改两处' }]);
+    const secondReqRoles = provider.requests[1]?.messages.map((m) => m.role);
+    expect(secondReqRoles).toEqual([
+      'user',
+      'assistant',
+      'tool_call',
+      'tool_call',
+      'tool_result',
+      'tool_result',
+    ]);
+    const reasoningOwners = result.messages.filter((m) => m.reasoningContent !== undefined);
+    expect(reasoningOwners).toHaveLength(1);
+    expect(reasoningOwners[0]?.role).toBe('assistant');
+
+    // Also verify reasoningContent is attached once when there is no assistant text
+    const toolOnlyProvider = new FakeProvider([
+      [
+        { type: 'tool_call', id: 'c1', name: 'editor_update_props', arguments: '{}' },
+        { type: 'tool_call', id: 'c2', name: 'editor_update_props', arguments: '{}' },
+        { type: 'done', stopReason: 'end_turn', reasoningContent: 'tool-only reasoning' },
+      ],
+      [{ type: 'text_delta', text: 'done' }, { type: 'done', stopReason: 'end_turn' }],
+    ]);
+    const toolOnlyResult = await loop(toolOnlyProvider, [{ role: 'user', content: 'go' }]);
+    const toolOnlyReasoning = toolOnlyResult.messages.filter(
+      (m) => m.reasoningContent !== undefined,
+    );
+    expect(toolOnlyReasoning).toHaveLength(1);
+    expect(toolOnlyReasoning[0]?.role).toBe('tool_call');
+    expect(toolOnlyReasoning[0]?.toolCallId).toBe('c1');
+  });
+
+  it('continues cross-turn response chain and recovers on stale response_id', async () => {
+    const provider = new FakeProvider(
+      [
+        [{ type: 'error', message: '404 previous_response_id not found' }],
+        [
+          { type: 'text_delta', text: '已恢复' },
+          { type: 'done', stopReason: 'end_turn', response_id: 'resp-fresh' },
+        ],
+      ],
+      { ...capabilities, cacheStrategy: 'response_id' },
+    );
+
+    const messages: ProviderMessage[] = [
+      { role: 'system', content: 'sys' },
+      { role: 'user', content: 'turn 1' },
+      { role: 'assistant', content: 'ok 1' },
+      { role: 'user', content: 'turn 2' },
+    ];
+
+    const result = await new QueryLoop({
+      provider,
+      model: 'gpt-5',
+      tools: [tool],
+      toolSpecs: new Map([[tool.name, { name: tool.name, supportsParallel: false }]]),
+      requestCache: { previousResponseId: 'resp-stale' },
+      initialChainCursor: 3,
+      isCancelled: () => false,
+      onTextDelta: () => undefined,
+      onToolEvent: () => undefined,
+      toolExecutor: () => Promise.resolve({ output: '{}' }),
+    }).run(messages);
+
+    expect(result.stopReason).toBe('completed');
+    expect(result.responseId).toBe('resp-fresh');
+    expect(provider.requests).toHaveLength(2);
+    // Attempt 1 sent only the delta user message with previousResponseId
+    expect(provider.requests[0]?.cache).toEqual({ previousResponseId: 'resp-stale' });
+    expect(provider.requests[0]?.messages).toEqual([{ role: 'user', content: 'turn 2' }]);
+    // Attempt 2 invalidated chain and resent full messages without stale cache
+    expect(provider.requests[1]?.cache).toBeUndefined();
+    expect(provider.requests[1]?.messages).toHaveLength(4);
+  });
 });
 
 describe('compactProviderMessages', () => {

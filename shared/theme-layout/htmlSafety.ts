@@ -19,7 +19,7 @@
  * it without tripping `scripts/check-shared-boundaries.cjs`.
  */
 
-export const ALLOWED_HTML_TAGS: ReadonlySet<string> = new Set([
+const htmlTags = [
   'div',
   'span',
   'section',
@@ -42,7 +42,10 @@ export const ALLOWED_HTML_TAGS: ReadonlySet<string> = new Set([
   'strong',
   'em',
   'label',
-]);
+] as const;
+
+type HtmlTag = (typeof htmlTags)[number];
+export const ALLOWED_HTML_TAGS: ReadonlySet<string> = new Set(htmlTags);
 
 export const ALLOWED_HTML_STYLE_PROPS: ReadonlySet<string> = new Set([
   'alignItems',
@@ -86,8 +89,8 @@ export const ALLOWED_HTML_STYLE_PROPS: ReadonlySet<string> = new Set([
  * Resolve a tag against the allowlist, falling back to `div` for anything unknown.
  * Mirrors the renderer's previous local behavior.
  */
-export function resolveHtmlTag(tag: unknown): string {
-  return typeof tag === 'string' && ALLOWED_HTML_TAGS.has(tag) ? tag : 'div';
+export function resolveHtmlTag(tag: unknown): HtmlTag {
+  return typeof tag === 'string' && ALLOWED_HTML_TAGS.has(tag) ? (tag as HtmlTag) : 'div';
 }
 
 /**

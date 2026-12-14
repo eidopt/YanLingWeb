@@ -1,11 +1,9 @@
-import type {
-  SystemElementProps,
-  SystemTextAlign,
-} from './shared';
+import type { SystemElementProps, SystemTextAlign } from './shared';
 import styles from './Text.module.css';
+import { cx } from 'base/classname';
 import { createElement } from 'react';
 
-export type TextElement = 'p' | 'span' | 'strong' | 'em' | 'small' | 'div';
+export type TextElement = 'p' | 'span' | 'strong' | 'em' | 'small' | 'div' | 'code' | 'pre' | 'h1' | 'h2' | 'h3' | 'h4';
 
 export type TextVariant =
   | 'inherit'
@@ -26,36 +24,27 @@ export type TextVariant =
   | 'warning'
   | 'danger';
 
-export type TextSize =
-  | 'xs'
-  | 'sm'
-  | 'md'
-  | 'base'
-  | 'lead'
-  | 'lg'
-  | 'xl'
-  | '2xl'
-  | '3xl';
+export type TextSize = 'xs' | 'sm' | 'md' | 'base' | 'lead' | 'lg' | 'xl' | '2xl' | '3xl';
 export type TextWeight = 'regular' | 'medium' | 'bold' | 'heavy';
 export type TextTracking = 'normal' | 'wide' | 'wider';
 export type TextTransform = 'none' | 'uppercase';
 
-export type TextProps<TElement extends TextElement = 'p'> =
-  Omit<SystemElementProps<TElement>, 'className' | 'style'> & {
-    align?: SystemTextAlign;
-    nowrap?: boolean;
-    size?: TextSize;
-    tracking?: TextTracking;
-    truncate?: boolean;
-    transform?: TextTransform;
-    variant?: TextVariant;
-    weight?: TextWeight;
-  };
+export type TextProps<TElement extends TextElement = 'p'> = SystemElementProps<TElement> & {
+  align?: SystemTextAlign;
+  nowrap?: boolean;
+  size?: TextSize;
+  tracking?: TextTracking;
+  truncate?: boolean;
+  transform?: TextTransform;
+  variant?: TextVariant;
+  weight?: TextWeight;
+};
 
 export function Text<TElement extends TextElement = 'p'>({
   align,
   as,
   children,
+  className,
   nowrap,
   size,
   tracking,
@@ -69,7 +58,7 @@ export function Text<TElement extends TextElement = 'p'>({
     as ?? 'p',
     {
       ...props,
-      className: styles.text,
+      className: cx(styles.text, className),
       'data-align': align,
       'data-nowrap': nowrap ? true : undefined,
       'data-size': size,

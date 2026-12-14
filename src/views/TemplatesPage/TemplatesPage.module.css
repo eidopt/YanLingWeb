@@ -106,7 +106,7 @@
 }
 
 .skeletonPreview {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 9 / 16;
   margin: 12px;
   border-radius: var(--app-radius-lg);
   background: var(--app-surface-2);

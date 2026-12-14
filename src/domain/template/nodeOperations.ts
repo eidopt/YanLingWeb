@@ -1,4 +1,5 @@
 import { CONTAINER_ALIASES, type FlatNode, HEIGHT_LOCKED_ALIASES, WIDTH_LOCKED_ALIASES } from './types';
+import { CORE_BY_ALIAS } from '@shared/theme-layout/componentCatalog';
 import type { ThemeComponentDescriptor, ThemeLayoutDocument, ThemeLayoutNode } from 'ui/layout/types';
 import { normalizeThemeLayoutDocument } from 'ui/layout/types';
 
@@ -76,6 +77,9 @@ export function removeNode(node: ThemeLayoutNode, targetId: string): boolean {
 }
 
 export function descriptorForAlias(document: ThemeLayoutDocument, alias: string): ThemeComponentDescriptor | null {
+  if (alias.startsWith('core.')) {
+    return CORE_BY_ALIAS.get(alias) ?? null;
+  }
   // 1. Look up in the component catalog
   const catalog = document.components.find((c) => c.alias === alias);
   if (catalog) {

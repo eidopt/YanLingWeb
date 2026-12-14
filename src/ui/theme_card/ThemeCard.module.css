@@ -36,15 +36,18 @@
 }
 
 .cardThumb {
+  /* The unscaled outer frame is the only clipping edge. */
+  --preview-phone-radius: 0px;
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  /* Match the 45 × 80 unit phone rendered inside the thumbnail. */
+  aspect-ratio: 9 / 16;
   overflow: hidden;
   border-radius: var(--app-radius-lg);
-  clip-path: inset(0 round var(--app-radius-lg));
-  background: var(--app-surface-1);
-  border: 1px solid var(--app-border-subtle);
-  box-shadow: var(--app-shadow-sm);
+  background: transparent;
+  box-shadow:
+    0 0 0 1px var(--app-border-subtle),
+    var(--app-shadow-sm);
   container-type: inline-size;
 }
 

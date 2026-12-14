@@ -6,6 +6,8 @@ import type {
   ThemeLayoutTabInteraction,
 } from '../../layout/types';
 import { aiEditInstructionsContent as c } from './aiEditInstructions.content';
+import { sanitizeInlineStyle } from '@shared/theme-layout/htmlSafety';
+import { mobileLayoutPatch } from '@shared/theme-layout/mobileLayout';
 
 const CORE_IMAGE_PROP_FALLBACKS = new Map([
   ['src', 'string'],
@@ -50,6 +52,7 @@ export function sanitizeLayoutPatch(layout: Partial<LayoutNodeLayout> | undefine
     return next;
   }
 
+  Object.assign(next, mobileLayoutPatch({ ...layout }));
   if (layout.mode === 'flow' || layout.mode === 'grid' || layout.mode === 'absolute') {
     next.mode = layout.mode;
   }
@@ -141,6 +144,14 @@ function coercePropValue(
   name: string,
   value: unknown,
 ): { error?: string; value?: unknown } {
+  if (name === 'style' && descriptor.alias.startsWith('core.') && isPlainObject(value)) {
+    const safe = sanitizeInlineStyle(value);
+    const unsupported = Object.keys(value).filter(key => !(key in safe));
+    if (unsupported.length) {
+      return { error: '不支持的样式字段 ' + unsupported.join(', ') };
+    }
+    return { value: safe };
+  }
   const fallbackType = descriptor.alias === 'core.image' ? CORE_IMAGE_PROP_FALLBACKS.get(name) : undefined;
   const prop =
     descriptor.props.find((item) => item.name === name) ?? (fallbackType ? { name, type: fallbackType } : undefined);

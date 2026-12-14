@@ -1,19 +1,7 @@
 import styles from './Divider.module.css';
-import type {
-  DataAttributeProps,
-  SystemGap,
-  SystemStyle,
-} from './shared';
-import {
-  GAP_TOKENS,
-  resolveToken,
-} from './shared';
-import type {
-  AriaAttributes,
-  AriaRole,
-  ReactNode,
-  Ref,
-} from 'react';
+import type { DataAttributeProps, SystemGap, SystemStyle } from './shared';
+import { GAP_TOKENS, resolveToken } from './shared';
+import type { AriaAttributes, AriaRole, ReactNode, Ref } from 'react';
 import { createElement } from 'react';
 
 export type DividerInset = SystemGap;
@@ -31,6 +19,7 @@ const THICKNESS_TOKENS: Record<DividerThickness, string> = {
 
 export type DividerProps = AriaAttributes &
   DataAttributeProps & {
+    style?: SystemStyle;
     decorative?: boolean;
     id?: string;
     inset?: DividerInset;
@@ -48,6 +37,7 @@ export function Divider({
   'aria-hidden': ariaHidden,
   'aria-label': ariaLabel,
   'aria-orientation': ariaOrientation,
+  style,
   decorative,
   inset = '0',
   label,
@@ -68,9 +58,7 @@ export function Divider({
     {
       ...props,
       'aria-hidden': isDecorative ? true : ariaHidden,
-      'aria-label': !isDecorative && !ariaLabel && typeof label === 'string'
-        ? label
-        : ariaLabel,
+      'aria-label': !isDecorative && !ariaLabel && typeof label === 'string' ? label : ariaLabel,
       'aria-orientation': isDecorative ? undefined : (ariaOrientation ?? orientation),
       className: styles.divider,
       'data-has-label': hasLabel ? true : undefined,
@@ -79,13 +67,12 @@ export function Divider({
       'data-variant': variant,
       role: isDecorative ? 'presentation' : (role ?? 'separator'),
       style: {
+        ...style,
         '--ui-divider-inset': resolveToken(inset, GAP_TOKENS),
         '--ui-divider-spacing': resolveToken(spacing, GAP_TOKENS),
         '--ui-divider-thickness': THICKNESS_TOKENS[thickness],
       } satisfies SystemStyle,
     },
-    hasLabel
-      ? <span className={styles.label}>{label}</span>
-      : undefined,
+    hasLabel ? <span className={styles.label}>{label}</span> : undefined,
   );
 }

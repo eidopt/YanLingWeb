@@ -7,12 +7,14 @@ import type {
   ThemeLayoutNode,
 } from '@shared/agent/contracts/agent';
 import { CONTAINER_ALIASES } from '@shared/agent/runtime';
+import { spatialCandidates } from '@shared/theme-layout/spatialTargets';
 
 export interface EditorClarificationInput {
   prompt: string;
   document: ThemeLayoutDocument;
   pages?: AgentPageContext[];
   selectedNode?: ThemeLayoutNode | null;
+  viewIndex?: import('@shared/theme-layout/nodeSemantics').CanvasViewIndex;
   selectedDescriptor?: ThemeComponentDescriptor | null;
   clarificationChoice?: unknown;
 }
@@ -331,6 +333,28 @@ export function buildEditorClarification(
   const nodes: NodeCandidate[] = [];
   collectDocumentNodes(input.document, nodes);
 
+  const spatial = positionIntent(input, prompt);
+  if (spatial) {
+    if (spatial.matches.length === 1) {
+      return null;
+    }
+    const choices = spatial.matches.length ? spatial.matches : spatial.group;
+    return {
+      reason: 'node_target_unclear',
+      question: spatial.matches.length
+        ? '有多个符合描述的组件，你想改哪一个？'
+        : '没有找到这个位置，请选择要修改的组件。',
+      options: buildNodeOptions(
+        choices.map((e) => ({ node: e.node, depth: 1, parentId: e.parentId })),
+      ).map((option, i) => ({
+        ...option,
+        description: choices[i].row
+          ? `第${choices[i].row}行第${choices[i].column}列 · ${option.description ?? ''}`
+          : option.description,
+      })),
+      ...CUSTOM_CLARIFICATION,
+    };
+  }
   const asksAboutPage = hasAny(prompt, ['页面', '页', 'page', 'screen']);
   const insertionPrompt = isInsertionPrompt(prompt);
   const selectedCanReceiveChildren = input.selectedNode
@@ -490,7 +514,21 @@ function closeEditCandidates(ranked: RankedEditCandidate[]): RankedEditCandidate
   return close.length > 1 ? close : [];
 }
 
+function positionIntent(input: EditorClarificationInput, prompt: string) {
+  if (isInsertionPrompt(prompt) || /选中|所选|这个|当前组件/.test(prompt)) {
+    return;
+  }
+  const result = spatialCandidates(input.document, prompt, input.viewIndex);
+  if (result && input.selectedNode && !/第|左边|右边|左侧|右侧|最上|最下/.test(prompt)) {
+    const selected = result.matches.filter((e) => e.node.id === input.selectedNode?.id);
+    if (selected.length) {
+      return { ...result, matches: selected };
+    }
+  }
+  return result;
+}
 export interface BoundEditorTarget {
+  exact?: boolean;
   nodeId: string;
   alias: string;
   text: string;
@@ -513,6 +551,19 @@ function boundFromCandidate(candidate: NodeCandidate): BoundEditorTarget {
 
 export function bindEditorEditTarget(input: EditorClarificationInput): BoundEditorTarget | null {
   const prompt = input.prompt.trim().toLowerCase();
+  const choice = input.clarificationChoice as AgentClarificationOption | undefined;
+  if (choice?.target?.nodeId && !isInsertionPrompt(prompt) && !isPageCreationPrompt(prompt)) {
+    const nodes: NodeCandidate[] = [];
+    collectDocumentNodes(input.document, nodes);
+    const matched = nodes.filter(
+      (e) =>
+        e.node.id === choice.target?.nodeId &&
+        (!choice.target.alias || choice.target.alias === e.node.alias),
+    );
+    if (matched.length === 1) {
+      return { ...boundFromCandidate(matched[0]), exact: matched[0].isActivePage };
+    }
+  }
   if (!prompt || isConfirmed(input.clarificationChoice) || isPageCreationPrompt(prompt)) {
     return null;
   }
@@ -527,6 +578,11 @@ export function bindEditorEditTarget(input: EditorClarificationInput): BoundEdit
 
   const nodes: NodeCandidate[] = [];
   collectDocumentNodes(input.document, nodes);
+  const spatial = positionIntent(input, prompt);
+  if (spatial?.matches.length === 1) {
+    const e = spatial.matches[0];
+    return { nodeId: e.node.id, alias: e.node.alias, text: e.label, exact: true };
+  }
   if (input.selectedNode && !hasExplicitCompetingTarget(nodes, input.selectedNode, prompt)) {
     return {
       nodeId: input.selectedNode.id,

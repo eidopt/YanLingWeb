@@ -223,6 +223,22 @@ export default defineConfig([
     },
   },
 
+  // Shared UI owns native HTML. Document setup and SVG drawing remain intrinsic.
+  {
+    files: ['src/**/*.tsx', 'templates_json/preview/src/**/*.tsx'],
+    ignores: ['src/ui/base/**', 'src/app/layout.tsx'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            'JSXOpeningElement[name.type="JSXIdentifier"][name.name=/^[a-z]/]:not([name.name=/^(svg|path|rect|line|circle)$/])',
+          message: '请使用 ui/base 的组件。新控件请在基础组件层实现。',
+        },
+      ],
+    },
+  },
+
   // --- Electron main process ---
   {
     files: ['electron/**/*.{ts,js}', 'vite.electron.config.ts'],

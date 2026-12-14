@@ -6,6 +6,7 @@ import type { CoreNodeProps } from '../types';
 import styles from './TreeNode.module.css';
 import { cx } from 'base/classname';
 import { useCallback, useState } from 'react';
+import { Box, Text } from 'ui/base';
 
 interface TreeNodeData {
   label: string;
@@ -25,28 +26,29 @@ function TreeItem({
 }) {
   const [expanded, setExpanded] = useState(expandAll);
   const hasChildren = Array.isArray(node.children) && node.children.length > 0;
-  const childNodes = hasChildren ? node.children ?? [] : [];
+  const childNodes = hasChildren ? (node.children ?? []) : [];
 
   const toggle = useCallback(() => {
     setExpanded((prev) => !prev);
   }, []);
 
   return (
-    <li className={styles.treeItem}>
-      <span
+    <Box as="li" className={styles.treeItem}>
+      <Text
+        as="span"
         className={cx(styles.treeLabel, hasChildren && styles.treeLabelBranch)}
         onClick={hasChildren ? toggle : undefined}
         style={{ paddingLeft: `${depth * 16}px` }}
       >
         {hasChildren ? (
-          <span className={cx(styles.treeArrow, expanded && styles.treeArrowExpanded)} aria-hidden="true" />
+          <Box as="span" className={cx(styles.treeArrow, expanded && styles.treeArrowExpanded)} aria-hidden="true" />
         ) : (
-          <span className={styles.treeLeafDot} aria-hidden="true" />
+          <Box as="span" className={styles.treeLeafDot} aria-hidden="true" />
         )}
         {node.label}
-      </span>
+      </Text>
       {hasChildren && expanded ? (
-        <ul className={styles.treeList}>
+        <Box as="ul" className={styles.treeList}>
           {childNodes.map((child, index) => (
             <TreeItem
               key={`${path}.${child.label}.${JSON.stringify(child.children ?? [])}`}
@@ -56,9 +58,9 @@ function TreeItem({
               path={`${path}.${index + 1}`}
             />
           ))}
-        </ul>
+        </Box>
       ) : null}
-    </li>
+    </Box>
   );
 }
 
@@ -68,17 +70,17 @@ export function TreeNode({ props, children, nodeLayoutStyle }: CoreNodeProps<Tre
 
   if (data && typeof data === 'object' && typeof data.label === 'string') {
     return (
-      <div className={styles.tree} style={nodeLayoutStyle}>
-        <ul className={styles.treeList}>
+      <Box className={styles.tree} style={nodeLayoutStyle}>
+        <Box as="ul" className={styles.treeList}>
           <TreeItem node={data} depth={0} expandAll={expandAll} path="root" />
-        </ul>
-      </div>
+        </Box>
+      </Box>
     );
   }
 
   return (
-    <div className={styles.tree} style={nodeLayoutStyle}>
+    <Box className={styles.tree} style={nodeLayoutStyle}>
       {children}
-    </div>
+    </Box>
   );
 }

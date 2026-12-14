@@ -32,7 +32,7 @@ import {
   useEditorBuilderUiSnapshot,
 } from 'state/editorBuilderUiState';
 import { Tooltip } from 'ui';
-import { Box, Button, Input } from 'ui/base';
+import { Box, Button, Input, Text } from 'ui/base';
 import { ExportDialog } from 'ui/export_dialog/ExportDialog';
 
 interface ThemeLayoutBuilderProps {
@@ -341,18 +341,21 @@ export function ThemeLayoutBuilder({
     <Box as="main" className={styles.page}>
       <Box as="section" className={styles.workspace}>
         <Box data-library-slot="true" className={cx(styles.librarySlot, libraryExpanded && styles.librarySlotOpen)}>
-          <button
+          <Button
+            variant="embedded"
             type="button"
             className={styles.libraryRail}
             onClick={() => setLibraryExpanded((open) => !open)}
             aria-label={libraryExpanded ? '收起组件与模板面板' : '展开组件与模板面板'}
             aria-expanded={libraryExpanded}
           >
-            <span aria-hidden="true" className={styles.libraryRailIcon}>
+            <Text as="span" aria-hidden="true" className={styles.libraryRailIcon}>
               ☰
-            </span>
-            <span className={styles.libraryRailText}>组件 / 模板</span>
-          </button>
+            </Text>
+            <Text as="span" className={styles.libraryRailText}>
+              组件 / 模板
+            </Text>
+          </Button>
           <Box className={styles.libraryPanelWrap}>
             <BuilderLibraryPanel
               tab={sidebarTab}
@@ -372,7 +375,7 @@ export function ThemeLayoutBuilder({
               onLibraryDragEnd={handleLibraryDragEnd}
             />
           </Box>
-          {libraryExpanded ? <div aria-hidden="true" className={styles.libraryBackdrop} /> : null}
+          {libraryExpanded ? <Box aria-hidden="true" className={styles.libraryBackdrop} /> : null}
         </Box>
 
         <Box
@@ -451,6 +454,7 @@ export function ThemeLayoutBuilder({
                 }}
               >
                 <Box
+                  data-canvas-root={currentDocument.layout.id}
                   className={styles.canvasScaleShell}
                   style={{
                     width: `${canvasWidth}px`,
@@ -473,7 +477,8 @@ export function ThemeLayoutBuilder({
             {canvases.length > 1 ? (
               <Box className={styles.canvasDots}>
                 {canvases.map((canvas, index) => (
-                  <button
+                  <Button
+                    variant="embedded"
                     key={canvas.id}
                     type="button"
                     className={cx(styles.canvasDot, canvas.id === activeCanvasId && styles.canvasDotActive)}

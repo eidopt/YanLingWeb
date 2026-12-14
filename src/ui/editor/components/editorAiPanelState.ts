@@ -11,10 +11,26 @@ interface PersistedState {
 export class EditorAiPanelState {
   private stack: EditorUndoStack;
   private document: ThemeLayoutDocument | null = null;
+  private templateId: string | null = null;
 
   constructor() {
     this.stack = new EditorUndoStack();
     this.loadFromStorage();
+  }
+
+  bindTemplate(templateId: string): void {
+    const normalized = templateId.trim();
+    if (!normalized || normalized === this.templateId) {
+      return;
+    }
+    this.templateId = normalized;
+    this.stack = new EditorUndoStack();
+    this.document = null;
+    this.loadFromStorage();
+  }
+
+  private storageKey(): string {
+    return this.templateId ? `${STORAGE_KEY}:${this.templateId}` : STORAGE_KEY;
   }
 
   pushSnapshot(snapshot: EditorUndoSnapshot, currentDocument: ThemeLayoutDocument): void {
@@ -51,7 +67,7 @@ export class EditorAiPanelState {
     this.document = null;
     if (typeof window !== 'undefined') {
       try {
-        window.localStorage.removeItem(STORAGE_KEY);
+        window.localStorage.removeItem(this.storageKey());
       } catch {
         // ignore quota / privacy errors
       }
@@ -63,7 +79,7 @@ export class EditorAiPanelState {
       return;
     }
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const raw = window.localStorage.getItem(this.storageKey());
       if (!raw) {
         return;
       }
@@ -88,7 +104,7 @@ export class EditorAiPanelState {
         document: this.document,
         stack: this.stack.toJSON(),
       };
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      window.localStorage.setItem(this.storageKey(), JSON.stringify(data));
     } catch {
       // quota exceeded — non-fatal
     }

@@ -8,6 +8,8 @@ import type {
 import {
   type AgentTemplateKnowledgeContext,
   buildConversationContextMessages,
+  buildEditorCustomComponentsContext,
+  buildEditorFollowUpVolatileContext,
   buildEditorMinimalVolatileContext,
   buildEditorStablePrefixContext,
   buildEditorTrimmedVolatileContext,
@@ -20,6 +22,7 @@ import {
   summarizeTemplateAgentKnowledge,
   type TemplateProfile,
 } from '@shared/agent/runtime';
+import { indexPage } from '@shared/theme-layout/nodeSemantics';
 
 import { createCacheStrategy } from './core/providers/cacheStrategy';
 import type { AIProvider, ProviderRequest, ProviderTool } from './core/providers/types';
@@ -34,6 +37,7 @@ export interface EditorAgentStreamRequest {
   pages?: AgentPageContext[];
   conversation?: AgentConversationMessage[];
   selectedNode?: ThemeLayoutNode | null;
+  viewIndex?: import('@shared/theme-layout/nodeSemantics').CanvasViewIndex;
   selectedDescriptor?: ThemeComponentDescriptor | null;
   clarificationChoice?: unknown;
 }
@@ -224,6 +228,40 @@ export function isEditorAgentStreamRequest(value: unknown): value is EditorAgent
   );
 }
 
+const COMPLEX_EDITOR_PROMPT_PATTERN =
+  /新建|创建|新增|添加|插入|移动|替换|重构|重做|整页|页面|全部|所有|批量|导航|主题色|样式体系|布局|create\s+page|add\s+page|insert|move|replace|refactor|batch|all\b/i;
+
+const SIMPLE_SINGLE_NODE_EDIT_PATTERN =
+  /改|修改|换成|换为|改成|变为|设为|替换文案|文案|标题|文字|按钮|标签|占位|提示|颜色|禁用|启用|删除|删掉|去掉|移除|隐藏|rename|change|update|edit|set|delete|remove|disable|enable/i;
+
+export function selectEditorTurnModel(params: {
+  requestedModel?: string;
+  models: { pro: string; lite?: string };
+  prompt: string;
+  hasBoundTarget: boolean;
+  hasClarificationChoice: boolean;
+}): string {
+  const { requestedModel, models, prompt, hasBoundTarget, hasClarificationChoice } = params;
+  if (!models.lite) {
+    return models.pro;
+  }
+  if (requestedModel && requestedModel === models.lite) {
+    return models.lite;
+  }
+  const trimmed = prompt.trim();
+  if (
+    hasBoundTarget &&
+    !hasClarificationChoice &&
+    trimmed.length > 0 &&
+    trimmed.length <= 80 &&
+    !COMPLEX_EDITOR_PROMPT_PATTERN.test(trimmed) &&
+    SIMPLE_SINGLE_NODE_EDIT_PATTERN.test(trimmed)
+  ) {
+    return models.lite;
+  }
+  return models.pro;
+}
+
 /**
  * 组装结构化编辑器流的稳定上下文、prefix 消息与最终用户消息。
  * 纯函数：所有输入显式传入，行为与原 runStructuredEditorStream 内联逻辑一致。
@@ -242,10 +280,17 @@ export function buildStructuredEditorMessages(params: {
 } {
   const { req, prompt, selectedChoiceText, providerLog, templateKnowledge, boundTargetText } =
     params;
+  const isFollowUpTurn = providerLog.length > 0;
   const skillContext = inferUiDesignSkillContext(prompt);
-  const fallbackConversation =
-    providerLog.length > 0 ? [] : buildConversationContextMessages(req.conversation);
-  const templateKnowledgeContext = summarizeTemplateAgentKnowledge(templateKnowledge);
+  const fallbackConversation = isFollowUpTurn
+    ? []
+    : buildConversationContextMessages(req.conversation);
+  const templateKnowledgeContext = isFollowUpTurn
+    ? ''
+    : summarizeTemplateAgentKnowledge(templateKnowledge);
+  const customComponentsContext = isFollowUpTurn
+    ? ''
+    : buildEditorCustomComponentsContext(req.document.components);
   const stableEditorContext = buildEditorStablePrefixContext(req.document.components);
   const effectiveTemplateProfile = templateKnowledge.effectiveProfile
     ? (templateKnowledge.effectiveProfile as TemplateProfile)
@@ -254,6 +299,42 @@ export function buildStructuredEditorMessages(params: {
     { role: 'system', content: EDITOR_COPILOT_SYSTEM_PROMPT },
     { role: 'system', content: stableEditorContext },
   ];
+  const volatileContext = selectedChoiceText
+    ? buildEditorMinimalVolatileContext(
+        req.document,
+        req.pages,
+        req.selectedNode,
+        req.selectedDescriptor,
+      )
+    : isFollowUpTurn
+      ? buildEditorFollowUpVolatileContext(
+          req.document,
+          req.pages,
+          req.selectedNode,
+          req.selectedDescriptor,
+          prompt,
+        )
+      : buildEditorTrimmedVolatileContext(
+          req.document,
+          req.pages,
+          req.selectedNode,
+          req.selectedDescriptor,
+          prompt,
+        );
+  const visible =
+    req.viewIndex && /左|右|上方|下方|旁边|第.+[行列个]|可见|屏幕/.test(prompt)
+      ? indexPage(req.document.layout, req.document.defaultPageId, req.viewIndex)
+          .filter((e) => e.bounds?.visible && !e.node.children?.length)
+          .slice(0, 8)
+          .map(({ node, role, bounds }) => [
+            node.id,
+            role,
+            bounds?.x,
+            bounds?.y,
+            bounds?.width,
+            bounds?.height,
+          ])
+      : [];
   const messages: StreamRequest['messages'] = [
     ...prefixMessages,
     ...providerLog,
@@ -263,23 +344,18 @@ export function buildStructuredEditorMessages(params: {
       content: [
         'Current turn context:',
         '',
-        formatUiDesignSkillContextForPrompt(skillContext),
+        isFollowUpTurn ? '' : formatUiDesignSkillContextForPrompt(skillContext),
+        customComponentsContext ? ['', customComponentsContext].join('\n') : '',
         templateKnowledgeContext ? ['', templateKnowledgeContext].join('\n') : '',
         '',
-        selectedChoiceText
-          ? buildEditorMinimalVolatileContext(
-              req.document,
-              req.pages,
-              req.selectedNode,
-              req.selectedDescriptor,
-            )
-          : buildEditorTrimmedVolatileContext(
-              req.document,
-              req.pages,
-              req.selectedNode,
-              req.selectedDescriptor,
-              prompt,
-            ),
+        volatileContext,
+        visible.length
+          ? 'Visible sample [id,role,x,y,w,h] in phone pixels: ' + JSON.stringify(visible)
+          : '',
+        req.viewIndex
+          ? 'Use editor_search_nodes for positions. Row/column are 1-based. ' +
+            'Use side + anchorId. Never guess an ID or fall back to the root.'
+          : '',
         selectedChoiceText
           ? ['', 'Confirmed clarification choice:', selectedChoiceText].join('\n')
           : '',

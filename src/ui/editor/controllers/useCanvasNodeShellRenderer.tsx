@@ -15,6 +15,7 @@ import {
   useLayoutEffect,
 } from 'react';
 import { editorCanvasDragStateActions, useEditorCanvasDragSnapshot } from 'state/editorCanvasDragState';
+import { Box, Button } from 'ui/base';
 
 interface UseCanvasNodeShellRendererArgs {
   currentDocument: ThemeLayoutDocument;
@@ -333,7 +334,7 @@ export function useCanvasNodeShellRenderer({
         {dropSlots
           .filter((slot) => slot.position === 'before')
           .map((slot) => (
-            <div
+            <Box
               key={`${node.id}-${slot.key}`}
               className={slot.className}
               data-drop-slot="true"
@@ -343,9 +344,10 @@ export function useCanvasNodeShellRenderer({
               data-position={slot.position}
             />
           ))}
-        <div
+        <Box
           ref={(element) => setBuilderNodeRef(node.id, element)}
           data-builder-node-id={node.id}
+          data-builder-node-alias={node.alias}
           data-parent-alias={parent?.alias ?? ''}
           draggable={false}
           className={cx(
@@ -429,7 +431,8 @@ export function useCanvasNodeShellRenderer({
           }}
         >
           {showDropBefore ? (
-            <span
+            <Box
+              as="span"
               className={cx(
                 styles.dropIndicator,
                 showHorizontalDrop ? styles.dropIndicatorLeft : styles.dropIndicatorBefore,
@@ -437,7 +440,8 @@ export function useCanvasNodeShellRenderer({
             />
           ) : null}
           {node.id !== currentDocument.layout.id ? (
-            <button
+            <Button
+              variant="embedded"
               type="button"
               className={styles.canvasDeleteButton}
               aria-label={themeLayoutBuilderContent.nodeActions.deleteAriaLabel}
@@ -452,12 +456,13 @@ export function useCanvasNodeShellRenderer({
               }}
             >
               ×
-            </button>
+            </Button>
           ) : null}
-          <div className={styles.canvasNodeContent}>{rendered}</div>
+          <Box className={styles.canvasNodeContent}>{rendered}</Box>
 
           {isSelected && capabilities.canResizeWidth ? (
-            <button
+            <Button
+              variant="embedded"
               type="button"
               className={cx(styles.resizeHandle, styles.resizeHandleX)}
               onPointerDown={(event) => startResize(node, 'x', event)}
@@ -466,7 +471,8 @@ export function useCanvasNodeShellRenderer({
           ) : null}
 
           {isSelected && capabilities.canResizeHeight ? (
-            <button
+            <Button
+              variant="embedded"
               type="button"
               className={cx(styles.resizeHandle, styles.resizeHandleY)}
               onPointerDown={(event) => startResize(node, 'y', event)}
@@ -475,7 +481,8 @@ export function useCanvasNodeShellRenderer({
           ) : null}
 
           {isSelected && capabilities.canResizeWidth && capabilities.canResizeHeight ? (
-            <button
+            <Button
+              variant="embedded"
               type="button"
               className={cx(styles.resizeHandle, styles.resizeHandleCorner)}
               onPointerDown={(event) => startResize(node, 'xy', event)}
@@ -484,18 +491,19 @@ export function useCanvasNodeShellRenderer({
           ) : null}
 
           {showDropAfter ? (
-            <span
+            <Box
+              as="span"
               className={cx(
                 styles.dropIndicator,
                 showHorizontalDrop ? styles.dropIndicatorRight : styles.dropIndicatorAfter,
               )}
             />
           ) : null}
-        </div>
+        </Box>
         {dropSlots
           .filter((slot) => slot.position === 'after')
           .map((slot) => (
-            <div
+            <Box
               key={`${node.id}-${slot.key}`}
               className={slot.className}
               data-drop-slot="true"

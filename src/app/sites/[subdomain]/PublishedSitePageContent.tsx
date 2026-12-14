@@ -1,6 +1,7 @@
 'use client';
 
 import styles from './PublishedSitePageContent.module.css';
+import { Box } from 'ui/base';
 import type { ThemeLayoutDocument } from 'ui/layout/types';
 import {
   DynamicThemeRenderer,
@@ -26,10 +27,10 @@ export function PublishedSitePageContent({ config }: PublishedSitePageContentPro
   });
 
   return (
-    <main className={styles.page} style={config.runtime.cssVars}>
+    <Box as="main" className={styles.page} style={config.runtime.cssVars}>
       <RendererErrorBoundary resetKeys={[controller.state.activePageId]}>
         <DynamicThemeRenderer controller={controller} />
       </RendererErrorBoundary>
-    </main>
+    </Box>
   );
 }

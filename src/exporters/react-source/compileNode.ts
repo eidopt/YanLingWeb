@@ -12,6 +12,7 @@ import {
   mergeFlags,
   withUnsupportedDataBindingComment,
 } from './compileNode.shared';
+import type { CoreAlias } from '@shared/theme-layout/componentCatalog';
 import type { ThemeLayoutNode } from 'ui/layout/types';
 
 export type { CompileNodeOptions };
@@ -21,7 +22,7 @@ const aliasHandlers: Record<string, CaseHandler> = {
   ...controlsHandlers,
   ...mediaHandlers,
   ...dataHandlers,
-};
+} satisfies Record<CoreAlias, CaseHandler>;
 
 function compileDefault(args: CaseArgs): CompiledNode {
   const { node, context, nextContext } = args;

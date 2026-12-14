@@ -1,9 +1,9 @@
 {
   "templateId": "news-feed",
   "name": "新闻资讯",
-  "tagline": "适用于新闻客户端、资讯聚合、头条阅读等场景的小程序模板，包含资讯首页、新闻详情、专题频道、评论收藏页面",
-  "description": "适用于新闻客户端、资讯聚合、头条阅读等场景的小程序模板，包含资讯首页、新闻详情、专题频道、评论收藏页面",
-  "accent": "#b91c1c",
+  "tagline": "城市早报、深度专题和个人收藏",
+  "description": "新闻资讯 · 城市早报、深度专题和个人收藏，包含城市日报、新闻详情、城市专题、我的收藏。",
+  "accent": "#be302c",
   "category": "news-feed",
   "displayCategory": "general",
   "categoryLabel": "新闻资讯",
@@ -31,11 +31,10 @@
     "content"
   ],
   "traits": [
-    "新闻",
     "资讯",
     "头条",
-    "阅读",
-    "媒体"
+    "本地新闻",
+    "专题"
   ],
   "tags": [
     "新闻",
@@ -45,171 +44,94 @@
     "媒体"
   ],
   "cssVars": {
-    "--color-primary": "#b91c1c",
-    "--color-primary-dark": "#991b1b",
-    "--color-primary-light": "#fee2e2",
-    "--color-text-primary": "#241a16",
-    "--color-text-secondary": "#655a55",
-    "--color-border": "#e9dfdb",
-    "--color-background": "#faf7f5",
-    "--color-surface": "#ffffff",
-    "--color-bg": "#faf7f5",
+    "--screen-width": "100%",
+    "--accent": "#be302c",
+    "--color-primary": "#be302c",
+    "--color-bg": "#ffffff",
+    "--color-background": "#ffffff",
     "--color-card": "#ffffff",
-    "--text-base": "#241a16",
-    "--radius-base": "0.4rem",
-    "--accent": "#b91c1c"
+    "--text-base": "#18232e",
+    "--text-muted-color": "#647182",
+    "--radius-base": "10px",
+    "--panel-bg": "#ffffff",
+    "--surface": "#ffffff"
   },
   "cssAnimations": {},
-  "componentTemplates": {
-    "biz-hero-banner": {
-      "root": {
-        "alias": "core.panel",
-        "props": {
-          "tone": "accent",
-          "gap": 12,
-          "style": {
-            "width": "100%",
-            "padding": "28px 24px",
-            "color": "#fff",
-            "borderRadius": "0 0 28px 28px",
-            "background": "linear-gradient(135deg, var(--color-primary), var(--color-primary-dark, var(--color-primary)))",
-            "boxShadow": "0 16px 36px rgba(15,23,42,0.18)"
-          }
-        },
-        "children": [
-          {
-            "alias": "core.tag",
-            "props": {
-              "label": {
-                "$bind": "badge"
-              },
-              "tone": "member",
-              "style": {
-                "alignSelf": "flex-start",
-                "background": "rgba(255,255,255,0.22)",
-                "color": "#fff"
-              }
-            }
-          },
-          {
-            "alias": "core.text",
-            "props": {
-              "text": {
-                "$bind": "title"
-              },
-              "variant": "display",
-              "style": {
-                "color": "#fff"
-              }
-            }
-          },
-          {
-            "alias": "core.text",
-            "props": {
-              "text": {
-                "$bind": "subtitle"
-              },
-              "variant": "body",
-              "style": {
-                "color": "rgba(255,255,255,0.86)"
-              }
-            }
-          },
-          {
-            "alias": "core.button",
-            "props": {
-              "label": {
-                "$bind": "actionLabel"
-              },
-              "variant": "secondary",
-              "style": {
-                "width": "100%",
-                "marginTop": "8px"
-              }
-            }
-          }
-        ]
-      }
-    }
-  },
+  "componentTemplates": {},
   "layoutDocument": {
-    "version": 1,
+    "version": 2,
+    "schemaVersion": 1,
     "themeId": "news-feed",
     "themeName": "新闻资讯",
-    "description": "适用于新闻客户端、资讯聚合、头条阅读等场景的小程序模板，包含资讯首页、新闻详情、专题频道、评论收藏页面",
+    "description": "新闻资讯 · 城市早报、深度专题和个人收藏，包含城市日报、新闻详情、城市专题、我的收藏。",
     "components": [
       {
-        "alias": "core.image",
-        "name": "图片",
-        "kind": "component",
-        "description": "图片组件",
+        "alias": "core.screen",
+        "name": "Screen",
+        "kind": "layout",
+        "description": "Page root",
         "props": [
-          {
-            "name": "alt",
-            "type": "string",
-            "label": "替代文本"
-          },
-          {
-            "name": "iconColor",
-            "type": "string",
-            "label": "图标颜色"
-          },
-          {
-            "name": "objectFit",
-            "type": "string",
-            "label": "图片填充方式"
-          },
-          {
-            "name": "src",
-            "type": "string",
-            "label": "图片地址"
-          },
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          },
           {
             "name": "title",
             "type": "string",
-            "label": "标题"
+            "label": "页面标题"
+          },
+          {
+            "name": "statusTime",
+            "type": "string",
+            "label": "状态栏时间"
+          },
+          {
+            "name": "headerActionLabel",
+            "type": "string",
+            "label": "顶栏操作文案"
+          },
+          {
+            "name": "surface",
+            "type": "string",
+            "enum": [
+              "mini-program",
+              "mobile-app",
+              "web"
+            ],
+            "label": "平台形态"
+          },
+          {
+            "name": "chrome",
+            "type": "string",
+            "enum": [
+              "wechat",
+              "app",
+              "none"
+            ],
+            "label": "外壳样式"
           }
         ]
       },
       {
-        "alias": "core.panel",
-        "name": "面板容器",
+        "alias": "core.stack",
+        "name": "Stack",
         "kind": "layout",
-        "description": "面板容器组件",
+        "description": "Vertical container",
         "props": [
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          },
-          {
-            "name": "tone",
-            "type": "string",
-            "label": "风格"
-          },
           {
             "name": "gap",
             "type": "string",
             "label": "间距"
+          },
+          {
+            "name": "alignItems",
+            "type": "string",
+            "label": "纵向对齐"
           }
         ]
       },
       {
         "alias": "core.row",
-        "name": "横向容器",
+        "name": "Row",
         "kind": "layout",
-        "description": "横向容器组件",
+        "description": "Horizontal container",
         "props": [
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          },
           {
             "name": "gap",
             "type": "string",
@@ -217,8 +139,8 @@
           },
           {
             "name": "wrap",
-            "type": "string",
-            "label": "换行"
+            "type": "boolean",
+            "label": "自动换行"
           },
           {
             "name": "justify",
@@ -233,79 +155,15 @@
           {
             "name": "tone",
             "type": "string",
-            "label": "风格"
-          }
-        ]
-      },
-      {
-        "alias": "core.screen",
-        "name": "页面画布",
-        "kind": "layout",
-        "description": "页面画布组件",
-        "props": [
-          {
-            "name": "title",
-            "type": "string",
-            "label": "标题"
-          }
-        ]
-      },
-      {
-        "alias": "core.stack",
-        "name": "纵向容器",
-        "kind": "layout",
-        "description": "纵向容器组件",
-        "props": [
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          },
-          {
-            "name": "gap",
-            "type": "string",
-            "label": "间距"
-          },
-          {
-            "name": "alignItems",
-            "type": "string",
-            "label": "对齐方式"
-          }
-        ]
-      },
-      {
-        "alias": "core.text",
-        "name": "文本",
-        "kind": "component",
-        "description": "文本组件",
-        "props": [
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          },
-          {
-            "name": "text",
-            "type": "string",
-            "label": "显示内容"
-          },
-          {
-            "name": "variant",
-            "type": "string",
-            "label": "文字层级"
-          },
-          {
-            "name": "as",
-            "type": "string",
-            "label": "标签"
+            "label": "色调"
           }
         ]
       },
       {
         "alias": "core.grid",
-        "name": "网格容器",
+        "name": "Grid",
         "kind": "layout",
-        "description": "网格容器 组件",
+        "description": "Grid container",
         "props": [
           {
             "name": "gap",
@@ -316,251 +174,98 @@
             "name": "columns",
             "type": "number",
             "label": "列数"
+          }
+        ]
+      },
+      {
+        "alias": "core.text",
+        "name": "Text",
+        "kind": "component",
+        "description": "Text node",
+        "props": [
+          {
+            "name": "text",
+            "type": "string",
+            "label": "文本内容"
           },
           {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
+            "name": "variant",
+            "type": "string",
+            "enum": [
+              "display",
+              "heading",
+              "subheading",
+              "body",
+              "caption",
+              "price",
+              "overline",
+              "eyebrow",
+              "title",
+              "subtitle"
+            ],
+            "label": "文字样式"
+          },
+          {
+            "name": "as",
+            "type": "string",
+            "label": "渲染标签"
           }
         ]
       },
       {
         "alias": "core.button",
-        "name": "按钮",
+        "name": "Button",
         "kind": "component",
-        "description": "按钮 组件",
+        "description": "Action button",
         "props": [
           {
             "name": "label",
             "type": "string",
-            "label": "显示文字"
+            "label": "按钮文案"
           },
           {
             "name": "variant",
             "type": "string",
-            "label": "文字层级"
+            "enum": [
+              "primary",
+              "secondary",
+              "link",
+              "pill"
+            ],
+            "label": "按钮样式"
           },
           {
             "name": "active",
-            "type": "string",
-            "label": "选中"
+            "type": "boolean",
+            "label": "选中状态"
           },
           {
             "name": "disabled",
-            "type": "string",
+            "type": "boolean",
             "label": "禁用"
           },
           {
             "name": "icon",
             "type": "string",
             "label": "图标"
-          },
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
           }
         ]
       },
       {
-        "alias": "core.tag",
-        "name": "标签",
+        "alias": "core.image",
+        "name": "Image",
         "kind": "component",
-        "description": "标签 组件",
+        "description": "Image placeholder",
         "props": [
           {
-            "name": "label",
+            "name": "src",
             "type": "string",
-            "label": "显示文字"
+            "label": "图片地址"
           },
           {
-            "name": "tone",
+            "name": "alt",
             "type": "string",
-            "label": "风格"
-          },
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          }
-        ]
-      },
-      {
-        "alias": "core.tabs",
-        "name": "标签导航",
-        "kind": "component",
-        "description": "标签导航 组件",
-        "props": [
-          {
-            "name": "tabs",
-            "type": "string",
-            "label": "标签项"
-          },
-          {
-            "name": "activeTab",
-            "type": "string",
-            "label": "当前标签"
-          },
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          }
-        ]
-      },
-      {
-        "alias": "core.search",
-        "name": "搜索框",
-        "kind": "component",
-        "description": "搜索框 组件",
-        "props": [
-          {
-            "name": "placeholder",
-            "type": "string",
-            "label": "占位文本"
-          },
-          {
-            "name": "value",
-            "type": "number",
-            "label": "值"
-          },
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          }
-        ]
-      },
-      {
-        "alias": "core.input",
-        "name": "输入框",
-        "kind": "component",
-        "description": "输入框 组件",
-        "props": [
-          {
-            "name": "placeholder",
-            "type": "string",
-            "label": "占位文本"
-          },
-          {
-            "name": "label",
-            "type": "string",
-            "label": "显示文字"
-          },
-          {
-            "name": "type",
-            "type": "string",
-            "label": "类型"
-          },
-          {
-            "name": "value",
-            "type": "number",
-            "label": "值"
-          },
-          {
-            "name": "disabled",
-            "type": "string",
-            "label": "禁用"
-          },
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          }
-        ]
-      },
-      {
-        "alias": "core.notice",
-        "name": "提示",
-        "kind": "component",
-        "description": "提示 组件",
-        "props": [
-          {
-            "name": "text",
-            "type": "string",
-            "label": "显示内容"
-          },
-          {
-            "name": "tone",
-            "type": "string",
-            "label": "风格"
-          },
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          }
-        ]
-      },
-      {
-        "alias": "core.progress",
-        "name": "进度条",
-        "kind": "component",
-        "description": "进度条 组件",
-        "props": [
-          {
-            "name": "value",
-            "type": "number",
-            "label": "值"
-          },
-          {
-            "name": "max",
-            "type": "number",
-            "label": "最大值"
-          },
-          {
-            "name": "tone",
-            "type": "string",
-            "label": "风格"
-          },
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          }
-        ]
-      },
-      {
-        "alias": "core.divider",
-        "name": "分隔线",
-        "kind": "component",
-        "description": "分隔线 组件",
-        "props": [
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          }
-        ]
-      },
-      {
-        "alias": "core.spacer",
-        "name": "空白",
-        "kind": "component",
-        "description": "空白 组件",
-        "props": [
-          {
-            "name": "size",
-            "type": "string",
-            "label": "尺寸"
-          },
-          {
-            "name": "style",
-            "type": "object",
-            "label": "样式"
-          }
-        ]
-      },
-      {
-        "alias": "biz-hero-banner",
-        "name": "业务头图",
-        "kind": "component",
-        "description": "业务头图组件",
-        "props": [
-          {
-            "name": "badge",
-            "type": "string",
-            "label": "徽标"
+            "label": "替代文本"
           },
           {
             "name": "title",
@@ -568,14 +273,42 @@
             "label": "标题"
           },
           {
-            "name": "subtitle",
+            "name": "iconColor",
             "type": "string",
-            "label": "副标题"
+            "label": "占位底色"
           },
           {
-            "name": "actionLabel",
+            "name": "objectFit",
             "type": "string",
-            "label": "行动按钮文案"
+            "enum": [
+              "cover",
+              "contain",
+              "fill"
+            ],
+            "label": "填充方式"
+          }
+        ]
+      },
+      {
+        "alias": "core.tabbar",
+        "name": "TabBar",
+        "kind": "component",
+        "description": "Bottom tab bar for mobile navigation",
+        "props": [
+          {
+            "name": "items",
+            "type": "string[]",
+            "label": "标签项"
+          },
+          {
+            "name": "active",
+            "type": "string",
+            "label": "当前项"
+          },
+          {
+            "name": "icons",
+            "type": "string[]",
+            "label": "图标"
           }
         ]
       }
@@ -584,2964 +317,2515 @@
     "pages": [
       {
         "id": "page-home",
-        "name": "资讯首页",
-        "description": "新闻资讯",
+        "name": "城市日报",
+        "description": "城市日报",
         "layout": {
           "id": "page-home-screen",
           "alias": "core.screen",
+          "props": {
+            "title": "城市日报",
+            "surface": "mini-program",
+            "chrome": "wechat",
+            "statusTime": "9:41",
+            "style": {
+              "background": "#ffffff"
+            }
+          },
           "layout": {
             "mode": "flow",
             "order": 0
           },
-          "props": {
-            "title": "资讯首页",
-            "style": {
-              "background": "#faf7f5"
-            }
-          },
           "children": [
             {
-              "id": "news-flash-card",
-              "alias": "core.panel",
+              "id": "news-feed-row-3",
+              "alias": "core.row",
+              "props": {
+                "gap": "12px",
+                "justify": "space-between",
+                "align": "center",
+                "style": {
+                  "borderBottom": "2px solid #be302c",
+                  "paddingBottom": "8px"
+                }
+              },
               "layout": {
                 "mode": "flow",
-                "order": 0,
+                "order": 1,
                 "width": "100%"
-              },
-              "props": {
-                "style": {
-                  "margin": "20rpx 20rpx 0",
-                  "padding": "28rpx",
-                  "borderRadius": "30rpx",
-                  "background": "#fff",
-                  "borderLeft": "10rpx solid #b91c1c"
-                }
               },
               "children": [
                 {
-                  "id": "news-flash-top",
-                  "alias": "core.row",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0,
-                    "width": "100%"
-                  },
-                  "props": {
-                    "style": {
-                      "justifyContent": "space-between",
-                      "alignItems": "center"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "news-flash-tag",
-                      "alias": "core.tag",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "label": "快讯",
-                        "tone": "hot",
-                        "style": {}
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "news-flash-time",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "text": "刚刚",
-                        "variant": "caption",
-                        "style": {
-                          "color": "#655a55"
-                        }
-                      },
-                      "children": []
-                    }
-                  ]
-                },
-                {
-                  "id": "news-flash-title",
+                  "id": "news-feed-text-1",
                   "alias": "core.text",
+                  "props": {
+                    "text": "早间速览",
+                    "variant": "heading",
+                    "style": {
+                      "fontSize": "21px",
+                      "fontWeight": 800,
+                      "color": "#be302c",
+                      "lineHeight": 1.4,
+                      "textWrap": "balance"
+                    }
+                  },
                   "layout": {
                     "mode": "flow",
                     "order": 1
                   },
-                  "props": {
-                    "text": "城市低空航线试运行，首批站点公布",
-                    "variant": "display",
-                    "style": {
-                      "marginTop": "18rpx",
-                      "color": "#111827"
-                    }
-                  },
-                  "children": []
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-home.news-feed-text-1.text",
+                    "regionKey": "page-home.item",
+                    "aiRole": "section_header",
+                    "displayName": "早间速览"
+                  }
                 },
                 {
-                  "id": "news-flash-desc",
+                  "id": "news-feed-text-2",
                   "alias": "core.text",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 2
-                  },
                   "props": {
-                    "text": "滚动更新 · 12 条相关报道",
+                    "text": "06 月 12 日   星期六",
                     "variant": "caption",
                     "style": {
-                      "marginTop": "12rpx",
-                      "color": "#655a55"
+                      "fontSize": "13px",
+                      "fontWeight": 400,
+                      "color": "#647182",
+                      "lineHeight": 1.4
                     }
                   },
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "news-channel-row",
-              "alias": "core.row",
-              "layout": {
-                "mode": "flow",
-                "order": 1,
-                "width": "100%"
-              },
-              "props": {
-                "style": {
-                  "padding": "18rpx 20rpx 0",
-                  "gap": "12rpx",
-                  "overflowX": "auto"
-                }
-              },
-              "children": [
-                {
-                  "id": "news-channel-0",
-                  "alias": "core.button",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0
-                  },
-                  "props": {
-                    "label": "关注",
-                    "variant": "primary",
-                    "style": {
-                      "minWidth": "104rpx"
-                    }
-                  },
-                  "children": []
-                },
-                {
-                  "id": "news-channel-1",
-                  "alias": "core.button",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 1
-                  },
-                  "props": {
-                    "label": "本地",
-                    "variant": "pill",
-                    "style": {
-                      "minWidth": "104rpx"
-                    }
-                  },
-                  "children": []
-                },
-                {
-                  "id": "news-channel-2",
-                  "alias": "core.button",
                   "layout": {
                     "mode": "flow",
                     "order": 2
                   },
-                  "props": {
-                    "label": "科技",
-                    "variant": "pill",
-                    "style": {
-                      "minWidth": "104rpx"
-                    }
-                  },
-                  "children": []
-                },
-                {
-                  "id": "news-channel-3",
-                  "alias": "core.button",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 3
-                  },
-                  "props": {
-                    "label": "财经",
-                    "variant": "pill",
-                    "style": {
-                      "minWidth": "104rpx"
-                    }
-                  },
-                  "children": []
-                },
-                {
-                  "id": "news-channel-4",
-                  "alias": "core.button",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 4
-                  },
-                  "props": {
-                    "label": "生活",
-                    "variant": "pill",
-                    "style": {
-                      "minWidth": "104rpx"
-                    }
-                  },
-                  "children": []
-                },
-                {
-                  "id": "news-channel-5",
-                  "alias": "core.button",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 5
-                  },
-                  "props": {
-                    "label": "视频",
-                    "variant": "pill",
-                    "style": {
-                      "minWidth": "104rpx"
-                    }
-                  },
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "news-topic-grid",
-              "alias": "core.grid",
-              "layout": {
-                "mode": "flow",
-                "order": 2,
-                "width": "100%"
-              },
-              "props": {
-                "columns": 2,
-                "style": {
-                  "padding": "20rpx",
-                  "gap": "16rpx"
-                }
-              },
-              "children": [
-                {
-                  "id": "news-topic-0",
-                  "alias": "core.panel",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0,
-                    "width": "100%"
-                  },
-                  "props": {
-                    "style": {
-                      "minHeight": "150rpx",
-                      "padding": "22rpx",
-                      "borderRadius": "24rpx",
-                      "background": "#fee2e2"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "news-topic-icon-0",
-                      "alias": "core.image",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "alt": "热点追踪图标",
-                        "title": "热点追踪图标",
-                        "iconColor": "#b91c1c",
-                        "objectFit": "contain",
-                        "style": {
-                          "width": "60rpx",
-                          "height": "60rpx"
-                        },
-                        "src": "/template-assets/generated/news-feed/news-topic-icon-0.avif"
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "news-topic-title-0",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "text": "热点追踪",
-                        "variant": "subheading",
-                        "style": {
-                          "marginTop": "14rpx"
-                        }
-                      },
-                      "children": []
-                    }
-                  ]
-                },
-                {
-                  "id": "news-topic-1",
-                  "alias": "core.panel",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 1,
-                    "width": "100%"
-                  },
-                  "props": {
-                    "style": {
-                      "minHeight": "150rpx",
-                      "padding": "22rpx",
-                      "borderRadius": "24rpx",
-                      "background": "#dbeafe"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "news-topic-icon-1",
-                      "alias": "core.image",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "alt": "深度专题图标",
-                        "title": "深度专题图标",
-                        "iconColor": "#2563eb",
-                        "objectFit": "contain",
-                        "style": {
-                          "width": "60rpx",
-                          "height": "60rpx"
-                        },
-                        "src": "/template-assets/generated/news-feed/news-topic-icon-1.avif"
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "news-topic-title-1",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "text": "深度专题",
-                        "variant": "subheading",
-                        "style": {
-                          "marginTop": "14rpx"
-                        }
-                      },
-                      "children": []
-                    }
-                  ]
-                },
-                {
-                  "id": "news-topic-2",
-                  "alias": "core.panel",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 2,
-                    "width": "100%"
-                  },
-                  "props": {
-                    "style": {
-                      "minHeight": "150rpx",
-                      "padding": "22rpx",
-                      "borderRadius": "24rpx",
-                      "background": "#fef3c7"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "news-topic-icon-2",
-                      "alias": "core.image",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "alt": "视频新闻图标",
-                        "title": "视频新闻图标",
-                        "iconColor": "#d97706",
-                        "objectFit": "contain",
-                        "style": {
-                          "width": "60rpx",
-                          "height": "60rpx"
-                        },
-                        "src": "/template-assets/generated/news-feed/news-topic-icon-2.avif"
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "news-topic-title-2",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "text": "视频新闻",
-                        "variant": "subheading",
-                        "style": {
-                          "marginTop": "14rpx"
-                        }
-                      },
-                      "children": []
-                    }
-                  ]
-                },
-                {
-                  "id": "news-topic-3",
-                  "alias": "core.panel",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 3,
-                    "width": "100%"
-                  },
-                  "props": {
-                    "style": {
-                      "minHeight": "150rpx",
-                      "padding": "22rpx",
-                      "borderRadius": "24rpx",
-                      "background": "#dcfce7"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "news-topic-icon-3",
-                      "alias": "core.image",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "alt": "早晚报图标",
-                        "title": "早晚报图标",
-                        "iconColor": "#16a34a",
-                        "objectFit": "contain",
-                        "style": {
-                          "width": "60rpx",
-                          "height": "60rpx"
-                        },
-                        "src": "/template-assets/generated/news-feed/news-topic-icon-3.avif"
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "news-topic-title-3",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "text": "早晚报",
-                        "variant": "subheading",
-                        "style": {
-                          "marginTop": "14rpx"
-                        }
-                      },
-                      "children": []
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "news-waterfall-list",
-              "alias": "core.stack",
-              "layout": {
-                "mode": "flow",
-                "order": 3,
-                "width": "100%"
-              },
-              "props": {
-                "style": {
-                  "padding": "0 20rpx 20rpx",
-                  "gap": "16rpx"
-                }
-              },
-              "children": [
-                {
-                  "id": "news-item-0",
-                  "alias": "core.row",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0,
-                    "width": "100%"
-                  },
-                  "props": {
-                    "style": {
-                      "padding": "18rpx",
-                      "borderRadius": "22rpx",
-                      "background": "#fff",
-                      "gap": "16rpx"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "news-item-copy-0",
-                      "alias": "core.stack",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0,
-                        "width": "auto"
-                      },
-                      "props": {
-                        "style": {
-                          "flex": 1,
-                          "gap": "8rpx"
-                        }
-                      },
-                      "children": [
-                        {
-                          "id": "news-item-title-0",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 0
-                          },
-                          "props": {
-                            "text": "社区商业街完成改造",
-                            "variant": "subheading",
-                            "style": {}
-                          },
-                          "children": []
-                        },
-                        {
-                          "id": "news-item-meta-0",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 1
-                          },
-                          "props": {
-                            "text": "1小时前 · 1200 阅读",
-                            "variant": "caption",
-                            "style": {
-                              "color": "#655a55"
-                            }
-                          },
-                          "children": []
-                        }
-                      ]
-                    },
-                    {
-                      "id": "news-item-img-0",
-                      "alias": "core.image",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "alt": "社区商业街",
-                        "title": "新闻缩略图",
-                        "iconColor": "#b91c1c",
-                        "objectFit": "cover",
-                        "style": {
-                          "width": "136rpx",
-                          "height": "104rpx",
-                          "borderRadius": "18rpx"
-                        },
-                        "src": "https://live.staticflickr.com/8367/8499922703_b531c9581d_b.jpg"
-                      },
-                      "children": []
-                    }
-                  ]
-                },
-                {
-                  "id": "news-item-1",
-                  "alias": "core.row",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 1,
-                    "width": "100%"
-                  },
-                  "props": {
-                    "style": {
-                      "padding": "18rpx",
-                      "borderRadius": "22rpx",
-                      "background": "#fff",
-                      "gap": "16rpx"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "news-item-copy-1",
-                      "alias": "core.stack",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0,
-                        "width": "auto"
-                      },
-                      "props": {
-                        "style": {
-                          "flex": 1,
-                          "gap": "8rpx"
-                        }
-                      },
-                      "children": [
-                        {
-                          "id": "news-item-title-1",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 0
-                          },
-                          "props": {
-                            "text": "新能源车补能地图上线",
-                            "variant": "subheading",
-                            "style": {}
-                          },
-                          "children": []
-                        },
-                        {
-                          "id": "news-item-meta-1",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 1
-                          },
-                          "props": {
-                            "text": "2小时前 · 1560 阅读",
-                            "variant": "caption",
-                            "style": {
-                              "color": "#655a55"
-                            }
-                          },
-                          "children": []
-                        }
-                      ]
-                    },
-                    {
-                      "id": "news-item-img-1",
-                      "alias": "core.image",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "alt": "新能源车充电站",
-                        "title": "新闻缩略图",
-                        "iconColor": "#2563eb",
-                        "objectFit": "cover",
-                        "style": {
-                          "width": "136rpx",
-                          "height": "104rpx",
-                          "borderRadius": "18rpx"
-                        },
-                        "src": "https://live.staticflickr.com/8543/8638198650_e6ca0f3b10_b.jpg"
-                      },
-                      "children": []
-                    }
-                  ]
-                },
-                {
-                  "id": "news-item-2",
-                  "alias": "core.row",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 2,
-                    "width": "100%"
-                  },
-                  "props": {
-                    "style": {
-                      "padding": "18rpx",
-                      "borderRadius": "22rpx",
-                      "background": "#fff",
-                      "gap": "16rpx"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "news-item-copy-2",
-                      "alias": "core.stack",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0,
-                        "width": "auto"
-                      },
-                      "props": {
-                        "style": {
-                          "flex": 1,
-                          "gap": "8rpx"
-                        }
-                      },
-                      "children": [
-                        {
-                          "id": "news-item-title-2",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 0
-                          },
-                          "props": {
-                            "text": "青年夜校新增 20 门课程",
-                            "variant": "subheading",
-                            "style": {}
-                          },
-                          "children": []
-                        },
-                        {
-                          "id": "news-item-meta-2",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 1
-                          },
-                          "props": {
-                            "text": "3小时前 · 1920 阅读",
-                            "variant": "caption",
-                            "style": {
-                              "color": "#655a55"
-                            }
-                          },
-                          "children": []
-                        }
-                      ]
-                    },
-                    {
-                      "id": "news-item-img-2",
-                      "alias": "core.image",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "alt": "青年夜校课堂",
-                        "title": "新闻缩略图",
-                        "iconColor": "#16a34a",
-                        "objectFit": "cover",
-                        "style": {
-                          "width": "136rpx",
-                          "height": "104rpx",
-                          "borderRadius": "18rpx"
-                        },
-                        "src": "https://live.staticflickr.com/2829/33880872455_2d50a6176e_b.jpg"
-                      },
-                      "children": []
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "page-home-bottom-tabs",
-              "alias": "core.tabs",
-              "slot": "footer",
-              "layout": {
-                "mode": "flow",
-                "order": 999,
-                "width": "100%"
-              },
-              "props": {
-                "tabs": [
-                  "资讯首页",
-                  "新闻详情",
-                  "专题频道",
-                  "评论收藏"
-                ],
-                "activeTab": "资讯首页"
-              },
-              "interactions": {
-                "onTabClick": {
-                  "资讯首页": {
-                    "type": "navigate",
-                    "targetPageId": "page-home"
-                  },
-                  "新闻详情": {
-                    "type": "navigate",
-                    "targetPageId": "page-detail"
-                  },
-                  "专题频道": {
-                    "type": "navigate",
-                    "targetPageId": "page-topic"
-                  },
-                  "评论收藏": {
-                    "type": "navigate",
-                    "targetPageId": "page-favorites"
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-home.news-feed-text-2.text",
+                    "regionKey": "page-home.item",
+                    "aiRole": "text",
+                    "displayName": "06 月 12 日   星期六"
                   }
                 }
-              },
-              "children": []
-            }
-          ]
-        }
-      },
-      {
-        "id": "page-detail",
-        "name": "新闻详情",
-        "description": "2024年科技发展新趋势：智能将如何改变我们的生活",
-        "layout": {
-          "id": "page-detail-screen",
-          "alias": "core.screen",
-          "layout": {
-            "mode": "flow",
-            "order": 1
-          },
-          "props": {
-            "title": "新闻详情",
-            "style": {
-              "background": "var(--color-background, #faf7f5)"
-            }
-          },
-          "children": [
-            {
-              "id": "page-detail-hero-banner",
-              "alias": "biz-hero-banner",
-              "layout": {
-                "mode": "flow",
-                "order": 0,
-                "width": "100%"
-              },
-              "props": {
-                "badge": "新闻资讯",
-                "title": "新闻详情",
-                "subtitle": "2024年科技发展新趋势：智能将如何改变我们的生活",
-                "actionLabel": "继续阅读"
-              },
-              "children": []
+              ],
+              "meta": {
+                "regionKey": "page-home.item",
+                "slotKey": "page-home.news-feed-row-3.row",
+                "aiRole": "row",
+                "displayName": "row"
+              }
             },
             {
-              "id": "detail-cover",
-              "alias": "core.image",
-              "layout": {
-                "mode": "flow",
-                "order": 1,
-                "width": "100%"
-              },
+              "id": "news-feed-row-10",
+              "alias": "core.row",
               "props": {
-                "style": {
-                  "width": "100%",
-                  "height": "400rpx"
-                },
-                "alt": "科技趋势封面",
-                "title": "业务视觉元素",
-                "iconColor": "#b91c1c",
-                "objectFit": "cover",
-                "src": "https://live.staticflickr.com/65535/53168193436_d78a640292_b.jpg"
+                "gap": "12px",
+                "justify": "space-between",
+                "align": "center",
+                "style": {}
               },
-              "children": []
-            },
-            {
-              "id": "detail-header",
-              "alias": "core.panel",
               "layout": {
                 "mode": "flow",
                 "order": 2,
                 "width": "100%"
               },
-              "props": {
-                "style": {
-                  "padding": "24rpx 32rpx",
-                  "background": "#fff"
-                }
-              },
               "children": [
                 {
-                  "id": "detail-title",
-                  "alias": "core.text",
+                  "id": "news-feed-stack-9",
+                  "alias": "core.stack",
+                  "props": {
+                    "gap": "7px",
+                    "alignItems": "stretch",
+                    "style": {}
+                  },
                   "layout": {
                     "mode": "flow",
-                    "order": 0
-                  },
-                  "props": {
-                    "text": "2024年科技发展新趋势：智能将如何改变我们的生活",
-                    "style": {
-                      "fontSize": "40rpx",
-                      "fontWeight": "bold",
-                      "lineHeight": "1.5"
-                    },
-                    "variant": "heading"
-                  },
-                  "children": []
-                },
-                {
-                  "id": "detail-meta",
-                  "alias": "core.row",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 1
-                  },
-                  "props": {
-                    "style": {
-                      "marginTop": "20rpx",
-                      "gap": "24rpx",
-                      "alignItems": "center"
-                    }
+                    "order": 1,
+                    "width": "100%"
                   },
                   "children": [
                     {
-                      "id": "detail-source",
-                      "alias": "core.row",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
+                      "id": "news-feed-image-4",
+                      "alias": "core.image",
                       "props": {
+                        "src": "/template-assets/generated/mobile/city.avif",
+                        "alt": "滨江城市天际线",
+                        "objectFit": "cover",
                         "style": {
-                          "gap": "8rpx",
-                          "alignItems": "center"
+                          "height": "145px",
+                          "width": "100%",
+                          "borderRadius": "4px",
+                          "flexShrink": 0,
+                          "background": "transparent"
                         }
                       },
-                      "children": [
-                        {
-                          "id": "source-avatar",
-                          "alias": "core.image",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 0
-                          },
-                          "props": {
-                            "style": {
-                              "width": "48rpx",
-                              "height": "48rpx",
-                              "borderRadius": "50%"
-                            },
-                            "alt": "科技日报",
-                            "title": "业务视觉元素",
-                            "iconColor": "#b91c1c",
-                            "objectFit": "cover",
-                            "src": "https://live.staticflickr.com/2372/2278115499_a29bc03aa6_m.jpg"
-                          },
-                          "children": []
-                        },
-                        {
-                          "id": "source-name",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 1
-                          },
-                          "props": {
-                            "text": "科技日报",
-                            "style": {
-                              "fontSize": "26rpx",
-                              "fontWeight": "bold",
-                              "color": "var(--color-primary)"
-                            },
-                            "variant": "heading"
-                          },
-                          "children": []
-                        }
-                      ]
-                    },
-                    {
-                      "id": "detail-time",
-                      "alias": "core.text",
                       "layout": {
                         "mode": "flow",
-                        "order": 1
+                        "order": 1,
+                        "width": "100%"
                       },
-                      "props": {
-                        "text": "2小时前",
-                        "style": {
-                          "fontSize": "24rpx",
-                          "color": "var(--color-text-secondary)"
-                        },
-                        "variant": "caption"
-                      },
-                      "children": []
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-home.news-feed-image-4.image",
+                        "regionKey": "page-home.item-2",
+                        "aiRole": "image",
+                        "displayName": "滨江城市天际线"
+                      }
                     },
                     {
-                      "id": "detail-views",
+                      "id": "news-feed-text-5",
                       "alias": "core.text",
+                      "props": {
+                        "text": "滨江步道全线贯通，串起六座公园",
+                        "variant": "heading",
+                        "style": {
+                          "fontSize": "20px",
+                          "fontWeight": 700,
+                          "color": "#18232e",
+                          "lineHeight": 1.4,
+                          "textWrap": "balance"
+                        }
+                      },
                       "layout": {
                         "mode": "flow",
                         "order": 2
                       },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-home.news-feed-text-5.text",
+                        "regionKey": "page-home.item-2",
+                        "aiRole": "section_header",
+                        "displayName": "滨江步道全线贯通，串起六座公园"
+                      }
+                    },
+                    {
+                      "id": "news-feed-row-8",
+                      "alias": "core.row",
                       "props": {
-                        "text": "3.2万阅读",
-                        "style": {
-                          "fontSize": "24rpx",
-                          "color": "var(--color-text-secondary)"
-                        },
-                        "variant": "caption"
+                        "gap": "12px",
+                        "justify": "space-between",
+                        "align": "center",
+                        "style": {}
                       },
-                      "children": []
+                      "layout": {
+                        "mode": "flow",
+                        "order": 3,
+                        "width": "100%"
+                      },
+                      "children": [
+                        {
+                          "id": "news-feed-text-6",
+                          "alias": "core.text",
+                          "props": {
+                            "text": "本地头条",
+                            "variant": "caption",
+                            "style": {
+                              "fontSize": "13px",
+                              "fontWeight": 600,
+                              "color": "#be302c",
+                              "lineHeight": 1.4
+                            }
+                          },
+                          "layout": {
+                            "mode": "flow",
+                            "order": 1
+                          },
+                          "children": [],
+                          "meta": {
+                            "slotKey": "page-home.news-feed-text-6.text",
+                            "regionKey": "page-home.item-2",
+                            "aiRole": "text",
+                            "displayName": "本地头条"
+                          }
+                        },
+                        {
+                          "id": "news-feed-text-7",
+                          "alias": "core.text",
+                          "props": {
+                            "text": "24 分钟前",
+                            "variant": "caption",
+                            "style": {
+                              "fontSize": "13px",
+                              "fontWeight": 400,
+                              "color": "#647182",
+                              "lineHeight": 1.4
+                            }
+                          },
+                          "layout": {
+                            "mode": "flow",
+                            "order": 2
+                          },
+                          "children": [],
+                          "meta": {
+                            "slotKey": "page-home.news-feed-text-7.text",
+                            "regionKey": "page-home.item-2",
+                            "aiRole": "text",
+                            "displayName": "24 分钟前"
+                          }
+                        }
+                      ],
+                      "meta": {
+                        "slotKey": "page-home.news-feed-row-8.row",
+                        "regionKey": "page-home.item-2",
+                        "aiRole": "row",
+                        "displayName": "row"
+                      }
                     }
-                  ]
+                  ],
+                  "meta": {
+                    "slotKey": "page-home.news-feed-stack-9.stack",
+                    "regionKey": "page-home.item-2",
+                    "aiRole": "stack",
+                    "displayName": "stack"
+                  }
                 }
-              ]
+              ],
+              "interactions": {
+                "onClick": {
+                  "type": "navigate",
+                  "targetPageId": "page-detail"
+                }
+              },
+              "meta": {
+                "regionKey": "page-home.item-2",
+                "slotKey": "page-home.news-feed-row-10.row",
+                "aiRole": "row",
+                "displayName": "row"
+              }
             },
             {
-              "id": "detail-content",
-              "alias": "core.panel",
+              "id": "news-feed-row-15",
+              "alias": "core.row",
+              "props": {
+                "gap": "12px",
+                "justify": "space-between",
+                "align": "center",
+                "style": {
+                  "paddingTop": "12px",
+                  "borderTop": "1px solid #eee"
+                }
+              },
               "layout": {
                 "mode": "flow",
                 "order": 3,
                 "width": "100%"
               },
-              "props": {
-                "style": {
-                  "padding": "0 32rpx 32rpx"
-                }
-              },
               "children": [
                 {
-                  "id": "content-p1",
-                  "alias": "core.text",
+                  "id": "news-feed-stack-13",
+                  "alias": "core.stack",
+                  "props": {
+                    "gap": "7px",
+                    "alignItems": "stretch",
+                    "style": {}
+                  },
                   "layout": {
                     "mode": "flow",
-                    "order": 0
+                    "order": 1,
+                    "width": "100%"
                   },
-                  "props": {
-                    "text": "在快速发展的科技领域，2024年注定是不平凡的一年。人工智能技术的突破性进展正在深刻改变着我们的生活方式和工作模式。",
-                    "style": {
-                      "fontSize": "30rpx",
-                      "color": "var(--color-text-primary)",
-                      "lineHeight": "1.8",
-                      "marginBottom": "24rpx"
+                  "children": [
+                    {
+                      "id": "news-feed-text-11",
+                      "alias": "core.text",
+                      "props": {
+                        "text": "三条环湖徒步线路发布，周末去走走",
+                        "variant": "body",
+                        "style": {
+                          "fontSize": "16px",
+                          "fontWeight": 700,
+                          "color": "#18232e",
+                          "lineHeight": 1.4
+                        }
+                      },
+                      "layout": {
+                        "mode": "flow",
+                        "order": 1
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-home.news-feed-text-11.text",
+                        "regionKey": "page-home.item-3",
+                        "aiRole": "text",
+                        "displayName": "三条环湖徒步线路发布，周末去走走"
+                      }
                     },
-                    "variant": "body"
-                  },
-                  "children": []
+                    {
+                      "id": "news-feed-text-12",
+                      "alias": "core.text",
+                      "props": {
+                        "text": "文旅   ·   1 小时前",
+                        "variant": "caption",
+                        "style": {
+                          "fontSize": "13px",
+                          "fontWeight": 400,
+                          "color": "#647182",
+                          "lineHeight": 1.4
+                        }
+                      },
+                      "layout": {
+                        "mode": "flow",
+                        "order": 2
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-home.news-feed-text-12.text",
+                        "regionKey": "page-home.item-3",
+                        "aiRole": "text",
+                        "displayName": "文旅   ·   1 小时前"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "slotKey": "page-home.news-feed-stack-13.stack",
+                    "regionKey": "page-home.item-3",
+                    "aiRole": "stack",
+                    "displayName": "stack"
+                  }
                 },
                 {
-                  "id": "content-p2",
-                  "alias": "core.text",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 1
-                  },
-                  "props": {
-                    "text": "从智能家居到自动驾驶，从医疗诊断到金融风控，智能技术的应用场景正在不断扩展。专家预测，未来五年内，智能将在更多领域实现商业化落地。",
-                    "style": {
-                      "fontSize": "30rpx",
-                      "color": "var(--color-text-primary)",
-                      "lineHeight": "1.8",
-                      "marginBottom": "24rpx"
-                    },
-                    "variant": "body"
-                  },
-                  "children": []
-                },
-                {
-                  "id": "content-img",
+                  "id": "news-feed-image-14",
                   "alias": "core.image",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 2
-                  },
                   "props": {
-                    "style": {
-                      "width": "100%",
-                      "height": "360rpx",
-                      "borderRadius": "12rpx",
-                      "marginBottom": "24rpx"
-                    },
-                    "alt": "科技趋势配图",
-                    "title": "业务视觉元素",
-                    "iconColor": "#b91c1c",
+                    "src": "/template-assets/generated/mobile/coast.avif",
+                    "alt": "三条环湖徒步线路发布，周末去走走",
                     "objectFit": "cover",
-                    "src": "https://live.staticflickr.com/65535/53168193436_d78a640292_b.jpg"
+                    "style": {
+                      "height": "72px",
+                      "width": "98px",
+                      "borderRadius": "5px",
+                      "flexShrink": 0,
+                      "background": "transparent"
+                    }
                   },
-                  "children": []
-                },
-                {
-                  "id": "content-p3",
-                  "alias": "core.text",
                   "layout": {
                     "mode": "flow",
-                    "order": 3
+                    "order": 2,
+                    "width": "98px"
                   },
-                  "props": {
-                    "text": "然而，智能技术的快速发展也带来了一系列挑战。数据隐私、算法偏见、就业替代等问题引发了广泛讨论。如何在推动技术进步的同时保障社会公平，成为各国政府和企业面临的重要课题。",
-                    "style": {
-                      "fontSize": "30rpx",
-                      "color": "var(--color-text-primary)",
-                      "lineHeight": "1.8"
-                    },
-                    "variant": "body"
-                  },
-                  "children": []
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-home.news-feed-image-14.image",
+                    "regionKey": "page-home.item-3",
+                    "aiRole": "image",
+                    "displayName": "三条环湖徒步线路发布，周末去走走"
+                  }
                 }
-              ]
+              ],
+              "interactions": {
+                "onClick": {
+                  "type": "navigate",
+                  "targetPageId": "page-topic"
+                }
+              },
+              "meta": {
+                "regionKey": "page-home.item-3",
+                "slotKey": "page-home.news-feed-row-15.row",
+                "aiRole": "row",
+                "displayName": "row"
+              }
             },
             {
-              "id": "detail-actions",
+              "id": "news-feed-row-20",
               "alias": "core.row",
+              "props": {
+                "gap": "12px",
+                "justify": "space-between",
+                "align": "center",
+                "style": {
+                  "paddingTop": "12px",
+                  "borderTop": "1px solid #eee"
+                }
+              },
               "layout": {
                 "mode": "flow",
                 "order": 4,
                 "width": "100%"
               },
-              "props": {
-                "style": {
-                  "justifyContent": "space-around",
-                  "padding": "24rpx 32rpx",
-                  "background": "#fff",
-                  "borderTop": "1rpx solid var(--color-border)"
-                }
-              },
               "children": [
                 {
-                  "id": "action-like",
-                  "alias": "core.row",
+                  "id": "news-feed-stack-18",
+                  "alias": "core.stack",
+                  "props": {
+                    "gap": "7px",
+                    "alignItems": "stretch",
+                    "style": {}
+                  },
                   "layout": {
                     "mode": "flow",
-                    "order": 0
-                  },
-                  "props": {
-                    "style": {
-                      "alignItems": "center",
-                      "gap": "8rpx"
-                    }
+                    "order": 1,
+                    "width": "100%"
                   },
                   "children": [
                     {
-                      "id": "like-icon",
-                      "alias": "core.image",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
+                      "id": "news-feed-text-16",
+                      "alias": "core.text",
                       "props": {
-                        "alt": "图标",
-                        "title": "图标",
-                        "objectFit": "contain",
-                        "iconColor": "var(--color-text-secondary)",
-                        "src": "/template-assets/generated/news-feed/like-icon.avif",
+                        "text": "城市绿地调查：家门口的自然课堂",
+                        "variant": "body",
                         "style": {
-                          "width": "16px",
-                          "height": "16px",
-                          "flexShrink": "0"
+                          "fontSize": "16px",
+                          "fontWeight": 700,
+                          "color": "#18232e",
+                          "lineHeight": 1.4
                         }
                       },
-                      "children": []
-                    },
-                    {
-                      "id": "like-text",
-                      "alias": "core.text",
                       "layout": {
                         "mode": "flow",
                         "order": 1
                       },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-home.news-feed-text-16.text",
+                        "regionKey": "page-home.item-4",
+                        "aiRole": "text",
+                        "displayName": "城市绿地调查：家门口的自然课堂"
+                      }
+                    },
+                    {
+                      "id": "news-feed-text-17",
+                      "alias": "core.text",
                       "props": {
-                        "text": "1.2k",
+                        "text": "观察   ·   2 小时前",
+                        "variant": "caption",
                         "style": {
-                          "fontSize": "24rpx",
-                          "color": "var(--color-text-secondary)"
-                        },
-                        "variant": "caption"
+                          "fontSize": "13px",
+                          "fontWeight": 400,
+                          "color": "#647182",
+                          "lineHeight": 1.4
+                        }
                       },
-                      "children": []
+                      "layout": {
+                        "mode": "flow",
+                        "order": 2
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-home.news-feed-text-17.text",
+                        "regionKey": "page-home.item-4",
+                        "aiRole": "text",
+                        "displayName": "观察   ·   2 小时前"
+                      }
                     }
-                  ]
+                  ],
+                  "meta": {
+                    "slotKey": "page-home.news-feed-stack-18.stack",
+                    "regionKey": "page-home.item-4",
+                    "aiRole": "stack",
+                    "displayName": "stack"
+                  }
                 },
                 {
-                  "id": "action-comment",
-                  "alias": "core.row",
+                  "id": "news-feed-image-19",
+                  "alias": "core.image",
+                  "props": {
+                    "src": "/template-assets/generated/mobile/mountains.avif",
+                    "alt": "城市绿地调查：家门口的自然课堂",
+                    "objectFit": "cover",
+                    "style": {
+                      "height": "72px",
+                      "width": "98px",
+                      "borderRadius": "5px",
+                      "flexShrink": 0,
+                      "background": "transparent"
+                    }
+                  },
                   "layout": {
                     "mode": "flow",
-                    "order": 1
+                    "order": 2,
+                    "width": "98px"
                   },
-                  "props": {
-                    "style": {
-                      "alignItems": "center",
-                      "gap": "8rpx"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "comment-icon",
-                      "alias": "core.image",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "alt": "图标",
-                        "title": "图标",
-                        "objectFit": "contain",
-                        "iconColor": "var(--color-text-secondary)",
-                        "src": "/template-assets/generated/news-feed/comment-icon.avif",
-                        "style": {
-                          "width": "16px",
-                          "height": "16px",
-                          "flexShrink": "0"
-                        }
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "comment-text",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "text": "328",
-                        "style": {
-                          "fontSize": "24rpx",
-                          "color": "var(--color-text-secondary)"
-                        },
-                        "variant": "caption"
-                      },
-                      "children": []
-                    }
-                  ]
-                },
-                {
-                  "id": "action-fav",
-                  "alias": "core.row",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 2
-                  },
-                  "props": {
-                    "style": {
-                      "alignItems": "center",
-                      "gap": "8rpx"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "fav-icon",
-                      "alias": "core.image",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "alt": "图标",
-                        "title": "图标",
-                        "objectFit": "contain",
-                        "iconColor": "var(--color-text-secondary)",
-                        "src": "/template-assets/generated/news-feed/fav-icon.avif",
-                        "style": {
-                          "width": "16px",
-                          "height": "16px",
-                          "flexShrink": "0"
-                        }
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "fav-text",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "text": "收藏",
-                        "style": {
-                          "fontSize": "24rpx",
-                          "color": "var(--color-text-secondary)"
-                        },
-                        "variant": "caption"
-                      },
-                      "children": []
-                    }
-                  ]
-                },
-                {
-                  "id": "action-share",
-                  "alias": "core.row",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 3
-                  },
-                  "props": {
-                    "style": {
-                      "alignItems": "center",
-                      "gap": "8rpx"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "share-icon",
-                      "alias": "core.image",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "alt": "图标",
-                        "title": "图标",
-                        "objectFit": "contain",
-                        "iconColor": "var(--color-text-secondary)",
-                        "src": "/template-assets/generated/news-feed/share-icon.avif",
-                        "style": {
-                          "width": "16px",
-                          "height": "16px",
-                          "flexShrink": "0"
-                        }
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "share-text",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "text": "分享",
-                        "style": {
-                          "fontSize": "24rpx",
-                          "color": "var(--color-text-secondary)"
-                        },
-                        "variant": "caption"
-                      },
-                      "children": []
-                    }
-                  ]
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-home.news-feed-image-19.image",
+                    "regionKey": "page-home.item-4",
+                    "aiRole": "image",
+                    "displayName": "城市绿地调查：家门口的自然课堂"
+                  }
                 }
-              ]
+              ],
+              "interactions": {
+                "onClick": {
+                  "type": "navigate",
+                  "targetPageId": "page-topic"
+                }
+              },
+              "meta": {
+                "regionKey": "page-home.item-4",
+                "slotKey": "page-home.news-feed-row-20.row",
+                "aiRole": "row",
+                "displayName": "row"
+              }
             },
             {
-              "id": "page-detail-primary-action",
-              "alias": "core.button",
+              "id": "news-feed-tabbar-21",
+              "alias": "core.tabbar",
+              "props": {
+                "items": [
+                  "要闻",
+                  "专题",
+                  "收藏"
+                ],
+                "icons": [
+                  "首页",
+                  "分类",
+                  "收藏"
+                ],
+                "active": "要闻"
+              },
               "layout": {
                 "mode": "flow",
                 "order": 5,
                 "width": "100%"
               },
-              "props": {
-                "variant": "primary",
-                "label": "继续阅读",
-                "style": {
-                  "width": "100%"
-                }
-              },
-              "children": []
-            },
-            {
-              "id": "page-detail-bottom-tabs",
-              "alias": "core.tabs",
-              "slot": "footer",
-              "layout": {
-                "mode": "flow",
-                "order": 999,
-                "width": "100%"
-              },
-              "props": {
-                "tabs": [
-                  "资讯首页",
-                  "新闻详情",
-                  "专题频道",
-                  "评论收藏"
-                ],
-                "activeTab": "新闻详情"
-              },
+              "children": [],
               "interactions": {
                 "onTabClick": {
-                  "资讯首页": {
+                  "要闻": {
                     "type": "navigate",
                     "targetPageId": "page-home"
                   },
-                  "新闻详情": {
-                    "type": "navigate",
-                    "targetPageId": "page-detail"
-                  },
-                  "专题频道": {
+                  "专题": {
                     "type": "navigate",
                     "targetPageId": "page-topic"
                   },
-                  "评论收藏": {
+                  "收藏": {
                     "type": "navigate",
                     "targetPageId": "page-favorites"
                   }
                 }
               },
-              "children": []
+              "slot": "footer",
+              "meta": {
+                "regionKey": "page-home.news-feed-tabbar-21",
+                "slotKey": "page-home.news-feed-tabbar-21.tabbar",
+                "aiRole": "page_footer_nav",
+                "displayName": "要闻"
+              }
             }
-          ]
+          ],
+          "meta": {
+            "slotKey": "page-home.page-home-screen.screen",
+            "regionKey": "page-home",
+            "aiRole": "page_header",
+            "displayName": "城市日报"
+          }
         }
       },
       {
-        "id": "page-topic",
-        "name": "专题频道",
-        "description": "专题频道",
+        "id": "page-detail",
+        "name": "新闻详情",
+        "description": "新闻详情",
         "layout": {
-          "id": "page-topic-screen",
+          "id": "page-detail-screen",
           "alias": "core.screen",
+          "props": {
+            "title": "新闻详情",
+            "surface": "mini-program",
+            "chrome": "wechat",
+            "statusTime": "9:41",
+            "style": {
+              "background": "#ffffff"
+            }
+          },
           "layout": {
             "mode": "flow",
-            "order": 2
-          },
-          "props": {
-            "title": "专题频道",
-            "style": {
-              "background": "var(--color-background, #faf7f5)"
-            }
+            "order": 0
           },
           "children": [
             {
-              "id": "page-topic-hero-banner",
-              "alias": "biz-hero-banner",
-              "layout": {
-                "mode": "flow",
-                "order": 0,
-                "width": "100%"
-              },
+              "id": "news-feed-text-23",
+              "alias": "core.text",
               "props": {
-                "badge": "新闻资讯",
-                "title": "专题频道",
-                "subtitle": "专题频道",
-                "actionLabel": "继续阅读"
-              },
-              "children": []
-            },
-            {
-              "id": "topic-header",
-              "alias": "core.panel",
-              "layout": {
-                "mode": "flow",
-                "order": 1,
-                "width": "100%"
-              },
-              "props": {
+                "text": "滨江步道全线贯通，串起六座公园",
+                "variant": "heading",
                 "style": {
-                  "padding": "24rpx 32rpx",
-                  "background": "var(--color-primary)"
+                  "fontSize": "24px",
+                  "fontWeight": 700,
+                  "color": "#18232e",
+                  "lineHeight": 1.4,
+                  "textWrap": "balance"
                 }
               },
-              "children": [
-                {
-                  "id": "topic-title",
-                  "alias": "core.text",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0
-                  },
-                  "props": {
-                    "text": "专题频道",
-                    "style": {
-                      "fontSize": "34rpx",
-                      "fontWeight": "bold",
-                      "color": "#fff"
-                    },
-                    "variant": "heading"
-                  },
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "featured-topic",
-              "alias": "core.panel",
               "layout": {
                 "mode": "flow",
-                "order": 2,
-                "width": "100%"
+                "order": 1
               },
-              "props": {
-                "style": {
-                  "margin": "24rpx 32rpx",
-                  "borderRadius": "16rpx",
-                  "overflow": "hidden",
-                  "boxShadow": "0 4rpx 16rpx rgba(0,0,0,0.1)"
-                }
-              },
-              "children": [
-                {
-                  "id": "ft-img",
-                  "alias": "core.image",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0
-                  },
-                  "props": {
-                    "style": {
-                      "width": "100%",
-                      "height": "300rpx"
-                    },
-                    "alt": "科技趋势专题",
-                    "title": "业务视觉元素",
-                    "iconColor": "#b91c1c",
-                    "objectFit": "cover",
-                    "src": "https://live.staticflickr.com/2630/4194586026_d9834b754e_b.jpg"
-                  },
-                  "children": []
-                },
-                {
-                  "id": "ft-overlay",
-                  "alias": "core.panel",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 1
-                  },
-                  "props": {
-                    "style": {
-                      "padding": "24rpx",
-                      "background": "linear-gradient(transparent, rgba(0,0,0,0.7))",
-                      "marginTop": "-80rpx",
-                      "position": "relative",
-                      "zIndex": 1
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "ft-tag",
-                      "alias": "core.panel",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "style": {
-                          "display": "inline-block",
-                          "padding": "4rpx 12rpx",
-                          "borderRadius": "4rpx",
-                          "background": "var(--color-primary)",
-                          "marginBottom": "8rpx"
-                        }
-                      },
-                      "children": [
-                        {
-                          "id": "ft-tag-text",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 0
-                          },
-                          "props": {
-                            "text": "精选专题",
-                            "style": {
-                              "fontSize": "20rpx",
-                              "color": "#fff"
-                            },
-                            "variant": "caption"
-                          },
-                          "children": []
-                        }
-                      ]
-                    },
-                    {
-                      "id": "ft-title",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "text": "2024科技趋势深度解读",
-                        "style": {
-                          "fontSize": "32rpx",
-                          "fontWeight": "bold",
-                          "color": "#fff"
-                        },
-                        "variant": "heading"
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "ft-desc",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 2
-                      },
-                      "props": {
-                        "text": "12篇文章 · 5.6万阅读",
-                        "style": {
-                          "fontSize": "24rpx",
-                          "color": "rgba(255,255,255,0.8)",
-                          "marginTop": "8rpx"
-                        },
-                        "variant": "body"
-                      },
-                      "children": []
-                    }
-                  ]
-                }
-              ]
+              "children": [],
+              "meta": {
+                "regionKey": "page-detail.item",
+                "slotKey": "page-detail.news-feed-text-23.text",
+                "aiRole": "section_header",
+                "displayName": "滨江步道全线贯通，串起六座公园"
+              }
             },
             {
-              "id": "topic-list",
-              "alias": "core.stack",
+              "id": "news-feed-text-24",
+              "alias": "core.text",
+              "props": {
+                "text": "城市日报   ·   记者 陈舟   ·   08:30",
+                "variant": "caption",
+                "style": {
+                  "fontSize": "13px",
+                  "fontWeight": 400,
+                  "color": "#647182",
+                  "lineHeight": 1.4
+                }
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 2
+              },
+              "children": [],
+              "meta": {
+                "regionKey": "page-detail.k-08-30",
+                "slotKey": "page-detail.news-feed-text-24.text",
+                "aiRole": "text",
+                "displayName": "城市日报   ·   记者 陈舟   ·   08:30"
+              }
+            },
+            {
+              "id": "news-feed-image-25",
+              "alias": "core.image",
+              "props": {
+                "src": "/template-assets/generated/mobile/city.avif",
+                "alt": "滨江天际线",
+                "objectFit": "cover",
+                "style": {
+                  "height": "184px",
+                  "width": "100%",
+                  "borderRadius": "2px",
+                  "flexShrink": 0,
+                  "background": "transparent"
+                }
+              },
               "layout": {
                 "mode": "flow",
                 "order": 3,
                 "width": "100%"
               },
+              "children": [],
+              "meta": {
+                "regionKey": "page-detail.news-feed-image-25",
+                "slotKey": "page-detail.news-feed-image-25.image",
+                "aiRole": "image",
+                "displayName": "滨江天际线"
+              }
+            },
+            {
+              "id": "news-feed-text-26",
+              "alias": "core.text",
               "props": {
+                "text": "今天上午，滨江慢行道最后一段向公众开放。沿线六座公园通过步道相连，居民可以从老码头一路步行至新城。",
+                "variant": "body",
                 "style": {
-                  "padding": "0 32rpx 32rpx",
-                  "gap": "16rpx"
+                  "fontSize": "16px",
+                  "fontWeight": 400,
+                  "color": "#34404a",
+                  "lineHeight": 1.9
                 }
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 4
+              },
+              "children": [],
+              "meta": {
+                "regionKey": "page-detail.item-2",
+                "slotKey": "page-detail.news-feed-text-26.text",
+                "aiRole": "text",
+                "displayName": "今天上午，滨江慢行道最后一段向公众开放。沿线六座公园通过步道相连，居民可以从老码头一路步行至新城。"
+              }
+            },
+            {
+              "id": "news-feed-text-27",
+              "alias": "core.text",
+              "props": {
+                "text": "沿途设有饮水点、休息长椅和自行车停放区。周末将加开往返地铁站的接驳车。",
+                "variant": "body",
+                "style": {
+                  "fontSize": "16px",
+                  "fontWeight": 400,
+                  "color": "#34404a",
+                  "lineHeight": 1.9
+                }
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 5
+              },
+              "children": [],
+              "meta": {
+                "regionKey": "page-detail.item-3",
+                "slotKey": "page-detail.news-feed-text-27.text",
+                "aiRole": "text",
+                "displayName": "沿途设有饮水点、休息长椅和自行车停放区。周末将加开往返地铁站的接驳车。"
+              }
+            },
+            {
+              "id": "news-feed-row-30",
+              "alias": "core.row",
+              "props": {
+                "gap": "12px",
+                "justify": "space-between",
+                "align": "center",
+                "style": {}
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 6,
+                "width": "100%"
               },
               "children": [
                 {
-                  "id": "topic-item",
-                  "alias": "core.row",
+                  "id": "news-feed-button-28",
+                  "alias": "core.button",
+                  "props": {
+                    "label": "返回要闻",
+                    "variant": "link",
+                    "style": {
+                      "minHeight": "44px",
+                      "fontSize": "13px",
+                      "boxShadow": "none",
+                      "borderRadius": "12px"
+                    }
+                  },
                   "layout": {
                     "mode": "flow",
-                    "order": 0
+                    "order": 1
                   },
-                  "props": {
-                    "style": {
-                      "padding": "16rpx",
-                      "borderRadius": "12rpx",
-                      "background": "#fff",
-                      "boxShadow": "0 2rpx 8rpx rgba(0,0,0,0.06)",
-                      "gap": "16rpx"
+                  "children": [],
+                  "interactions": {
+                    "onClick": {
+                      "type": "navigate",
+                      "targetPageId": "page-home"
                     }
+                  },
+                  "meta": {
+                    "slotKey": "page-detail.news-feed-button-28.button",
+                    "regionKey": "page-detail.item-4",
+                    "aiRole": "secondary_action",
+                    "displayName": "返回要闻"
+                  }
+                },
+                {
+                  "id": "news-feed-button-29",
+                  "alias": "core.button",
+                  "props": {
+                    "label": "查看收藏",
+                    "variant": "link",
+                    "style": {
+                      "minHeight": "44px",
+                      "fontSize": "13px",
+                      "boxShadow": "none",
+                      "borderRadius": "12px"
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 2
+                  },
+                  "children": [],
+                  "interactions": {
+                    "onClick": {
+                      "type": "navigate",
+                      "targetPageId": "page-favorites"
+                    }
+                  },
+                  "meta": {
+                    "slotKey": "page-detail.news-feed-button-29.button",
+                    "regionKey": "page-detail.item-4",
+                    "aiRole": "secondary_action",
+                    "displayName": "查看收藏"
+                  }
+                }
+              ],
+              "slot": "footer",
+              "meta": {
+                "regionKey": "page-detail.item-4",
+                "slotKey": "page-detail.news-feed-row-30.row",
+                "aiRole": "row",
+                "displayName": "row"
+              }
+            }
+          ],
+          "meta": {
+            "slotKey": "page-detail.page-detail-screen.screen",
+            "regionKey": "page-detail",
+            "aiRole": "page_header",
+            "displayName": "新闻详情"
+          }
+        }
+      },
+      {
+        "id": "page-topic",
+        "name": "城市专题",
+        "description": "城市专题",
+        "layout": {
+          "id": "page-topic-screen",
+          "alias": "core.screen",
+          "props": {
+            "title": "城市专题",
+            "surface": "mini-program",
+            "chrome": "wechat",
+            "statusTime": "9:41",
+            "style": {
+              "background": "#ffffff"
+            }
+          },
+          "layout": {
+            "mode": "flow",
+            "order": 0
+          },
+          "children": [
+            {
+              "id": "news-feed-grid-36",
+              "alias": "core.grid",
+              "props": {
+                "columns": 1,
+                "gap": "0px"
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 1,
+                "width": "100%"
+              },
+              "children": [
+                {
+                  "id": "news-feed-image-34",
+                  "alias": "core.image",
+                  "props": {
+                    "src": "/template-assets/generated/mobile/mountains.avif",
+                    "alt": "城市绿地",
+                    "objectFit": "cover",
+                    "style": {
+                      "height": "180px",
+                      "width": "100%",
+                      "borderRadius": "5px",
+                      "flexShrink": 0,
+                      "background": "transparent"
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 1,
+                    "width": "100%",
+                    "gridRow": "1",
+                    "gridColumn": "1"
+                  },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-topic.news-feed-image-34.image",
+                    "regionKey": "page-topic.item",
+                    "aiRole": "image",
+                    "displayName": "城市绿地",
+                    "itemKey": "news-feed-image-34",
+                    "itemIndex": 0
+                  }
+                },
+                {
+                  "id": "news-feed-stack-35",
+                  "alias": "core.stack",
+                  "props": {
+                    "gap": "4px",
+                    "alignItems": "stretch",
+                    "style": {
+                      "minHeight": "180px",
+                      "padding": "16px",
+                      "justifyContent": "flex-end",
+                      "borderRadius": "5px",
+                      "background": "linear-gradient(0deg,rgba(9,15,23,.81),transparent 93%)"
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 2,
+                    "width": "100%",
+                    "gridRow": "1",
+                    "gridColumn": "1"
                   },
                   "children": [
                     {
-                      "id": "ti-img",
-                      "alias": "core.image",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
+                      "id": "news-feed-text-32",
+                      "alias": "core.text",
                       "props": {
+                        "text": "专题策划   /   城市更新",
+                        "variant": "caption",
                         "style": {
-                          "width": "160rpx",
-                          "height": "120rpx",
-                          "borderRadius": "8rpx"
-                        },
-                        "alt": "人工智能专题",
-                        "title": "业务视觉元素",
-                        "iconColor": "#b91c1c",
-                        "objectFit": "cover",
-                        "src": "https://live.staticflickr.com/7111/7554298670_0a21f99b9d_b.jpg"
+                          "fontSize": "12px",
+                          "fontWeight": 600,
+                          "color": "#ffffffeb",
+                          "lineHeight": 1.4,
+                          "letterSpacing": "1px"
+                        }
                       },
-                      "children": []
-                    },
-                    {
-                      "id": "ti-info",
-                      "alias": "core.stack",
                       "layout": {
                         "mode": "flow",
                         "order": 1
                       },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-topic.news-feed-text-32.text",
+                        "regionKey": "page-topic.item",
+                        "aiRole": "text",
+                        "displayName": "专题策划   /   城市更新",
+                        "itemKey": "news-feed-stack-35",
+                        "itemIndex": 1
+                      }
+                    },
+                    {
+                      "id": "news-feed-text-33",
+                      "alias": "core.text",
                       "props": {
+                        "text": "走进城市的绿色空间",
+                        "variant": "heading",
                         "style": {
-                          "flex": 1,
-                          "gap": "8rpx"
+                          "fontSize": "22px",
+                          "fontWeight": 750,
+                          "color": "#ffffff",
+                          "lineHeight": 1.23,
+                          "textWrap": "balance"
                         }
                       },
-                      "children": [
-                        {
-                          "id": "ti-title",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 0
-                          },
-                          "props": {
-                            "text": "人工智能应用专题",
-                            "style": {
-                              "fontSize": "28rpx",
-                              "fontWeight": "bold"
-                            },
-                            "variant": "heading"
-                          },
-                          "children": []
-                        },
-                        {
-                          "id": "ti-desc",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 1
-                          },
-                          "props": {
-                            "text": "8篇文章 · 2.3万阅读",
-                            "style": {
-                              "fontSize": "22rpx",
-                              "color": "var(--color-text-secondary)"
-                            },
-                            "variant": "body"
-                          },
-                          "children": []
-                        }
-                      ]
+                      "layout": {
+                        "mode": "flow",
+                        "order": 2
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-topic.news-feed-text-33.text",
+                        "regionKey": "page-topic.item",
+                        "aiRole": "section_header",
+                        "displayName": "走进城市的绿色空间",
+                        "itemKey": "news-feed-stack-35",
+                        "itemIndex": 1
+                      }
                     }
-                  ]
+                  ],
+                  "meta": {
+                    "slotKey": "page-topic.news-feed-stack-35.stack",
+                    "regionKey": "page-topic.item",
+                    "aiRole": "stack",
+                    "displayName": "stack",
+                    "itemKey": "news-feed-stack-35",
+                    "itemIndex": 1
+                  }
                 }
-              ]
+              ],
+              "meta": {
+                "regionKey": "page-topic.item",
+                "slotKey": "page-topic.news-feed-grid-36.grid",
+                "aiRole": "grid",
+                "displayName": "grid"
+              }
             },
             {
-              "id": "page-topic-primary-action",
-              "alias": "core.button",
+              "id": "news-feed-row-42",
+              "alias": "core.row",
+              "props": {
+                "gap": "12px",
+                "justify": "space-between",
+                "align": "center",
+                "style": {
+                  "minHeight": "48px",
+                  "padding": "12px 0"
+                }
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 2,
+                "width": "100%"
+              },
+              "children": [
+                {
+                  "id": "news-feed-image-37",
+                  "alias": "core.image",
+                  "props": {
+                    "src": "/template-assets/generated/mobile/city.avif",
+                    "alt": "滨江步道全线贯通，串起六座公园",
+                    "objectFit": "cover",
+                    "style": {
+                      "height": "72px",
+                      "width": "80px",
+                      "borderRadius": "9px",
+                      "flexShrink": 0,
+                      "background": "transparent"
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 1,
+                    "width": "80px"
+                  },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-topic.news-feed-image-37.image",
+                    "regionKey": "page-topic.item-2",
+                    "aiRole": "image",
+                    "displayName": "滨江步道全线贯通，串起六座公园"
+                  }
+                },
+                {
+                  "id": "news-feed-stack-40",
+                  "alias": "core.stack",
+                  "props": {
+                    "gap": "4px",
+                    "alignItems": "stretch",
+                    "style": {
+                      "flex": "1",
+                      "minWidth": "0px"
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 2,
+                    "width": "100%"
+                  },
+                  "children": [
+                    {
+                      "id": "news-feed-text-38",
+                      "alias": "core.text",
+                      "props": {
+                        "text": "滨江步道全线贯通，串起六座公园",
+                        "variant": "body",
+                        "style": {
+                          "fontSize": "16px",
+                          "fontWeight": 700,
+                          "color": "#18232e",
+                          "lineHeight": 1.4
+                        }
+                      },
+                      "layout": {
+                        "mode": "flow",
+                        "order": 1
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-topic.news-feed-text-38.text",
+                        "regionKey": "page-topic.item-2",
+                        "aiRole": "text",
+                        "displayName": "滨江步道全线贯通，串起六座公园"
+                      }
+                    },
+                    {
+                      "id": "news-feed-text-39",
+                      "alias": "core.text",
+                      "props": {
+                        "text": "城市日报   ·   24 分钟前",
+                        "variant": "caption",
+                        "style": {
+                          "fontSize": "13px",
+                          "fontWeight": 400,
+                          "color": "#647182",
+                          "lineHeight": 1.4
+                        }
+                      },
+                      "layout": {
+                        "mode": "flow",
+                        "order": 2
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-topic.news-feed-text-39.text",
+                        "regionKey": "page-topic.item-2",
+                        "aiRole": "text",
+                        "displayName": "城市日报   ·   24 分钟前"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "slotKey": "page-topic.news-feed-stack-40.stack",
+                    "regionKey": "page-topic.item-2",
+                    "aiRole": "stack",
+                    "displayName": "stack"
+                  }
+                },
+                {
+                  "id": "news-feed-text-41",
+                  "alias": "core.text",
+                  "props": {
+                    "text": "›",
+                    "variant": "heading",
+                    "style": {
+                      "fontSize": "21px",
+                      "fontWeight": 600,
+                      "color": "#8793a0",
+                      "lineHeight": 1.4,
+                      "textWrap": "balance",
+                      "whiteSpace": "nowrap"
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 3
+                  },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-topic.news-feed-text-41.text",
+                    "regionKey": "page-topic.item-2",
+                    "aiRole": "section_header",
+                    "displayName": "›"
+                  }
+                }
+              ],
+              "interactions": {
+                "onClick": {
+                  "type": "navigate",
+                  "targetPageId": "page-detail"
+                }
+              },
+              "meta": {
+                "regionKey": "page-topic.item-2",
+                "slotKey": "page-topic.news-feed-row-42.row",
+                "aiRole": "row",
+                "displayName": "row"
+              }
+            },
+            {
+              "id": "news-feed-row-47",
+              "alias": "core.row",
+              "props": {
+                "gap": "12px",
+                "justify": "space-between",
+                "align": "center",
+                "style": {
+                  "minHeight": "48px",
+                  "padding": "12px 0"
+                }
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 3,
+                "width": "100%"
+              },
+              "children": [
+                {
+                  "id": "news-feed-image-43",
+                  "alias": "core.image",
+                  "props": {
+                    "src": "/template-assets/generated/mobile/coast.avif",
+                    "alt": "三条环湖徒步线路发布",
+                    "objectFit": "cover",
+                    "style": {
+                      "height": "72px",
+                      "width": "80px",
+                      "borderRadius": "9px",
+                      "flexShrink": 0,
+                      "background": "transparent"
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 1,
+                    "width": "80px"
+                  },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-topic.news-feed-image-43.image",
+                    "regionKey": "page-topic.item-3",
+                    "aiRole": "image",
+                    "displayName": "三条环湖徒步线路发布"
+                  }
+                },
+                {
+                  "id": "news-feed-stack-46",
+                  "alias": "core.stack",
+                  "props": {
+                    "gap": "4px",
+                    "alignItems": "stretch",
+                    "style": {
+                      "flex": "1",
+                      "minWidth": "0px"
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 2,
+                    "width": "100%"
+                  },
+                  "children": [
+                    {
+                      "id": "news-feed-text-44",
+                      "alias": "core.text",
+                      "props": {
+                        "text": "三条环湖徒步线路发布",
+                        "variant": "body",
+                        "style": {
+                          "fontSize": "16px",
+                          "fontWeight": 700,
+                          "color": "#18232e",
+                          "lineHeight": 1.4
+                        }
+                      },
+                      "layout": {
+                        "mode": "flow",
+                        "order": 1
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-topic.news-feed-text-44.text",
+                        "regionKey": "page-topic.item-3",
+                        "aiRole": "text",
+                        "displayName": "三条环湖徒步线路发布"
+                      }
+                    },
+                    {
+                      "id": "news-feed-text-45",
+                      "alias": "core.text",
+                      "props": {
+                        "text": "从码头出发，沿北岸向东",
+                        "variant": "caption",
+                        "style": {
+                          "fontSize": "13px",
+                          "fontWeight": 400,
+                          "color": "#647182",
+                          "lineHeight": 1.4
+                        }
+                      },
+                      "layout": {
+                        "mode": "flow",
+                        "order": 2
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-topic.news-feed-text-45.text",
+                        "regionKey": "page-topic.item-3",
+                        "aiRole": "text",
+                        "displayName": "从码头出发，沿北岸向东"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "slotKey": "page-topic.news-feed-stack-46.stack",
+                    "regionKey": "page-topic.item-3",
+                    "aiRole": "stack",
+                    "displayName": "stack"
+                  }
+                }
+              ],
+              "meta": {
+                "regionKey": "page-topic.item-3",
+                "slotKey": "page-topic.news-feed-row-47.row",
+                "aiRole": "row",
+                "displayName": "row"
+              }
+            },
+            {
+              "id": "news-feed-row-52",
+              "alias": "core.row",
+              "props": {
+                "gap": "12px",
+                "justify": "space-between",
+                "align": "center",
+                "style": {
+                  "minHeight": "48px",
+                  "padding": "12px 0"
+                }
+              },
               "layout": {
                 "mode": "flow",
                 "order": 4,
                 "width": "100%"
               },
-              "props": {
-                "variant": "primary",
-                "label": "继续阅读",
-                "style": {
-                  "width": "100%"
+              "children": [
+                {
+                  "id": "news-feed-image-48",
+                  "alias": "core.image",
+                  "props": {
+                    "src": "/template-assets/generated/mobile/mountains.avif",
+                    "alt": "家门口的自然课堂",
+                    "objectFit": "cover",
+                    "style": {
+                      "height": "72px",
+                      "width": "80px",
+                      "borderRadius": "9px",
+                      "flexShrink": 0,
+                      "background": "transparent"
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 1,
+                    "width": "80px"
+                  },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-topic.news-feed-image-48.image",
+                    "regionKey": "page-topic.item-4",
+                    "aiRole": "image",
+                    "displayName": "家门口的自然课堂"
+                  }
+                },
+                {
+                  "id": "news-feed-stack-51",
+                  "alias": "core.stack",
+                  "props": {
+                    "gap": "4px",
+                    "alignItems": "stretch",
+                    "style": {
+                      "flex": "1",
+                      "minWidth": "0px"
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 2,
+                    "width": "100%"
+                  },
+                  "children": [
+                    {
+                      "id": "news-feed-text-49",
+                      "alias": "core.text",
+                      "props": {
+                        "text": "家门口的自然课堂",
+                        "variant": "body",
+                        "style": {
+                          "fontSize": "16px",
+                          "fontWeight": 700,
+                          "color": "#18232e",
+                          "lineHeight": 1.4
+                        }
+                      },
+                      "layout": {
+                        "mode": "flow",
+                        "order": 1
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-topic.news-feed-text-49.text",
+                        "regionKey": "page-topic.item-4",
+                        "aiRole": "text",
+                        "displayName": "家门口的自然课堂"
+                      }
+                    },
+                    {
+                      "id": "news-feed-text-50",
+                      "alias": "core.text",
+                      "props": {
+                        "text": "社区公园新增观鸟平台",
+                        "variant": "caption",
+                        "style": {
+                          "fontSize": "13px",
+                          "fontWeight": 400,
+                          "color": "#647182",
+                          "lineHeight": 1.4
+                        }
+                      },
+                      "layout": {
+                        "mode": "flow",
+                        "order": 2
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-topic.news-feed-text-50.text",
+                        "regionKey": "page-topic.item-4",
+                        "aiRole": "text",
+                        "displayName": "社区公园新增观鸟平台"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "slotKey": "page-topic.news-feed-stack-51.stack",
+                    "regionKey": "page-topic.item-4",
+                    "aiRole": "stack",
+                    "displayName": "stack"
+                  }
                 }
-              },
-              "children": []
+              ],
+              "meta": {
+                "regionKey": "page-topic.item-4",
+                "slotKey": "page-topic.news-feed-row-52.row",
+                "aiRole": "row",
+                "displayName": "row"
+              }
             },
             {
-              "id": "page-topic-bottom-tabs",
-              "alias": "core.tabs",
-              "slot": "footer",
+              "id": "news-feed-tabbar-53",
+              "alias": "core.tabbar",
+              "props": {
+                "items": [
+                  "要闻",
+                  "专题",
+                  "收藏"
+                ],
+                "icons": [
+                  "首页",
+                  "分类",
+                  "收藏"
+                ],
+                "active": "专题"
+              },
               "layout": {
                 "mode": "flow",
-                "order": 999,
+                "order": 5,
                 "width": "100%"
               },
-              "props": {
-                "tabs": [
-                  "资讯首页",
-                  "新闻详情",
-                  "专题频道",
-                  "评论收藏"
-                ],
-                "activeTab": "专题频道"
-              },
+              "children": [],
               "interactions": {
                 "onTabClick": {
-                  "资讯首页": {
+                  "要闻": {
                     "type": "navigate",
                     "targetPageId": "page-home"
                   },
-                  "新闻详情": {
-                    "type": "navigate",
-                    "targetPageId": "page-detail"
-                  },
-                  "专题频道": {
+                  "专题": {
                     "type": "navigate",
                     "targetPageId": "page-topic"
                   },
-                  "评论收藏": {
+                  "收藏": {
                     "type": "navigate",
                     "targetPageId": "page-favorites"
                   }
                 }
               },
-              "children": []
+              "slot": "footer",
+              "meta": {
+                "regionKey": "page-topic.news-feed-tabbar-53",
+                "slotKey": "page-topic.news-feed-tabbar-53.tabbar",
+                "aiRole": "page_footer_nav",
+                "displayName": "专题"
+              }
             }
-          ]
+          ],
+          "meta": {
+            "slotKey": "page-topic.page-topic-screen.screen",
+            "regionKey": "page-topic",
+            "aiRole": "page_header",
+            "displayName": "城市专题"
+          }
         }
       },
       {
         "id": "page-favorites",
-        "name": "评论收藏",
+        "name": "我的收藏",
         "description": "我的收藏",
         "layout": {
           "id": "page-favorites-screen",
           "alias": "core.screen",
+          "props": {
+            "title": "我的收藏",
+            "surface": "mini-program",
+            "chrome": "wechat",
+            "statusTime": "9:41",
+            "style": {
+              "background": "#ffffff"
+            }
+          },
           "layout": {
             "mode": "flow",
-            "order": 3
-          },
-          "props": {
-            "title": "评论收藏",
-            "style": {
-              "background": "var(--color-background, #faf7f5)"
-            }
+            "order": 0
           },
           "children": [
             {
-              "id": "page-favorites-hero-banner",
-              "alias": "biz-hero-banner",
-              "layout": {
-                "mode": "flow",
-                "order": 0,
-                "width": "100%"
-              },
+              "id": "news-feed-row-57",
+              "alias": "core.row",
               "props": {
-                "badge": "新闻资讯",
-                "title": "评论收藏",
-                "subtitle": "我的收藏",
-                "actionLabel": "继续阅读"
+                "gap": "12px",
+                "justify": "space-between",
+                "align": "center",
+                "style": {
+                  "minHeight": "32px"
+                }
               },
-              "children": []
-            },
-            {
-              "id": "fav-header",
-              "alias": "core.panel",
               "layout": {
                 "mode": "flow",
                 "order": 1,
                 "width": "100%"
               },
-              "props": {
-                "style": {
-                  "padding": "24rpx 32rpx",
-                  "background": "var(--color-primary)"
-                }
-              },
               "children": [
                 {
-                  "id": "fav-title",
+                  "id": "news-feed-text-55",
                   "alias": "core.text",
+                  "props": {
+                    "text": "收藏报道",
+                    "variant": "body",
+                    "style": {
+                      "fontSize": "17px",
+                      "fontWeight": 700,
+                      "color": "#18232e",
+                      "lineHeight": 1.4
+                    }
+                  },
                   "layout": {
                     "mode": "flow",
-                    "order": 0
+                    "order": 1
                   },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-favorites.news-feed-text-55.text",
+                    "regionKey": "page-favorites.item",
+                    "aiRole": "text",
+                    "displayName": "收藏报道"
+                  }
+                },
+                {
+                  "id": "news-feed-text-56",
+                  "alias": "core.text",
                   "props": {
-                    "text": "我的收藏",
+                    "text": "共 1 篇",
+                    "variant": "caption",
                     "style": {
-                      "fontSize": "34rpx",
-                      "fontWeight": "bold",
-                      "color": "#fff"
-                    },
-                    "variant": "heading"
+                      "fontSize": "13px",
+                      "fontWeight": 400,
+                      "color": "#647182",
+                      "lineHeight": 1.4
+                    }
                   },
-                  "children": []
+                  "layout": {
+                    "mode": "flow",
+                    "order": 2
+                  },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-favorites.news-feed-text-56.text",
+                    "regionKey": "page-favorites.item",
+                    "aiRole": "text",
+                    "displayName": "共 1 篇"
+                  }
                 }
-              ]
+              ],
+              "meta": {
+                "regionKey": "page-favorites.item",
+                "slotKey": "page-favorites.news-feed-row-57.row",
+                "aiRole": "row",
+                "displayName": "row"
+              }
             },
             {
-              "id": "fav-tabs",
+              "id": "news-feed-row-63",
               "alias": "core.row",
+              "props": {
+                "gap": "12px",
+                "justify": "space-between",
+                "align": "center",
+                "style": {
+                  "minHeight": "48px",
+                  "padding": "12px 0"
+                }
+              },
               "layout": {
                 "mode": "flow",
                 "order": 2,
                 "width": "100%"
               },
-              "props": {
-                "style": {
-                  "justifyContent": "space-around",
-                  "padding": "16rpx 0",
-                  "background": "#fff",
-                  "borderBottom": "1rpx solid var(--color-border)"
-                }
-              },
               "children": [
                 {
-                  "id": "tab-fav-article",
-                  "alias": "core.text",
+                  "id": "news-feed-image-58",
+                  "alias": "core.image",
+                  "props": {
+                    "src": "/template-assets/generated/mobile/city.avif",
+                    "alt": "滨江步道全线贯通，串起六座公园",
+                    "objectFit": "cover",
+                    "style": {
+                      "height": "72px",
+                      "width": "80px",
+                      "borderRadius": "9px",
+                      "flexShrink": 0,
+                      "background": "transparent"
+                    }
+                  },
                   "layout": {
                     "mode": "flow",
-                    "order": 0
+                    "order": 1,
+                    "width": "80px"
                   },
-                  "props": {
-                    "text": "收藏文章",
-                    "style": {
-                      "fontSize": "28rpx",
-                      "color": "var(--color-primary)",
-                      "fontWeight": "bold"
-                    },
-                    "variant": "heading"
-                  },
-                  "children": []
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-favorites.news-feed-image-58.image",
+                    "regionKey": "page-favorites.item-2",
+                    "aiRole": "image",
+                    "displayName": "滨江步道全线贯通，串起六座公园"
+                  }
                 },
                 {
-                  "id": "tab-fav-comment",
-                  "alias": "core.text",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 1
-                  },
+                  "id": "news-feed-stack-61",
+                  "alias": "core.stack",
                   "props": {
-                    "text": "我的评论",
+                    "gap": "4px",
+                    "alignItems": "stretch",
                     "style": {
-                      "fontSize": "28rpx",
-                      "color": "var(--color-text-secondary)"
-                    },
-                    "variant": "body"
-                  },
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "fav-list",
-              "alias": "core.stack",
-              "layout": {
-                "mode": "flow",
-                "order": 3,
-                "width": "100%"
-              },
-              "props": {
-                "style": {
-                  "padding": "24rpx 32rpx",
-                  "gap": "16rpx"
-                }
-              },
-              "children": [
-                {
-                  "id": "fav-item-1",
-                  "alias": "core.row",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0
-                  },
-                  "props": {
-                    "style": {
-                      "padding": "16rpx",
-                      "borderRadius": "12rpx",
-                      "background": "#fff",
-                      "boxShadow": "0 2rpx 8rpx rgba(0,0,0,0.06)",
-                      "gap": "16rpx"
+                      "flex": "1",
+                      "minWidth": "0px"
                     }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 2,
+                    "width": "100%"
                   },
                   "children": [
                     {
-                      "id": "fi1-content",
-                      "alias": "core.stack",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
+                      "id": "news-feed-text-59",
+                      "alias": "core.text",
                       "props": {
+                        "text": "滨江步道全线贯通，串起六座公园",
+                        "variant": "body",
                         "style": {
-                          "flex": 1,
-                          "gap": "8rpx"
+                          "fontSize": "16px",
+                          "fontWeight": 700,
+                          "color": "#18232e",
+                          "lineHeight": 1.4
                         }
                       },
-                      "children": [
-                        {
-                          "id": "fi1-title",
-                          "alias": "core.text",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 0
-                          },
-                          "props": {
-                            "text": "智能技术发展新趋势分析",
-                            "style": {
-                              "fontSize": "28rpx",
-                              "fontWeight": "bold",
-                              "lineClamp": 2
-                            },
-                            "variant": "heading"
-                          },
-                          "children": []
-                        },
-                        {
-                          "id": "fi1-meta",
-                          "alias": "core.row",
-                          "layout": {
-                            "mode": "flow",
-                            "order": 1
-                          },
-                          "props": {
-                            "style": {
-                              "gap": "12rpx"
-                            }
-                          },
-                          "children": [
-                            {
-                              "id": "fi1-source",
-                              "alias": "core.text",
-                              "layout": {
-                                "mode": "flow",
-                                "order": 0
-                              },
-                              "props": {
-                                "text": "科技日报",
-                                "style": {
-                                  "fontSize": "22rpx",
-                                  "color": "var(--color-primary)"
-                                },
-                                "variant": "caption"
-                              },
-                              "children": []
-                            },
-                            {
-                              "id": "fi1-time",
-                              "alias": "core.text",
-                              "layout": {
-                                "mode": "flow",
-                                "order": 1
-                              },
-                              "props": {
-                                "text": "收藏于 2天前",
-                                "style": {
-                                  "fontSize": "22rpx",
-                                  "color": "var(--color-text-secondary)"
-                                },
-                                "variant": "caption"
-                              },
-                              "children": []
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "id": "fi1-img",
-                      "alias": "core.image",
                       "layout": {
                         "mode": "flow",
                         "order": 1
                       },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-favorites.news-feed-text-59.text",
+                        "regionKey": "page-favorites.item-2",
+                        "aiRole": "text",
+                        "displayName": "滨江步道全线贯通，串起六座公园"
+                      }
+                    },
+                    {
+                      "id": "news-feed-text-60",
+                      "alias": "core.text",
                       "props": {
+                        "text": "城市日报   ·   24 分钟前",
+                        "variant": "caption",
                         "style": {
-                          "width": "160rpx",
-                          "height": "120rpx",
-                          "borderRadius": "8rpx",
-                          "flexShrink": 0
-                        },
-                        "alt": "智能技术文章",
-                        "title": "业务视觉元素",
-                        "iconColor": "#b91c1c",
-                        "objectFit": "cover",
-                        "src": "https://live.staticflickr.com/5175/5528275910_52c9b1ffb4_b.jpg"
+                          "fontSize": "13px",
+                          "fontWeight": 400,
+                          "color": "#647182",
+                          "lineHeight": 1.4
+                        }
                       },
-                      "children": []
+                      "layout": {
+                        "mode": "flow",
+                        "order": 2
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-favorites.news-feed-text-60.text",
+                        "regionKey": "page-favorites.item-2",
+                        "aiRole": "text",
+                        "displayName": "城市日报   ·   24 分钟前"
+                      }
                     }
-                  ]
+                  ],
+                  "meta": {
+                    "slotKey": "page-favorites.news-feed-stack-61.stack",
+                    "regionKey": "page-favorites.item-2",
+                    "aiRole": "stack",
+                    "displayName": "stack"
+                  }
+                },
+                {
+                  "id": "news-feed-text-62",
+                  "alias": "core.text",
+                  "props": {
+                    "text": "›",
+                    "variant": "heading",
+                    "style": {
+                      "fontSize": "21px",
+                      "fontWeight": 600,
+                      "color": "#8793a0",
+                      "lineHeight": 1.4,
+                      "textWrap": "balance",
+                      "whiteSpace": "nowrap"
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 3
+                  },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-favorites.news-feed-text-62.text",
+                    "regionKey": "page-favorites.item-2",
+                    "aiRole": "section_header",
+                    "displayName": "›"
+                  }
                 }
-              ]
+              ],
+              "interactions": {
+                "onClick": {
+                  "type": "navigate",
+                  "targetPageId": "page-detail"
+                }
+              },
+              "meta": {
+                "regionKey": "page-favorites.item-2",
+                "slotKey": "page-favorites.news-feed-row-63.row",
+                "aiRole": "row",
+                "displayName": "row"
+              }
             },
             {
-              "id": "page-favorites-primary-action",
-              "alias": "core.button",
-              "layout": {
-                "mode": "flow",
-                "order": 998,
-                "width": "100%"
-              },
+              "id": "news-feed-text-64",
+              "alias": "core.text",
               "props": {
-                "variant": "primary",
-                "label": "查看最新资讯",
+                "text": "我的评论",
+                "variant": "heading",
                 "style": {
-                  "width": "calc(100% - 64rpx)",
-                  "margin": "8rpx 32rpx 24rpx"
+                  "fontSize": "18px",
+                  "fontWeight": 700,
+                  "color": "#18232e",
+                  "lineHeight": 1.4,
+                  "textWrap": "balance"
                 }
               },
-              "children": []
-            },
-            {
-              "id": "page-favorites-bottom-tabs",
-              "alias": "core.tabs",
-              "slot": "footer",
               "layout": {
                 "mode": "flow",
-                "order": 999,
+                "order": 3
+              },
+              "children": [],
+              "meta": {
+                "regionKey": "page-favorites.item-3",
+                "slotKey": "page-favorites.news-feed-text-64.text",
+                "aiRole": "section_header",
+                "displayName": "我的评论"
+              }
+            },
+            {
+              "id": "news-feed-stack-67",
+              "alias": "core.stack",
+              "props": {
+                "gap": "9px",
+                "alignItems": "stretch",
+                "style": {
+                  "padding": "16px",
+                  "background": "#f6f7f8",
+                  "borderRadius": "16px"
+                }
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 4,
                 "width": "100%"
               },
+              "children": [
+                {
+                  "id": "news-feed-text-65",
+                  "alias": "core.text",
+                  "props": {
+                    "text": "从家骑车去公园终于不用绕路了。",
+                    "variant": "body",
+                    "style": {
+                      "fontSize": "15px",
+                      "fontWeight": 400,
+                      "color": "#18232e",
+                      "lineHeight": 1.4
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 1
+                  },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-favorites.news-feed-text-65.text",
+                    "regionKey": "page-favorites.item-4",
+                    "aiRole": "text",
+                    "displayName": "从家骑车去公园终于不用绕路了。"
+                  }
+                },
+                {
+                  "id": "news-feed-text-66",
+                  "alias": "core.text",
+                  "props": {
+                    "text": "今天 09:12   ·   来自滨江慢行道报道",
+                    "variant": "caption",
+                    "style": {
+                      "fontSize": "13px",
+                      "fontWeight": 400,
+                      "color": "#647182",
+                      "lineHeight": 1.4
+                    }
+                  },
+                  "layout": {
+                    "mode": "flow",
+                    "order": 2
+                  },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-favorites.news-feed-text-66.text",
+                    "regionKey": "page-favorites.item-4",
+                    "aiRole": "text",
+                    "displayName": "今天 09:12   ·   来自滨江慢行道报道"
+                  }
+                }
+              ],
+              "meta": {
+                "regionKey": "page-favorites.item-4",
+                "slotKey": "page-favorites.news-feed-stack-67.stack",
+                "aiRole": "stack",
+                "displayName": "stack"
+              }
+            },
+            {
+              "id": "news-feed-tabbar-68",
+              "alias": "core.tabbar",
               "props": {
-                "tabs": [
-                  "资讯首页",
-                  "新闻详情",
-                  "专题频道",
-                  "评论收藏"
+                "items": [
+                  "要闻",
+                  "专题",
+                  "收藏"
                 ],
-                "activeTab": "评论收藏"
+                "icons": [
+                  "首页",
+                  "分类",
+                  "收藏"
+                ],
+                "active": "收藏"
               },
+              "layout": {
+                "mode": "flow",
+                "order": 5,
+                "width": "100%"
+              },
+              "children": [],
               "interactions": {
                 "onTabClick": {
-                  "资讯首页": {
+                  "要闻": {
                     "type": "navigate",
                     "targetPageId": "page-home"
                   },
-                  "新闻详情": {
-                    "type": "navigate",
-                    "targetPageId": "page-detail"
-                  },
-                  "专题频道": {
+                  "专题": {
                     "type": "navigate",
                     "targetPageId": "page-topic"
                   },
-                  "评论收藏": {
+                  "收藏": {
                     "type": "navigate",
                     "targetPageId": "page-favorites"
                   }
                 }
               },
-              "children": []
+              "slot": "footer",
+              "meta": {
+                "regionKey": "page-favorites.news-feed-tabbar-68",
+                "slotKey": "page-favorites.news-feed-tabbar-68.tabbar",
+                "aiRole": "page_footer_nav",
+                "displayName": "收藏"
+              }
             }
-          ]
+          ],
+          "meta": {
+            "slotKey": "page-favorites.page-favorites-screen.screen",
+            "regionKey": "page-favorites",
+            "aiRole": "page_header",
+            "displayName": "我的收藏"
+          }
         }
       }
     ],
     "layout": {
       "id": "page-home-screen",
       "alias": "core.screen",
+      "props": {
+        "title": "城市日报",
+        "surface": "mini-program",
+        "chrome": "wechat",
+        "statusTime": "9:41",
+        "style": {
+          "background": "#ffffff"
+        }
+      },
       "layout": {
         "mode": "flow",
         "order": 0
       },
-      "props": {
-        "title": "资讯首页",
-        "style": {
-          "background": "#faf7f5"
-        }
-      },
       "children": [
         {
-          "id": "news-flash-card",
-          "alias": "core.panel",
-          "layout": {
-            "mode": "flow",
-            "order": 0,
-            "width": "100%"
-          },
-          "props": {
-            "style": {
-              "margin": "20rpx 20rpx 0",
-              "padding": "28rpx",
-              "borderRadius": "30rpx",
-              "background": "#fff",
-              "borderLeft": "10rpx solid #b91c1c"
-            }
-          },
-          "children": [
-            {
-              "id": "news-flash-top",
-              "alias": "core.row",
-              "layout": {
-                "mode": "flow",
-                "order": 0,
-                "width": "100%"
-              },
-              "props": {
-                "style": {
-                  "justifyContent": "space-between",
-                  "alignItems": "center"
-                }
-              },
-              "children": [
-                {
-                  "id": "news-flash-tag",
-                  "alias": "core.tag",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0
-                  },
-                  "props": {
-                    "label": "快讯",
-                    "tone": "hot",
-                    "style": {}
-                  },
-                  "children": []
-                },
-                {
-                  "id": "news-flash-time",
-                  "alias": "core.text",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 1
-                  },
-                  "props": {
-                    "text": "刚刚",
-                    "variant": "caption",
-                    "style": {
-                      "color": "#655a55"
-                    }
-                  },
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "news-flash-title",
-              "alias": "core.text",
-              "layout": {
-                "mode": "flow",
-                "order": 1
-              },
-              "props": {
-                "text": "城市低空航线试运行，首批站点公布",
-                "variant": "display",
-                "style": {
-                  "marginTop": "18rpx",
-                  "color": "#111827"
-                }
-              },
-              "children": []
-            },
-            {
-              "id": "news-flash-desc",
-              "alias": "core.text",
-              "layout": {
-                "mode": "flow",
-                "order": 2
-              },
-              "props": {
-                "text": "滚动更新 · 12 条相关报道",
-                "variant": "caption",
-                "style": {
-                  "marginTop": "12rpx",
-                  "color": "#655a55"
-                }
-              },
-              "children": []
-            }
-          ]
-        },
-        {
-          "id": "news-channel-row",
+          "id": "news-feed-row-3",
           "alias": "core.row",
+          "props": {
+            "gap": "12px",
+            "justify": "space-between",
+            "align": "center",
+            "style": {
+              "borderBottom": "2px solid #be302c",
+              "paddingBottom": "8px"
+            }
+          },
           "layout": {
             "mode": "flow",
             "order": 1,
             "width": "100%"
           },
-          "props": {
-            "style": {
-              "padding": "18rpx 20rpx 0",
-              "gap": "12rpx",
-              "overflowX": "auto"
-            }
-          },
           "children": [
             {
-              "id": "news-channel-0",
-              "alias": "core.button",
-              "layout": {
-                "mode": "flow",
-                "order": 0
-              },
+              "id": "news-feed-text-1",
+              "alias": "core.text",
               "props": {
-                "label": "关注",
-                "variant": "primary",
+                "text": "早间速览",
+                "variant": "heading",
                 "style": {
-                  "minWidth": "104rpx"
+                  "fontSize": "21px",
+                  "fontWeight": 800,
+                  "color": "#be302c",
+                  "lineHeight": 1.4,
+                  "textWrap": "balance"
                 }
               },
-              "children": []
-            },
-            {
-              "id": "news-channel-1",
-              "alias": "core.button",
               "layout": {
                 "mode": "flow",
                 "order": 1
               },
-              "props": {
-                "label": "本地",
-                "variant": "pill",
-                "style": {
-                  "minWidth": "104rpx"
-                }
-              },
-              "children": []
+              "children": [],
+              "meta": {
+                "slotKey": "page-home.news-feed-text-1.text",
+                "regionKey": "page-home.item",
+                "aiRole": "section_header",
+                "displayName": "早间速览"
+              }
             },
             {
-              "id": "news-channel-2",
-              "alias": "core.button",
+              "id": "news-feed-text-2",
+              "alias": "core.text",
+              "props": {
+                "text": "06 月 12 日   星期六",
+                "variant": "caption",
+                "style": {
+                  "fontSize": "13px",
+                  "fontWeight": 400,
+                  "color": "#647182",
+                  "lineHeight": 1.4
+                }
+              },
               "layout": {
                 "mode": "flow",
                 "order": 2
               },
-              "props": {
-                "label": "科技",
-                "variant": "pill",
-                "style": {
-                  "minWidth": "104rpx"
-                }
-              },
-              "children": []
-            },
-            {
-              "id": "news-channel-3",
-              "alias": "core.button",
-              "layout": {
-                "mode": "flow",
-                "order": 3
-              },
-              "props": {
-                "label": "财经",
-                "variant": "pill",
-                "style": {
-                  "minWidth": "104rpx"
-                }
-              },
-              "children": []
-            },
-            {
-              "id": "news-channel-4",
-              "alias": "core.button",
-              "layout": {
-                "mode": "flow",
-                "order": 4
-              },
-              "props": {
-                "label": "生活",
-                "variant": "pill",
-                "style": {
-                  "minWidth": "104rpx"
-                }
-              },
-              "children": []
-            },
-            {
-              "id": "news-channel-5",
-              "alias": "core.button",
-              "layout": {
-                "mode": "flow",
-                "order": 5
-              },
-              "props": {
-                "label": "视频",
-                "variant": "pill",
-                "style": {
-                  "minWidth": "104rpx"
-                }
-              },
-              "children": []
+              "children": [],
+              "meta": {
+                "slotKey": "page-home.news-feed-text-2.text",
+                "regionKey": "page-home.item",
+                "aiRole": "text",
+                "displayName": "06 月 12 日   星期六"
+              }
             }
-          ]
+          ],
+          "meta": {
+            "regionKey": "page-home.item",
+            "slotKey": "page-home.news-feed-row-3.row",
+            "aiRole": "row",
+            "displayName": "row"
+          }
         },
         {
-          "id": "news-topic-grid",
-          "alias": "core.grid",
+          "id": "news-feed-row-10",
+          "alias": "core.row",
+          "props": {
+            "gap": "12px",
+            "justify": "space-between",
+            "align": "center",
+            "style": {}
+          },
           "layout": {
             "mode": "flow",
             "order": 2,
             "width": "100%"
           },
-          "props": {
-            "columns": 2,
-            "style": {
-              "padding": "20rpx",
-              "gap": "16rpx"
-            }
-          },
           "children": [
             {
-              "id": "news-topic-0",
-              "alias": "core.panel",
-              "layout": {
-                "mode": "flow",
-                "order": 0,
-                "width": "100%"
-              },
+              "id": "news-feed-stack-9",
+              "alias": "core.stack",
               "props": {
-                "style": {
-                  "minHeight": "150rpx",
-                  "padding": "22rpx",
-                  "borderRadius": "24rpx",
-                  "background": "#fee2e2"
-                }
+                "gap": "7px",
+                "alignItems": "stretch",
+                "style": {}
               },
-              "children": [
-                {
-                  "id": "news-topic-icon-0",
-                  "alias": "core.image",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0
-                  },
-                  "props": {
-                    "alt": "热点追踪图标",
-                    "title": "热点追踪图标",
-                    "iconColor": "#b91c1c",
-                    "objectFit": "contain",
-                    "style": {
-                      "width": "60rpx",
-                      "height": "60rpx"
-                    },
-                    "src": "/template-assets/generated/news-feed/news-topic-icon-0.avif"
-                  },
-                  "children": []
-                },
-                {
-                  "id": "news-topic-title-0",
-                  "alias": "core.text",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 1
-                  },
-                  "props": {
-                    "text": "热点追踪",
-                    "variant": "subheading",
-                    "style": {
-                      "marginTop": "14rpx"
-                    }
-                  },
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "news-topic-1",
-              "alias": "core.panel",
               "layout": {
                 "mode": "flow",
                 "order": 1,
                 "width": "100%"
               },
-              "props": {
-                "style": {
-                  "minHeight": "150rpx",
-                  "padding": "22rpx",
-                  "borderRadius": "24rpx",
-                  "background": "#dbeafe"
-                }
-              },
               "children": [
                 {
-                  "id": "news-topic-icon-1",
+                  "id": "news-feed-image-4",
                   "alias": "core.image",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0
-                  },
                   "props": {
-                    "alt": "深度专题图标",
-                    "title": "深度专题图标",
-                    "iconColor": "#2563eb",
-                    "objectFit": "contain",
+                    "src": "/template-assets/generated/mobile/city.avif",
+                    "alt": "滨江城市天际线",
+                    "objectFit": "cover",
                     "style": {
-                      "width": "60rpx",
-                      "height": "60rpx"
-                    },
-                    "src": "/template-assets/generated/news-feed/news-topic-icon-1.avif"
-                  },
-                  "children": []
-                },
-                {
-                  "id": "news-topic-title-1",
-                  "alias": "core.text",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 1
-                  },
-                  "props": {
-                    "text": "深度专题",
-                    "variant": "subheading",
-                    "style": {
-                      "marginTop": "14rpx"
+                      "height": "145px",
+                      "width": "100%",
+                      "borderRadius": "4px",
+                      "flexShrink": 0,
+                      "background": "transparent"
                     }
                   },
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "news-topic-2",
-              "alias": "core.panel",
-              "layout": {
-                "mode": "flow",
-                "order": 2,
-                "width": "100%"
-              },
-              "props": {
-                "style": {
-                  "minHeight": "150rpx",
-                  "padding": "22rpx",
-                  "borderRadius": "24rpx",
-                  "background": "#fef3c7"
-                }
-              },
-              "children": [
-                {
-                  "id": "news-topic-icon-2",
-                  "alias": "core.image",
                   "layout": {
                     "mode": "flow",
-                    "order": 0
+                    "order": 1,
+                    "width": "100%"
                   },
-                  "props": {
-                    "alt": "视频新闻图标",
-                    "title": "视频新闻图标",
-                    "iconColor": "#d97706",
-                    "objectFit": "contain",
-                    "style": {
-                      "width": "60rpx",
-                      "height": "60rpx"
-                    },
-                    "src": "/template-assets/generated/news-feed/news-topic-icon-2.avif"
-                  },
-                  "children": []
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-home.news-feed-image-4.image",
+                    "regionKey": "page-home.item-2",
+                    "aiRole": "image",
+                    "displayName": "滨江城市天际线"
+                  }
                 },
                 {
-                  "id": "news-topic-title-2",
+                  "id": "news-feed-text-5",
                   "alias": "core.text",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 1
-                  },
                   "props": {
-                    "text": "视频新闻",
-                    "variant": "subheading",
+                    "text": "滨江步道全线贯通，串起六座公园",
+                    "variant": "heading",
                     "style": {
-                      "marginTop": "14rpx"
+                      "fontSize": "20px",
+                      "fontWeight": 700,
+                      "color": "#18232e",
+                      "lineHeight": 1.4,
+                      "textWrap": "balance"
                     }
                   },
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "news-topic-3",
-              "alias": "core.panel",
-              "layout": {
-                "mode": "flow",
-                "order": 3,
-                "width": "100%"
-              },
-              "props": {
-                "style": {
-                  "minHeight": "150rpx",
-                  "padding": "22rpx",
-                  "borderRadius": "24rpx",
-                  "background": "#dcfce7"
-                }
-              },
-              "children": [
-                {
-                  "id": "news-topic-icon-3",
-                  "alias": "core.image",
                   "layout": {
                     "mode": "flow",
-                    "order": 0
+                    "order": 2
                   },
-                  "props": {
-                    "alt": "早晚报图标",
-                    "title": "早晚报图标",
-                    "iconColor": "#16a34a",
-                    "objectFit": "contain",
-                    "style": {
-                      "width": "60rpx",
-                      "height": "60rpx"
-                    },
-                    "src": "/template-assets/generated/news-feed/news-topic-icon-3.avif"
-                  },
-                  "children": []
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-home.news-feed-text-5.text",
+                    "regionKey": "page-home.item-2",
+                    "aiRole": "section_header",
+                    "displayName": "滨江步道全线贯通，串起六座公园"
+                  }
                 },
                 {
-                  "id": "news-topic-title-3",
-                  "alias": "core.text",
+                  "id": "news-feed-row-8",
+                  "alias": "core.row",
+                  "props": {
+                    "gap": "12px",
+                    "justify": "space-between",
+                    "align": "center",
+                    "style": {}
+                  },
                   "layout": {
                     "mode": "flow",
-                    "order": 1
+                    "order": 3,
+                    "width": "100%"
                   },
-                  "props": {
-                    "text": "早晚报",
-                    "variant": "subheading",
-                    "style": {
-                      "marginTop": "14rpx"
+                  "children": [
+                    {
+                      "id": "news-feed-text-6",
+                      "alias": "core.text",
+                      "props": {
+                        "text": "本地头条",
+                        "variant": "caption",
+                        "style": {
+                          "fontSize": "13px",
+                          "fontWeight": 600,
+                          "color": "#be302c",
+                          "lineHeight": 1.4
+                        }
+                      },
+                      "layout": {
+                        "mode": "flow",
+                        "order": 1
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-home.news-feed-text-6.text",
+                        "regionKey": "page-home.item-2",
+                        "aiRole": "text",
+                        "displayName": "本地头条"
+                      }
+                    },
+                    {
+                      "id": "news-feed-text-7",
+                      "alias": "core.text",
+                      "props": {
+                        "text": "24 分钟前",
+                        "variant": "caption",
+                        "style": {
+                          "fontSize": "13px",
+                          "fontWeight": 400,
+                          "color": "#647182",
+                          "lineHeight": 1.4
+                        }
+                      },
+                      "layout": {
+                        "mode": "flow",
+                        "order": 2
+                      },
+                      "children": [],
+                      "meta": {
+                        "slotKey": "page-home.news-feed-text-7.text",
+                        "regionKey": "page-home.item-2",
+                        "aiRole": "text",
+                        "displayName": "24 分钟前"
+                      }
                     }
-                  },
-                  "children": []
+                  ],
+                  "meta": {
+                    "slotKey": "page-home.news-feed-row-8.row",
+                    "regionKey": "page-home.item-2",
+                    "aiRole": "row",
+                    "displayName": "row"
+                  }
                 }
-              ]
+              ],
+              "meta": {
+                "slotKey": "page-home.news-feed-stack-9.stack",
+                "regionKey": "page-home.item-2",
+                "aiRole": "stack",
+                "displayName": "stack"
+              }
             }
-          ]
+          ],
+          "interactions": {
+            "onClick": {
+              "type": "navigate",
+              "targetPageId": "page-detail"
+            }
+          },
+          "meta": {
+            "regionKey": "page-home.item-2",
+            "slotKey": "page-home.news-feed-row-10.row",
+            "aiRole": "row",
+            "displayName": "row"
+          }
         },
         {
-          "id": "news-waterfall-list",
-          "alias": "core.stack",
+          "id": "news-feed-row-15",
+          "alias": "core.row",
+          "props": {
+            "gap": "12px",
+            "justify": "space-between",
+            "align": "center",
+            "style": {
+              "paddingTop": "12px",
+              "borderTop": "1px solid #eee"
+            }
+          },
           "layout": {
             "mode": "flow",
             "order": 3,
             "width": "100%"
           },
-          "props": {
-            "style": {
-              "padding": "0 20rpx 20rpx",
-              "gap": "16rpx"
-            }
-          },
           "children": [
             {
-              "id": "news-item-0",
-              "alias": "core.row",
-              "layout": {
-                "mode": "flow",
-                "order": 0,
-                "width": "100%"
-              },
+              "id": "news-feed-stack-13",
+              "alias": "core.stack",
               "props": {
-                "style": {
-                  "padding": "18rpx",
-                  "borderRadius": "22rpx",
-                  "background": "#fff",
-                  "gap": "16rpx"
-                }
+                "gap": "7px",
+                "alignItems": "stretch",
+                "style": {}
               },
-              "children": [
-                {
-                  "id": "news-item-copy-0",
-                  "alias": "core.stack",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0,
-                    "width": "auto"
-                  },
-                  "props": {
-                    "style": {
-                      "flex": 1,
-                      "gap": "8rpx"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "news-item-title-0",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "text": "社区商业街完成改造",
-                        "variant": "subheading",
-                        "style": {}
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "news-item-meta-0",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "text": "1小时前 · 1200 阅读",
-                        "variant": "caption",
-                        "style": {
-                          "color": "#655a55"
-                        }
-                      },
-                      "children": []
-                    }
-                  ]
-                },
-                {
-                  "id": "news-item-img-0",
-                  "alias": "core.image",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 1
-                  },
-                  "props": {
-                    "alt": "社区商业街",
-                    "title": "新闻缩略图",
-                    "iconColor": "#b91c1c",
-                    "objectFit": "cover",
-                    "style": {
-                      "width": "136rpx",
-                      "height": "104rpx",
-                      "borderRadius": "18rpx"
-                    },
-                    "src": "https://live.staticflickr.com/8367/8499922703_b531c9581d_b.jpg"
-                  },
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "news-item-1",
-              "alias": "core.row",
               "layout": {
                 "mode": "flow",
                 "order": 1,
                 "width": "100%"
               },
-              "props": {
-                "style": {
-                  "padding": "18rpx",
-                  "borderRadius": "22rpx",
-                  "background": "#fff",
-                  "gap": "16rpx"
-                }
-              },
               "children": [
                 {
-                  "id": "news-item-copy-1",
-                  "alias": "core.stack",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0,
-                    "width": "auto"
-                  },
+                  "id": "news-feed-text-11",
+                  "alias": "core.text",
                   "props": {
+                    "text": "三条环湖徒步线路发布，周末去走走",
+                    "variant": "body",
                     "style": {
-                      "flex": 1,
-                      "gap": "8rpx"
+                      "fontSize": "16px",
+                      "fontWeight": 700,
+                      "color": "#18232e",
+                      "lineHeight": 1.4
                     }
                   },
-                  "children": [
-                    {
-                      "id": "news-item-title-1",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "text": "新能源车补能地图上线",
-                        "variant": "subheading",
-                        "style": {}
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "news-item-meta-1",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "text": "2小时前 · 1560 阅读",
-                        "variant": "caption",
-                        "style": {
-                          "color": "#655a55"
-                        }
-                      },
-                      "children": []
-                    }
-                  ]
-                },
-                {
-                  "id": "news-item-img-1",
-                  "alias": "core.image",
                   "layout": {
                     "mode": "flow",
                     "order": 1
                   },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-home.news-feed-text-11.text",
+                    "regionKey": "page-home.item-3",
+                    "aiRole": "text",
+                    "displayName": "三条环湖徒步线路发布，周末去走走"
+                  }
+                },
+                {
+                  "id": "news-feed-text-12",
+                  "alias": "core.text",
                   "props": {
-                    "alt": "新能源车充电站",
-                    "title": "新闻缩略图",
-                    "iconColor": "#2563eb",
-                    "objectFit": "cover",
+                    "text": "文旅   ·   1 小时前",
+                    "variant": "caption",
                     "style": {
-                      "width": "136rpx",
-                      "height": "104rpx",
-                      "borderRadius": "18rpx"
-                    },
-                    "src": "https://live.staticflickr.com/8543/8638198650_e6ca0f3b10_b.jpg"
+                      "fontSize": "13px",
+                      "fontWeight": 400,
+                      "color": "#647182",
+                      "lineHeight": 1.4
+                    }
                   },
-                  "children": []
+                  "layout": {
+                    "mode": "flow",
+                    "order": 2
+                  },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-home.news-feed-text-12.text",
+                    "regionKey": "page-home.item-3",
+                    "aiRole": "text",
+                    "displayName": "文旅   ·   1 小时前"
+                  }
                 }
-              ]
+              ],
+              "meta": {
+                "slotKey": "page-home.news-feed-stack-13.stack",
+                "regionKey": "page-home.item-3",
+                "aiRole": "stack",
+                "displayName": "stack"
+              }
             },
             {
-              "id": "news-item-2",
-              "alias": "core.row",
+              "id": "news-feed-image-14",
+              "alias": "core.image",
+              "props": {
+                "src": "/template-assets/generated/mobile/coast.avif",
+                "alt": "三条环湖徒步线路发布，周末去走走",
+                "objectFit": "cover",
+                "style": {
+                  "height": "72px",
+                  "width": "98px",
+                  "borderRadius": "5px",
+                  "flexShrink": 0,
+                  "background": "transparent"
+                }
+              },
               "layout": {
                 "mode": "flow",
                 "order": 2,
-                "width": "100%"
+                "width": "98px"
               },
+              "children": [],
+              "meta": {
+                "slotKey": "page-home.news-feed-image-14.image",
+                "regionKey": "page-home.item-3",
+                "aiRole": "image",
+                "displayName": "三条环湖徒步线路发布，周末去走走"
+              }
+            }
+          ],
+          "interactions": {
+            "onClick": {
+              "type": "navigate",
+              "targetPageId": "page-topic"
+            }
+          },
+          "meta": {
+            "regionKey": "page-home.item-3",
+            "slotKey": "page-home.news-feed-row-15.row",
+            "aiRole": "row",
+            "displayName": "row"
+          }
+        },
+        {
+          "id": "news-feed-row-20",
+          "alias": "core.row",
+          "props": {
+            "gap": "12px",
+            "justify": "space-between",
+            "align": "center",
+            "style": {
+              "paddingTop": "12px",
+              "borderTop": "1px solid #eee"
+            }
+          },
+          "layout": {
+            "mode": "flow",
+            "order": 4,
+            "width": "100%"
+          },
+          "children": [
+            {
+              "id": "news-feed-stack-18",
+              "alias": "core.stack",
               "props": {
-                "style": {
-                  "padding": "18rpx",
-                  "borderRadius": "22rpx",
-                  "background": "#fff",
-                  "gap": "16rpx"
-                }
+                "gap": "7px",
+                "alignItems": "stretch",
+                "style": {}
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 1,
+                "width": "100%"
               },
               "children": [
                 {
-                  "id": "news-item-copy-2",
-                  "alias": "core.stack",
-                  "layout": {
-                    "mode": "flow",
-                    "order": 0,
-                    "width": "auto"
-                  },
+                  "id": "news-feed-text-16",
+                  "alias": "core.text",
                   "props": {
+                    "text": "城市绿地调查：家门口的自然课堂",
+                    "variant": "body",
                     "style": {
-                      "flex": 1,
-                      "gap": "8rpx"
+                      "fontSize": "16px",
+                      "fontWeight": 700,
+                      "color": "#18232e",
+                      "lineHeight": 1.4
                     }
                   },
-                  "children": [
-                    {
-                      "id": "news-item-title-2",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 0
-                      },
-                      "props": {
-                        "text": "青年夜校新增 20 门课程",
-                        "variant": "subheading",
-                        "style": {}
-                      },
-                      "children": []
-                    },
-                    {
-                      "id": "news-item-meta-2",
-                      "alias": "core.text",
-                      "layout": {
-                        "mode": "flow",
-                        "order": 1
-                      },
-                      "props": {
-                        "text": "3小时前 · 1920 阅读",
-                        "variant": "caption",
-                        "style": {
-                          "color": "#655a55"
-                        }
-                      },
-                      "children": []
-                    }
-                  ]
-                },
-                {
-                  "id": "news-item-img-2",
-                  "alias": "core.image",
                   "layout": {
                     "mode": "flow",
                     "order": 1
                   },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-home.news-feed-text-16.text",
+                    "regionKey": "page-home.item-4",
+                    "aiRole": "text",
+                    "displayName": "城市绿地调查：家门口的自然课堂"
+                  }
+                },
+                {
+                  "id": "news-feed-text-17",
+                  "alias": "core.text",
                   "props": {
-                    "alt": "青年夜校课堂",
-                    "title": "新闻缩略图",
-                    "iconColor": "#16a34a",
-                    "objectFit": "cover",
+                    "text": "观察   ·   2 小时前",
+                    "variant": "caption",
                     "style": {
-                      "width": "136rpx",
-                      "height": "104rpx",
-                      "borderRadius": "18rpx"
-                    },
-                    "src": "https://live.staticflickr.com/2829/33880872455_2d50a6176e_b.jpg"
+                      "fontSize": "13px",
+                      "fontWeight": 400,
+                      "color": "#647182",
+                      "lineHeight": 1.4
+                    }
                   },
-                  "children": []
+                  "layout": {
+                    "mode": "flow",
+                    "order": 2
+                  },
+                  "children": [],
+                  "meta": {
+                    "slotKey": "page-home.news-feed-text-17.text",
+                    "regionKey": "page-home.item-4",
+                    "aiRole": "text",
+                    "displayName": "观察   ·   2 小时前"
+                  }
                 }
-              ]
+              ],
+              "meta": {
+                "slotKey": "page-home.news-feed-stack-18.stack",
+                "regionKey": "page-home.item-4",
+                "aiRole": "stack",
+                "displayName": "stack"
+              }
+            },
+            {
+              "id": "news-feed-image-19",
+              "alias": "core.image",
+              "props": {
+                "src": "/template-assets/generated/mobile/mountains.avif",
+                "alt": "城市绿地调查：家门口的自然课堂",
+                "objectFit": "cover",
+                "style": {
+                  "height": "72px",
+                  "width": "98px",
+                  "borderRadius": "5px",
+                  "flexShrink": 0,
+                  "background": "transparent"
+                }
+              },
+              "layout": {
+                "mode": "flow",
+                "order": 2,
+                "width": "98px"
+              },
+              "children": [],
+              "meta": {
+                "slotKey": "page-home.news-feed-image-19.image",
+                "regionKey": "page-home.item-4",
+                "aiRole": "image",
+                "displayName": "城市绿地调查：家门口的自然课堂"
+              }
             }
-          ]
+          ],
+          "interactions": {
+            "onClick": {
+              "type": "navigate",
+              "targetPageId": "page-topic"
+            }
+          },
+          "meta": {
+            "regionKey": "page-home.item-4",
+            "slotKey": "page-home.news-feed-row-20.row",
+            "aiRole": "row",
+            "displayName": "row"
+          }
         },
         {
-          "id": "page-home-bottom-tabs",
-          "alias": "core.tabs",
-          "slot": "footer",
+          "id": "news-feed-tabbar-21",
+          "alias": "core.tabbar",
+          "props": {
+            "items": [
+              "要闻",
+              "专题",
+              "收藏"
+            ],
+            "icons": [
+              "首页",
+              "分类",
+              "收藏"
+            ],
+            "active": "要闻"
+          },
           "layout": {
             "mode": "flow",
-            "order": 999,
+            "order": 5,
             "width": "100%"
           },
-          "props": {
-            "tabs": [
-              "资讯首页",
-              "新闻详情",
-              "专题频道",
-              "评论收藏"
-            ],
-            "activeTab": "资讯首页"
-          },
+          "children": [],
           "interactions": {
             "onTabClick": {
-              "资讯首页": {
+              "要闻": {
                 "type": "navigate",
                 "targetPageId": "page-home"
               },
-              "新闻详情": {
-                "type": "navigate",
-                "targetPageId": "page-detail"
-              },
-              "专题频道": {
+              "专题": {
                 "type": "navigate",
                 "targetPageId": "page-topic"
               },
-              "评论收藏": {
+              "收藏": {
                 "type": "navigate",
                 "targetPageId": "page-favorites"
               }
             }
           },
-          "children": []
+          "slot": "footer",
+          "meta": {
+            "regionKey": "page-home.news-feed-tabbar-21",
+            "slotKey": "page-home.news-feed-tabbar-21.tabbar",
+            "aiRole": "page_footer_nav",
+            "displayName": "要闻"
+          }
         }
-      ]
-    },
-    "componentTemplates": {
-      "biz-hero-banner": {
-        "root": {
-          "alias": "core.panel",
-          "props": {
-            "tone": "accent",
-            "gap": 12,
-            "style": {
-              "width": "100%",
-              "padding": "28px 24px",
-              "color": "#fff",
-              "borderRadius": "0 0 28px 28px",
-              "background": "linear-gradient(135deg, var(--color-primary), var(--color-primary-dark, var(--color-primary)))",
-              "boxShadow": "0 16px 36px rgba(15,23,42,0.18)"
-            }
-          },
-          "children": [
-            {
-              "alias": "core.tag",
-              "props": {
-                "label": {
-                  "$bind": "badge"
-                },
-                "tone": "member",
-                "style": {
-                  "alignSelf": "flex-start",
-                  "background": "rgba(255,255,255,0.22)",
-                  "color": "#fff"
-                }
-              }
-            },
-            {
-              "alias": "core.text",
-              "props": {
-                "text": {
-                  "$bind": "title"
-                },
-                "variant": "display",
-                "style": {
-                  "color": "#fff"
-                }
-              }
-            },
-            {
-              "alias": "core.text",
-              "props": {
-                "text": {
-                  "$bind": "subtitle"
-                },
-                "variant": "body",
-                "style": {
-                  "color": "rgba(255,255,255,0.86)"
-                }
-              }
-            },
-            {
-              "alias": "core.button",
-              "props": {
-                "label": {
-                  "$bind": "actionLabel"
-                },
-                "variant": "secondary",
-                "style": {
-                  "width": "100%",
-                  "marginTop": "8px"
-                }
-              }
-            }
-          ]
-        }
+      ],
+      "meta": {
+        "slotKey": "page-home.page-home-screen.screen",
+        "regionKey": "page-home",
+        "aiRole": "page_header",
+        "displayName": "城市日报"
       }
     },
     "cssVars": {
-      "--color-primary": "#b91c1c",
-      "--color-primary-dark": "#991b1b",
-      "--color-primary-light": "#fee2e2",
-      "--color-text-primary": "#241a16",
-      "--color-text-secondary": "#655a55",
-      "--color-border": "#e9dfdb",
-      "--color-background": "#faf7f5",
-      "--color-surface": "#ffffff",
-      "--color-bg": "#faf7f5",
+      "--screen-width": "100%",
+      "--accent": "#be302c",
+      "--color-primary": "#be302c",
+      "--color-bg": "#ffffff",
+      "--color-background": "#ffffff",
       "--color-card": "#ffffff",
-      "--text-base": "#241a16",
-      "--radius-base": "0.4rem",
-      "--accent": "#b91c1c"
+      "--text-base": "#18232e",
+      "--text-muted-color": "#647182",
+      "--radius-base": "10px",
+      "--panel-bg": "#ffffff",
+      "--surface": "#ffffff"
     },
     "style": {
       "cssVars": {
-        "--color-primary": "#b91c1c",
-        "--color-primary-dark": "#991b1b",
-        "--color-primary-light": "#fee2e2",
-        "--color-text-primary": "#241a16",
-        "--color-text-secondary": "#655a55",
-        "--color-border": "#e9dfdb",
-        "--color-background": "#faf7f5",
-        "--color-surface": "#ffffff",
-        "--color-bg": "#faf7f5",
+        "--screen-width": "100%",
+        "--accent": "#be302c",
+        "--color-primary": "#be302c",
+        "--color-bg": "#ffffff",
+        "--color-background": "#ffffff",
         "--color-card": "#ffffff",
-        "--text-base": "#241a16",
-        "--radius-base": "0.4rem",
-        "--accent": "#b91c1c"
+        "--text-base": "#18232e",
+        "--text-muted-color": "#647182",
+        "--radius-base": "10px",
+        "--panel-bg": "#ffffff",
+        "--surface": "#ffffff"
       }
     },
-    "schemaVersion": 1
+    "componentTemplates": {}
   }
 }

@@ -5,6 +5,7 @@ import type { ToastProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './ToastNode.module.css';
 import { useEffect, useState } from 'react';
+import { Box, Text } from 'ui/base';
 
 const ICON_MAP: Record<string, string> = {
   info: 'i',
@@ -35,9 +36,15 @@ export function ToastNode({ props, nodeLayoutStyle }: CoreNodeProps<ToastProps>)
   }
 
   return (
-    <div className={styles.toast} data-type={type} style={nodeLayoutStyle} role="status">
-      <span className={styles.icon}>{icon}</span>
-      {message ? <span className={styles.message}>{message}</span> : null}
-    </div>
+    <Box className={styles.toast} data-type={type} style={nodeLayoutStyle} role="status">
+      <Text as="span" className={styles.icon}>
+        {icon}
+      </Text>
+      {message ? (
+        <Text as="span" className={styles.message}>
+          {message}
+        </Text>
+      ) : null}
+    </Box>
   );
 }

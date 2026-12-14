@@ -1,9 +1,8 @@
 {
   "templateId": "profile-center",
-  "templateVersion": "1",
+  "templateVersion": "2",
   "profileVersion": "1.0.0",
   "devices": [
-    "miniapp",
     "mobile"
   ],
   "pages": [
@@ -12,7 +11,7 @@
       "pageId": "page-home",
       "pageKind": "home",
       "name": "个人中心",
-      "description": "用户昵称",
+      "description": "个人中心",
       "rootNodeId": "page-home-screen",
       "isDefault": true
     },
@@ -20,7 +19,7 @@
       "pageKey": "page-orders",
       "pageId": "page-orders",
       "pageKind": "order",
-      "name": "订单列表",
+      "name": "我的订单",
       "description": "我的订单",
       "rootNodeId": "page-orders-screen",
       "isDefault": false
@@ -38,8 +37,8 @@
       "pageKey": "page-settings",
       "pageId": "page-settings",
       "pageKind": "unknown",
-      "name": "设置",
-      "description": "设置",
+      "name": "账号设置",
+      "description": "账号设置",
       "rootNodeId": "page-settings-screen",
       "isDefault": false
     }
@@ -48,145 +47,145 @@
     {
       "regionKey": "page-home.item",
       "pageKey": "page-home",
-      "nodeId": "profile-member-card",
-      "name": "用户头像",
-      "sectionKind": "panel",
+      "nodeId": "profile-center-row-6",
+      "name": "林小满",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-home.item-2",
       "pageKey": "page-home",
-      "nodeId": "profile-order-strip",
-      "name": "我的订单",
-      "sectionKind": "panel",
+      "nodeId": "profile-center-stack-21",
+      "name": "拾光会员",
+      "sectionKind": "stack",
       "replaceable": true
     },
     {
       "regionKey": "page-home.item-3",
       "pageKey": "page-home",
-      "nodeId": "profile-service-grid",
-      "name": "会员权益图标",
-      "sectionKind": "grid",
+      "nodeId": "profile-center-stack-42",
+      "name": "我的订单",
+      "sectionKind": "stack",
       "replaceable": true
     },
     {
       "regionKey": "page-home.item-4",
       "pageKey": "page-home",
-      "nodeId": "profile-growth-card",
-      "name": "本月成长值",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-orders.item",
-      "pageKey": "page-orders",
-      "nodeId": "page-orders-hero-banner",
-      "name": "订单列表",
-      "sectionKind": "biz-hero-banner",
-      "replaceable": false
-    },
-    {
-      "regionKey": "page-orders.item-2",
-      "pageKey": "page-orders",
-      "nodeId": "page-orders-quick-search",
-      "name": "搜索订单",
-      "sectionKind": "search",
-      "replaceable": false
-    },
-    {
-      "regionKey": "page-orders.item-3",
-      "pageKey": "page-orders",
-      "nodeId": "orders-header",
-      "name": "我的订单",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-orders.item-4",
-      "pageKey": "page-orders",
-      "nodeId": "order-tabs",
-      "name": "全部",
+      "nodeId": "profile-center-row-45",
+      "name": "我的收藏",
       "sectionKind": "row",
       "replaceable": true
     },
     {
-      "regionKey": "page-orders.item-5",
+      "regionKey": "page-home.profile-center-row-48",
+      "pageKey": "page-home",
+      "nodeId": "profile-center-row-48",
+      "name": "profile-center-row-48",
+      "sectionKind": "row",
+      "replaceable": true
+    },
+    {
+      "regionKey": "page-home.profile-center-tabbar-49",
+      "pageKey": "page-home",
+      "nodeId": "profile-center-tabbar-49",
+      "name": "profile-center-tabbar-49",
+      "sectionKind": "tabbar",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-orders.item",
       "pageKey": "page-orders",
-      "nodeId": "order-list",
-      "name": "品牌旗舰店",
+      "nodeId": "profile-center-row-53",
+      "name": "全部订单",
+      "sectionKind": "row",
+      "replaceable": true
+    },
+    {
+      "regionKey": "page-orders.item-2",
+      "pageKey": "page-orders",
+      "nodeId": "profile-center-stack-66",
+      "name": "春日风景明信片",
       "sectionKind": "stack",
       "replaceable": true
     },
     {
-      "regionKey": "page-orders.item-6",
+      "regionKey": "page-orders.item-3",
       "pageKey": "page-orders",
-      "nodeId": "page-orders-primary-action",
-      "name": "继续下单",
+      "nodeId": "profile-center-button-67",
+      "name": "查看收藏",
       "sectionKind": "button",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-orders.profile-center-tabbar-68",
+      "pageKey": "page-orders",
+      "nodeId": "profile-center-tabbar-68",
+      "name": "profile-center-tabbar-68",
+      "sectionKind": "tabbar",
       "replaceable": false
     },
     {
       "regionKey": "page-favorites.item",
       "pageKey": "page-favorites",
-      "nodeId": "page-favorites-hero-banner",
-      "name": "我的收藏",
-      "sectionKind": "biz-hero-banner",
-      "replaceable": false
+      "nodeId": "profile-center-row-72",
+      "name": "收藏作品",
+      "sectionKind": "row",
+      "replaceable": true
     },
     {
       "regionKey": "page-favorites.item-2",
       "pageKey": "page-favorites",
-      "nodeId": "fav-header",
-      "name": "我的收藏",
-      "sectionKind": "panel",
+      "nodeId": "profile-center-grid-81",
+      "name": "春日风景明信片",
+      "sectionKind": "grid",
       "replaceable": true
     },
     {
       "regionKey": "page-favorites.item-3",
       "pageKey": "page-favorites",
-      "nodeId": "fav-grid",
-      "name": "业务视觉元素",
-      "sectionKind": "grid",
-      "replaceable": true
+      "nodeId": "profile-center-button-82",
+      "name": "查看已购作品",
+      "sectionKind": "button",
+      "replaceable": false
     },
     {
-      "regionKey": "page-favorites.item-4",
+      "regionKey": "page-favorites.profile-center-tabbar-83",
       "pageKey": "page-favorites",
-      "nodeId": "page-favorites-primary-action",
-      "name": "管理收藏",
-      "sectionKind": "button",
+      "nodeId": "profile-center-tabbar-83",
+      "name": "profile-center-tabbar-83",
+      "sectionKind": "tabbar",
       "replaceable": false
     },
     {
       "regionKey": "page-settings.item",
       "pageKey": "page-settings",
-      "nodeId": "page-settings-hero-banner",
-      "name": "设置",
-      "sectionKind": "biz-hero-banner",
-      "replaceable": false
+      "nodeId": "profile-center-row-89",
+      "name": "林小满",
+      "sectionKind": "row",
+      "replaceable": true
     },
     {
       "regionKey": "page-settings.item-2",
       "pageKey": "page-settings",
-      "nodeId": "set-header",
-      "name": "设置",
-      "sectionKind": "panel",
+      "nodeId": "profile-center-stack-102",
+      "name": "消息提醒",
+      "sectionKind": "stack",
       "replaceable": true
     },
     {
       "regionKey": "page-settings.item-3",
       "pageKey": "page-settings",
-      "nodeId": "set-list",
-      "name": "个人资料",
-      "sectionKind": "panel",
-      "replaceable": true
+      "nodeId": "profile-center-button-103",
+      "name": "返回个人中心",
+      "sectionKind": "button",
+      "replaceable": false
     },
     {
-      "regionKey": "page-settings.item-4",
+      "regionKey": "page-settings.profile-center-tabbar-104",
       "pageKey": "page-settings",
-      "nodeId": "logout-btn",
-      "name": "退出登录",
-      "sectionKind": "button",
+      "nodeId": "profile-center-tabbar-104",
+      "name": "profile-center-tabbar-104",
+      "sectionKind": "tabbar",
       "replaceable": false
     }
   ],
@@ -194,33 +193,24 @@
     {
       "slotKey": "page-home.page-home-screen.screen",
       "pageKey": "page-home",
+      "regionKey": "page-home",
       "nodeId": "page-home-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
+      "aiRole": "page_header",
       "label": "个人中心"
     },
     {
-      "slotKey": "page-home.profile-member-card.panel",
+      "slotKey": "page-home.profile-center-row-6.row",
       "pageKey": "page-home",
       "regionKey": "page-home.item",
-      "nodeId": "profile-member-card",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "用户头像"
-    },
-    {
-      "slotKey": "page-home.profile-member-row.row",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item",
-      "nodeId": "profile-member-row",
+      "nodeId": "profile-center-row-6",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -229,12 +219,14 @@
         "align",
         "tone"
       ],
-      "label": "用户头像"
+      "aiRole": "row",
+      "label": "林小满"
     },
     {
-      "slotKey": "page-home.profile-avatar.image",
+      "slotKey": "page-home.profile-center-image-1.image",
       "pageKey": "page-home",
-      "nodeId": "profile-avatar",
+      "regionKey": "page-home.item",
+      "nodeId": "profile-center-image-1",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -243,228 +235,291 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "用户头像"
+      "aiRole": "image",
+      "label": "profile-center-image-1"
     },
     {
-      "slotKey": "page-home.profile-user-copy.stack",
+      "slotKey": "page-home.profile-center-stack-4.stack",
       "pageKey": "page-home",
-      "nodeId": "profile-user-copy",
+      "regionKey": "page-home.item",
+      "nodeId": "profile-center-stack-4",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
+      "aiRole": "stack",
       "label": "林小满"
     },
     {
-      "slotKey": "page-home.profile-user-name.text",
-      "pageKey": "page-home",
-      "nodeId": "profile-user-name",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "林小满"
-    },
-    {
-      "slotKey": "page-home.profile-user-level.text",
-      "pageKey": "page-home",
-      "nodeId": "profile-user-level",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "黑金会员 · 编号 100001"
-    },
-    {
-      "slotKey": "page-home.profile-member-tag.tag",
-      "pageKey": "page-home",
-      "nodeId": "profile-member-tag",
-      "component": "core.tag",
-      "editableProps": [
-        "label",
-        "tone"
-      ],
-      "label": "会员中心"
-    },
-    {
-      "slotKey": "page-home.profile-stat-grid.grid",
+      "slotKey": "page-home.profile-center-text-2.text",
       "pageKey": "page-home",
       "regionKey": "page-home.item",
-      "nodeId": "profile-stat-grid",
+      "nodeId": "profile-center-text-2",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "林小满"
+    },
+    {
+      "slotKey": "page-home.profile-center-text-3.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item",
+      "nodeId": "profile-center-text-3",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "加入的第 328 天"
+    },
+    {
+      "slotKey": "page-home.profile-center-button-5.button",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item",
+      "nodeId": "profile-center-button-5",
+      "component": "core.button",
+      "editableProps": [
+        "label",
+        "variant",
+        "active",
+        "disabled",
+        "icon"
+      ],
+      "aiRole": "secondary_action",
+      "label": "设置  ›"
+    },
+    {
+      "slotKey": "page-home.profile-center-stack-21.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "profile-center-stack-21",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "拾光会员"
+    },
+    {
+      "slotKey": "page-home.profile-center-row-9.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "profile-center-row-9",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "拾光会员"
+    },
+    {
+      "slotKey": "page-home.profile-center-text-7.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "profile-center-text-7",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "拾光会员"
+    },
+    {
+      "slotKey": "page-home.profile-center-text-8.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "profile-center-text-8",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "金卡"
+    },
+    {
+      "slotKey": "page-home.profile-center-text-10.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "profile-center-text-10",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "会员日享九折   ·   本月已省 ¥32"
+    },
+    {
+      "slotKey": "page-home.profile-center-grid-20.grid",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "profile-center-grid-20",
       "component": "core.grid",
       "editableProps": [
         "gap",
         "columns"
       ],
-      "label": "8"
+      "aiRole": "grid",
+      "label": "1,280"
     },
     {
-      "slotKey": "page-home.profile-stat-0.panel",
+      "slotKey": "page-home.profile-center-stack-13.stack",
       "pageKey": "page-home",
-      "nodeId": "profile-stat-0",
-      "component": "core.panel",
+      "regionKey": "page-home.item-2",
+      "nodeId": "profile-center-stack-13",
+      "component": "core.stack",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "8"
+      "aiRole": "stack",
+      "label": "1,280"
     },
     {
-      "slotKey": "page-home.profile-stat-num-0.text",
+      "slotKey": "page-home.profile-center-text-11.text",
       "pageKey": "page-home",
-      "nodeId": "profile-stat-num-0",
+      "regionKey": "page-home.item-2",
+      "nodeId": "profile-center-text-11",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "8"
+      "aiRole": "section_header",
+      "label": "1,280"
     },
     {
-      "slotKey": "page-home.profile-stat-label-0.text",
+      "slotKey": "page-home.profile-center-text-12.text",
       "pageKey": "page-home",
-      "nodeId": "profile-stat-label-0",
+      "regionKey": "page-home.item-2",
+      "nodeId": "profile-center-text-12",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "订单"
-    },
-    {
-      "slotKey": "page-home.profile-stat-1.panel",
-      "pageKey": "page-home",
-      "nodeId": "profile-stat-1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "12"
-    },
-    {
-      "slotKey": "page-home.profile-stat-num-1.text",
-      "pageKey": "page-home",
-      "nodeId": "profile-stat-num-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "12"
-    },
-    {
-      "slotKey": "page-home.profile-stat-label-1.text",
-      "pageKey": "page-home",
-      "nodeId": "profile-stat-label-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "收藏"
-    },
-    {
-      "slotKey": "page-home.profile-stat-2.panel",
-      "pageKey": "page-home",
-      "nodeId": "profile-stat-2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "3"
-    },
-    {
-      "slotKey": "page-home.profile-stat-num-2.text",
-      "pageKey": "page-home",
-      "nodeId": "profile-stat-num-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "3"
-    },
-    {
-      "slotKey": "page-home.profile-stat-label-2.text",
-      "pageKey": "page-home",
-      "nodeId": "profile-stat-label-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "优惠券"
-    },
-    {
-      "slotKey": "page-home.profile-stat-3.panel",
-      "pageKey": "page-home",
-      "nodeId": "profile-stat-3",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "680"
-    },
-    {
-      "slotKey": "page-home.profile-stat-num-3.text",
-      "pageKey": "page-home",
-      "nodeId": "profile-stat-num-3",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "680"
-    },
-    {
-      "slotKey": "page-home.profile-stat-label-3.text",
-      "pageKey": "page-home",
-      "nodeId": "profile-stat-label-3",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
+      "aiRole": "text",
       "label": "积分"
     },
     {
-      "slotKey": "page-home.profile-order-strip.panel",
+      "slotKey": "page-home.profile-center-stack-16.stack",
       "pageKey": "page-home",
       "regionKey": "page-home.item-2",
-      "nodeId": "profile-order-strip",
-      "component": "core.panel",
+      "nodeId": "profile-center-stack-16",
+      "component": "core.stack",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
+      "aiRole": "stack",
+      "label": "3"
+    },
+    {
+      "slotKey": "page-home.profile-center-text-14.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "profile-center-text-14",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "3"
+    },
+    {
+      "slotKey": "page-home.profile-center-text-15.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "profile-center-text-15",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "优惠券"
+    },
+    {
+      "slotKey": "page-home.profile-center-stack-19.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "profile-center-stack-19",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "2"
+    },
+    {
+      "slotKey": "page-home.profile-center-text-17.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "profile-center-text-17",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "2"
+    },
+    {
+      "slotKey": "page-home.profile-center-text-18.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "profile-center-text-18",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "收藏"
+    },
+    {
+      "slotKey": "page-home.profile-center-stack-42.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-3",
+      "nodeId": "profile-center-stack-42",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
       "label": "我的订单"
     },
     {
-      "slotKey": "page-home.profile-order-head.row",
+      "slotKey": "page-home.profile-center-row-24.row",
       "pageKey": "page-home",
-      "regionKey": "page-home.item-2",
-      "nodeId": "profile-order-head",
+      "regionKey": "page-home.item-3",
+      "nodeId": "profile-center-row-24",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -473,96 +528,86 @@
         "align",
         "tone"
       ],
+      "aiRole": "row",
       "label": "我的订单"
     },
     {
-      "slotKey": "page-home.profile-order-title.text",
+      "slotKey": "page-home.profile-center-text-22.text",
       "pageKey": "page-home",
-      "nodeId": "profile-order-title",
+      "regionKey": "page-home.item-3",
+      "nodeId": "profile-center-text-22",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
+      "aiRole": "section_header",
       "label": "我的订单"
     },
     {
-      "slotKey": "page-home.profile-order-all.text",
+      "slotKey": "page-home.profile-center-button-23.button",
       "pageKey": "page-home",
-      "nodeId": "profile-order-all",
-      "component": "core.text",
+      "regionKey": "page-home.item-3",
+      "nodeId": "profile-center-button-23",
+      "component": "core.button",
       "editableProps": [
-        "text",
+        "label",
         "variant",
-        "as"
+        "active",
+        "disabled",
+        "icon"
       ],
-      "label": "查看全部"
+      "aiRole": "secondary_action",
+      "label": "查看全部  ›"
     },
     {
-      "slotKey": "page-home.profile-order-grid.grid",
+      "slotKey": "page-home.profile-center-grid-41.grid",
       "pageKey": "page-home",
-      "regionKey": "page-home.item-2",
-      "nodeId": "profile-order-grid",
+      "regionKey": "page-home.item-3",
+      "nodeId": "profile-center-grid-41",
       "component": "core.grid",
       "editableProps": [
         "gap",
         "columns"
       ],
-      "label": "待付款图标"
-    },
-    {
-      "slotKey": "page-home.profile-order-0.stack",
-      "pageKey": "page-home",
-      "nodeId": "profile-order-0",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "待付款图标"
-    },
-    {
-      "slotKey": "page-home.profile-order-icon-0.image",
-      "pageKey": "page-home",
-      "nodeId": "profile-order-icon-0",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "待付款图标"
-    },
-    {
-      "slotKey": "page-home.profile-order-text-0.text",
-      "pageKey": "page-home",
-      "nodeId": "profile-order-text-0",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
+      "aiRole": "grid",
       "label": "待付款"
     },
     {
-      "slotKey": "page-home.profile-order-1.stack",
+      "slotKey": "page-home.profile-center-row-28.row",
       "pageKey": "page-home",
-      "nodeId": "profile-order-1",
+      "regionKey": "page-home.item-3",
+      "nodeId": "profile-center-row-28",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "待付款"
+    },
+    {
+      "slotKey": "page-home.profile-center-stack-27.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-3",
+      "nodeId": "profile-center-stack-27",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "待发货图标"
+      "aiRole": "stack",
+      "label": "待付款"
     },
     {
-      "slotKey": "page-home.profile-order-icon-1.image",
+      "slotKey": "page-home.profile-center-image-25.image",
       "pageKey": "page-home",
-      "nodeId": "profile-order-icon-1",
+      "regionKey": "page-home.item-3",
+      "nodeId": "profile-center-image-25",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -571,35 +616,57 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "待发货图标"
+      "aiRole": "image",
+      "label": "profile-center-image-25"
     },
     {
-      "slotKey": "page-home.profile-order-text-1.text",
+      "slotKey": "page-home.profile-center-text-26.text",
       "pageKey": "page-home",
-      "nodeId": "profile-order-text-1",
+      "regionKey": "page-home.item-3",
+      "nodeId": "profile-center-text-26",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
+      "aiRole": "text",
+      "label": "待付款"
+    },
+    {
+      "slotKey": "page-home.profile-center-row-32.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-3",
+      "nodeId": "profile-center-row-32",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
       "label": "待发货"
     },
     {
-      "slotKey": "page-home.profile-order-2.stack",
+      "slotKey": "page-home.profile-center-stack-31.stack",
       "pageKey": "page-home",
-      "nodeId": "profile-order-2",
+      "regionKey": "page-home.item-3",
+      "nodeId": "profile-center-stack-31",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "待收货图标"
+      "aiRole": "stack",
+      "label": "待发货"
     },
     {
-      "slotKey": "page-home.profile-order-icon-2.image",
+      "slotKey": "page-home.profile-center-image-29.image",
       "pageKey": "page-home",
-      "nodeId": "profile-order-icon-2",
+      "regionKey": "page-home.item-3",
+      "nodeId": "profile-center-image-29",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -608,35 +675,57 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "待收货图标"
+      "aiRole": "image",
+      "label": "profile-center-image-29"
     },
     {
-      "slotKey": "page-home.profile-order-text-2.text",
+      "slotKey": "page-home.profile-center-text-30.text",
       "pageKey": "page-home",
-      "nodeId": "profile-order-text-2",
+      "regionKey": "page-home.item-3",
+      "nodeId": "profile-center-text-30",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
+      "aiRole": "text",
+      "label": "待发货"
+    },
+    {
+      "slotKey": "page-home.profile-center-row-36.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-3",
+      "nodeId": "profile-center-row-36",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
       "label": "待收货"
     },
     {
-      "slotKey": "page-home.profile-order-3.stack",
+      "slotKey": "page-home.profile-center-stack-35.stack",
       "pageKey": "page-home",
-      "nodeId": "profile-order-3",
+      "regionKey": "page-home.item-3",
+      "nodeId": "profile-center-stack-35",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "售后图标"
+      "aiRole": "stack",
+      "label": "待收货"
     },
     {
-      "slotKey": "page-home.profile-order-icon-3.image",
+      "slotKey": "page-home.profile-center-image-33.image",
       "pageKey": "page-home",
-      "nodeId": "profile-order-icon-3",
+      "regionKey": "page-home.item-3",
+      "nodeId": "profile-center-image-33",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -645,63 +734,57 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "售后图标"
+      "aiRole": "image",
+      "label": "profile-center-image-33"
     },
     {
-      "slotKey": "page-home.profile-order-text-3.text",
+      "slotKey": "page-home.profile-center-text-34.text",
       "pageKey": "page-home",
-      "nodeId": "profile-order-text-3",
+      "regionKey": "page-home.item-3",
+      "nodeId": "profile-center-text-34",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
+      "aiRole": "text",
+      "label": "待收货"
+    },
+    {
+      "slotKey": "page-home.profile-center-row-40.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-3",
+      "nodeId": "profile-center-row-40",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
       "label": "售后"
     },
     {
-      "slotKey": "page-home.profile-service-grid.grid",
+      "slotKey": "page-home.profile-center-stack-39.stack",
       "pageKey": "page-home",
       "regionKey": "page-home.item-3",
-      "nodeId": "profile-service-grid",
-      "component": "core.grid",
+      "nodeId": "profile-center-stack-39",
+      "component": "core.stack",
       "editableProps": [
         "gap",
-        "columns"
+        "alignItems"
       ],
-      "label": "会员权益图标"
+      "aiRole": "stack",
+      "label": "售后"
     },
     {
-      "slotKey": "page-home.profile-service-0.panel",
+      "slotKey": "page-home.profile-center-image-37.image",
       "pageKey": "page-home",
       "regionKey": "page-home.item-3",
-      "nodeId": "profile-service-0",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "会员权益图标"
-    },
-    {
-      "slotKey": "page-home.profile-service-row-0.row",
-      "pageKey": "page-home",
-      "nodeId": "profile-service-row-0",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "会员权益图标"
-    },
-    {
-      "slotKey": "page-home.profile-service-icon-0.image",
-      "pageKey": "page-home",
-      "nodeId": "profile-service-icon-0",
+      "nodeId": "profile-center-image-37",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -710,37 +793,28 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "会员权益图标"
+      "aiRole": "image",
+      "label": "profile-center-image-37"
     },
     {
-      "slotKey": "page-home.profile-service-title-0.text",
+      "slotKey": "page-home.profile-center-text-38.text",
       "pageKey": "page-home",
-      "nodeId": "profile-service-title-0",
+      "regionKey": "page-home.item-3",
+      "nodeId": "profile-center-text-38",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "会员权益"
+      "aiRole": "text",
+      "label": "售后"
     },
     {
-      "slotKey": "page-home.profile-service-1.panel",
+      "slotKey": "page-home.profile-center-row-45.row",
       "pageKey": "page-home",
-      "regionKey": "page-home.item-3",
-      "nodeId": "profile-service-1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "地址管理图标"
-    },
-    {
-      "slotKey": "page-home.profile-service-row-1.row",
-      "pageKey": "page-home",
-      "nodeId": "profile-service-row-1",
+      "regionKey": "page-home.item-4",
+      "nodeId": "profile-center-row-45",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -749,51 +823,42 @@
         "align",
         "tone"
       ],
-      "label": "地址管理图标"
+      "aiRole": "row",
+      "label": "我的收藏"
     },
     {
-      "slotKey": "page-home.profile-service-icon-1.image",
+      "slotKey": "page-home.profile-center-text-43.text",
       "pageKey": "page-home",
-      "nodeId": "profile-service-icon-1",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "地址管理图标"
-    },
-    {
-      "slotKey": "page-home.profile-service-title-1.text",
-      "pageKey": "page-home",
-      "nodeId": "profile-service-title-1",
+      "regionKey": "page-home.item-4",
+      "nodeId": "profile-center-text-43",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "地址管理"
+      "aiRole": "text",
+      "label": "我的收藏"
     },
     {
-      "slotKey": "page-home.profile-service-2.panel",
+      "slotKey": "page-home.profile-center-text-44.text",
       "pageKey": "page-home",
-      "regionKey": "page-home.item-3",
-      "nodeId": "profile-service-2",
-      "component": "core.panel",
+      "regionKey": "page-home.item-4",
+      "nodeId": "profile-center-text-44",
+      "component": "core.text",
       "editableProps": [
-        "tone",
-        "gap",
-        "title"
+        "text",
+        "variant",
+        "as"
       ],
-      "label": "优惠券包图标"
+      "aiRole": "text",
+      "label": "全部  ›"
     },
     {
-      "slotKey": "page-home.profile-service-row-2.row",
+      "slotKey": "page-home.profile-center-row-48.row",
       "pageKey": "page-home",
-      "nodeId": "profile-service-row-2",
+      "regionKey": "page-home.profile-center-row-48",
+      "nodeId": "profile-center-row-48",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -802,12 +867,14 @@
         "align",
         "tone"
       ],
-      "label": "优惠券包图标"
+      "aiRole": "row",
+      "label": "profile-center-row-48"
     },
     {
-      "slotKey": "page-home.profile-service-icon-2.image",
+      "slotKey": "page-home.profile-center-image-46.image",
       "pageKey": "page-home",
-      "nodeId": "profile-service-icon-2",
+      "regionKey": "page-home.profile-center-row-48",
+      "nodeId": "profile-center-image-46",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -816,51 +883,14 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "优惠券包图标"
+      "aiRole": "image",
+      "label": "profile-center-image-46"
     },
     {
-      "slotKey": "page-home.profile-service-title-2.text",
+      "slotKey": "page-home.profile-center-image-47.image",
       "pageKey": "page-home",
-      "nodeId": "profile-service-title-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "优惠券包"
-    },
-    {
-      "slotKey": "page-home.profile-service-3.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-3",
-      "nodeId": "profile-service-3",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "客服中心图标"
-    },
-    {
-      "slotKey": "page-home.profile-service-row-3.row",
-      "pageKey": "page-home",
-      "nodeId": "profile-service-row-3",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "客服中心图标"
-    },
-    {
-      "slotKey": "page-home.profile-service-icon-3.image",
-      "pageKey": "page-home",
-      "nodeId": "profile-service-icon-3",
+      "regionKey": "page-home.profile-center-row-48",
+      "nodeId": "profile-center-image-47",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -869,138 +899,44 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "客服中心图标"
+      "aiRole": "image",
+      "label": "profile-center-image-47"
     },
     {
-      "slotKey": "page-home.profile-service-title-3.text",
+      "slotKey": "page-home.profile-center-tabbar-49.tabbar",
       "pageKey": "page-home",
-      "nodeId": "profile-service-title-3",
-      "component": "core.text",
+      "regionKey": "page-home.profile-center-tabbar-49",
+      "nodeId": "profile-center-tabbar-49",
+      "component": "core.tabbar",
       "editableProps": [
-        "text",
-        "variant",
-        "as"
+        "items",
+        "active",
+        "icons"
       ],
-      "label": "客服中心"
-    },
-    {
-      "slotKey": "page-home.profile-growth-card.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-4",
-      "nodeId": "profile-growth-card",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "本月成长值"
-    },
-    {
-      "slotKey": "page-home.profile-growth-title.text",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-4",
-      "nodeId": "profile-growth-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "本月成长值"
-    },
-    {
-      "slotKey": "page-home.profile-growth-progress.progress",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-4",
-      "nodeId": "profile-growth-progress",
-      "component": "core.progress",
-      "editableProps": [
-        "value",
-        "max",
-        "tone"
-      ],
-      "label": "profile-growth-progress"
-    },
-    {
-      "slotKey": "page-home.profile-growth-desc.text",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-4",
-      "nodeId": "profile-growth-desc",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "再完成 2 个任务升级"
-    },
-    {
-      "slotKey": "page-home.page-home-bottom-tabs.tabs",
-      "pageKey": "page-home",
-      "nodeId": "page-home-bottom-tabs",
-      "component": "core.tabs",
-      "editableProps": [
-        "tabs",
-        "activeTab"
-      ],
-      "label": "page-home-bottom-tabs"
+      "aiRole": "page_footer_nav",
+      "label": "profile-center-tabbar-49"
     },
     {
       "slotKey": "page-orders.page-orders-screen.screen",
       "pageKey": "page-orders",
+      "regionKey": "page-orders",
       "nodeId": "page-orders-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "订单列表"
-    },
-    {
-      "slotKey": "page-orders.page-orders-quick-search.search",
-      "pageKey": "page-orders",
-      "regionKey": "page-orders.item-2",
-      "nodeId": "page-orders-quick-search",
-      "component": "core.search",
-      "editableProps": [
-        "placeholder",
-        "value"
-      ],
-      "label": "搜索订单"
-    },
-    {
-      "slotKey": "page-orders.orders-header.panel",
-      "pageKey": "page-orders",
-      "regionKey": "page-orders.item-3",
-      "nodeId": "orders-header",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
+      "aiRole": "page_header",
       "label": "我的订单"
     },
     {
-      "slotKey": "page-orders.orders-title.text",
+      "slotKey": "page-orders.profile-center-row-53.row",
       "pageKey": "page-orders",
-      "regionKey": "page-orders.item-3",
-      "nodeId": "orders-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "我的订单"
-    },
-    {
-      "slotKey": "page-orders.order-tabs.row",
-      "pageKey": "page-orders",
-      "regionKey": "page-orders.item-4",
-      "nodeId": "order-tabs",
+      "regionKey": "page-orders.item",
+      "nodeId": "profile-center-row-53",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1009,89 +945,55 @@
         "align",
         "tone"
       ],
-      "label": "全部"
+      "aiRole": "row",
+      "label": "全部订单"
     },
     {
-      "slotKey": "page-orders.tab-all.text",
+      "slotKey": "page-orders.profile-center-text-51.text",
       "pageKey": "page-orders",
-      "regionKey": "page-orders.item-4",
-      "nodeId": "tab-all",
+      "regionKey": "page-orders.item",
+      "nodeId": "profile-center-text-51",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "全部"
+      "aiRole": "text",
+      "label": "全部订单"
     },
     {
-      "slotKey": "page-orders.tab-pending.text",
+      "slotKey": "page-orders.profile-center-text-52.text",
       "pageKey": "page-orders",
-      "regionKey": "page-orders.item-4",
-      "nodeId": "tab-pending",
+      "regionKey": "page-orders.item",
+      "nodeId": "profile-center-text-52",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "待付款"
+      "aiRole": "text",
+      "label": "2 笔订单"
     },
     {
-      "slotKey": "page-orders.tab-shipped.text",
+      "slotKey": "page-orders.profile-center-stack-66.stack",
       "pageKey": "page-orders",
-      "regionKey": "page-orders.item-4",
-      "nodeId": "tab-shipped",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "待发货"
-    },
-    {
-      "slotKey": "page-orders.tab-receive.text",
-      "pageKey": "page-orders",
-      "regionKey": "page-orders.item-4",
-      "nodeId": "tab-receive",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "待收货"
-    },
-    {
-      "slotKey": "page-orders.order-list.stack",
-      "pageKey": "page-orders",
-      "regionKey": "page-orders.item-5",
-      "nodeId": "order-list",
+      "regionKey": "page-orders.item-2",
+      "nodeId": "profile-center-stack-66",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "品牌旗舰店"
+      "aiRole": "stack",
+      "label": "春日风景明信片"
     },
     {
-      "slotKey": "page-orders.order-card-1.panel",
+      "slotKey": "page-orders.profile-center-row-59.row",
       "pageKey": "page-orders",
-      "regionKey": "page-orders.item-5",
-      "nodeId": "order-card-1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "品牌旗舰店"
-    },
-    {
-      "slotKey": "page-orders.card1-header.row",
-      "pageKey": "page-orders",
-      "nodeId": "card1-header",
+      "regionKey": "page-orders.item-2",
+      "nodeId": "profile-center-row-59",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1100,50 +1002,14 @@
         "align",
         "tone"
       ],
-      "label": "品牌旗舰店"
+      "aiRole": "row",
+      "label": "春日风景明信片"
     },
     {
-      "slotKey": "page-orders.card1-shop.text",
+      "slotKey": "page-orders.profile-center-image-54.image",
       "pageKey": "page-orders",
-      "nodeId": "card1-shop",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "品牌旗舰店"
-    },
-    {
-      "slotKey": "page-orders.card1-status.text",
-      "pageKey": "page-orders",
-      "nodeId": "card1-status",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "待付款"
-    },
-    {
-      "slotKey": "page-orders.card1-body.row",
-      "pageKey": "page-orders",
-      "nodeId": "card1-body",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-orders.card1-img.image",
-      "pageKey": "page-orders",
-      "nodeId": "card1-img",
+      "regionKey": "page-orders.item-2",
+      "nodeId": "profile-center-image-54",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -1152,48 +1018,156 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "image",
+      "label": "profile-center-image-54"
     },
     {
-      "slotKey": "page-orders.card1-info.stack",
+      "slotKey": "page-orders.profile-center-stack-57.stack",
       "pageKey": "page-orders",
-      "nodeId": "card1-info",
+      "regionKey": "page-orders.item-2",
+      "nodeId": "profile-center-stack-57",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "经典款纯棉T恤 白色 L码"
+      "aiRole": "stack",
+      "label": "春日风景明信片"
     },
     {
-      "slotKey": "page-orders.card1-name.text",
+      "slotKey": "page-orders.profile-center-text-55.text",
       "pageKey": "page-orders",
-      "nodeId": "card1-name",
+      "regionKey": "page-orders.item-2",
+      "nodeId": "profile-center-text-55",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "经典款纯棉T恤 白色 L码"
+      "aiRole": "text",
+      "label": "春日风景明信片"
     },
     {
-      "slotKey": "page-orders.card1-price.text",
+      "slotKey": "page-orders.profile-center-text-56.text",
       "pageKey": "page-orders",
-      "nodeId": "card1-price",
+      "regionKey": "page-orders.item-2",
+      "nodeId": "profile-center-text-56",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "¥99.00"
+      "aiRole": "text",
+      "label": "一套 6 张  ·  ¥29"
     },
     {
-      "slotKey": "page-orders.page-orders-primary-action.button",
+      "slotKey": "page-orders.profile-center-text-58.text",
       "pageKey": "page-orders",
-      "regionKey": "page-orders.item-6",
-      "nodeId": "page-orders-primary-action",
+      "regionKey": "page-orders.item-2",
+      "nodeId": "profile-center-text-58",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "待收货"
+    },
+    {
+      "slotKey": "page-orders.profile-center-row-65.row",
+      "pageKey": "page-orders",
+      "regionKey": "page-orders.item-2",
+      "nodeId": "profile-center-row-65",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "海岸线艺术微喷"
+    },
+    {
+      "slotKey": "page-orders.profile-center-image-60.image",
+      "pageKey": "page-orders",
+      "regionKey": "page-orders.item-2",
+      "nodeId": "profile-center-image-60",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "profile-center-image-60"
+    },
+    {
+      "slotKey": "page-orders.profile-center-stack-63.stack",
+      "pageKey": "page-orders",
+      "regionKey": "page-orders.item-2",
+      "nodeId": "profile-center-stack-63",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "海岸线艺术微喷"
+    },
+    {
+      "slotKey": "page-orders.profile-center-text-61.text",
+      "pageKey": "page-orders",
+      "regionKey": "page-orders.item-2",
+      "nodeId": "profile-center-text-61",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "海岸线艺术微喷"
+    },
+    {
+      "slotKey": "page-orders.profile-center-text-62.text",
+      "pageKey": "page-orders",
+      "regionKey": "page-orders.item-2",
+      "nodeId": "profile-center-text-62",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "装框版  ·  ¥169"
+    },
+    {
+      "slotKey": "page-orders.profile-center-text-64.text",
+      "pageKey": "page-orders",
+      "regionKey": "page-orders.item-2",
+      "nodeId": "profile-center-text-64",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "已完成"
+    },
+    {
+      "slotKey": "page-orders.profile-center-button-67.button",
+      "pageKey": "page-orders",
+      "regionKey": "page-orders.item-3",
+      "nodeId": "profile-center-button-67",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -1202,86 +1176,114 @@
         "disabled",
         "icon"
       ],
-      "label": "继续下单"
+      "aiRole": "primary_cta",
+      "label": "查看收藏"
     },
     {
-      "slotKey": "page-orders.page-orders-bottom-tabs.tabs",
+      "slotKey": "page-orders.profile-center-tabbar-68.tabbar",
       "pageKey": "page-orders",
-      "nodeId": "page-orders-bottom-tabs",
-      "component": "core.tabs",
+      "regionKey": "page-orders.profile-center-tabbar-68",
+      "nodeId": "profile-center-tabbar-68",
+      "component": "core.tabbar",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "items",
+        "active",
+        "icons"
       ],
-      "label": "page-orders-bottom-tabs"
+      "aiRole": "page_footer_nav",
+      "label": "profile-center-tabbar-68"
     },
     {
       "slotKey": "page-favorites.page-favorites-screen.screen",
       "pageKey": "page-favorites",
+      "regionKey": "page-favorites",
       "nodeId": "page-favorites-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
+      "aiRole": "page_header",
       "label": "我的收藏"
     },
     {
-      "slotKey": "page-favorites.fav-header.panel",
+      "slotKey": "page-favorites.profile-center-row-72.row",
       "pageKey": "page-favorites",
-      "regionKey": "page-favorites.item-2",
-      "nodeId": "fav-header",
-      "component": "core.panel",
+      "regionKey": "page-favorites.item",
+      "nodeId": "profile-center-row-72",
+      "component": "core.row",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "wrap",
+        "justify",
+        "align",
+        "tone"
       ],
-      "label": "我的收藏"
+      "aiRole": "row",
+      "label": "收藏作品"
     },
     {
-      "slotKey": "page-favorites.fav-page-title.text",
+      "slotKey": "page-favorites.profile-center-text-70.text",
       "pageKey": "page-favorites",
-      "regionKey": "page-favorites.item-2",
-      "nodeId": "fav-page-title",
+      "regionKey": "page-favorites.item",
+      "nodeId": "profile-center-text-70",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "我的收藏"
+      "aiRole": "text",
+      "label": "收藏作品"
     },
     {
-      "slotKey": "page-favorites.fav-grid.grid",
+      "slotKey": "page-favorites.profile-center-text-71.text",
       "pageKey": "page-favorites",
-      "regionKey": "page-favorites.item-3",
-      "nodeId": "fav-grid",
+      "regionKey": "page-favorites.item",
+      "nodeId": "profile-center-text-71",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "共 2 件"
+    },
+    {
+      "slotKey": "page-favorites.profile-center-grid-81.grid",
+      "pageKey": "page-favorites",
+      "regionKey": "page-favorites.item-2",
+      "nodeId": "profile-center-grid-81",
       "component": "core.grid",
       "editableProps": [
         "gap",
         "columns"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "grid",
+      "label": "春日风景明信片"
     },
     {
-      "slotKey": "page-favorites.fav-item-1.panel",
+      "slotKey": "page-favorites.profile-center-stack-76.stack",
       "pageKey": "page-favorites",
-      "regionKey": "page-favorites.item-3",
-      "nodeId": "fav-item-1",
-      "component": "core.panel",
+      "regionKey": "page-favorites.item-2",
+      "nodeId": "profile-center-stack-76",
+      "component": "core.stack",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "product_card",
+      "label": "春日风景明信片"
     },
     {
-      "slotKey": "page-favorites.fav-img-1.image",
+      "slotKey": "page-favorites.profile-center-image-73.image",
       "pageKey": "page-favorites",
-      "nodeId": "fav-img-1",
+      "regionKey": "page-favorites.item-2",
+      "nodeId": "profile-center-image-73",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -1290,60 +1292,55 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "product_image",
+      "label": "profile-center-image-73"
     },
     {
-      "slotKey": "page-favorites.fav-info-1.stack",
+      "slotKey": "page-favorites.profile-center-text-74.text",
       "pageKey": "page-favorites",
-      "nodeId": "fav-info-1",
+      "regionKey": "page-favorites.item-2",
+      "nodeId": "profile-center-text-74",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_name",
+      "label": "春日风景明信片"
+    },
+    {
+      "slotKey": "page-favorites.profile-center-text-75.text",
+      "pageKey": "page-favorites",
+      "regionKey": "page-favorites.item-2",
+      "nodeId": "profile-center-text-75",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥29"
+    },
+    {
+      "slotKey": "page-favorites.profile-center-stack-80.stack",
+      "pageKey": "page-favorites",
+      "regionKey": "page-favorites.item-2",
+      "nodeId": "profile-center-stack-80",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "热销商品名称"
+      "aiRole": "product_card",
+      "label": "海岸线艺术微喷"
     },
     {
-      "slotKey": "page-favorites.fav-name-1.text",
+      "slotKey": "page-favorites.profile-center-image-77.image",
       "pageKey": "page-favorites",
-      "nodeId": "fav-name-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "热销商品名称"
-    },
-    {
-      "slotKey": "page-favorites.fav-price-1.text",
-      "pageKey": "page-favorites",
-      "nodeId": "fav-price-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "¥199.00"
-    },
-    {
-      "slotKey": "page-favorites.fav-item-2.panel",
-      "pageKey": "page-favorites",
-      "regionKey": "page-favorites.item-3",
-      "nodeId": "fav-item-2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-favorites.fav-img-2.image",
-      "pageKey": "page-favorites",
-      "nodeId": "fav-img-2",
+      "regionKey": "page-favorites.item-2",
+      "nodeId": "profile-center-image-77",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -1352,48 +1349,42 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "product_image",
+      "label": "profile-center-image-77"
     },
     {
-      "slotKey": "page-favorites.fav-info-2.stack",
+      "slotKey": "page-favorites.profile-center-text-78.text",
       "pageKey": "page-favorites",
-      "nodeId": "fav-info-2",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "精选好物推荐"
-    },
-    {
-      "slotKey": "page-favorites.fav-name-2.text",
-      "pageKey": "page-favorites",
-      "nodeId": "fav-name-2",
+      "regionKey": "page-favorites.item-2",
+      "nodeId": "profile-center-text-78",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "精选好物推荐"
+      "aiRole": "product_name",
+      "label": "海岸线艺术微喷"
     },
     {
-      "slotKey": "page-favorites.fav-price-2.text",
+      "slotKey": "page-favorites.profile-center-text-79.text",
       "pageKey": "page-favorites",
-      "nodeId": "fav-price-2",
+      "regionKey": "page-favorites.item-2",
+      "nodeId": "profile-center-text-79",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "¥299.00"
+      "aiRole": "product_price",
+      "label": "¥169"
     },
     {
-      "slotKey": "page-favorites.page-favorites-primary-action.button",
+      "slotKey": "page-favorites.profile-center-button-82.button",
       "pageKey": "page-favorites",
-      "regionKey": "page-favorites.item-4",
-      "nodeId": "page-favorites-primary-action",
+      "regionKey": "page-favorites.item-3",
+      "nodeId": "profile-center-button-82",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -1402,75 +1393,130 @@
         "disabled",
         "icon"
       ],
-      "label": "管理收藏"
+      "aiRole": "primary_cta",
+      "label": "查看已购作品"
     },
     {
-      "slotKey": "page-favorites.page-favorites-bottom-tabs.tabs",
+      "slotKey": "page-favorites.profile-center-tabbar-83.tabbar",
       "pageKey": "page-favorites",
-      "nodeId": "page-favorites-bottom-tabs",
-      "component": "core.tabs",
+      "regionKey": "page-favorites.profile-center-tabbar-83",
+      "nodeId": "profile-center-tabbar-83",
+      "component": "core.tabbar",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "items",
+        "active",
+        "icons"
       ],
-      "label": "page-favorites-bottom-tabs"
+      "aiRole": "page_footer_nav",
+      "label": "profile-center-tabbar-83"
     },
     {
       "slotKey": "page-settings.page-settings-screen.screen",
       "pageKey": "page-settings",
+      "regionKey": "page-settings",
       "nodeId": "page-settings-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "设置"
+      "aiRole": "page_header",
+      "label": "账号设置"
     },
     {
-      "slotKey": "page-settings.set-header.panel",
+      "slotKey": "page-settings.profile-center-row-89.row",
+      "pageKey": "page-settings",
+      "regionKey": "page-settings.item",
+      "nodeId": "profile-center-row-89",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "林小满"
+    },
+    {
+      "slotKey": "page-settings.profile-center-image-85.image",
+      "pageKey": "page-settings",
+      "regionKey": "page-settings.item",
+      "nodeId": "profile-center-image-85",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "profile-center-image-85"
+    },
+    {
+      "slotKey": "page-settings.profile-center-stack-88.stack",
+      "pageKey": "page-settings",
+      "regionKey": "page-settings.item",
+      "nodeId": "profile-center-stack-88",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "林小满"
+    },
+    {
+      "slotKey": "page-settings.profile-center-text-86.text",
+      "pageKey": "page-settings",
+      "regionKey": "page-settings.item",
+      "nodeId": "profile-center-text-86",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "林小满"
+    },
+    {
+      "slotKey": "page-settings.profile-center-text-87.text",
+      "pageKey": "page-settings",
+      "regionKey": "page-settings.item",
+      "nodeId": "profile-center-text-87",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "账号  801629"
+    },
+    {
+      "slotKey": "page-settings.profile-center-stack-102.stack",
       "pageKey": "page-settings",
       "regionKey": "page-settings.item-2",
-      "nodeId": "set-header",
-      "component": "core.panel",
+      "nodeId": "profile-center-stack-102",
+      "component": "core.stack",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "设置"
+      "aiRole": "stack",
+      "label": "消息提醒"
     },
     {
-      "slotKey": "page-settings.set-page-title.text",
+      "slotKey": "page-settings.profile-center-row-92.row",
       "pageKey": "page-settings",
       "regionKey": "page-settings.item-2",
-      "nodeId": "set-page-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "设置"
-    },
-    {
-      "slotKey": "page-settings.set-list.panel",
-      "pageKey": "page-settings",
-      "regionKey": "page-settings.item-3",
-      "nodeId": "set-list",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "个人资料"
-    },
-    {
-      "slotKey": "page-settings.set-profile.row",
-      "pageKey": "page-settings",
-      "regionKey": "page-settings.item-3",
-      "nodeId": "set-profile",
+      "nodeId": "profile-center-row-92",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1479,37 +1525,42 @@
         "align",
         "tone"
       ],
-      "label": "个人资料"
+      "aiRole": "row",
+      "label": "消息提醒"
     },
     {
-      "slotKey": "page-settings.set-profile-text.text",
+      "slotKey": "page-settings.profile-center-text-90.text",
       "pageKey": "page-settings",
-      "nodeId": "set-profile-text",
+      "regionKey": "page-settings.item-2",
+      "nodeId": "profile-center-text-90",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "个人资料"
+      "aiRole": "text",
+      "label": "消息提醒"
     },
     {
-      "slotKey": "page-settings.set-profile-arrow.text",
+      "slotKey": "page-settings.profile-center-text-91.text",
       "pageKey": "page-settings",
-      "nodeId": "set-profile-arrow",
+      "regionKey": "page-settings.item-2",
+      "nodeId": "profile-center-text-91",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": ">"
+      "aiRole": "text",
+      "label": "已开启"
     },
     {
-      "slotKey": "page-settings.set-account.row",
+      "slotKey": "page-settings.profile-center-row-95.row",
       "pageKey": "page-settings",
-      "regionKey": "page-settings.item-3",
-      "nodeId": "set-account",
+      "regionKey": "page-settings.item-2",
+      "nodeId": "profile-center-row-95",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1518,37 +1569,42 @@
         "align",
         "tone"
       ],
-      "label": "账户安全"
+      "aiRole": "row",
+      "label": "隐私设置"
     },
     {
-      "slotKey": "page-settings.set-account-text.text",
+      "slotKey": "page-settings.profile-center-text-93.text",
       "pageKey": "page-settings",
-      "nodeId": "set-account-text",
+      "regionKey": "page-settings.item-2",
+      "nodeId": "profile-center-text-93",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "账户安全"
+      "aiRole": "text",
+      "label": "隐私设置"
     },
     {
-      "slotKey": "page-settings.set-account-arrow.text",
+      "slotKey": "page-settings.profile-center-text-94.text",
       "pageKey": "page-settings",
-      "nodeId": "set-account-arrow",
+      "regionKey": "page-settings.item-2",
+      "nodeId": "profile-center-text-94",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": ">"
+      "aiRole": "text",
+      "label": "仅好友可见"
     },
     {
-      "slotKey": "page-settings.set-notify.row",
+      "slotKey": "page-settings.profile-center-row-98.row",
       "pageKey": "page-settings",
-      "regionKey": "page-settings.item-3",
-      "nodeId": "set-notify",
+      "regionKey": "page-settings.item-2",
+      "nodeId": "profile-center-row-98",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1557,37 +1613,42 @@
         "align",
         "tone"
       ],
-      "label": "消息通知"
+      "aiRole": "row",
+      "label": "语言"
     },
     {
-      "slotKey": "page-settings.set-notify-text.text",
+      "slotKey": "page-settings.profile-center-text-96.text",
       "pageKey": "page-settings",
-      "nodeId": "set-notify-text",
+      "regionKey": "page-settings.item-2",
+      "nodeId": "profile-center-text-96",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "消息通知"
+      "aiRole": "text",
+      "label": "语言"
     },
     {
-      "slotKey": "page-settings.set-notify-arrow.text",
+      "slotKey": "page-settings.profile-center-text-97.text",
       "pageKey": "page-settings",
-      "nodeId": "set-notify-arrow",
+      "regionKey": "page-settings.item-2",
+      "nodeId": "profile-center-text-97",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": ">"
+      "aiRole": "text",
+      "label": "简体中文"
     },
     {
-      "slotKey": "page-settings.set-about.row",
+      "slotKey": "page-settings.profile-center-row-101.row",
       "pageKey": "page-settings",
-      "regionKey": "page-settings.item-3",
-      "nodeId": "set-about",
+      "regionKey": "page-settings.item-2",
+      "nodeId": "profile-center-row-101",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1596,37 +1657,42 @@
         "align",
         "tone"
       ],
-      "label": "关于我们"
+      "aiRole": "row",
+      "label": "当前版本"
     },
     {
-      "slotKey": "page-settings.set-about-text.text",
+      "slotKey": "page-settings.profile-center-text-99.text",
       "pageKey": "page-settings",
-      "nodeId": "set-about-text",
+      "regionKey": "page-settings.item-2",
+      "nodeId": "profile-center-text-99",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "关于我们"
+      "aiRole": "text",
+      "label": "当前版本"
     },
     {
-      "slotKey": "page-settings.set-about-arrow.text",
+      "slotKey": "page-settings.profile-center-text-100.text",
       "pageKey": "page-settings",
-      "nodeId": "set-about-arrow",
+      "regionKey": "page-settings.item-2",
+      "nodeId": "profile-center-text-100",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": ">"
+      "aiRole": "text",
+      "label": "2.1.0"
     },
     {
-      "slotKey": "page-settings.logout-btn.button",
+      "slotKey": "page-settings.profile-center-button-103.button",
       "pageKey": "page-settings",
-      "regionKey": "page-settings.item-4",
-      "nodeId": "logout-btn",
+      "regionKey": "page-settings.item-3",
+      "nodeId": "profile-center-button-103",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -1635,18 +1701,22 @@
         "disabled",
         "icon"
       ],
-      "label": "退出登录"
+      "aiRole": "secondary_action",
+      "label": "返回个人中心"
     },
     {
-      "slotKey": "page-settings.page-settings-bottom-tabs.tabs",
+      "slotKey": "page-settings.profile-center-tabbar-104.tabbar",
       "pageKey": "page-settings",
-      "nodeId": "page-settings-bottom-tabs",
-      "component": "core.tabs",
+      "regionKey": "page-settings.profile-center-tabbar-104",
+      "nodeId": "profile-center-tabbar-104",
+      "component": "core.tabbar",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "items",
+        "active",
+        "icons"
       ],
-      "label": "page-settings-bottom-tabs"
+      "aiRole": "page_footer_nav",
+      "label": "profile-center-tabbar-104"
     }
   ],
   "patterns": [
@@ -1654,29 +1724,19 @@
       "patternKey": "page-home.item.pattern",
       "pageKey": "page-home",
       "regionKey": "page-home.item",
-      "sourceRootNodeId": "profile-member-row",
-      "parentNodeId": "profile-member-card",
-      "itemAlias": "core.row",
+      "sourceRootNodeId": "profile-center-stack-4",
+      "parentNodeId": "profile-center-row-6",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-home.profile-avatar.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "profile-user-name",
-          "slotKey": "page-home.profile-user-name.text",
+          "fieldKey": "profile-center-text-2",
+          "slotKey": "page-home.profile-center-text-2.text",
           "prop": "text"
         },
         {
-          "fieldKey": "profile-user-level",
-          "slotKey": "page-home.profile-user-level.text",
+          "fieldKey": "profile-center-text-3",
+          "slotKey": "page-home.profile-center-text-3.text",
           "prop": "text"
-        },
-        {
-          "fieldKey": "label",
-          "slotKey": "page-home.profile-member-tag.tag",
-          "prop": "label"
         }
       ],
       "minItems": 0,
@@ -1686,18 +1746,18 @@
       "patternKey": "page-home.item.pattern-2",
       "pageKey": "page-home",
       "regionKey": "page-home.item-2",
-      "sourceRootNodeId": "profile-order-head",
-      "parentNodeId": "profile-order-strip",
+      "sourceRootNodeId": "profile-center-row-9",
+      "parentNodeId": "profile-center-stack-21",
       "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "profile-order-title",
-          "slotKey": "page-home.profile-order-title.text",
+          "fieldKey": "profile-center-text-7",
+          "slotKey": "page-home.profile-center-text-7.text",
           "prop": "text"
         },
         {
-          "fieldKey": "profile-order-all",
-          "slotKey": "page-home.profile-order-all.text",
+          "fieldKey": "profile-center-text-8",
+          "slotKey": "page-home.profile-center-text-8.text",
           "prop": "text"
         }
       ],
@@ -1708,19 +1768,19 @@
       "patternKey": "page-home.item.pattern-3",
       "pageKey": "page-home",
       "regionKey": "page-home.item-3",
-      "sourceRootNodeId": "profile-service-0",
-      "parentNodeId": "profile-service-grid",
-      "itemAlias": "core.panel",
+      "sourceRootNodeId": "profile-center-row-24",
+      "parentNodeId": "profile-center-stack-42",
+      "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-home.profile-service-icon-0.image",
-          "prop": "alt"
+          "fieldKey": "profile-center-text-22",
+          "slotKey": "page-home.profile-center-text-22.text",
+          "prop": "text"
         },
         {
-          "fieldKey": "profile-service-title-0",
-          "slotKey": "page-home.profile-service-title-0.text",
-          "prop": "text"
+          "fieldKey": "label",
+          "slotKey": "page-home.profile-center-button-23.button",
+          "prop": "label"
         }
       ],
       "minItems": 0,
@@ -1730,14 +1790,31 @@
       "patternKey": "page-home.item.pattern-4",
       "pageKey": "page-home",
       "regionKey": "page-home.item-4",
-      "sourceRootNodeId": "profile-growth-title",
-      "parentNodeId": "profile-growth-card",
+      "sourceRootNodeId": "profile-center-text-43",
+      "parentNodeId": "profile-center-row-45",
       "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "profile-growth-title",
-          "slotKey": "page-home.profile-growth-title.text",
+          "fieldKey": "profile-center-text-43",
+          "slotKey": "page-home.profile-center-text-43.text",
           "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-home.profile-center-row-48.pattern",
+      "pageKey": "page-home",
+      "regionKey": "page-home.profile-center-row-48",
+      "sourceRootNodeId": "profile-center-image-46",
+      "parentNodeId": "profile-center-row-48",
+      "itemAlias": "core.image",
+      "fields": [
+        {
+          "fieldKey": "src",
+          "slotKey": "page-home.profile-center-image-46.image",
+          "prop": "src"
         }
       ],
       "minItems": 0,
@@ -1746,14 +1823,14 @@
     {
       "patternKey": "page-orders.item.pattern",
       "pageKey": "page-orders",
-      "regionKey": "page-orders.item-3",
-      "sourceRootNodeId": "orders-title",
-      "parentNodeId": "orders-header",
+      "regionKey": "page-orders.item",
+      "sourceRootNodeId": "profile-center-text-51",
+      "parentNodeId": "profile-center-row-53",
       "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "orders-title",
-          "slotKey": "page-orders.orders-title.text",
+          "fieldKey": "profile-center-text-51",
+          "slotKey": "page-orders.profile-center-text-51.text",
           "prop": "text"
         }
       ],
@@ -1763,51 +1840,29 @@
     {
       "patternKey": "page-orders.item.pattern-2",
       "pageKey": "page-orders",
-      "regionKey": "page-orders.item-4",
-      "sourceRootNodeId": "tab-all",
-      "parentNodeId": "order-tabs",
-      "itemAlias": "core.text",
+      "regionKey": "page-orders.item-2",
+      "sourceRootNodeId": "profile-center-row-59",
+      "parentNodeId": "profile-center-stack-66",
+      "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "tab-all",
-          "slotKey": "page-orders.tab-all.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-orders.item.pattern-3",
-      "pageKey": "page-orders",
-      "regionKey": "page-orders.item-5",
-      "sourceRootNodeId": "order-card-1",
-      "parentNodeId": "order-list",
-      "itemAlias": "core.panel",
-      "fields": [
+          "fieldKey": "src",
+          "slotKey": "page-orders.profile-center-image-54.image",
+          "prop": "src"
+        },
         {
-          "fieldKey": "card1-shop",
-          "slotKey": "page-orders.card1-shop.text",
+          "fieldKey": "profile-center-text-55",
+          "slotKey": "page-orders.profile-center-text-55.text",
           "prop": "text"
         },
         {
-          "fieldKey": "card1-status",
-          "slotKey": "page-orders.card1-status.text",
+          "fieldKey": "profile-center-text-56",
+          "slotKey": "page-orders.profile-center-text-56.text",
           "prop": "text"
         },
         {
-          "fieldKey": "alt",
-          "slotKey": "page-orders.card1-img.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "card1-name",
-          "slotKey": "page-orders.card1-name.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "card1-price",
-          "slotKey": "page-orders.card1-price.text",
+          "fieldKey": "profile-center-text-58",
+          "slotKey": "page-orders.profile-center-text-58.text",
           "prop": "text"
         }
       ],
@@ -1817,14 +1872,14 @@
     {
       "patternKey": "page-favorites.item.pattern",
       "pageKey": "page-favorites",
-      "regionKey": "page-favorites.item-2",
-      "sourceRootNodeId": "fav-page-title",
-      "parentNodeId": "fav-header",
+      "regionKey": "page-favorites.item",
+      "sourceRootNodeId": "profile-center-text-70",
+      "parentNodeId": "profile-center-row-72",
       "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "fav-page-title",
-          "slotKey": "page-favorites.fav-page-title.text",
+          "fieldKey": "profile-center-text-70",
+          "slotKey": "page-favorites.profile-center-text-70.text",
           "prop": "text"
         }
       ],
@@ -1834,24 +1889,24 @@
     {
       "patternKey": "page-favorites.item.pattern-2",
       "pageKey": "page-favorites",
-      "regionKey": "page-favorites.item-3",
-      "sourceRootNodeId": "fav-item-1",
-      "parentNodeId": "fav-grid",
-      "itemAlias": "core.panel",
+      "regionKey": "page-favorites.item-2",
+      "sourceRootNodeId": "profile-center-stack-76",
+      "parentNodeId": "profile-center-grid-81",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-favorites.fav-img-1.image",
-          "prop": "alt"
+          "fieldKey": "src",
+          "slotKey": "page-favorites.profile-center-image-73.image",
+          "prop": "src"
         },
         {
-          "fieldKey": "fav-name-1",
-          "slotKey": "page-favorites.fav-name-1.text",
+          "fieldKey": "profile-center-text-74",
+          "slotKey": "page-favorites.profile-center-text-74.text",
           "prop": "text"
         },
         {
-          "fieldKey": "fav-price-1",
-          "slotKey": "page-favorites.fav-price-1.text",
+          "fieldKey": "profile-center-text-75",
+          "slotKey": "page-favorites.profile-center-text-75.text",
           "prop": "text"
         }
       ],
@@ -1861,14 +1916,19 @@
     {
       "patternKey": "page-settings.item.pattern",
       "pageKey": "page-settings",
-      "regionKey": "page-settings.item-2",
-      "sourceRootNodeId": "set-page-title",
-      "parentNodeId": "set-header",
-      "itemAlias": "core.text",
+      "regionKey": "page-settings.item",
+      "sourceRootNodeId": "profile-center-stack-88",
+      "parentNodeId": "profile-center-row-89",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "set-page-title",
-          "slotKey": "page-settings.set-page-title.text",
+          "fieldKey": "profile-center-text-86",
+          "slotKey": "page-settings.profile-center-text-86.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "profile-center-text-87",
+          "slotKey": "page-settings.profile-center-text-87.text",
           "prop": "text"
         }
       ],
@@ -1878,19 +1938,19 @@
     {
       "patternKey": "page-settings.item.pattern-2",
       "pageKey": "page-settings",
-      "regionKey": "page-settings.item-3",
-      "sourceRootNodeId": "set-profile",
-      "parentNodeId": "set-list",
+      "regionKey": "page-settings.item-2",
+      "sourceRootNodeId": "profile-center-row-92",
+      "parentNodeId": "profile-center-stack-102",
       "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "set-profile-text",
-          "slotKey": "page-settings.set-profile-text.text",
+          "fieldKey": "profile-center-text-90",
+          "slotKey": "page-settings.profile-center-text-90.text",
           "prop": "text"
         },
         {
-          "fieldKey": "set-profile-arrow",
-          "slotKey": "page-settings.set-profile-arrow.text",
+          "fieldKey": "profile-center-text-91",
+          "slotKey": "page-settings.profile-center-text-91.text",
           "prop": "text"
         }
       ],
@@ -1909,7 +1969,7 @@
       },
       {
         "key": "page-orders",
-        "label": "订单列表",
+        "label": "我的订单",
         "pageKey": "page-orders",
         "pageId": "page-orders"
       },
@@ -1921,7 +1981,7 @@
       },
       {
         "key": "page-settings",
-        "label": "设置",
+        "label": "账号设置",
         "pageKey": "page-settings",
         "pageId": "page-settings"
       }
@@ -1929,34 +1989,50 @@
   },
   "constraints": {
     "devices": [
-      "miniapp",
       "mobile"
     ]
   },
   "styleProfile": {
     "colors": [
-      "#4338ca",
-      "#3730a3",
-      "#a5b4fc",
-      "#1e1e33",
-      "#5c5c73",
-      "#e0e0ee",
-      "#f6f6fb",
+      "#18232e",
+      "#51427c",
+      "#647182",
+      "#f5f4fa",
       "#ffffff"
     ],
-    "fontSizes": [],
-    "fontWeights": [],
-    "spacing": [],
-    "radius": [],
-    "shadows": [],
+    "fontSizes": [
+      "10px"
+    ],
+    "fontWeights": [
+      "var(--app-font-weight-regular)",
+      "var(--app-font-weight-medium)",
+      "var(--app-font-weight-bold)"
+    ],
+    "spacing": [
+      "var(--app-space-1)",
+      "var(--app-space-2)",
+      "var(--app-space-3)",
+      "var(--app-space-4)",
+      "var(--app-space-6)",
+      "var(--app-space-8)",
+      "var(--app-space-12)"
+    ],
+    "radius": [
+      "10px"
+    ],
+    "shadows": [
+      "var(--app-shadow-xs)",
+      "var(--app-shadow-sm)",
+      "var(--app-shadow-md)",
+      "var(--app-shadow-lg)",
+      "var(--app-shadow-brand-md)"
+    ],
     "commonLayoutPatterns": [
-      "panel",
+      "button",
       "grid",
-      "biz-hero-banner",
-      "search",
       "row",
       "stack",
-      "button"
+      "tabbar"
     ]
   }
 }

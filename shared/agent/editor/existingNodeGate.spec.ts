@@ -122,4 +122,64 @@ void describe('existing node identity gate', () => {
       null,
     );
   });
+
+  void it('allows chained operations referencing nodes and pages created earlier in the same batch', () => {
+    const document = createBlankDocument();
+    document.layout.children = [textNode('home-title', '首页')];
+    document.pages = [{ id: 'home', name: '首页', layout: document.layout }];
+    document.defaultPageId = 'home';
+
+    assert.equal(
+      firstMissingExistingNode(document, [
+        {
+          type: 'insert_node',
+          parentId: document.layout.id,
+          alias: 'core.panel',
+          nodeId: 'batch-panel',
+          props: { title: '新区块' },
+        },
+        {
+          type: 'insert_node',
+          parentId: 'batch-panel',
+          alias: 'core.text',
+          nodeId: 'batch-child-text',
+          props: { text: '子文案' },
+        },
+        {
+          type: 'update_props',
+          nodeId: 'batch-child-text',
+          props: { text: '更新文案' },
+        },
+      ]),
+      null,
+    );
+
+    assert.equal(
+      firstMissingExistingNode(document, [
+        { type: 'create_page', pageId: 'profile', name: '我的' },
+        {
+          type: 'insert_node',
+          pageId: 'profile',
+          parentId: 'profile-screen',
+          alias: 'core.text',
+          nodeId: 'profile-title',
+          props: { text: '个人中心' },
+        },
+      ]),
+      null,
+    );
+
+    assert.equal(
+      firstMissingExistingNode(document, [
+        {
+          type: 'create_page_from_reference',
+          pageId: 'about',
+          name: '关于',
+          referencePageId: 'home',
+          referenceNodeUpdates: [{ referenceNodeId: 'home-title', props: { text: '关于我们' } }],
+        },
+      ]),
+      null,
+    );
+  });
 });

@@ -13,8 +13,12 @@ interface WelcomeBannerProps {
 function StatBadge({ value, label }: { value: number; label: string }) {
   return (
     <Box className={styles.statBadge}>
-      <span className={styles.statValue}>{value}</span>
-      <span className={styles.statLabel}>{label}</span>
+      <Text as="span" className={styles.statValue}>
+        {value}
+      </Text>
+      <Text as="span" className={styles.statLabel}>
+        {label}
+      </Text>
     </Box>
   );
 }

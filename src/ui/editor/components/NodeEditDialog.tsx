@@ -233,6 +233,34 @@ export function NodeEditDialog({
 
               {dialogState.draft.layoutMode !== 'absolute' ? (
                 <>
+                  {dialogState.draft.parentId === rootId &&
+                  dialogState.draft.nodeId !== rootId &&
+                  dialogState.draft.slot !== 'footer' &&
+                  dialogState.draft.alias !== 'core.tabbar' ? (
+                    <SelectField
+                      label="滚动时的位置"
+                      value={dialogState.draft.pin ?? 'none'}
+                      onChange={(value) => onUpdateDraft('pin', value as NodeDraft['pin'])}
+                      options={[
+                        { label: '随页面滚动', value: 'none' },
+                        { label: '吸顶', value: 'sticky' },
+                        { label: '右下角悬浮', value: 'floating' },
+                      ]}
+                    />
+                  ) : null}
+                  {['core.row', 'core.grid', 'core.panel', 'core.stack'].includes(dialogState.draft.alias) ? (
+                    <SelectField
+                      label="容器滚动"
+                      value={dialogState.draft.scroll ?? 'none'}
+                      onChange={(value) => onUpdateDraft('scroll', value as NodeDraft['scroll'])}
+                      options={[
+                        { label: '不单独滚动', value: 'none' },
+                        dialogState.draft.alias === 'core.row'
+                          ? { label: '横向滑动', value: 'x' }
+                          : { label: '纵向滚动', value: 'y' },
+                      ]}
+                    />
+                  ) : null}
                   <TextInputField
                     label="width"
                     value={dialogState.draft.width}

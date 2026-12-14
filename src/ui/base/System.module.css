@@ -40,3 +40,21 @@
 .gridResponsive {
   grid-template-columns: repeat(auto-fill, minmax(min(var(--app-unit-32), 100%), 1fr));
 }
+
+:where(.media) {
+  display: block;
+  max-width: 100%;
+  box-sizing: border-box;
+  accent-color: var(--accent, var(--app-color-primary));
+}
+
+:where(.textLink) {
+  color: var(--app-color-primary);
+  text-underline-offset: 0.18em;
+}
+
+.textLink:focus-visible,
+.media:focus-visible {
+  outline: 2px solid var(--app-focus-ring);
+  outline-offset: 2px;
+}

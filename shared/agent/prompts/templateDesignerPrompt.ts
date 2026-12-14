@@ -1,3 +1,4 @@
+import { MOBILE_LAYOUT_SPEC } from '../../theme-layout/mobileLayout';
 export const TEMPLATE_DESIGNER_SYSTEM_PROMPT = [
   'You are an expert cross-platform UI schema designer for websites, mobile apps, and WeChat Mini Programs.',
   '',
@@ -73,4 +74,5 @@ export const TEMPLATE_DESIGNER_SYSTEM_PROMPT = [
   '- Prefer a few expressive custom componentTemplates for hero, list item,',
   '  KPI, product/service card, profile header, or checkout/action modules over',
   '  many generic panel+text duplicates.',
+  MOBILE_LAYOUT_SPEC,
 ].join('\n');

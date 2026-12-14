@@ -530,9 +530,58 @@
   font-size: var(--app-font-size-sm);
 }
 
+:where(.directControl) {
+  box-sizing: border-box;
+  min-width: 0;
+  accent-color: var(--accent, var(--app-color-primary));
+  font: inherit;
+}
+
+.directControl:focus-visible {
+  outline: 2px solid var(--app-focus-ring);
+  outline-offset: 2px;
+}
+
 .legacyInput,
 .legacyTextarea {
   min-width: 0;
   font: inherit;
   appearance: none;
+}
+
+/* Keep native selection and keyboard behavior, including the platform fallback. */
+@supports (appearance: base-select) {
+  .selectControl:not([multiple]),
+  select.directControl:not([multiple]),
+  .selectControl:not([multiple])::picker(select),
+  select.directControl:not([multiple])::picker(select) {
+    appearance: base-select;
+  }
+
+  .selectControl::picker-icon,
+  select.directControl::picker-icon {
+    display: none;
+  }
+
+  .selectControl::picker(select),
+  select.directControl::picker(select) {
+    padding: var(--app-space-1);
+    margin-block: var(--app-space-1);
+    border: 1px solid var(--app-border);
+    border-radius: var(--app-radius-md);
+    background: var(--app-surface-1);
+    color: var(--app-text-primary);
+    box-shadow: var(--app-shadow-md);
+  }
+
+  :is(.selectControl, select.directControl) option {
+    padding: 8px 12px;
+    border-radius: var(--app-radius-sm);
+    font: inherit;
+  }
+
+  :is(.selectControl, select.directControl) option:is(:checked, :hover, :focus-visible) {
+    color: var(--app-color-primary);
+    background: color-mix(in srgb, var(--app-color-primary) 9%, var(--app-surface-1));
+  }
 }

@@ -13,6 +13,7 @@ export interface ThemeLayoutValidatorOptions {
    * 避免误伤历史文档。见 ./cssVarsContract.ts。
    */
   requireThemeContract?: boolean;
+  requireMobileQuality?: boolean;
 }
 
 const DATA_SELECTOR_PATTERN = /^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*$/;

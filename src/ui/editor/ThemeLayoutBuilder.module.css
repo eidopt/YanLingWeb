@@ -403,11 +403,11 @@
   position: relative;
   flex: 0 0 auto;
   margin: 0 auto;
-  box-shadow: var(--app-shadow-lg);
-  border-radius: var(--app-radius-lg);
 }
 
 .canvasScaleShell {
+  /* The phone owns the shadow and fills the scaled canvas. */
+  --preview-phone-height: 100%;
   position: absolute;
   top: 0;
   left: 0;

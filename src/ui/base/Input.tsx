@@ -1,21 +1,11 @@
 import styles from './FormControl.module.css';
-import type {
-  FieldSize,
-  FieldTone,
-  FieldVariant,
-} from './formShared';
+import type { FieldSize, FieldTone, FieldVariant } from './formShared';
 import { resolveTone } from './formShared';
 import { cx } from 'base/classname';
-import {
-  forwardRef,
-  type InputHTMLAttributes,
-  type ReactNode,
-} from 'react';
+import { forwardRef, type InputHTMLAttributes, type ReactNode } from 'react';
 
-export type InputProps = Omit<
-  InputHTMLAttributes<HTMLInputElement>,
-  'size' | 'style'
-> & {
+export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'style'> & {
+  embedded?: boolean;
   fullWidth?: boolean;
   invalid?: boolean;
   leadingIcon?: ReactNode;
@@ -30,6 +20,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   {
     className,
     disabled,
+    embedded,
     fullWidth = true,
     invalid,
     leadingIcon,
@@ -42,14 +33,15 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   },
   ref,
 ) {
-  if (unstyled) {
+  // These controls require the input itself to participate in the host layout.
+  if (embedded || unstyled) {
     return (
       <input
         {...props}
         ref={ref}
         disabled={disabled}
         aria-invalid={invalid || props['aria-invalid'] ? true : undefined}
-        className={cx(styles.legacyInput, className)}
+        className={cx(embedded ? styles.directControl : styles.legacyInput, className)}
       />
     );
   }

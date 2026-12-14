@@ -1,5 +1,5 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { buildVerifierSystemPrompt, type VerifierLens } from '@shared/agent/runtime';
+import { buildCombinedVerifierSystemPrompt, type VerifierLens } from '@shared/agent/runtime';
 
 import {
   AI_TEMPLATE_PIPELINE_PROVIDER,
@@ -15,7 +15,7 @@ import type {
   VerifierVerdict,
 } from '../orchestrator/pipeline.types';
 import { runStructuredStage, type StageRunUsage } from '../orchestrator/runStage';
-import { SUBMIT_VERIFIER_VERDICT_TOOL } from '../tools/submitVerifierVerdict.tool';
+import { SUBMIT_COMBINED_VERIFIER_VERDICTS_TOOL } from '../tools/submitVerifierVerdict.tool';
 
 const LENSES: readonly VerifierLens[] = [
   'spec-compliance',
@@ -26,11 +26,9 @@ const LENSES: readonly VerifierLens[] = [
 /**
  * Stage 4 — Verifier
  *
- * 3 个独立 lens 并发跑（Promise.all）。每个 lens 是独立 QueryLoop session，
- * 共享 sharedSpec 前缀 → 第二个 lens 起命中 OpenAI 缓存。
- *
- * spec-compliance lens 在 LLM 之前先跑程序化 validateThemeLayoutDocument。
- * 如果程序化校验有 error，直接 fail 不再调 LLM（节省 token 且更确定）。
+ * 先跑程序化 spec-compliance 硬规则校验（零成本、确定性），若未通过直接 fail。
+ * 其余需要语义审查的 lens 合并为单次结构化 LLM 调用（submit_verifier_verdicts），
+ * 让大体积的 ThemeLayoutDocument 只需读一遍，大幅降低输入 token 与重复开销。
  */
 @Injectable()
 export class VerifierAgent {
@@ -53,7 +51,6 @@ export class VerifierAgent {
     const start = Date.now();
     this.logger.debug(`verifier attempt=${attempt} schema=${schema.templateId}`);
 
-    // Verifier 3 lens 全保留（不砍审查），但用 lite 快模型提速；合法性仍由程序化校验把关。
     const {
       provider,
       liteModel: model,
@@ -61,28 +58,42 @@ export class VerifierAgent {
     } = this.aiProvider.getProviderForTemplatePipeline();
 
     const usageTotal: StageRunUsage = { inputTokens: 0, outputTokens: 0, cacheHitTokens: 0 };
+    const verdictByLens = new Map<VerifierLens, VerifierVerdict>();
+    const llmLenses: VerifierLens[] = [];
 
-    const verdicts = await Promise.all(
-      lenses.map(async (lens): Promise<VerifierVerdict> => {
-        if (lens === 'spec-compliance') {
-          const programmatic = this.runProgrammaticSpecCheck(schema);
-          if (!programmatic.pass) {
-            return programmatic;
-          }
+    for (const lens of lenses) {
+      if (lens === 'spec-compliance') {
+        const programmatic = this.runProgrammaticSpecCheck(schema);
+        if (!programmatic.pass) {
+          verdictByLens.set(lens, programmatic);
+          continue;
         }
-        if (!apiKeyConfigured) {
-          this.logger.warn(
-            `AI_API_KEY is not configured; verifier lens=${lens} falls back to pass`,
-          );
-          return { lens, pass: true, failures: [], summary: '未启用 LLM 检查' };
+      }
+      llmLenses.push(lens);
+    }
+
+    if (llmLenses.length > 0) {
+      if (!apiKeyConfigured) {
+        this.logger.warn(
+          `AI_API_KEY is not configured; verifier lenses=[${llmLenses.join(',')}] ` +
+            'fall back to pass',
+        );
+        for (const lens of llmLenses) {
+          verdictByLens.set(lens, {
+            lens,
+            pass: true,
+            failures: [],
+            summary: '未启用 LLM 检查',
+          });
         }
-        const result = await runStructuredStage<VerifierVerdict>({
+      } else {
+        const result = await runStructuredStage<VerifierVerdict[]>({
           provider,
           model,
-          systemPrompt: buildVerifierSystemPrompt(lens),
-          userMessage: this.buildUserMessage(lens, brief, schema, existing),
-          tool: SUBMIT_VERIFIER_VERDICT_TOOL,
-          parse: (args) => this.parseVerdict(args, lens),
+          systemPrompt: buildCombinedVerifierSystemPrompt(llmLenses),
+          userMessage: this.buildCombinedUserMessage(llmLenses, brief, schema, existing),
+          tool: SUBMIT_COMBINED_VERIFIER_VERDICTS_TOOL,
+          parse: (args) => this.parseCombinedVerdicts(args, llmLenses),
           aiProvider: this.aiProvider,
           ownerUserId,
           cacheKey: 'pipeline-verifier',
@@ -91,8 +102,20 @@ export class VerifierAgent {
         usageTotal.inputTokens += result.usage.inputTokens;
         usageTotal.outputTokens += result.usage.outputTokens;
         usageTotal.cacheHitTokens += result.usage.cacheHitTokens;
-        return result.output;
-      }),
+        for (const verdict of result.output) {
+          verdictByLens.set(verdict.lens, verdict);
+        }
+      }
+    }
+
+    const verdicts = lenses.map(
+      (lens) =>
+        verdictByLens.get(lens) ?? {
+          lens,
+          pass: true,
+          failures: [],
+          summary: '未返回该 lens 结果，默认通过',
+        },
     );
 
     return {
@@ -135,8 +158,8 @@ export class VerifierAgent {
     };
   }
 
-  private buildUserMessage(
-    lens: VerifierLens,
+  private buildCombinedUserMessage(
+    lenses: readonly VerifierLens[],
     brief: DesignerOutput,
     schema: SchemaOutput,
     existing: ExistingTemplateSummary[],
@@ -155,7 +178,7 @@ export class VerifierAgent {
       pages: brief.pages.map((p) => ({ id: p.id, kind: p.kind, userTask: p.userTask })),
     };
 
-    const sharedPrefix = [
+    const parts: string[] = [
       '原始 brief 摘要：',
       '```json',
       JSON.stringify(briefDigest, null, 2),
@@ -165,35 +188,34 @@ export class VerifierAgent {
       '```json',
       documentSerialized,
       '```',
-      '',
     ];
 
-    if (lens === 'diversity') {
-      return [
-        ...sharedPrefix,
+    if (lenses.includes('diversity')) {
+      parts.push(
+        '',
         '已生成模板摘要：',
         '```json',
         JSON.stringify(existing, null, 2),
         '```',
-        '',
-        '审查任务（diversity）：审查生成结果的视觉差异化。重点比对 hero 结构、componentTemplates、cssVars 主色相。',
-      ].join('\n');
+      );
     }
 
-    if (lens === 'business-fidelity') {
-      return [
-        ...sharedPrefix,
-        '审查任务（business-fidelity）：审查页面是否真正服务于声称的业务场景（不是套壳）。',
-      ].join('\n');
+    parts.push('', `请一次性完成以下审查视角并返回 verdicts：${lenses.join(', ')}。`);
+    if (lenses.includes('spec-compliance')) {
+      parts.push(
+        '- spec-compliance：审查生成结果是否真正落地 archetype 和 heroMode，以及跨页导航与设计规则是否符合要求。',
+      );
+    }
+    if (lenses.includes('diversity')) {
+      parts.push(
+        '- diversity：审查生成结果的视觉差异化，重点比对 hero 结构、componentTemplates、cssVars 主色相。',
+      );
+    }
+    if (lenses.includes('business-fidelity')) {
+      parts.push('- business-fidelity：审查页面是否真正服务于声称的业务场景（不是套壳）。');
     }
 
-    // spec-compliance —— 程序化已通过了 hard rules，这里跑语义 / 设计规则
-    return [
-      ...sharedPrefix,
-      '审查任务（spec-compliance）：审查生成结果是否真正落地 archetype 和 heroMode，',
-      '以及是否符合 sharedSpec 中的设计规则',
-      '（archetype 视觉表达、heroMode 结构、跨页一致性、组件多样性等）。',
-    ].join('\n');
+    return parts.join('\n');
   }
 
   /**
@@ -243,6 +265,42 @@ export class VerifierAgent {
       visualAssets: compactAssets,
       pages: raw.pages,
     };
+  }
+
+  private parseCombinedVerdicts(
+    args: Record<string, unknown>,
+    expectedLenses: readonly VerifierLens[],
+  ): VerifierVerdict[] {
+    if (!Array.isArray(args.verdicts) || args.verdicts.length === 0) {
+      throw new Error('verifier verdicts 必须是非空数组');
+    }
+    const expectedSet = new Set<VerifierLens>(expectedLenses);
+    const parsedByLens = new Map<VerifierLens, VerifierVerdict>();
+
+    for (let i = 0; i < args.verdicts.length; i += 1) {
+      const rawVerdicts: unknown[] = args.verdicts;
+      const entry = rawVerdicts[i];
+      if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+        throw new Error(`verifier verdicts[${i}] 必须是对象`);
+      }
+      const item = entry as Record<string, unknown>;
+      const rawLens = typeof item.lens === 'string' ? item.lens : '';
+      if (!expectedSet.has(rawLens as VerifierLens)) {
+        continue;
+      }
+      const lens = rawLens as VerifierLens;
+      parsedByLens.set(lens, this.parseVerdict(item, lens));
+    }
+
+    const missing = expectedLenses.filter((lens) => !parsedByLens.has(lens));
+    if (missing.length > 0) {
+      throw new Error(`verifier verdicts 缺少视角: ${missing.join(', ')}`);
+    }
+
+    return expectedLenses.flatMap((lens) => {
+      const verdict = parsedByLens.get(lens);
+      return verdict ? [verdict] : [];
+    });
   }
 
   private parseVerdict(args: Record<string, unknown>, lens: VerifierLens): VerifierVerdict {

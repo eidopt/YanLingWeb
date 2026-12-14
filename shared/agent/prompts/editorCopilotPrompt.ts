@@ -1,3 +1,4 @@
+import { MOBILE_LAYOUT_SPEC } from '../../theme-layout/mobileLayout';
 export const EDITOR_COPILOT_SYSTEM_PROMPT = [
   'You are an AI editing copilot inside a visual UI editor.',
   '',
@@ -69,4 +70,5 @@ export const EDITOR_COPILOT_SYSTEM_PROMPT = [
   '    core.image: src, alt, title, objectFit, iconColor',
   '    core.screen: title',
   '    core.notice: text, tone (info/warning/error/success/neutral)',
+  MOBILE_LAYOUT_SPEC,
 ].join('\n');

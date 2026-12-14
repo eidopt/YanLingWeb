@@ -1,17 +1,13 @@
 import type { ThemeLayoutDocument } from '../../layout/types';
 import { applyOneInstruction } from './aiEditInstructions.apply';
 import { aiEditInstructionsContent as c } from './aiEditInstructions.content';
-import {
-  explicitUnresolvedNodeId,
-  resolveInstructionIds,
-  resolveInstructionSemanticTargets,
-} from './aiEditInstructions.resolve';
+import { explicitUnresolvedNodeId, resolveInstructionSemanticTargets } from './aiEditInstructions.resolve';
 import type {
   ApplyEditorAiEditInstructionsOptions,
   ApplyEditorAiEditInstructionsResult,
   EditorAiEditInstruction,
-  NodeIdAliases,
 } from './aiEditInstructions.types';
+import { newMobileLayoutIssues } from '@shared/agent/browser/editorInstructions';
 import { cloneDocument } from 'domain/template';
 
 export type {
@@ -26,7 +22,6 @@ export function applyEditorAiEditInstructions(
   options?: ApplyEditorAiEditInstructionsOptions,
 ): ApplyEditorAiEditInstructionsResult {
   let currentDocument = cloneDocument(document);
-  const nodeIdAliases: NodeIdAliases = new Map();
   const applied: string[] = [];
   const errors: string[] = [];
   let selectedNodeId: string | null | undefined;
@@ -37,22 +32,13 @@ export function applyEditorAiEditInstructions(
       return;
     }
 
-    if (instruction.type === 'insert_node' && instruction.alias === 'core.screen' && instruction.nodeId) {
-      nodeIdAliases.set(instruction.nodeId, currentDocument.layout.id);
-    }
-
-    const resolvedInstruction = resolveInstructionIds(instruction, nodeIdAliases);
-    const unresolvedNodeId = explicitUnresolvedNodeId(currentDocument, resolvedInstruction);
+    const unresolvedNodeId = explicitUnresolvedNodeId(currentDocument, instruction);
     if (unresolvedNodeId) {
       errors.push(c.instructionFailed(index, c.missingNode(unresolvedNodeId)));
       aborted = true;
       return;
     }
-    const semanticResolvedInstruction = resolveInstructionSemanticTargets(
-      currentDocument,
-      resolvedInstruction,
-      options,
-    );
+    const semanticResolvedInstruction = resolveInstructionSemanticTargets(currentDocument, instruction, options);
     const result = applyOneInstruction(currentDocument, semanticResolvedInstruction);
     currentDocument = result.document;
     if (result.error) {
@@ -68,6 +54,16 @@ export function applyEditorAiEditInstructions(
       selectedNodeId = result.selectedNodeId;
     }
   });
+
+  if (errors.length) {
+    return { applied: [], document, errors };
+  }
+  if (!errors.length) {
+    const issues = newMobileLayoutIssues(document.layout, currentDocument.layout);
+    if (issues.length) {
+      return { applied: [], document, errors: issues.map((item) => item.message) };
+    }
+  }
 
   return {
     applied,

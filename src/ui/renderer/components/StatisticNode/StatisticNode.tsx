@@ -5,6 +5,7 @@ import type { StatisticProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './StatisticNode.module.css';
 import { cx } from 'base/classname';
+import { Box, Text } from 'ui/base';
 
 const trendClassMap: Record<string, string> = {
   up: styles.trendUp,
@@ -23,18 +24,28 @@ export function StatisticNode({ props, nodeLayoutStyle }: CoreNodeProps<Statisti
   const trendArrow = trend === 'up' ? '↑' : trend === 'down' ? '↓' : '';
 
   return (
-    <div className={styles.statistic} style={nodeLayoutStyle}>
-      {title ? <div className={styles.title}>{title}</div> : null}
-      <div className={styles.value} data-tone={tone || undefined}>
-        {prefix ? <span className={styles.prefix}>{prefix}</span> : null}
-        <span className={styles.number}>{value}</span>
-        {suffix ? <span className={styles.suffix}>{suffix}</span> : null}
-      </div>
+    <Box className={styles.statistic} style={nodeLayoutStyle}>
+      {title ? <Box className={styles.title}>{title}</Box> : null}
+      <Box className={styles.value} data-tone={tone || undefined}>
+        {prefix ? (
+          <Text as="span" className={styles.prefix}>
+            {prefix}
+          </Text>
+        ) : null}
+        <Text as="span" className={styles.number}>
+          {value}
+        </Text>
+        {suffix ? (
+          <Text as="span" className={styles.suffix}>
+            {suffix}
+          </Text>
+        ) : null}
+      </Box>
       {trend && trend !== 'neutral' ? (
-        <div className={cx(styles.trend, trendClass)}>
-          <span>{trendArrow}</span>
-        </div>
+        <Box className={cx(styles.trend, trendClass)}>
+          <Text as="span">{trendArrow}</Text>
+        </Box>
       ) : null}
-    </div>
+    </Box>
   );
 }

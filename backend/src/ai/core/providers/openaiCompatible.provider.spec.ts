@@ -329,4 +329,81 @@ describe('OpenAICompatibleProvider WP2 fixes', () => {
     expect(capturedSignals).toHaveLength(1);
     expect(capturedSignals[0].aborted).toBe(false);
   });
+
+  it('merges contiguous assistant and tool_call messages into one wire message', async () => {
+    let capturedMessages: Record<string, unknown>[] = [];
+    const provider = new OpenAICompatibleProvider('test-key', undefined, 'test', {
+      reasoningMode: 'passthrough',
+    });
+    (provider as unknown as { client: unknown }).client = {
+      chat: {
+        completions: {
+          create: jest
+            .fn()
+            .mockImplementation((params: { messages: Record<string, unknown>[] }) => {
+              capturedMessages = params.messages;
+              return Promise.resolve([
+                { id: 'r1', choices: [{ delta: { content: 'ok' }, finish_reason: 'stop' }] },
+              ]);
+            }),
+        },
+      },
+    };
+
+    for await (const _ev of provider.stream({
+      model: 'm',
+      messages: [
+        { role: 'user', content: '改两处' },
+        { role: 'assistant', content: '好的', reasoningContent: 'think once' },
+        {
+          role: 'tool_call',
+          content: '',
+          toolCallId: 'c1',
+          toolName: 'editor_update_props',
+          toolArguments: '{"nodeId":"a"}',
+        },
+        {
+          role: 'tool_call',
+          content: '',
+          toolCallId: 'c2',
+          toolName: 'editor_update_props',
+          toolArguments: '{"nodeId":"b"}',
+        },
+        { role: 'tool_result', content: '{"ok":true}', toolCallId: 'c1' },
+        { role: 'tool_result', content: '{"ok":true}', toolCallId: 'c2' },
+      ],
+    })) {
+      // drain
+    }
+
+    expect(capturedMessages).toHaveLength(4);
+    expect(capturedMessages[0]).toEqual({ role: 'user', content: '改两处' });
+    expect(capturedMessages[1]).toMatchObject({
+      role: 'assistant',
+      content: '好的',
+      reasoning_content: 'think once',
+      tool_calls: [
+        {
+          id: 'c1',
+          type: 'function',
+          function: { name: 'editor_update_props', arguments: '{"nodeId":"a"}' },
+        },
+        {
+          id: 'c2',
+          type: 'function',
+          function: { name: 'editor_update_props', arguments: '{"nodeId":"b"}' },
+        },
+      ],
+    });
+    expect(capturedMessages[2]).toEqual({
+      role: 'tool',
+      tool_call_id: 'c1',
+      content: '{"ok":true}',
+    });
+    expect(capturedMessages[3]).toEqual({
+      role: 'tool',
+      tool_call_id: 'c2',
+      content: '{"ok":true}',
+    });
+  });
 });

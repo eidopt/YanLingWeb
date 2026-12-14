@@ -225,4 +225,76 @@ describe('DiversityCriticAgent saturation-aware hard rules', () => {
     );
     expect(allowed.output.verdict).toBe('pass');
   });
+
+  it('skips LLM even with apiKeyConfigured and detects hue & signature conflicts', async () => {
+    const streamSpy = jest.fn();
+    const provider: AIProvider = {
+      name: 'spy',
+      getCapabilities: jest.fn(),
+      stream: streamSpy,
+      cancel: jest.fn(),
+    };
+    const critic = new DiversityCriticAgent({
+      getProviderForTemplatePipeline: () => ({
+        provider,
+        model: 'test-pro',
+        liteModel: 'test-lite',
+        apiKeyConfigured: true,
+      }),
+    });
+
+    const existing: ExistingTemplateSummary[] = [
+      {
+        templateId: 't-green-1',
+        name: '绿意生鲜',
+        archetype: 'fresh',
+        heroMode: 'date-strip',
+        displayCategory: 'Lifestyle',
+        diversitySignature: 'fresh green produce daily market cards',
+        componentTemplateAliases: [],
+        primaryHue: '#16A34A',
+        layoutSignature: 'screen(navbar,panel(text),tabs)',
+      },
+      {
+        templateId: 't-green-2',
+        name: '森系农场',
+        archetype: 'editorial',
+        heroMode: 'cover-story',
+        displayCategory: 'Lifestyle',
+        diversitySignature: 'editorial farm story layout',
+        componentTemplateAliases: [],
+        primaryHue: '#22C55E',
+        layoutSignature: 'screen(navbar,panel(image),tabs)',
+      },
+      {
+        templateId: 't-blue-1',
+        name: '蔚蓝日记',
+        archetype: 'vibrant',
+        heroMode: 'story-ring',
+        displayCategory: 'Lifestyle',
+        diversitySignature: 'vibrant blue journal',
+        componentTemplateAliases: [],
+        primaryHue: '#2563EB',
+        layoutSignature: 'screen(navbar,grid(panel),tabs)',
+      },
+    ];
+
+    const res = await critic.run(
+      makeCandidate({
+        archetype: 'dark-pro',
+        heroMode: 'search-filter',
+        cssVars: { '--color-primary': '#15803D' },
+        diversitySignature: 'fresh green produce daily market cards',
+      }),
+      existing,
+      1,
+    );
+
+    expect(streamSpy).not.toHaveBeenCalled();
+    expect(res.inputTokens).toBe(0);
+    expect(res.outputTokens).toBe(0);
+    expect(res.output.verdict).toBe('revise');
+    expect(res.output.conflicts.some((c) => c.dimension === 'color-hue')).toBe(true);
+    expect(res.output.conflicts.some((c) => c.dimension === 'signature')).toBe(true);
+  });
 });

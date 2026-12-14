@@ -4,4 +4,6 @@ export {
   type ApplyEditorAiEditInstructionsResult,
   type EditorAiEditInstruction,
 } from '../editor/applyEditorInstructions';
-export { firstMissingExistingNode } from '../editor/existingNodeGate';
+export { compileEditorTargets, firstMissingExistingNode } from '../editor/existingNodeGate';
+export { resolveEditorSemanticTarget } from '../editor/semanticTargetResolver';
+export { applyMobileNodeDefaults, newMobileLayoutIssues } from '../validation/mobileLayout';

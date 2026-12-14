@@ -1,8 +1,4 @@
-import type {
-  LayoutNodeFrame,
-  LayoutNodeLayout,
-  ThemeLayoutNode,
-} from '../layout/types';
+import type { LayoutNodeFrame, LayoutNodeLayout, ThemeLayoutNode } from '../layout/types';
 import { normalizeRpxUnits } from '@shared/theme-layout/lengthUnits';
 import type { CSSProperties } from 'react';
 
@@ -14,11 +10,12 @@ function resolveLength(value?: number | string, unit: '%' | 'px' = 'px') {
   return normalizeRpxUnits(value);
 }
 
-export function resolveLayoutStyle(
-  layout: LayoutNodeLayout,
-  parentAlias?: string | null,
-): CSSProperties {
-  const baseStyle: CSSProperties = {
+function withoutMissingValues(style: CSSProperties): CSSProperties {
+  return Object.fromEntries(Object.entries(style).filter(([, value]) => value != null));
+}
+
+export function resolveLayoutStyle(layout: LayoutNodeLayout, parentAlias?: string | null): CSSProperties {
+  const baseStyle = withoutMissingValues({
     width: resolveLength(layout.width),
     height: resolveLength(layout.height),
     minWidth: resolveLength(layout.minWidth),
@@ -30,15 +27,15 @@ export function resolveLayoutStyle(
     gridRow: layout.gridRow,
     alignSelf: layout.alignSelf,
     justifySelf: layout.justifySelf,
-  };
+  });
 
   if (parentAlias === 'core.grid' && layout.mode !== 'absolute') {
     return {
-      ...baseStyle,
       width: '100%',
       minWidth: 0,
       maxWidth: '100%',
       justifySelf: 'stretch',
+      ...baseStyle,
     };
   }
 
@@ -76,7 +73,7 @@ export function resolveFrameStyle(frame?: LayoutNodeFrame): CSSProperties {
 
   const unit = frame.unit ?? 'px';
 
-  return {
+  const style: CSSProperties = {
     position: frame.position,
     left: frame.left ?? resolveLength(frame.x, unit),
     top: frame.top ?? resolveLength(frame.y, unit),
@@ -90,14 +87,16 @@ export function resolveFrameStyle(frame?: LayoutNodeFrame): CSSProperties {
     maxHeight: resolveLength(frame.maxHeight, unit),
     zIndex: frame.zIndex,
   };
+  return withoutMissingValues(style);
 }
 
 export function resolveNodeStyle(
-  node: ThemeLayoutNode,
+  node: Pick<ThemeLayoutNode, 'layout' | 'frame'>,
   parentAlias?: string | null,
 ): CSSProperties {
-  return {
-    ...resolveLayoutStyle(node.layout, parentAlias),
-    ...(node.layout.mode === 'absolute' ? resolveFrameStyle(node.frame) : {}),
-  };
+  const style = resolveLayoutStyle(node.layout, parentAlias);
+  if (node.layout.mode === 'absolute') {
+    Object.assign(style, resolveFrameStyle(node.frame));
+  }
+  return style;
 }

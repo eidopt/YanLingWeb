@@ -380,7 +380,8 @@ export function HomeWorkspace({ user, mode = 'home' }: HomeWorkspaceProps) {
                     ? mode === 'templates'
                     : item.id === 'mine' && mode === 'home' && templateView === 'mine';
               return (
-                <button
+                <Button
+                  variant="embedded"
                   key={item.id}
                   type="button"
                   aria-current={active ? 'page' : undefined}
@@ -393,13 +394,14 @@ export function HomeWorkspace({ user, mode = 'home' }: HomeWorkspaceProps) {
                   <Box as="span" className={styles.navLabel}>
                     {item.label}
                   </Box>
-                </button>
+                </Button>
               );
             })}
           </Box>
           <Box className={styles.sidebarFooter}>
             <ThemeToggleButton variant="sidebar" />
-            <button
+            <Button
+              variant="embedded"
               type="button"
               className={styles.userButton}
               aria-label={c.sidebar.userSettings}
@@ -409,7 +411,7 @@ export function HomeWorkspace({ user, mode = 'home' }: HomeWorkspaceProps) {
               <Box as="span" className={styles.userAvatar}>
                 {getInitials(user.username)}
               </Box>
-            </button>
+            </Button>
           </Box>
         </Box>
 
@@ -464,7 +466,8 @@ export function HomeWorkspace({ user, mode = 'home' }: HomeWorkspaceProps) {
                     const active = item.key === submittedPlatformCategory;
                     const tone = item.key ? chipTones[idx % chipTones.length] : 'cobalt';
                     return (
-                      <button
+                      <Button
+                        variant="embedded"
                         key={item.key || 'all-platforms'}
                         type="button"
                         className={`${styles.categoryCard} ${active ? styles.categoryCardActive : ''}`}
@@ -477,7 +480,7 @@ export function HomeWorkspace({ user, mode = 'home' }: HomeWorkspaceProps) {
                         <Box as="span" className={styles.categoryName}>
                           {item.label}
                         </Box>
-                      </button>
+                      </Button>
                     );
                   })}
                 </Box>
@@ -492,7 +495,8 @@ export function HomeWorkspace({ user, mode = 'home' }: HomeWorkspaceProps) {
                     const active = item.key === submittedCategory;
                     const tone = item.key ? chipTones[(idx + 2) % chipTones.length] : 'cobalt';
                     return (
-                      <button
+                      <Button
+                        variant="embedded"
                         key={item.key || 'all-categories'}
                         type="button"
                         className={`${styles.categoryCard} ${active ? styles.categoryCardActive : ''}`}
@@ -505,7 +509,7 @@ export function HomeWorkspace({ user, mode = 'home' }: HomeWorkspaceProps) {
                         <Box as="span" className={styles.categoryName}>
                           {item.label}
                         </Box>
-                      </button>
+                      </Button>
                     );
                   })}
                 </Box>
@@ -530,9 +534,14 @@ export function HomeWorkspace({ user, mode = 'home' }: HomeWorkspaceProps) {
                   <Heading as="h2" size="md" variant="primary" weight="heavy">
                     {c.mineOverview.title}
                   </Heading>
-                  <button type="button" className={styles.viewAllButton} onClick={() => showTemplateView('mine')}>
+                  <Button
+                    variant="embedded"
+                    type="button"
+                    className={styles.viewAllButton}
+                    onClick={() => showTemplateView('mine')}
+                  >
                     {c.mineOverview.viewAll}
-                  </button>
+                  </Button>
                 </Box>
                 {!loading && recentMineTemplates.length === 0 ? (
                   <Text size="sm" variant="muted">

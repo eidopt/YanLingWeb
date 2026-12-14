@@ -4,8 +4,8 @@ import type { AiConfigDto } from '../ai.service';
 import type { AIProvider, ProviderMessage, ProviderRequest } from '../core/providers/types';
 import { getContextWindow, tokenCountWithEstimation } from '../core/utils/tokens';
 
-const MAX_PROVIDER_LOG_TOKENS = 500_000;
-const PROVIDER_LOG_FOLD_TAIL_TOKENS = 180_000;
+const MAX_PROVIDER_LOG_TOKENS = 48_000;
+const PROVIDER_LOG_FOLD_TAIL_TOKENS = 16_000;
 const PROVIDER_LOG_FOLD_MARKER = [
   '[Editor provider history summary - earlier provider messages folded',
   'for cache and context efficiency]',

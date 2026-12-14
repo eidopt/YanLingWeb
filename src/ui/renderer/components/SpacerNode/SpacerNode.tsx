@@ -3,6 +3,7 @@
 import { asString } from '../../valueResolvers';
 import type { SpacerProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
+import { Box } from 'ui/base';
 
 const sizeMap: Record<string, string> = {
   xs: 'var(--app-unit-1)',
@@ -17,13 +18,12 @@ export function SpacerNode({ props, nodeLayoutStyle }: CoreNodeProps<SpacerProps
   const height = sizeMap[size] ?? size;
 
   return (
-    <div
+    <Box
       aria-hidden="true"
       style={{
-        ...nodeLayoutStyle,
         minHeight: height,
+        ...nodeLayoutStyle,
       }}
     />
   );
 }
-

@@ -1,10 +1,12 @@
 'use client';
 
-import { asCssLength, asString } from '../../valueResolvers';
+import { containerStyle } from '../../containerStyle';
+import { asString } from '../../valueResolvers';
 import type { PanelProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './PanelNode.module.css';
 import { cx } from 'base/classname';
+import { Box } from 'ui/base';
 
 export function PanelNode({ props, children, nodeLayoutStyle }: CoreNodeProps<PanelProps>) {
   const tone = asString(props.tone, 'default');
@@ -15,18 +17,18 @@ export function PanelNode({ props, children, nodeLayoutStyle }: CoreNodeProps<Pa
   const onClick = typeof props.onClick === 'function' ? (props.onClick as () => void) : undefined;
 
   return (
-    <section
+    <Box
+      as="section"
       className={className}
       onClick={onClick}
+      data-layout-scroll={(props.__layout as { scroll?: string } | undefined)?.scroll}
       style={{
-        ...nodeLayoutStyle,
-        position: props.__hasAbsoluteChildren ? 'relative' : undefined,
-        gap: asCssLength(props.gap, '12px'),
-        cursor: onClick ? 'pointer' : undefined,
+        ...containerStyle('panel', props, nodeLayoutStyle),
+        cursor: nodeLayoutStyle.cursor ?? (onClick ? 'pointer' : undefined),
       }}
     >
-      {title ? <div className={styles.panelTitle}>{title}</div> : null}
+      {title ? <Box className={styles.panelTitle}>{title}</Box> : null}
       {children}
-    </section>
+    </Box>
   );
 }

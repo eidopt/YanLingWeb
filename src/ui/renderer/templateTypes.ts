@@ -1,3 +1,5 @@
+import type { LayoutNodeLayout, LayoutNodeFrame } from '../layout/types';
+
 export type TemplatePropLiteral = string | number | boolean | null;
 
 export type TemplatePropValue =
@@ -8,6 +10,8 @@ export type TemplatePropValue =
 
 export interface TemplateNode {
   alias: string;
+  layout?: LayoutNodeLayout;
+  frame?: LayoutNodeFrame;
   props?: Record<string, TemplatePropValue>;
   children?: TemplateNode[];
 }

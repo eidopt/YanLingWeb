@@ -4,6 +4,7 @@ import { asString } from '../../valueResolvers';
 import type { ImageProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './ImageNode.module.css';
+import { Box, Image, Text } from 'ui/base';
 
 function isRenderableImageSource(value: string) {
   if (!value.trim()) {
@@ -31,21 +32,21 @@ export function ImageNode({ props, nodeLayoutStyle }: CoreNodeProps<ImageProps>)
 
   if (src) {
     return (
-      <img
+      <Image
         className={styles.image}
         src={src}
         alt={alt}
         title={title}
         style={{
-          ...nodeLayoutStyle,
           objectFit: safeObjectFit,
+          ...nodeLayoutStyle,
         }}
       />
     );
   }
 
   return (
-    <div
+    <Box
       className={styles.imagePlaceholder}
       aria-label={alt || title}
       style={{
@@ -53,7 +54,7 @@ export function ImageNode({ props, nodeLayoutStyle }: CoreNodeProps<ImageProps>)
         ...(iconColor ? { background: iconColor } : {}),
       }}
     >
-      <div className={styles.placeholderContent}>
+      <Box className={styles.placeholderContent}>
         <svg
           className={styles.placeholderIcon}
           viewBox="0 0 24 24"
@@ -68,8 +69,12 @@ export function ImageNode({ props, nodeLayoutStyle }: CoreNodeProps<ImageProps>)
           <circle cx="8.5" cy="9.5" r="1.5" />
           <path d="M21 15l-4.5-4.5a1.5 1.5 0 0 0-2.1 0L6 19" />
         </svg>
-        {alt || title ? <span className={styles.placeholderLabel}>{alt || title}</span> : null}
-      </div>
-    </div>
+        {alt || title ? (
+          <Text as="span" className={styles.placeholderLabel}>
+            {alt || title}
+          </Text>
+        ) : null}
+      </Box>
+    </Box>
   );
 }

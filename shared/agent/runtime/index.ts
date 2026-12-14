@@ -8,6 +8,8 @@ export {
 export {
   type AgentTemplateKnowledgeContext,
   buildConversationContextMessages,
+  buildEditorCustomComponentsContext,
+  buildEditorFollowUpVolatileContext,
   buildEditorMinimalVolatileContext,
   buildEditorStablePrefixContext,
   buildEditorTrimmedVolatileContext,
@@ -22,12 +24,18 @@ export {
   type EditorAiEditInstruction,
 } from '../editor/applyEditorInstructions';
 export { CONTAINER_ALIASES } from '../editor/applyEditorInstructions.helpers';
-export { commitEditorDocumentSnapshot, findNodeInDocument, firstMissingExistingNode } from '../editor/existingNodeGate';
+export {
+  commitEditorDocumentSnapshot,
+  compileEditorTargets,
+  findNodeInDocument,
+  firstMissingExistingNode,
+} from '../editor/existingNodeGate';
 export { resolveEditorSemanticTarget } from '../editor/semanticTargetResolver';
 export { CORE_COMPONENTS, createBlankDocument } from '../fixtures/blankDocument';
 export { getSeedDocument } from '../fixtures/seedDocuments';
 export { EDITOR_COPILOT_SYSTEM_PROMPT } from '../prompts/editorCopilotPrompt';
 export {
+  buildCombinedVerifierSystemPrompt,
   buildVerifierSystemPrompt,
   STAGE_DESIGNER_SYSTEM_PROMPT,
   STAGE_DIVERSITY_CRITIC_SYSTEM_PROMPT,
@@ -59,6 +67,7 @@ export {
   computeDocumentLayoutSignatures,
   structuralSimilarity,
 } from '../validation/layoutSignature';
+export { applyMobileDefaults } from '../validation/mobileLayout';
 export {
   compactProviderMessages,
   type PendingToolCall,

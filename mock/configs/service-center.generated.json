@@ -10,7 +10,8 @@
       "pageKey": "service-home",
       "pageId": "service-home",
       "pageKind": "home",
-      "name": "服务首页",
+      "name": "邻里服务",
+      "description": "邻里服务",
       "rootNodeId": "service-home-screen",
       "isDefault": true
     },
@@ -18,7 +19,8 @@
       "pageKey": "service-orders",
       "pageId": "service-orders",
       "pageKind": "order",
-      "name": "我的订单",
+      "name": "服务订单",
+      "description": "服务订单",
       "rootNodeId": "service-orders-screen",
       "isDefault": false
     },
@@ -27,96 +29,138 @@
       "pageId": "service-member",
       "pageKind": "profile",
       "name": "会员中心",
+      "description": "会员中心",
       "rootNodeId": "service-member-screen",
       "isDefault": false
     }
   ],
   "regions": [
     {
+      "regionKey": "service-home.k-3-1202",
+      "pageKey": "service-home",
+      "nodeId": "service-center-grid-5",
+      "name": "湖畔花园    /    3 栋 1202",
+      "sectionKind": "grid",
+      "replaceable": true
+    },
+    {
       "regionKey": "service-home.item",
       "pageKey": "service-home",
-      "nodeId": "service-home-notice",
-      "name": "点击卡片或操作按钮即可在首页、订单页和会员页之间切换。",
-      "sectionKind": "notice",
-      "replaceable": false
+      "nodeId": "service-center-stack-23",
+      "name": "缴费",
+      "sectionKind": "stack",
+      "replaceable": true
     },
     {
       "regionKey": "service-home.item-2",
       "pageKey": "service-home",
-      "nodeId": "service-home-search",
-      "name": "搜索服务、查询订单、联系客服",
-      "sectionKind": "search",
-      "replaceable": false
+      "nodeId": "service-center-stack-32",
+      "name": "我的服务",
+      "sectionKind": "stack",
+      "replaceable": true
     },
     {
       "regionKey": "service-home.item-3",
       "pageKey": "service-home",
-      "nodeId": "service-home-hero",
-      "name": "欢迎使用",
-      "sectionKind": "panel",
+      "nodeId": "service-center-row-35",
+      "name": "社区公告",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "service-home.item-4",
       "pageKey": "service-home",
-      "nodeId": "service-home-actions",
-      "name": "家电维修",
-      "sectionKind": "grid",
+      "nodeId": "service-center-stack-44",
+      "name": "本周电梯例行保养",
+      "sectionKind": "stack",
       "replaceable": true
+    },
+    {
+      "regionKey": "service-home.service-center-tabbar-45",
+      "pageKey": "service-home",
+      "nodeId": "service-center-tabbar-45",
+      "name": "service-center-tabbar-45",
+      "sectionKind": "tabbar",
+      "replaceable": false
     },
     {
       "regionKey": "service-orders.item",
       "pageKey": "service-orders",
-      "nodeId": "service-orders-header",
-      "name": "近期订单",
+      "nodeId": "service-center-row-49",
+      "name": "本月订单",
       "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "service-orders.item-2",
       "pageKey": "service-orders",
-      "nodeId": "service-orders-panel",
-      "name": "家电维修 - 洗衣机",
-      "sectionKind": "panel",
+      "nodeId": "service-center-stack-65",
+      "name": "厨房水管检修",
+      "sectionKind": "stack",
       "replaceable": true
     },
     {
       "regionKey": "service-orders.item-3",
       "pageKey": "service-orders",
-      "nodeId": "service-orders-tags",
-      "name": "待处理",
-      "sectionKind": "row",
+      "nodeId": "service-center-stack-69",
+      "name": "服务电话",
+      "sectionKind": "stack",
       "replaceable": true
+    },
+    {
+      "regionKey": "service-orders.service-center-tabbar-70",
+      "pageKey": "service-orders",
+      "nodeId": "service-center-tabbar-70",
+      "name": "service-center-tabbar-70",
+      "sectionKind": "tabbar",
+      "replaceable": false
     },
     {
       "regionKey": "service-member.item",
       "pageKey": "service-member",
-      "nodeId": "service-member-hero",
-      "name": "尊享会员",
-      "sectionKind": "panel",
+      "nodeId": "service-center-stack-75",
+      "name": "邻里会员",
+      "sectionKind": "stack",
+      "replaceable": true
+    },
+    {
+      "regionKey": "service-member.k-860",
+      "pageKey": "service-member",
+      "nodeId": "service-center-stack-86",
+      "name": "860",
+      "sectionKind": "stack",
       "replaceable": true
     },
     {
       "regionKey": "service-member.item-2",
       "pageKey": "service-member",
-      "nodeId": "service-member-perks",
-      "name": "优先响应",
-      "sectionKind": "grid",
-      "replaceable": true
+      "nodeId": "service-center-text-87",
+      "name": "我的权益",
+      "sectionKind": "text",
+      "replaceable": false
     },
     {
       "regionKey": "service-member.item-3",
       "pageKey": "service-member",
-      "nodeId": "service-member-actions",
-      "name": "查看订单",
-      "sectionKind": "row",
+      "nodeId": "service-center-stack-98",
+      "name": "每月保洁优惠",
+      "sectionKind": "stack",
       "replaceable": true
+    },
+    {
+      "regionKey": "service-member.service-center-tabbar-99",
+      "pageKey": "service-member",
+      "nodeId": "service-center-tabbar-99",
+      "name": "service-center-tabbar-99",
+      "sectionKind": "tabbar",
+      "replaceable": false
     }
   ],
   "slots": [
     {
       "slotKey": "service-home.service-home-screen.screen",
       "pageKey": "service-home",
+      "regionKey": "service-home",
       "nodeId": "service-home-screen",
       "component": "core.screen",
       "editableProps": [
@@ -126,89 +170,389 @@
         "surface",
         "chrome"
       ],
-      "label": "服务中心"
+      "aiRole": "page_header",
+      "label": "邻里服务"
     },
     {
-      "slotKey": "service-home.service-home-notice.notice",
+      "slotKey": "service-home.service-center-grid-5.grid",
+      "pageKey": "service-home",
+      "regionKey": "service-home.k-3-1202",
+      "nodeId": "service-center-grid-5",
+      "component": "core.grid",
+      "editableProps": [
+        "gap",
+        "columns"
+      ],
+      "aiRole": "grid",
+      "label": "湖畔花园    /    3 栋 1202"
+    },
+    {
+      "slotKey": "service-home.service-center-image-3.image",
+      "pageKey": "service-home",
+      "regionKey": "service-home.k-3-1202",
+      "nodeId": "service-center-image-3",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "service-center-image-3"
+    },
+    {
+      "slotKey": "service-home.service-center-stack-4.stack",
+      "pageKey": "service-home",
+      "regionKey": "service-home.k-3-1202",
+      "nodeId": "service-center-stack-4",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "湖畔花园    /    3 栋 1202"
+    },
+    {
+      "slotKey": "service-home.service-center-text-1.text",
+      "pageKey": "service-home",
+      "regionKey": "service-home.k-3-1202",
+      "nodeId": "service-center-text-1",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "湖畔花园    /    3 栋 1202"
+    },
+    {
+      "slotKey": "service-home.service-center-text-2.text",
+      "pageKey": "service-home",
+      "regionKey": "service-home.k-3-1202",
+      "nodeId": "service-center-text-2",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "下午好，林晓"
+    },
+    {
+      "slotKey": "service-home.service-center-stack-23.stack",
       "pageKey": "service-home",
       "regionKey": "service-home.item",
-      "nodeId": "service-home-notice",
-      "component": "core.notice",
+      "nodeId": "service-center-stack-23",
+      "component": "core.stack",
       "editableProps": [
-        "text",
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "缴费"
+    },
+    {
+      "slotKey": "service-home.service-center-grid-22.grid",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item",
+      "nodeId": "service-center-grid-22",
+      "component": "core.grid",
+      "editableProps": [
+        "gap",
+        "columns"
+      ],
+      "aiRole": "grid",
+      "label": "缴费"
+    },
+    {
+      "slotKey": "service-home.service-center-row-9.row",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item",
+      "nodeId": "service-center-row-9",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
         "tone"
       ],
-      "label": "点击卡片或操作按钮即可在首页、订单页和会员页之间切换。"
+      "aiRole": "row",
+      "label": "缴费"
     },
     {
-      "slotKey": "service-home.service-home-search.search",
+      "slotKey": "service-home.service-center-stack-8.stack",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item",
+      "nodeId": "service-center-stack-8",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "缴费"
+    },
+    {
+      "slotKey": "service-home.service-center-image-6.image",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item",
+      "nodeId": "service-center-image-6",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "service-center-image-6"
+    },
+    {
+      "slotKey": "service-home.service-center-text-7.text",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item",
+      "nodeId": "service-center-text-7",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "缴费"
+    },
+    {
+      "slotKey": "service-home.service-center-row-13.row",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item",
+      "nodeId": "service-center-row-13",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "报修"
+    },
+    {
+      "slotKey": "service-home.service-center-stack-12.stack",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item",
+      "nodeId": "service-center-stack-12",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "报修"
+    },
+    {
+      "slotKey": "service-home.service-center-image-10.image",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item",
+      "nodeId": "service-center-image-10",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "service-center-image-10"
+    },
+    {
+      "slotKey": "service-home.service-center-text-11.text",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item",
+      "nodeId": "service-center-text-11",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "报修"
+    },
+    {
+      "slotKey": "service-home.service-center-row-17.row",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item",
+      "nodeId": "service-center-row-17",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "预约"
+    },
+    {
+      "slotKey": "service-home.service-center-stack-16.stack",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item",
+      "nodeId": "service-center-stack-16",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "预约"
+    },
+    {
+      "slotKey": "service-home.service-center-image-14.image",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item",
+      "nodeId": "service-center-image-14",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "service-center-image-14"
+    },
+    {
+      "slotKey": "service-home.service-center-text-15.text",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item",
+      "nodeId": "service-center-text-15",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "预约"
+    },
+    {
+      "slotKey": "service-home.service-center-row-21.row",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item",
+      "nodeId": "service-center-row-21",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "会员"
+    },
+    {
+      "slotKey": "service-home.service-center-stack-20.stack",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item",
+      "nodeId": "service-center-stack-20",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "会员"
+    },
+    {
+      "slotKey": "service-home.service-center-image-18.image",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item",
+      "nodeId": "service-center-image-18",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "service-center-image-18"
+    },
+    {
+      "slotKey": "service-home.service-center-text-19.text",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item",
+      "nodeId": "service-center-text-19",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "会员"
+    },
+    {
+      "slotKey": "service-home.service-center-stack-32.stack",
       "pageKey": "service-home",
       "regionKey": "service-home.item-2",
-      "nodeId": "service-home-search",
-      "component": "core.search",
+      "nodeId": "service-center-stack-32",
+      "component": "core.stack",
       "editableProps": [
-        "placeholder",
-        "value"
-      ],
-      "label": "搜索服务、查询订单、联系客服"
-    },
-    {
-      "slotKey": "service-home.service-home-hero.panel",
-      "pageKey": "service-home",
-      "regionKey": "service-home.item-3",
-      "nodeId": "service-home-hero",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "欢迎使用"
+      "aiRole": "stack",
+      "label": "我的服务"
     },
     {
-      "slotKey": "service-home.service-home-hero-eyebrow.text",
+      "slotKey": "service-home.service-center-row-26.row",
       "pageKey": "service-home",
-      "regionKey": "service-home.item-3",
-      "nodeId": "service-home-hero-eyebrow",
+      "regionKey": "service-home.item-2",
+      "nodeId": "service-center-row-26",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "我的服务"
+    },
+    {
+      "slotKey": "service-home.service-center-text-24.text",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item-2",
+      "nodeId": "service-center-text-24",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "欢迎使用"
+      "aiRole": "section_header",
+      "label": "我的服务"
     },
     {
-      "slotKey": "service-home.service-home-hero-title.text",
+      "slotKey": "service-home.service-center-button-25.button",
       "pageKey": "service-home",
-      "regionKey": "service-home.item-3",
-      "nodeId": "service-home-hero-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "一站式生活服务平台"
-    },
-    {
-      "slotKey": "service-home.service-home-hero-body.text",
-      "pageKey": "service-home",
-      "regionKey": "service-home.item-3",
-      "nodeId": "service-home-hero-body",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "缴费、维修、预约、查订单，全部集中管理。"
-    },
-    {
-      "slotKey": "service-home.service-home-hero-btn.button",
-      "pageKey": "service-home",
-      "regionKey": "service-home.item-3",
-      "nodeId": "service-home-hero-btn",
+      "regionKey": "service-home.item-2",
+      "nodeId": "service-center-button-25",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -217,302 +561,269 @@
         "disabled",
         "icon"
       ],
-      "label": "查看我的订单"
+      "aiRole": "secondary_action",
+      "label": "全部订单  ›"
     },
     {
-      "slotKey": "service-home.service-home-actions.grid",
+      "slotKey": "service-home.service-center-row-31.row",
       "pageKey": "service-home",
-      "regionKey": "service-home.item-4",
-      "nodeId": "service-home-actions",
-      "component": "core.grid",
+      "regionKey": "service-home.item-2",
+      "nodeId": "service-center-row-31",
+      "component": "core.row",
       "editableProps": [
         "gap",
-        "columns"
+        "wrap",
+        "justify",
+        "align",
+        "tone"
       ],
-      "label": "家电维修"
+      "aiRole": "row",
+      "label": "厨房水管检修"
     },
     {
-      "slotKey": "service-home.service-home-action-repair.panel",
+      "slotKey": "service-home.service-center-stack-29.stack",
       "pageKey": "service-home",
-      "regionKey": "service-home.item-4",
-      "nodeId": "service-home-action-repair",
-      "component": "core.panel",
+      "regionKey": "service-home.item-2",
+      "nodeId": "service-center-stack-29",
+      "component": "core.stack",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "家电维修"
+      "aiRole": "stack",
+      "label": "厨房水管检修"
     },
     {
-      "slotKey": "service-home.service-home-action-repair-image.image",
+      "slotKey": "service-home.service-center-text-27.text",
       "pageKey": "service-home",
-      "regionKey": "service-home.item-4",
-      "nodeId": "service-home-action-repair-image",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "service-home-action-repair-image"
-    },
-    {
-      "slotKey": "service-home.service-home-action-repair-title.text",
-      "pageKey": "service-home",
-      "regionKey": "service-home.item-4",
-      "nodeId": "service-home-action-repair-title",
+      "regionKey": "service-home.item-2",
+      "nodeId": "service-center-text-27",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "家电维修"
+      "aiRole": "text",
+      "label": "厨房水管检修"
     },
     {
-      "slotKey": "service-home.service-home-action-repair-subtitle.text",
+      "slotKey": "service-home.service-center-text-28.text",
       "pageKey": "service-home",
-      "regionKey": "service-home.item-4",
-      "nodeId": "service-home-action-repair-subtitle",
+      "regionKey": "service-home.item-2",
+      "nodeId": "service-center-text-28",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "上门维修，1 小时内响应"
+      "aiRole": "text",
+      "label": "今天 15:00 — 16:00"
     },
     {
-      "slotKey": "service-home.service-home-action-repair-caption.text",
+      "slotKey": "service-home.service-center-text-30.text",
       "pageKey": "service-home",
-      "regionKey": "service-home.item-4",
-      "nodeId": "service-home-action-repair-caption",
+      "regionKey": "service-home.item-2",
+      "nodeId": "service-center-text-30",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "已服务 2.4 万次"
+      "aiRole": "text",
+      "label": "待上门"
     },
     {
-      "slotKey": "service-home.service-home-action-pay.panel",
+      "slotKey": "service-home.service-center-row-35.row",
       "pageKey": "service-home",
-      "regionKey": "service-home.item-4",
-      "nodeId": "service-home-action-pay",
-      "component": "core.panel",
+      "regionKey": "service-home.item-3",
+      "nodeId": "service-center-row-35",
+      "component": "core.row",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "wrap",
+        "justify",
+        "align",
+        "tone"
       ],
-      "label": "水电缴费"
+      "aiRole": "row",
+      "label": "社区公告"
     },
     {
-      "slotKey": "service-home.service-home-action-pay-image.image",
+      "slotKey": "service-home.service-center-text-33.text",
       "pageKey": "service-home",
-      "regionKey": "service-home.item-4",
-      "nodeId": "service-home-action-pay-image",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "service-home-action-pay-image"
-    },
-    {
-      "slotKey": "service-home.service-home-action-pay-title.text",
-      "pageKey": "service-home",
-      "regionKey": "service-home.item-4",
-      "nodeId": "service-home-action-pay-title",
+      "regionKey": "service-home.item-3",
+      "nodeId": "service-center-text-33",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "水电缴费"
+      "aiRole": "text",
+      "label": "社区公告"
     },
     {
-      "slotKey": "service-home.service-home-action-pay-subtitle.text",
+      "slotKey": "service-home.service-center-text-34.text",
       "pageKey": "service-home",
-      "regionKey": "service-home.item-4",
-      "nodeId": "service-home-action-pay-subtitle",
+      "regionKey": "service-home.item-3",
+      "nodeId": "service-center-text-34",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "支持多户头批量缴费"
+      "aiRole": "text",
+      "label": "物业服务中心"
     },
     {
-      "slotKey": "service-home.service-home-action-pay-caption.text",
+      "slotKey": "service-home.service-center-stack-44.stack",
       "pageKey": "service-home",
       "regionKey": "service-home.item-4",
-      "nodeId": "service-home-action-pay-caption",
-      "component": "core.text",
+      "nodeId": "service-center-stack-44",
+      "component": "core.stack",
       "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "已缴费 6.1 万次"
-    },
-    {
-      "slotKey": "service-home.service-home-action-book.panel",
-      "pageKey": "service-home",
-      "regionKey": "service-home.item-4",
-      "nodeId": "service-home-action-book",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "预约上门"
+      "aiRole": "stack",
+      "label": "本周电梯例行保养"
     },
     {
-      "slotKey": "service-home.service-home-action-book-image.image",
+      "slotKey": "service-home.service-center-row-39.row",
       "pageKey": "service-home",
       "regionKey": "service-home.item-4",
-      "nodeId": "service-home-action-book-image",
-      "component": "core.image",
+      "nodeId": "service-center-row-39",
+      "component": "core.row",
       "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "service-home-action-book-image"
-    },
-    {
-      "slotKey": "service-home.service-home-action-book-title.text",
-      "pageKey": "service-home",
-      "regionKey": "service-home.item-4",
-      "nodeId": "service-home-action-book-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "预约上门"
-    },
-    {
-      "slotKey": "service-home.service-home-action-book-subtitle.text",
-      "pageKey": "service-home",
-      "regionKey": "service-home.item-4",
-      "nodeId": "service-home-action-book-subtitle",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "保洁、搬家、安装"
-    },
-    {
-      "slotKey": "service-home.service-home-action-book-caption.text",
-      "pageKey": "service-home",
-      "regionKey": "service-home.item-4",
-      "nodeId": "service-home-action-book-caption",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "评分 4.9 分"
-    },
-    {
-      "slotKey": "service-home.service-home-action-member.panel",
-      "pageKey": "service-home",
-      "regionKey": "service-home.item-4",
-      "nodeId": "service-home-action-member",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "wrap",
+        "justify",
+        "align",
+        "tone"
       ],
-      "label": "会员中心"
+      "aiRole": "row",
+      "label": "本周电梯例行保养"
     },
     {
-      "slotKey": "service-home.service-home-action-member-image.image",
+      "slotKey": "service-home.service-center-stack-38.stack",
       "pageKey": "service-home",
       "regionKey": "service-home.item-4",
-      "nodeId": "service-home-action-member-image",
-      "component": "core.image",
+      "nodeId": "service-center-stack-38",
+      "component": "core.stack",
       "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
+        "gap",
+        "alignItems"
       ],
-      "label": "service-home-action-member-image"
+      "aiRole": "stack",
+      "label": "本周电梯例行保养"
     },
     {
-      "slotKey": "service-home.service-home-action-member-title.text",
+      "slotKey": "service-home.service-center-text-36.text",
       "pageKey": "service-home",
       "regionKey": "service-home.item-4",
-      "nodeId": "service-home-action-member-title",
+      "nodeId": "service-center-text-36",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "会员中心"
+      "aiRole": "text",
+      "label": "本周电梯例行保养"
     },
     {
-      "slotKey": "service-home.service-home-action-member-subtitle.text",
+      "slotKey": "service-home.service-center-text-37.text",
       "pageKey": "service-home",
       "regionKey": "service-home.item-4",
-      "nodeId": "service-home-action-member-subtitle",
+      "nodeId": "service-center-text-37",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "专属折扣和优先响应"
+      "aiRole": "text",
+      "label": "周四 10:00 — 11:00"
     },
     {
-      "slotKey": "service-home.service-home-action-member-caption.text",
+      "slotKey": "service-home.service-center-row-43.row",
       "pageKey": "service-home",
       "regionKey": "service-home.item-4",
-      "nodeId": "service-home-action-member-caption",
+      "nodeId": "service-center-row-43",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "周末旧物回收日"
+    },
+    {
+      "slotKey": "service-home.service-center-stack-42.stack",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item-4",
+      "nodeId": "service-center-stack-42",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "周末旧物回收日"
+    },
+    {
+      "slotKey": "service-home.service-center-text-40.text",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item-4",
+      "nodeId": "service-center-text-40",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "查看权益详情"
+      "aiRole": "text",
+      "label": "周末旧物回收日"
     },
     {
-      "slotKey": "service-home.service-home-footer.tabs",
+      "slotKey": "service-home.service-center-text-41.text",
       "pageKey": "service-home",
-      "nodeId": "service-home-footer",
-      "component": "core.tabs",
+      "regionKey": "service-home.item-4",
+      "nodeId": "service-center-text-41",
+      "component": "core.text",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "text",
+        "variant",
+        "as"
       ],
-      "label": "service-home-footer"
+      "aiRole": "text",
+      "label": "周日 09:00 · 北门广场"
+    },
+    {
+      "slotKey": "service-home.service-center-tabbar-45.tabbar",
+      "pageKey": "service-home",
+      "regionKey": "service-home.service-center-tabbar-45",
+      "nodeId": "service-center-tabbar-45",
+      "component": "core.tabbar",
+      "editableProps": [
+        "items",
+        "active",
+        "icons"
+      ],
+      "aiRole": "page_footer_nav",
+      "label": "service-center-tabbar-45"
     },
     {
       "slotKey": "service-orders.service-orders-screen.screen",
       "pageKey": "service-orders",
+      "regionKey": "service-orders",
       "nodeId": "service-orders-screen",
       "component": "core.screen",
       "editableProps": [
@@ -522,13 +833,14 @@
         "surface",
         "chrome"
       ],
-      "label": "我的订单"
+      "aiRole": "page_header",
+      "label": "服务订单"
     },
     {
-      "slotKey": "service-orders.service-orders-header.row",
+      "slotKey": "service-orders.service-center-row-49.row",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item",
-      "nodeId": "service-orders-header",
+      "nodeId": "service-center-row-49",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -537,26 +849,28 @@
         "align",
         "tone"
       ],
-      "label": "近期订单"
+      "aiRole": "row",
+      "label": "本月订单"
     },
     {
-      "slotKey": "service-orders.service-orders-header-title.text",
+      "slotKey": "service-orders.service-center-text-47.text",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item",
-      "nodeId": "service-orders-header-title",
+      "nodeId": "service-center-text-47",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "近期订单"
+      "aiRole": "section_header",
+      "label": "本月订单"
     },
     {
-      "slotKey": "service-orders.service-orders-header-action.button",
+      "slotKey": "service-orders.service-center-button-48.button",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item",
-      "nodeId": "service-orders-header-action",
+      "nodeId": "service-center-button-48",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -565,26 +879,27 @@
         "disabled",
         "icon"
       ],
-      "label": "查看全部"
+      "aiRole": "secondary_action",
+      "label": "会员权益  ›"
     },
     {
-      "slotKey": "service-orders.service-orders-panel.panel",
+      "slotKey": "service-orders.service-center-stack-65.stack",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-2",
-      "nodeId": "service-orders-panel",
-      "component": "core.panel",
+      "nodeId": "service-center-stack-65",
+      "component": "core.stack",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "家电维修 - 洗衣机"
+      "aiRole": "stack",
+      "label": "厨房水管检修"
     },
     {
-      "slotKey": "service-orders.service-orders-order-1.row",
+      "slotKey": "service-orders.service-center-row-54.row",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-2",
-      "nodeId": "service-orders-order-1",
+      "nodeId": "service-center-row-54",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -593,63 +908,69 @@
         "align",
         "tone"
       ],
-      "label": "家电维修 - 洗衣机"
+      "aiRole": "row",
+      "label": "厨房水管检修"
     },
     {
-      "slotKey": "service-orders.service-orders-order-1-info.stack",
+      "slotKey": "service-orders.service-center-stack-52.stack",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-2",
-      "nodeId": "service-orders-order-1-info",
+      "nodeId": "service-center-stack-52",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "家电维修 - 洗衣机"
+      "aiRole": "stack",
+      "label": "厨房水管检修"
     },
     {
-      "slotKey": "service-orders.service-orders-order-1-info-title.text",
+      "slotKey": "service-orders.service-center-text-50.text",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-2",
-      "nodeId": "service-orders-order-1-info-title",
+      "nodeId": "service-center-text-50",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "家电维修 - 洗衣机"
+      "aiRole": "text",
+      "label": "厨房水管检修"
     },
     {
-      "slotKey": "service-orders.service-orders-order-1-info-subtitle.text",
+      "slotKey": "service-orders.service-center-text-51.text",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-2",
-      "nodeId": "service-orders-order-1-info-subtitle",
+      "nodeId": "service-center-text-51",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "已安排技师，今晚 18:00 上门"
+      "aiRole": "text",
+      "label": "今天 15:00 · 赵师傅"
     },
     {
-      "slotKey": "service-orders.service-orders-order-1-status.tag",
+      "slotKey": "service-orders.service-center-text-53.text",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-2",
-      "nodeId": "service-orders-order-1-status",
-      "component": "core.tag",
+      "nodeId": "service-center-text-53",
+      "component": "core.text",
       "editableProps": [
-        "label",
-        "tone"
+        "text",
+        "variant",
+        "as"
       ],
+      "aiRole": "text",
       "label": "待上门"
     },
     {
-      "slotKey": "service-orders.service-orders-order-2.row",
+      "slotKey": "service-orders.service-center-row-59.row",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-2",
-      "nodeId": "service-orders-order-2",
+      "nodeId": "service-center-row-59",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -658,63 +979,69 @@
         "align",
         "tone"
       ],
-      "label": "水电缴费 - 电费"
+      "aiRole": "row",
+      "label": "客厅深度保洁"
     },
     {
-      "slotKey": "service-orders.service-orders-order-2-info.stack",
+      "slotKey": "service-orders.service-center-stack-57.stack",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-2",
-      "nodeId": "service-orders-order-2-info",
+      "nodeId": "service-center-stack-57",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "水电缴费 - 电费"
+      "aiRole": "stack",
+      "label": "客厅深度保洁"
     },
     {
-      "slotKey": "service-orders.service-orders-order-2-info-title.text",
+      "slotKey": "service-orders.service-center-text-55.text",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-2",
-      "nodeId": "service-orders-order-2-info-title",
+      "nodeId": "service-center-text-55",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "水电缴费 - 电费"
+      "aiRole": "text",
+      "label": "客厅深度保洁"
     },
     {
-      "slotKey": "service-orders.service-orders-order-2-info-subtitle.text",
+      "slotKey": "service-orders.service-center-text-56.text",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-2",
-      "nodeId": "service-orders-order-2-info-subtitle",
+      "nodeId": "service-center-text-56",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "已缴 ¥142.50，本月账期"
+      "aiRole": "text",
+      "label": "周一 09:00 · 2 小时"
     },
     {
-      "slotKey": "service-orders.service-orders-order-2-status.tag",
+      "slotKey": "service-orders.service-center-text-58.text",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-2",
-      "nodeId": "service-orders-order-2-status",
-      "component": "core.tag",
+      "nodeId": "service-center-text-58",
+      "component": "core.text",
       "editableProps": [
-        "label",
-        "tone"
+        "text",
+        "variant",
+        "as"
       ],
+      "aiRole": "text",
       "label": "已完成"
     },
     {
-      "slotKey": "service-orders.service-orders-order-3.row",
+      "slotKey": "service-orders.service-center-row-64.row",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-2",
-      "nodeId": "service-orders-order-3",
+      "nodeId": "service-center-row-64",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -723,123 +1050,137 @@
         "align",
         "tone"
       ],
-      "label": "预约保洁 - 全屋清洁"
+      "aiRole": "row",
+      "label": "本月物业费"
     },
     {
-      "slotKey": "service-orders.service-orders-order-3-info.stack",
+      "slotKey": "service-orders.service-center-stack-62.stack",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-2",
-      "nodeId": "service-orders-order-3-info",
+      "nodeId": "service-center-stack-62",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "预约保洁 - 全屋清洁"
+      "aiRole": "stack",
+      "label": "本月物业费"
     },
     {
-      "slotKey": "service-orders.service-orders-order-3-info-title.text",
+      "slotKey": "service-orders.service-center-text-60.text",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-2",
-      "nodeId": "service-orders-order-3-info-title",
+      "nodeId": "service-center-text-60",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "预约保洁 - 全屋清洁"
+      "aiRole": "text",
+      "label": "本月物业费"
     },
     {
-      "slotKey": "service-orders.service-orders-order-3-info-subtitle.text",
+      "slotKey": "service-orders.service-center-text-61.text",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-2",
-      "nodeId": "service-orders-order-3-info-subtitle",
+      "nodeId": "service-center-text-61",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "等待确认服务员上门时间"
+      "aiRole": "text",
+      "label": "湖畔花园 · 3 栋"
     },
     {
-      "slotKey": "service-orders.service-orders-order-3-status.tag",
+      "slotKey": "service-orders.service-center-text-63.text",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-2",
-      "nodeId": "service-orders-order-3-status",
-      "component": "core.tag",
+      "nodeId": "service-center-text-63",
+      "component": "core.text",
       "editableProps": [
-        "label",
-        "tone"
+        "text",
+        "variant",
+        "as"
       ],
-      "label": "待确认"
+      "aiRole": "text",
+      "label": "已缴清"
     },
     {
-      "slotKey": "service-orders.service-orders-tags.row",
+      "slotKey": "service-orders.service-center-stack-69.stack",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-3",
-      "nodeId": "service-orders-tags",
-      "component": "core.row",
+      "nodeId": "service-center-stack-69",
+      "component": "core.stack",
       "editableProps": [
         "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
+        "alignItems"
       ],
-      "label": "待处理"
+      "aiRole": "stack",
+      "label": "服务电话"
     },
     {
-      "slotKey": "service-orders.service-orders-tag-pending.tag",
+      "slotKey": "service-orders.service-center-text-66.text",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-3",
-      "nodeId": "service-orders-tag-pending",
-      "component": "core.tag",
+      "nodeId": "service-center-text-66",
+      "component": "core.text",
       "editableProps": [
-        "label",
-        "tone"
+        "text",
+        "variant",
+        "as"
       ],
-      "label": "待处理"
+      "aiRole": "text",
+      "label": "服务电话"
     },
     {
-      "slotKey": "service-orders.service-orders-tag-done.tag",
+      "slotKey": "service-orders.service-center-text-67.text",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-3",
-      "nodeId": "service-orders-tag-done",
-      "component": "core.tag",
+      "nodeId": "service-center-text-67",
+      "component": "core.text",
       "editableProps": [
-        "label",
-        "tone"
+        "text",
+        "variant",
+        "as"
       ],
-      "label": "已完成"
+      "aiRole": "section_header",
+      "label": "400 800 1234"
     },
     {
-      "slotKey": "service-orders.service-orders-tag-info.tag",
+      "slotKey": "service-orders.service-center-text-68.text",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-3",
-      "nodeId": "service-orders-tag-info",
-      "component": "core.tag",
+      "nodeId": "service-center-text-68",
+      "component": "core.text",
       "editableProps": [
-        "label",
-        "tone"
+        "text",
+        "variant",
+        "as"
       ],
-      "label": "待确认"
+      "aiRole": "text",
+      "label": "如需改约，请提前两小时联系管家"
     },
     {
-      "slotKey": "service-orders.service-orders-footer.tabs",
+      "slotKey": "service-orders.service-center-tabbar-70.tabbar",
       "pageKey": "service-orders",
-      "nodeId": "service-orders-footer",
-      "component": "core.tabs",
+      "regionKey": "service-orders.service-center-tabbar-70",
+      "nodeId": "service-center-tabbar-70",
+      "component": "core.tabbar",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "items",
+        "active",
+        "icons"
       ],
-      "label": "service-orders-footer"
+      "aiRole": "page_footer_nav",
+      "label": "service-center-tabbar-70"
     },
     {
       "slotKey": "service-member.service-member-screen.screen",
       "pageKey": "service-member",
+      "regionKey": "service-member",
       "nodeId": "service-member-screen",
       "component": "core.screen",
       "editableProps": [
@@ -849,181 +1190,245 @@
         "surface",
         "chrome"
       ],
+      "aiRole": "page_header",
       "label": "会员中心"
     },
     {
-      "slotKey": "service-member.service-member-hero.panel",
+      "slotKey": "service-member.service-center-stack-75.stack",
       "pageKey": "service-member",
       "regionKey": "service-member.item",
-      "nodeId": "service-member-hero",
-      "component": "core.panel",
+      "nodeId": "service-center-stack-75",
+      "component": "core.stack",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "尊享会员"
+      "aiRole": "stack",
+      "label": "邻里会员"
     },
     {
-      "slotKey": "service-member.service-member-hero-overline.text",
+      "slotKey": "service-member.service-center-text-72.text",
       "pageKey": "service-member",
       "regionKey": "service-member.item",
-      "nodeId": "service-member-hero-overline",
+      "nodeId": "service-center-text-72",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "尊享会员"
+      "aiRole": "text",
+      "label": "邻里会员"
     },
     {
-      "slotKey": "service-member.service-member-hero-title.text",
+      "slotKey": "service-member.service-center-text-73.text",
       "pageKey": "service-member",
       "regionKey": "service-member.item",
-      "nodeId": "service-member-hero-title",
+      "nodeId": "service-center-text-73",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "黄金会员 · 本月已省 ¥86"
+      "aiRole": "section_header",
+      "label": "金卡 · 林晓"
     },
     {
-      "slotKey": "service-member.service-member-hero-body.text",
+      "slotKey": "service-member.service-center-text-74.text",
       "pageKey": "service-member",
       "regionKey": "service-member.item",
-      "nodeId": "service-member-hero-body",
+      "nodeId": "service-center-text-74",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "专属折扣、优先调度、无限免费上门评估，一卡在手服务无忧。"
+      "aiRole": "text",
+      "label": "本年度已节省 268 元"
     },
     {
-      "slotKey": "service-member.service-member-perks.grid",
+      "slotKey": "service-member.service-center-stack-86.stack",
       "pageKey": "service-member",
-      "regionKey": "service-member.item-2",
-      "nodeId": "service-member-perks",
+      "regionKey": "service-member.k-860",
+      "nodeId": "service-center-stack-86",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "860"
+    },
+    {
+      "slotKey": "service-member.service-center-grid-85.grid",
+      "pageKey": "service-member",
+      "regionKey": "service-member.k-860",
+      "nodeId": "service-center-grid-85",
       "component": "core.grid",
       "editableProps": [
         "gap",
         "columns"
       ],
-      "label": "优先响应"
+      "aiRole": "grid",
+      "label": "860"
     },
     {
-      "slotKey": "service-member.service-member-perk-1.panel",
+      "slotKey": "service-member.service-center-stack-78.stack",
       "pageKey": "service-member",
-      "regionKey": "service-member.item-2",
-      "nodeId": "service-member-perk-1",
-      "component": "core.panel",
+      "regionKey": "service-member.k-860",
+      "nodeId": "service-center-stack-78",
+      "component": "core.stack",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "优先响应"
+      "aiRole": "stack",
+      "label": "860"
     },
     {
-      "slotKey": "service-member.service-member-perk-1-overline.text",
+      "slotKey": "service-member.service-center-text-76.text",
       "pageKey": "service-member",
-      "regionKey": "service-member.item-2",
-      "nodeId": "service-member-perk-1-overline",
+      "regionKey": "service-member.k-860",
+      "nodeId": "service-center-text-76",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "优先响应"
+      "aiRole": "section_header",
+      "label": "860"
     },
     {
-      "slotKey": "service-member.service-member-perk-1-title.text",
+      "slotKey": "service-member.service-center-text-77.text",
       "pageKey": "service-member",
-      "regionKey": "service-member.item-2",
-      "nodeId": "service-member-perk-1-title",
+      "regionKey": "service-member.k-860",
+      "nodeId": "service-center-text-77",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "30 分钟内派单"
+      "aiRole": "text",
+      "label": "积分"
     },
     {
-      "slotKey": "service-member.service-member-perk-1-body.text",
+      "slotKey": "service-member.service-center-stack-81.stack",
       "pageKey": "service-member",
-      "regionKey": "service-member.item-2",
-      "nodeId": "service-member-perk-1-body",
-      "component": "core.text",
+      "regionKey": "service-member.k-860",
+      "nodeId": "service-center-stack-81",
+      "component": "core.stack",
       "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "会员订单加急处理。"
-    },
-    {
-      "slotKey": "service-member.service-member-perk-2.panel",
-      "pageKey": "service-member",
-      "regionKey": "service-member.item-2",
-      "nodeId": "service-member-perk-2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "专属折扣"
+      "aiRole": "stack",
+      "label": "3"
     },
     {
-      "slotKey": "service-member.service-member-perk-2-overline.text",
+      "slotKey": "service-member.service-center-text-79.text",
       "pageKey": "service-member",
-      "regionKey": "service-member.item-2",
-      "nodeId": "service-member-perk-2-overline",
+      "regionKey": "service-member.k-860",
+      "nodeId": "service-center-text-79",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "专属折扣"
+      "aiRole": "section_header",
+      "label": "3"
     },
     {
-      "slotKey": "service-member.service-member-perk-2-title.text",
+      "slotKey": "service-member.service-center-text-80.text",
       "pageKey": "service-member",
-      "regionKey": "service-member.item-2",
-      "nodeId": "service-member-perk-2-title",
+      "regionKey": "service-member.k-860",
+      "nodeId": "service-center-text-80",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "服务立享 8 折"
+      "aiRole": "text",
+      "label": "优惠券"
     },
     {
-      "slotKey": "service-member.service-member-perk-2-body.text",
+      "slotKey": "service-member.service-center-stack-84.stack",
       "pageKey": "service-member",
-      "regionKey": "service-member.item-2",
-      "nodeId": "service-member-perk-2-body",
+      "regionKey": "service-member.k-860",
+      "nodeId": "service-center-stack-84",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "8"
+    },
+    {
+      "slotKey": "service-member.service-center-text-82.text",
+      "pageKey": "service-member",
+      "regionKey": "service-member.k-860",
+      "nodeId": "service-center-text-82",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "所有维修保洁均适用。"
+      "aiRole": "section_header",
+      "label": "8"
     },
     {
-      "slotKey": "service-member.service-member-actions.row",
+      "slotKey": "service-member.service-center-text-83.text",
+      "pageKey": "service-member",
+      "regionKey": "service-member.k-860",
+      "nodeId": "service-center-text-83",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "服务次数"
+    },
+    {
+      "slotKey": "service-member.service-center-text-87.text",
+      "pageKey": "service-member",
+      "regionKey": "service-member.item-2",
+      "nodeId": "service-center-text-87",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "我的权益"
+    },
+    {
+      "slotKey": "service-member.service-center-stack-98.stack",
       "pageKey": "service-member",
       "regionKey": "service-member.item-3",
-      "nodeId": "service-member-actions",
+      "nodeId": "service-center-stack-98",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "每月保洁优惠"
+    },
+    {
+      "slotKey": "service-member.service-center-row-92.row",
+      "pageKey": "service-member",
+      "regionKey": "service-member.item-3",
+      "nodeId": "service-center-row-92",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1032,62 +1437,219 @@
         "align",
         "tone"
       ],
-      "label": "查看订单"
+      "aiRole": "row",
+      "label": "每月保洁优惠"
     },
     {
-      "slotKey": "service-member.service-member-btn-orders.button",
+      "slotKey": "service-member.service-center-stack-90.stack",
       "pageKey": "service-member",
       "regionKey": "service-member.item-3",
-      "nodeId": "service-member-btn-orders",
-      "component": "core.button",
+      "nodeId": "service-center-stack-90",
+      "component": "core.stack",
       "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
+        "gap",
+        "alignItems"
       ],
-      "label": "查看订单"
+      "aiRole": "stack",
+      "label": "每月保洁优惠"
     },
     {
-      "slotKey": "service-member.service-member-btn-home.button",
+      "slotKey": "service-member.service-center-text-88.text",
       "pageKey": "service-member",
       "regionKey": "service-member.item-3",
-      "nodeId": "service-member-btn-home",
-      "component": "core.button",
+      "nodeId": "service-center-text-88",
+      "component": "core.text",
       "editableProps": [
-        "label",
+        "text",
         "variant",
-        "active",
-        "disabled",
-        "icon"
+        "as"
       ],
-      "label": "预约服务"
+      "aiRole": "text",
+      "label": "每月保洁优惠"
     },
     {
-      "slotKey": "service-member.service-member-footer.tabs",
+      "slotKey": "service-member.service-center-text-89.text",
       "pageKey": "service-member",
-      "nodeId": "service-member-footer",
-      "component": "core.tabs",
+      "regionKey": "service-member.item-3",
+      "nodeId": "service-center-text-89",
+      "component": "core.text",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "text",
+        "variant",
+        "as"
       ],
-      "label": "service-member-footer"
+      "aiRole": "text",
+      "label": "满 100 元减 20 元"
+    },
+    {
+      "slotKey": "service-member.service-center-text-91.text",
+      "pageKey": "service-member",
+      "regionKey": "service-member.item-3",
+      "nodeId": "service-center-text-91",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "›"
+    },
+    {
+      "slotKey": "service-member.service-center-row-97.row",
+      "pageKey": "service-member",
+      "regionKey": "service-member.item-3",
+      "nodeId": "service-center-row-97",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "优先预约"
+    },
+    {
+      "slotKey": "service-member.service-center-stack-95.stack",
+      "pageKey": "service-member",
+      "regionKey": "service-member.item-3",
+      "nodeId": "service-center-stack-95",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "优先预约"
+    },
+    {
+      "slotKey": "service-member.service-center-text-93.text",
+      "pageKey": "service-member",
+      "regionKey": "service-member.item-3",
+      "nodeId": "service-center-text-93",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "优先预约"
+    },
+    {
+      "slotKey": "service-member.service-center-text-94.text",
+      "pageKey": "service-member",
+      "regionKey": "service-member.item-3",
+      "nodeId": "service-center-text-94",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "高峰时段预留服务名额"
+    },
+    {
+      "slotKey": "service-member.service-center-text-96.text",
+      "pageKey": "service-member",
+      "regionKey": "service-member.item-3",
+      "nodeId": "service-center-text-96",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "›"
+    },
+    {
+      "slotKey": "service-member.service-center-tabbar-99.tabbar",
+      "pageKey": "service-member",
+      "regionKey": "service-member.service-center-tabbar-99",
+      "nodeId": "service-center-tabbar-99",
+      "component": "core.tabbar",
+      "editableProps": [
+        "items",
+        "active",
+        "icons"
+      ],
+      "aiRole": "page_footer_nav",
+      "label": "service-center-tabbar-99"
     }
   ],
   "patterns": [
     {
-      "patternKey": "service-home.item.pattern",
+      "patternKey": "service-home.k-3-1202.pattern",
       "pageKey": "service-home",
-      "regionKey": "service-home.item-3",
-      "sourceRootNodeId": "service-home-hero-eyebrow",
-      "parentNodeId": "service-home-hero",
-      "itemAlias": "core.text",
+      "regionKey": "service-home.k-3-1202",
+      "sourceRootNodeId": "service-center-stack-4",
+      "parentNodeId": "service-center-grid-5",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "service-home-hero-eyebrow",
-          "slotKey": "service-home.service-home-hero-eyebrow.text",
+          "fieldKey": "service-center-text-1",
+          "slotKey": "service-home.service-center-text-1.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "service-center-text-2",
+          "slotKey": "service-home.service-center-text-2.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "service-home.item.pattern",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item",
+      "sourceRootNodeId": "service-center-grid-22",
+      "parentNodeId": "service-center-stack-23",
+      "itemAlias": "core.grid",
+      "fields": [
+        {
+          "fieldKey": "src",
+          "slotKey": "service-home.service-center-image-6.image",
+          "prop": "src"
+        },
+        {
+          "fieldKey": "service-center-text-7",
+          "slotKey": "service-home.service-center-text-7.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "src",
+          "slotKey": "service-home.service-center-image-10.image",
+          "prop": "src"
+        },
+        {
+          "fieldKey": "service-center-text-11",
+          "slotKey": "service-home.service-center-text-11.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "src",
+          "slotKey": "service-home.service-center-image-14.image",
+          "prop": "src"
+        },
+        {
+          "fieldKey": "service-center-text-15",
+          "slotKey": "service-home.service-center-text-15.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "src",
+          "slotKey": "service-home.service-center-image-18.image",
+          "prop": "src"
+        },
+        {
+          "fieldKey": "service-center-text-19",
+          "slotKey": "service-home.service-center-text-19.text",
           "prop": "text"
         }
       ],
@@ -1097,29 +1659,58 @@
     {
       "patternKey": "service-home.item.pattern-2",
       "pageKey": "service-home",
-      "regionKey": "service-home.item-4",
-      "sourceRootNodeId": "service-home-action-repair",
-      "parentNodeId": "service-home-actions",
-      "itemAlias": "core.panel",
+      "regionKey": "service-home.item-2",
+      "sourceRootNodeId": "service-center-row-26",
+      "parentNodeId": "service-center-stack-32",
+      "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "src",
-          "slotKey": "service-home.service-home-action-repair-image.image",
-          "prop": "src"
-        },
-        {
-          "fieldKey": "service-home-action-repair-title",
-          "slotKey": "service-home.service-home-action-repair-title.text",
+          "fieldKey": "service-center-text-24",
+          "slotKey": "service-home.service-center-text-24.text",
           "prop": "text"
         },
         {
-          "fieldKey": "service-home-action-repair-subtitle",
-          "slotKey": "service-home.service-home-action-repair-subtitle.text",
+          "fieldKey": "label",
+          "slotKey": "service-home.service-center-button-25.button",
+          "prop": "label"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "service-home.item.pattern-3",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item-3",
+      "sourceRootNodeId": "service-center-text-33",
+      "parentNodeId": "service-center-row-35",
+      "itemAlias": "core.text",
+      "fields": [
+        {
+          "fieldKey": "service-center-text-33",
+          "slotKey": "service-home.service-center-text-33.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "service-home.item.pattern-4",
+      "pageKey": "service-home",
+      "regionKey": "service-home.item-4",
+      "sourceRootNodeId": "service-center-row-39",
+      "parentNodeId": "service-center-stack-44",
+      "itemAlias": "core.row",
+      "fields": [
+        {
+          "fieldKey": "service-center-text-36",
+          "slotKey": "service-home.service-center-text-36.text",
           "prop": "text"
         },
         {
-          "fieldKey": "service-home-action-repair-caption",
-          "slotKey": "service-home.service-home-action-repair-caption.text",
+          "fieldKey": "service-center-text-37",
+          "slotKey": "service-home.service-center-text-37.text",
           "prop": "text"
         }
       ],
@@ -1130,13 +1721,13 @@
       "patternKey": "service-orders.item.pattern",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item",
-      "sourceRootNodeId": "service-orders-header-title",
-      "parentNodeId": "service-orders-header",
+      "sourceRootNodeId": "service-center-text-47",
+      "parentNodeId": "service-center-row-49",
       "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "service-orders-header-title",
-          "slotKey": "service-orders.service-orders-header-title.text",
+          "fieldKey": "service-center-text-47",
+          "slotKey": "service-orders.service-center-text-47.text",
           "prop": "text"
         }
       ],
@@ -1147,24 +1738,24 @@
       "patternKey": "service-orders.item.pattern-2",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-2",
-      "sourceRootNodeId": "service-orders-order-1",
-      "parentNodeId": "service-orders-panel",
+      "sourceRootNodeId": "service-center-row-54",
+      "parentNodeId": "service-center-stack-65",
       "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "service-orders-order-1-info-title",
-          "slotKey": "service-orders.service-orders-order-1-info-title.text",
+          "fieldKey": "service-center-text-50",
+          "slotKey": "service-orders.service-center-text-50.text",
           "prop": "text"
         },
         {
-          "fieldKey": "service-orders-order-1-info-subtitle",
-          "slotKey": "service-orders.service-orders-order-1-info-subtitle.text",
+          "fieldKey": "service-center-text-51",
+          "slotKey": "service-orders.service-center-text-51.text",
           "prop": "text"
         },
         {
-          "fieldKey": "label",
-          "slotKey": "service-orders.service-orders-order-1-status.tag",
-          "prop": "label"
+          "fieldKey": "service-center-text-53",
+          "slotKey": "service-orders.service-center-text-53.text",
+          "prop": "text"
         }
       ],
       "minItems": 0,
@@ -1174,14 +1765,14 @@
       "patternKey": "service-orders.item.pattern-3",
       "pageKey": "service-orders",
       "regionKey": "service-orders.item-3",
-      "sourceRootNodeId": "service-orders-tag-pending",
-      "parentNodeId": "service-orders-tags",
-      "itemAlias": "core.tag",
+      "sourceRootNodeId": "service-center-text-66",
+      "parentNodeId": "service-center-stack-69",
+      "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "label",
-          "slotKey": "service-orders.service-orders-tag-pending.tag",
-          "prop": "label"
+          "fieldKey": "service-center-text-66",
+          "slotKey": "service-orders.service-center-text-66.text",
+          "prop": "text"
         }
       ],
       "minItems": 0,
@@ -1191,13 +1782,55 @@
       "patternKey": "service-member.item.pattern",
       "pageKey": "service-member",
       "regionKey": "service-member.item",
-      "sourceRootNodeId": "service-member-hero-overline",
-      "parentNodeId": "service-member-hero",
+      "sourceRootNodeId": "service-center-text-72",
+      "parentNodeId": "service-center-stack-75",
       "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "service-member-hero-overline",
-          "slotKey": "service-member.service-member-hero-overline.text",
+          "fieldKey": "service-center-text-72",
+          "slotKey": "service-member.service-center-text-72.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "service-member.k-860.pattern",
+      "pageKey": "service-member",
+      "regionKey": "service-member.k-860",
+      "sourceRootNodeId": "service-center-grid-85",
+      "parentNodeId": "service-center-stack-86",
+      "itemAlias": "core.grid",
+      "fields": [
+        {
+          "fieldKey": "service-center-text-76",
+          "slotKey": "service-member.service-center-text-76.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "service-center-text-77",
+          "slotKey": "service-member.service-center-text-77.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "service-center-text-79",
+          "slotKey": "service-member.service-center-text-79.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "service-center-text-80",
+          "slotKey": "service-member.service-center-text-80.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "service-center-text-82",
+          "slotKey": "service-member.service-center-text-82.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "service-center-text-83",
+          "slotKey": "service-member.service-center-text-83.text",
           "prop": "text"
         }
       ],
@@ -1207,42 +1840,25 @@
     {
       "patternKey": "service-member.item.pattern-2",
       "pageKey": "service-member",
-      "regionKey": "service-member.item-2",
-      "sourceRootNodeId": "service-member-perk-1",
-      "parentNodeId": "service-member-perks",
-      "itemAlias": "core.panel",
-      "fields": [
-        {
-          "fieldKey": "service-member-perk-1-overline",
-          "slotKey": "service-member.service-member-perk-1-overline.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "service-member-perk-1-title",
-          "slotKey": "service-member.service-member-perk-1-title.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "service-member-perk-1-body",
-          "slotKey": "service-member.service-member-perk-1-body.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "service-member.item.pattern-3",
-      "pageKey": "service-member",
       "regionKey": "service-member.item-3",
-      "sourceRootNodeId": "service-member-btn-orders",
-      "parentNodeId": "service-member-actions",
-      "itemAlias": "core.button",
+      "sourceRootNodeId": "service-center-row-92",
+      "parentNodeId": "service-center-stack-98",
+      "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "label",
-          "slotKey": "service-member.service-member-btn-orders.button",
-          "prop": "label"
+          "fieldKey": "service-center-text-88",
+          "slotKey": "service-member.service-center-text-88.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "service-center-text-89",
+          "slotKey": "service-member.service-center-text-89.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "service-center-text-91",
+          "slotKey": "service-member.service-center-text-91.text",
+          "prop": "text"
         }
       ],
       "minItems": 0,
@@ -1254,13 +1870,13 @@
     "items": [
       {
         "key": "service-home",
-        "label": "服务首页",
+        "label": "邻里服务",
         "pageKey": "service-home",
         "pageId": "service-home"
       },
       {
         "key": "service-orders",
-        "label": "我的订单",
+        "label": "服务订单",
         "pageKey": "service-orders",
         "pageId": "service-orders"
       },
@@ -1279,17 +1895,14 @@
   },
   "styleProfile": {
     "colors": [
-      "#0e1b19",
-      "#0f766e",
-      "#e2ebee",
-      "#ffffff",
-      "linear-gradient(180deg, #f3f7f9 0%, #e6eef1 100%)",
-      "rgba(15, 118, 110, 0.08)",
-      "rgba(15, 118, 110, 0.24)",
-      "rgba(15, 23, 42, 0.08)"
+      "#1561bb",
+      "#18232e",
+      "#647182",
+      "#f2f6fb",
+      "#ffffff"
     ],
     "fontSizes": [
-      "0.65rem"
+      "10px"
     ],
     "fontWeights": [
       "var(--app-font-weight-regular)",
@@ -1306,7 +1919,7 @@
       "var(--app-space-12)"
     ],
     "radius": [
-      "0.65rem"
+      "10px"
     ],
     "shadows": [
       "var(--app-shadow-xs)",
@@ -1317,10 +1930,10 @@
     ],
     "commonLayoutPatterns": [
       "grid",
-      "notice",
-      "panel",
       "row",
-      "search"
+      "stack",
+      "tabbar",
+      "text"
     ]
   }
 }

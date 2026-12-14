@@ -5,6 +5,7 @@ import type { ButtonProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './ButtonNode.module.css';
 import { cx } from 'base/classname';
+import { Button, Text } from 'ui/base';
 
 export function ButtonNode({ props, nodeLayoutStyle }: CoreNodeProps<ButtonProps>) {
   const variant = asString(props.variant, 'primary');
@@ -22,15 +23,20 @@ export function ButtonNode({ props, nodeLayoutStyle }: CoreNodeProps<ButtonProps
           : styles.btnPrimary;
 
   return (
-    <button
+    <Button
+      variant="embedded"
       type="button"
       className={cx(styles.btn, variantClass, disabled && styles.btnDisabled)}
       onClick={typeof props.onClick === 'function' ? (props.onClick as () => void) : undefined}
       disabled={disabled}
       style={nodeLayoutStyle}
     >
-      {icon ? <span aria-hidden="true">{icon}</span> : null}
+      {icon ? (
+        <Text as="span" aria-hidden="true">
+          {icon}
+        </Text>
+      ) : null}
       {label}
-    </button>
+    </Button>
   );
 }

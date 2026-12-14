@@ -1,22 +1,19 @@
 'use client';
 
-import { asCssLength, asString } from '../../valueResolvers';
+import { containerStyle } from '../../containerStyle';
 import type { StackProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './StackNode.module.css';
+import { Box } from 'ui/base';
 
 export function StackNode({ props, children, nodeLayoutStyle }: CoreNodeProps<StackProps>) {
   return (
-    <div
+    <Box
       className={styles.stack}
-      style={{
-        ...nodeLayoutStyle,
-        position: props.__hasAbsoluteChildren ? 'relative' : undefined,
-        gap: asCssLength(props.gap, '12px'),
-        alignItems: asString(props.alignItems) || undefined,
-      }}
+      data-layout-scroll={(props.__layout as { scroll?: string } | undefined)?.scroll}
+      style={containerStyle('stack', props, nodeLayoutStyle)}
     >
       {children}
-    </div>
+    </Box>
   );
 }

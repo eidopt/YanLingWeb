@@ -1,15 +1,12 @@
 'use client';
 
-import type {
-  DynamicThemeScreenPreset,
-  PreviewScreenPresetOption,
-} from '../../renderer';
+import type { DynamicThemeScreenPreset, PreviewScreenPresetOption } from '../../renderer';
 import { DesktopIcon, MobileIcon, TabletIcon } from '../icons/DeviceIcons';
 import styles from '../ThemeLayoutBuilder.module.css';
 import { previewModeSwitchContent } from './PreviewModeSwitch.content';
 import { cx } from 'base/classname';
 import type { CSSProperties } from 'react';
-import { Box } from 'ui/base';
+import { Box, Button } from 'ui/base';
 
 interface PreviewModeSwitchProps {
   screenPreset: DynamicThemeScreenPreset;
@@ -32,9 +29,7 @@ const PRESET_CONTENT = {
   },
 } as const;
 
-export function PreviewModeSwitch(
-  { screenPreset, options, onChange }: PreviewModeSwitchProps,
-) {
+export function PreviewModeSwitch({ screenPreset, options, onChange }: PreviewModeSwitchProps) {
   const visibleOptions = options.filter((option) => option.visible);
   const activeIndex = Math.max(
     0,
@@ -44,9 +39,11 @@ export function PreviewModeSwitch(
   return (
     <Box
       className={styles.segmentedSwitch}
-      style={{
-        '--segmented-switch-active-index': activeIndex,
-      } as CSSProperties}
+      style={
+        {
+          '--segmented-switch-active-index': activeIndex,
+        } as CSSProperties
+      }
       role="tablist"
       aria-label={previewModeSwitchContent.tablistAriaLabel}
     >
@@ -54,7 +51,8 @@ export function PreviewModeSwitch(
       {visibleOptions.map((option) => {
         const content = PRESET_CONTENT[option.preset];
         return (
-          <button
+          <Button
+            variant="embedded"
             key={option.preset}
             type="button"
             role="tab"
@@ -74,7 +72,7 @@ export function PreviewModeSwitch(
             <Box as="span" className={styles.switchIcon}>
               {content.icon}
             </Box>
-          </button>
+          </Button>
         );
       })}
     </Box>

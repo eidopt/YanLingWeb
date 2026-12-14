@@ -6,6 +6,7 @@ import {
 } from '../renderer';
 import styles from './ThemePreview.module.css';
 import type { ThemeSpec } from 'types/theme.types';
+import { Box } from 'ui/base';
 
 interface ThemePreviewProps {
   theme: ThemeSpec;
@@ -20,10 +21,10 @@ export function ThemePreview({ theme, screenPreset = 'mobile' }: ThemePreviewPro
   });
 
   return (
-    <div className={styles.root}>
+    <Box className={styles.root}>
       <RendererErrorBoundary resetKeys={[theme.id, controller.state.activePageId]}>
         <DynamicThemeRenderer controller={controller} />
       </RendererErrorBoundary>
-    </div>
+    </Box>
   );
 }

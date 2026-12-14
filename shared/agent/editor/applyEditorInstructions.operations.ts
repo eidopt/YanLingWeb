@@ -37,7 +37,13 @@ export function applyCreatePage(
         : requestedRootNodeId,
     alias: 'core.screen',
     layout: { mode: 'flow', width: '100%', ...sanitizeLayoutPatch(instruction.layout) },
-    props: { ...(instruction.props ?? {}), title: titleValue },
+    props: {
+      ...(!instruction.props?.surface && !instruction.props?.chrome ? {
+        surface: document.layout.props?.surface,
+        chrome: document.layout.props?.chrome,
+      } : {}),
+      ...(instruction.props ?? {}), title: titleValue,
+    },
     children: [],
   };
   document.pages.push({ id: instruction.pageId, name, layout: root });

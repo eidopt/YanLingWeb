@@ -1,18 +1,17 @@
 {
   "templateId": "social-feed",
-  "templateVersion": "1",
+  "templateVersion": "2",
   "profileVersion": "1.0.0",
   "devices": [
-    "miniapp",
     "mobile"
   ],
   "pages": [
     {
       "pageKey": "page-feed",
       "pageId": "page-feed",
-      "pageKind": "home",
-      "name": "动态首页",
-      "description": "故事圈和好友动态",
+      "pageKind": "unknown",
+      "name": "同好圈",
+      "description": "同好圈",
       "rootNodeId": "page-feed-screen",
       "isDefault": true
     },
@@ -21,7 +20,7 @@
       "pageId": "page-detail",
       "pageKind": "detail",
       "name": "动态详情",
-      "description": "小明",
+      "description": "动态详情",
       "rootNodeId": "page-detail-screen",
       "isDefault": false
     },
@@ -30,7 +29,7 @@
       "pageId": "page-publish",
       "pageKind": "unknown",
       "name": "发布动态",
-      "description": "取消",
+      "description": "发布动态",
       "rootNodeId": "page-publish-screen",
       "isDefault": false
     },
@@ -38,8 +37,8 @@
       "pageKey": "page-user",
       "pageId": "page-user",
       "pageKind": "profile",
-      "name": "用户主页",
-      "description": "小明",
+      "name": "个人主页",
+      "description": "个人主页",
       "rootNodeId": "page-user-screen",
       "isDefault": false
     }
@@ -48,161 +47,201 @@
     {
       "regionKey": "page-feed.item",
       "pageKey": "page-feed",
-      "nodeId": "social-story-row",
-      "name": "我的头像",
+      "nodeId": "social-feed-row-6",
+      "name": "南风",
       "sectionKind": "row",
       "replaceable": true
     },
     {
+      "regionKey": "page-feed.social-feed-image-7",
+      "pageKey": "page-feed",
+      "nodeId": "social-feed-image-7",
+      "name": "social-feed-image-7",
+      "sectionKind": "image",
+      "replaceable": false
+    },
+    {
       "regionKey": "page-feed.item-2",
       "pageKey": "page-feed",
-      "nodeId": "social-composer-card",
-      "name": "我的头像",
-      "sectionKind": "panel",
-      "replaceable": true
+      "nodeId": "social-feed-text-8",
+      "name": "今天的风刚刚好，等到了回港的最后一艘帆船。",
+      "sectionKind": "text",
+      "replaceable": false
     },
     {
       "regionKey": "page-feed.item-3",
       "pageKey": "page-feed",
-      "nodeId": "social-card-feed",
-      "name": "好友头像",
-      "sectionKind": "stack",
+      "nodeId": "social-feed-row-11",
+      "name": "大理 · 洱海",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-feed.item-4",
       "pageKey": "page-feed",
-      "nodeId": "social-floating-publish",
-      "name": "发布动态",
-      "sectionKind": "button",
+      "nodeId": "social-feed-stack-19",
+      "name": "木木",
+      "sectionKind": "stack",
+      "replaceable": true
+    },
+    {
+      "regionKey": "page-feed.social-feed-tabbar-20",
+      "pageKey": "page-feed",
+      "nodeId": "social-feed-tabbar-20",
+      "name": "social-feed-tabbar-20",
+      "sectionKind": "tabbar",
       "replaceable": false
     },
     {
       "regionKey": "page-detail.item",
       "pageKey": "page-detail",
-      "nodeId": "page-detail-hero-banner",
-      "name": "动态详情",
-      "sectionKind": "biz-hero-banner",
+      "nodeId": "social-feed-row-27",
+      "name": "南风",
+      "sectionKind": "row",
+      "replaceable": true
+    },
+    {
+      "regionKey": "page-detail.social-feed-image-28",
+      "pageKey": "page-detail",
+      "nodeId": "social-feed-image-28",
+      "name": "social-feed-image-28",
+      "sectionKind": "image",
       "replaceable": false
     },
     {
       "regionKey": "page-detail.item-2",
       "pageKey": "page-detail",
-      "nodeId": "page-detail-quick-search",
-      "name": "搜索动态",
-      "sectionKind": "search",
+      "nodeId": "social-feed-text-29",
+      "name": "今天的风刚刚好，等到了回港的最后一艘帆船。",
+      "sectionKind": "text",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-detail.k-2",
+      "pageKey": "page-detail",
+      "nodeId": "social-feed-text-33",
+      "name": "评论  2",
+      "sectionKind": "text",
       "replaceable": false
     },
     {
       "regionKey": "page-detail.item-3",
       "pageKey": "page-detail",
-      "nodeId": "detail-post",
-      "name": "业务视觉元素",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-detail.k-3",
-      "pageKey": "page-detail",
-      "nodeId": "comment-section",
-      "name": "评论 (3)",
-      "sectionKind": "panel",
+      "nodeId": "social-feed-row-38",
+      "name": "海盐",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-detail.item-4",
       "pageKey": "page-detail",
-      "nodeId": "page-detail-primary-action",
-      "name": "发布动态",
-      "sectionKind": "button",
-      "replaceable": false
+      "nodeId": "social-feed-row-43",
+      "name": "阿禾",
+      "sectionKind": "row",
+      "replaceable": true
+    },
+    {
+      "regionKey": "page-detail.item-5",
+      "pageKey": "page-detail",
+      "nodeId": "social-feed-row-46",
+      "name": "返回动态",
+      "sectionKind": "row",
+      "replaceable": true
     },
     {
       "regionKey": "page-publish.item",
       "pageKey": "page-publish",
-      "nodeId": "page-publish-hero-banner",
-      "name": "发布动态",
-      "sectionKind": "biz-hero-banner",
+      "nodeId": "social-feed-input-48",
+      "name": "正文",
+      "sectionKind": "input",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-publish.social-feed-image-49",
+      "pageKey": "page-publish",
+      "nodeId": "social-feed-image-49",
+      "name": "social-feed-image-49",
+      "sectionKind": "image",
       "replaceable": false
     },
     {
       "regionKey": "page-publish.item-2",
       "pageKey": "page-publish",
-      "nodeId": "page-publish-quick-search",
-      "name": "搜索发布动态",
-      "sectionKind": "search",
-      "replaceable": false
+      "nodeId": "social-feed-row-52",
+      "name": "所在位置",
+      "sectionKind": "row",
+      "replaceable": true
     },
     {
       "regionKey": "page-publish.item-3",
       "pageKey": "page-publish",
-      "nodeId": "pub-header",
-      "name": "取消",
+      "nodeId": "social-feed-row-55",
+      "name": "可见范围",
       "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-publish.item-4",
       "pageKey": "page-publish",
-      "nodeId": "pub-content",
-      "name": "分享你的新鲜事...",
-      "sectionKind": "panel",
-      "replaceable": true
+      "nodeId": "social-feed-button-56",
+      "name": "取消",
+      "sectionKind": "button",
+      "replaceable": false
     },
     {
       "regionKey": "page-publish.item-5",
       "pageKey": "page-publish",
-      "nodeId": "pub-images",
-      "name": "图标",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-publish.item-6",
-      "pageKey": "page-publish",
-      "nodeId": "pub-options",
-      "name": "图标",
-      "sectionKind": "panel",
-      "replaceable": true
+      "nodeId": "social-feed-button-57",
+      "name": "发布并返回动态",
+      "sectionKind": "button",
+      "replaceable": false
     },
     {
       "regionKey": "page-user.item",
       "pageKey": "page-user",
-      "nodeId": "page-user-hero-banner",
-      "name": "用户主页",
-      "sectionKind": "biz-hero-banner",
-      "replaceable": false
+      "nodeId": "social-feed-grid-64",
+      "name": "南风",
+      "sectionKind": "grid",
+      "replaceable": true
+    },
+    {
+      "regionKey": "page-user.k-38",
+      "pageKey": "page-user",
+      "nodeId": "social-feed-grid-74",
+      "name": "38",
+      "sectionKind": "grid",
+      "replaceable": true
     },
     {
       "regionKey": "page-user.item-2",
       "pageKey": "page-user",
-      "nodeId": "user-cover",
-      "name": "业务视觉元素",
-      "sectionKind": "image",
+      "nodeId": "social-feed-text-75",
+      "name": "最近动态",
+      "sectionKind": "text",
       "replaceable": false
     },
     {
       "regionKey": "page-user.item-3",
       "pageKey": "page-user",
-      "nodeId": "user-profile",
-      "name": "业务视觉元素",
-      "sectionKind": "panel",
+      "nodeId": "social-feed-row-81",
+      "name": "今天的风刚刚好",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-user.item-4",
       "pageKey": "page-user",
-      "nodeId": "user-posts",
-      "name": "好友动态",
-      "sectionKind": "panel",
+      "nodeId": "social-feed-row-86",
+      "name": "黄昏时的湖岸",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
-      "regionKey": "page-user.item-5",
+      "regionKey": "page-user.social-feed-tabbar-87",
       "pageKey": "page-user",
-      "nodeId": "page-user-primary-action",
-      "name": "发布动态",
-      "sectionKind": "button",
+      "nodeId": "social-feed-tabbar-87",
+      "name": "social-feed-tabbar-87",
+      "sectionKind": "tabbar",
       "replaceable": false
     }
   ],
@@ -210,20 +249,24 @@
     {
       "slotKey": "page-feed.page-feed-screen.screen",
       "pageKey": "page-feed",
+      "regionKey": "page-feed",
       "nodeId": "page-feed-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "动态首页"
+      "aiRole": "page_header",
+      "label": "同好圈"
     },
     {
-      "slotKey": "page-feed.social-story-row.row",
+      "slotKey": "page-feed.social-feed-row-6.row",
       "pageKey": "page-feed",
       "regionKey": "page-feed.item",
-      "nodeId": "social-story-row",
+      "nodeId": "social-feed-row-6",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -232,36 +275,14 @@
         "align",
         "tone"
       ],
-      "label": "我的头像"
+      "aiRole": "row",
+      "label": "南风"
     },
     {
-      "slotKey": "page-feed.social-story-0.stack",
+      "slotKey": "page-feed.social-feed-image-1.image",
       "pageKey": "page-feed",
       "regionKey": "page-feed.item",
-      "nodeId": "social-story-0",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "我的头像"
-    },
-    {
-      "slotKey": "page-feed.social-story-ring-0.panel",
-      "pageKey": "page-feed",
-      "nodeId": "social-story-ring-0",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "我的头像"
-    },
-    {
-      "slotKey": "page-feed.social-story-img-0.image",
-      "pageKey": "page-feed",
-      "nodeId": "social-story-img-0",
+      "nodeId": "social-feed-image-1",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -270,48 +291,69 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "我的头像"
+      "aiRole": "image",
+      "label": "social-feed-image-1"
     },
     {
-      "slotKey": "page-feed.social-story-name-0.text",
+      "slotKey": "page-feed.social-feed-stack-4.stack",
       "pageKey": "page-feed",
-      "nodeId": "social-story-name-0",
+      "regionKey": "page-feed.item",
+      "nodeId": "social-feed-stack-4",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "南风"
+    },
+    {
+      "slotKey": "page-feed.social-feed-text-2.text",
+      "pageKey": "page-feed",
+      "regionKey": "page-feed.item",
+      "nodeId": "social-feed-text-2",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "我的"
+      "aiRole": "text",
+      "label": "南风"
     },
     {
-      "slotKey": "page-feed.social-story-1.stack",
+      "slotKey": "page-feed.social-feed-text-3.text",
       "pageKey": "page-feed",
       "regionKey": "page-feed.item",
-      "nodeId": "social-story-1",
-      "component": "core.stack",
+      "nodeId": "social-feed-text-3",
+      "component": "core.text",
       "editableProps": [
-        "gap",
-        "alignItems"
+        "text",
+        "variant",
+        "as"
       ],
-      "label": "小明头像"
+      "aiRole": "text",
+      "label": "18 分钟前 · 洱海"
     },
     {
-      "slotKey": "page-feed.social-story-ring-1.panel",
+      "slotKey": "page-feed.social-feed-text-5.text",
       "pageKey": "page-feed",
-      "nodeId": "social-story-ring-1",
-      "component": "core.panel",
+      "regionKey": "page-feed.item",
+      "nodeId": "social-feed-text-5",
+      "component": "core.text",
       "editableProps": [
-        "tone",
-        "gap",
-        "title"
+        "text",
+        "variant",
+        "as"
       ],
-      "label": "小明头像"
+      "aiRole": "text",
+      "label": "主页 ›"
     },
     {
-      "slotKey": "page-feed.social-story-img-1.image",
+      "slotKey": "page-feed.social-feed-image-7.image",
       "pageKey": "page-feed",
-      "nodeId": "social-story-img-1",
+      "regionKey": "page-feed.social-feed-image-7",
+      "nodeId": "social-feed-image-7",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -320,188 +362,28 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "小明头像"
+      "aiRole": "image",
+      "label": "social-feed-image-7"
     },
     {
-      "slotKey": "page-feed.social-story-name-1.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-story-name-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "小明"
-    },
-    {
-      "slotKey": "page-feed.social-story-2.stack",
-      "pageKey": "page-feed",
-      "regionKey": "page-feed.item",
-      "nodeId": "social-story-2",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "阿琳头像"
-    },
-    {
-      "slotKey": "page-feed.social-story-ring-2.panel",
-      "pageKey": "page-feed",
-      "nodeId": "social-story-ring-2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "阿琳头像"
-    },
-    {
-      "slotKey": "page-feed.social-story-img-2.image",
-      "pageKey": "page-feed",
-      "nodeId": "social-story-img-2",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "阿琳头像"
-    },
-    {
-      "slotKey": "page-feed.social-story-name-2.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-story-name-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "阿琳"
-    },
-    {
-      "slotKey": "page-feed.social-story-3.stack",
-      "pageKey": "page-feed",
-      "regionKey": "page-feed.item",
-      "nodeId": "social-story-3",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "同事头像"
-    },
-    {
-      "slotKey": "page-feed.social-story-ring-3.panel",
-      "pageKey": "page-feed",
-      "nodeId": "social-story-ring-3",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "同事头像"
-    },
-    {
-      "slotKey": "page-feed.social-story-img-3.image",
-      "pageKey": "page-feed",
-      "nodeId": "social-story-img-3",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "同事头像"
-    },
-    {
-      "slotKey": "page-feed.social-story-name-3.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-story-name-3",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "同事"
-    },
-    {
-      "slotKey": "page-feed.social-story-4.stack",
-      "pageKey": "page-feed",
-      "regionKey": "page-feed.item",
-      "nodeId": "social-story-4",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "同城头像"
-    },
-    {
-      "slotKey": "page-feed.social-story-ring-4.panel",
-      "pageKey": "page-feed",
-      "nodeId": "social-story-ring-4",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "同城头像"
-    },
-    {
-      "slotKey": "page-feed.social-story-img-4.image",
-      "pageKey": "page-feed",
-      "nodeId": "social-story-img-4",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "同城头像"
-    },
-    {
-      "slotKey": "page-feed.social-story-name-4.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-story-name-4",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "同城"
-    },
-    {
-      "slotKey": "page-feed.social-composer-card.panel",
+      "slotKey": "page-feed.social-feed-text-8.text",
       "pageKey": "page-feed",
       "regionKey": "page-feed.item-2",
-      "nodeId": "social-composer-card",
-      "component": "core.panel",
+      "nodeId": "social-feed-text-8",
+      "component": "core.text",
       "editableProps": [
-        "tone",
-        "gap",
-        "title"
+        "text",
+        "variant",
+        "as"
       ],
-      "label": "我的头像"
+      "aiRole": "text",
+      "label": "今天的风刚刚好，等到了回港的最后一艘帆船。"
     },
     {
-      "slotKey": "page-feed.social-composer-row.row",
+      "slotKey": "page-feed.social-feed-row-11.row",
       "pageKey": "page-feed",
-      "regionKey": "page-feed.item-2",
-      "nodeId": "social-composer-row",
+      "regionKey": "page-feed.item-3",
+      "nodeId": "social-feed-row-11",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -510,50 +392,28 @@
         "align",
         "tone"
       ],
-      "label": "我的头像"
+      "aiRole": "row",
+      "label": "大理 · 洱海"
     },
     {
-      "slotKey": "page-feed.social-my-avatar.image",
+      "slotKey": "page-feed.social-feed-text-9.text",
       "pageKey": "page-feed",
-      "nodeId": "social-my-avatar",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "我的头像"
-    },
-    {
-      "slotKey": "page-feed.social-input-placeholder.panel",
-      "pageKey": "page-feed",
-      "nodeId": "social-input-placeholder",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "分享此刻想法..."
-    },
-    {
-      "slotKey": "page-feed.social-input-text.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-input-text",
+      "regionKey": "page-feed.item-3",
+      "nodeId": "social-feed-text-9",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "分享此刻想法..."
+      "aiRole": "text",
+      "label": "大理 · 洱海"
     },
     {
-      "slotKey": "page-feed.social-photo-action.button",
+      "slotKey": "page-feed.social-feed-button-10.button",
       "pageKey": "page-feed",
-      "nodeId": "social-photo-action",
+      "regionKey": "page-feed.item-3",
+      "nodeId": "social-feed-button-10",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -562,661 +422,291 @@
         "disabled",
         "icon"
       ],
-      "label": "相册"
+      "aiRole": "secondary_action",
+      "label": "查看 2 条评论  ›"
     },
     {
-      "slotKey": "page-feed.social-card-feed.stack",
-      "pageKey": "page-feed",
-      "regionKey": "page-feed.item-3",
-      "nodeId": "social-card-feed",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "好友头像"
-    },
-    {
-      "slotKey": "page-feed.social-card-0.panel",
-      "pageKey": "page-feed",
-      "regionKey": "page-feed.item-3",
-      "nodeId": "social-card-0",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "好友头像"
-    },
-    {
-      "slotKey": "page-feed.social-card-user-0.row",
-      "pageKey": "page-feed",
-      "nodeId": "social-card-user-0",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "好友头像"
-    },
-    {
-      "slotKey": "page-feed.social-card-avatar-0.image",
-      "pageKey": "page-feed",
-      "nodeId": "social-card-avatar-0",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "好友头像"
-    },
-    {
-      "slotKey": "page-feed.social-card-user-copy-0.stack",
-      "pageKey": "page-feed",
-      "nodeId": "social-card-user-copy-0",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "小明"
-    },
-    {
-      "slotKey": "page-feed.social-card-name-0.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-card-name-0",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "小明"
-    },
-    {
-      "slotKey": "page-feed.social-card-time-0.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-card-time-0",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "1小时前"
-    },
-    {
-      "slotKey": "page-feed.social-card-text-0.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-card-text-0",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "咖啡店里的周末计划"
-    },
-    {
-      "slotKey": "page-feed.social-card-images-0.grid",
-      "pageKey": "page-feed",
-      "nodeId": "social-card-images-0",
-      "component": "core.grid",
-      "editableProps": [
-        "gap",
-        "columns"
-      ],
-      "label": "动态图片"
-    },
-    {
-      "slotKey": "page-feed.social-img-0-0.image",
-      "pageKey": "page-feed",
-      "nodeId": "social-img-0-0",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "动态图片"
-    },
-    {
-      "slotKey": "page-feed.social-img-0-1.image",
-      "pageKey": "page-feed",
-      "nodeId": "social-img-0-1",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "动态图片"
-    },
-    {
-      "slotKey": "page-feed.social-img-0-2.image",
-      "pageKey": "page-feed",
-      "nodeId": "social-img-0-2",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "动态图片"
-    },
-    {
-      "slotKey": "page-feed.social-actions-0.row",
-      "pageKey": "page-feed",
-      "nodeId": "social-actions-0",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "赞 128"
-    },
-    {
-      "slotKey": "page-feed.social-like-0.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-like-0",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "赞 128"
-    },
-    {
-      "slotKey": "page-feed.social-comment-0.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-comment-0",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "评论 36"
-    },
-    {
-      "slotKey": "page-feed.social-share-0.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-share-0",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "转发"
-    },
-    {
-      "slotKey": "page-feed.social-card-1.panel",
-      "pageKey": "page-feed",
-      "regionKey": "page-feed.item-3",
-      "nodeId": "social-card-1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "好友头像"
-    },
-    {
-      "slotKey": "page-feed.social-card-user-1.row",
-      "pageKey": "page-feed",
-      "nodeId": "social-card-user-1",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "好友头像"
-    },
-    {
-      "slotKey": "page-feed.social-card-avatar-1.image",
-      "pageKey": "page-feed",
-      "nodeId": "social-card-avatar-1",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "好友头像"
-    },
-    {
-      "slotKey": "page-feed.social-card-user-copy-1.stack",
-      "pageKey": "page-feed",
-      "nodeId": "social-card-user-copy-1",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "阿琳"
-    },
-    {
-      "slotKey": "page-feed.social-card-name-1.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-card-name-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "阿琳"
-    },
-    {
-      "slotKey": "page-feed.social-card-time-1.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-card-time-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "2小时前"
-    },
-    {
-      "slotKey": "page-feed.social-card-text-1.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-card-text-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "城市夜跑打卡成功"
-    },
-    {
-      "slotKey": "page-feed.social-card-images-1.grid",
-      "pageKey": "page-feed",
-      "nodeId": "social-card-images-1",
-      "component": "core.grid",
-      "editableProps": [
-        "gap",
-        "columns"
-      ],
-      "label": "动态图片"
-    },
-    {
-      "slotKey": "page-feed.social-img-1-0.image",
-      "pageKey": "page-feed",
-      "nodeId": "social-img-1-0",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "动态图片"
-    },
-    {
-      "slotKey": "page-feed.social-img-1-1.image",
-      "pageKey": "page-feed",
-      "nodeId": "social-img-1-1",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "动态图片"
-    },
-    {
-      "slotKey": "page-feed.social-img-1-2.image",
-      "pageKey": "page-feed",
-      "nodeId": "social-img-1-2",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "动态图片"
-    },
-    {
-      "slotKey": "page-feed.social-actions-1.row",
-      "pageKey": "page-feed",
-      "nodeId": "social-actions-1",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "赞 128"
-    },
-    {
-      "slotKey": "page-feed.social-like-1.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-like-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "赞 128"
-    },
-    {
-      "slotKey": "page-feed.social-comment-1.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-comment-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "评论 36"
-    },
-    {
-      "slotKey": "page-feed.social-share-1.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-share-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "转发"
-    },
-    {
-      "slotKey": "page-feed.social-card-2.panel",
-      "pageKey": "page-feed",
-      "regionKey": "page-feed.item-3",
-      "nodeId": "social-card-2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "好友头像"
-    },
-    {
-      "slotKey": "page-feed.social-card-user-2.row",
-      "pageKey": "page-feed",
-      "nodeId": "social-card-user-2",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "好友头像"
-    },
-    {
-      "slotKey": "page-feed.social-card-avatar-2.image",
-      "pageKey": "page-feed",
-      "nodeId": "social-card-avatar-2",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "好友头像"
-    },
-    {
-      "slotKey": "page-feed.social-card-user-copy-2.stack",
-      "pageKey": "page-feed",
-      "nodeId": "social-card-user-copy-2",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "陈安"
-    },
-    {
-      "slotKey": "page-feed.social-card-name-2.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-card-name-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "陈安"
-    },
-    {
-      "slotKey": "page-feed.social-card-time-2.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-card-time-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "3小时前"
-    },
-    {
-      "slotKey": "page-feed.social-card-text-2.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-card-text-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "新开的展览值得去"
-    },
-    {
-      "slotKey": "page-feed.social-card-images-2.grid",
-      "pageKey": "page-feed",
-      "nodeId": "social-card-images-2",
-      "component": "core.grid",
-      "editableProps": [
-        "gap",
-        "columns"
-      ],
-      "label": "动态图片"
-    },
-    {
-      "slotKey": "page-feed.social-img-2-0.image",
-      "pageKey": "page-feed",
-      "nodeId": "social-img-2-0",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "动态图片"
-    },
-    {
-      "slotKey": "page-feed.social-img-2-1.image",
-      "pageKey": "page-feed",
-      "nodeId": "social-img-2-1",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "动态图片"
-    },
-    {
-      "slotKey": "page-feed.social-img-2-2.image",
-      "pageKey": "page-feed",
-      "nodeId": "social-img-2-2",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "动态图片"
-    },
-    {
-      "slotKey": "page-feed.social-actions-2.row",
-      "pageKey": "page-feed",
-      "nodeId": "social-actions-2",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "赞 128"
-    },
-    {
-      "slotKey": "page-feed.social-like-2.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-like-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "赞 128"
-    },
-    {
-      "slotKey": "page-feed.social-comment-2.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-comment-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "评论 36"
-    },
-    {
-      "slotKey": "page-feed.social-share-2.text",
-      "pageKey": "page-feed",
-      "nodeId": "social-share-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "转发"
-    },
-    {
-      "slotKey": "page-feed.social-floating-publish.button",
+      "slotKey": "page-feed.social-feed-stack-19.stack",
       "pageKey": "page-feed",
       "regionKey": "page-feed.item-4",
-      "nodeId": "social-floating-publish",
-      "component": "core.button",
+      "nodeId": "social-feed-stack-19",
+      "component": "core.stack",
       "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
+        "gap",
+        "alignItems"
       ],
-      "label": "发布动态"
+      "aiRole": "stack",
+      "label": "木木"
     },
     {
-      "slotKey": "page-feed.page-feed-bottom-tabs.tabs",
+      "slotKey": "page-feed.social-feed-row-16.row",
       "pageKey": "page-feed",
-      "nodeId": "page-feed-bottom-tabs",
-      "component": "core.tabs",
+      "regionKey": "page-feed.item-4",
+      "nodeId": "social-feed-row-16",
+      "component": "core.row",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
       ],
-      "label": "page-feed-bottom-tabs"
+      "aiRole": "row",
+      "label": "木木"
+    },
+    {
+      "slotKey": "page-feed.social-feed-image-12.image",
+      "pageKey": "page-feed",
+      "regionKey": "page-feed.item-4",
+      "nodeId": "social-feed-image-12",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "social-feed-image-12"
+    },
+    {
+      "slotKey": "page-feed.social-feed-stack-15.stack",
+      "pageKey": "page-feed",
+      "regionKey": "page-feed.item-4",
+      "nodeId": "social-feed-stack-15",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "木木"
+    },
+    {
+      "slotKey": "page-feed.social-feed-text-13.text",
+      "pageKey": "page-feed",
+      "regionKey": "page-feed.item-4",
+      "nodeId": "social-feed-text-13",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "木木"
+    },
+    {
+      "slotKey": "page-feed.social-feed-text-14.text",
+      "pageKey": "page-feed",
+      "regionKey": "page-feed.item-4",
+      "nodeId": "social-feed-text-14",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "1 小时前 · 滨江"
+    },
+    {
+      "slotKey": "page-feed.social-feed-image-17.image",
+      "pageKey": "page-feed",
+      "regionKey": "page-feed.item-4",
+      "nodeId": "social-feed-image-17",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "social-feed-image-17"
+    },
+    {
+      "slotKey": "page-feed.social-feed-text-18.text",
+      "pageKey": "page-feed",
+      "regionKey": "page-feed.item-4",
+      "nodeId": "social-feed-text-18",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "坐上首班车，看城市慢慢醒来。"
+    },
+    {
+      "slotKey": "page-feed.social-feed-tabbar-20.tabbar",
+      "pageKey": "page-feed",
+      "regionKey": "page-feed.social-feed-tabbar-20",
+      "nodeId": "social-feed-tabbar-20",
+      "component": "core.tabbar",
+      "editableProps": [
+        "items",
+        "active",
+        "icons"
+      ],
+      "aiRole": "page_footer_nav",
+      "label": "social-feed-tabbar-20"
     },
     {
       "slotKey": "page-detail.page-detail-screen.screen",
       "pageKey": "page-detail",
+      "regionKey": "page-detail",
       "nodeId": "page-detail-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
+      "aiRole": "page_header",
       "label": "动态详情"
     },
     {
-      "slotKey": "page-detail.page-detail-quick-search.search",
+      "slotKey": "page-detail.social-feed-row-27.row",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "social-feed-row-27",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "南风"
+    },
+    {
+      "slotKey": "page-detail.social-feed-image-22.image",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "social-feed-image-22",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "social-feed-image-22"
+    },
+    {
+      "slotKey": "page-detail.social-feed-stack-25.stack",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "social-feed-stack-25",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "南风"
+    },
+    {
+      "slotKey": "page-detail.social-feed-text-23.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "social-feed-text-23",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "南风"
+    },
+    {
+      "slotKey": "page-detail.social-feed-text-24.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "social-feed-text-24",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "18 分钟前 · 洱海"
+    },
+    {
+      "slotKey": "page-detail.social-feed-text-26.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "social-feed-text-26",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "主页 ›"
+    },
+    {
+      "slotKey": "page-detail.social-feed-image-28.image",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.social-feed-image-28",
+      "nodeId": "social-feed-image-28",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "social-feed-image-28"
+    },
+    {
+      "slotKey": "page-detail.social-feed-text-29.text",
       "pageKey": "page-detail",
       "regionKey": "page-detail.item-2",
-      "nodeId": "page-detail-quick-search",
-      "component": "core.search",
+      "nodeId": "social-feed-text-29",
+      "component": "core.text",
       "editableProps": [
-        "placeholder",
-        "value"
+        "text",
+        "variant",
+        "as"
       ],
-      "label": "搜索动态"
+      "aiRole": "text",
+      "label": "今天的风刚刚好，等到了回港的最后一艘帆船。"
     },
     {
-      "slotKey": "page-detail.detail-post.panel",
+      "slotKey": "page-detail.social-feed-text-33.text",
       "pageKey": "page-detail",
-      "regionKey": "page-detail.item-3",
-      "nodeId": "detail-post",
-      "component": "core.panel",
+      "regionKey": "page-detail.k-2",
+      "nodeId": "social-feed-text-33",
+      "component": "core.text",
       "editableProps": [
-        "tone",
-        "gap",
-        "title"
+        "text",
+        "variant",
+        "as"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "section_header",
+      "label": "评论  2"
     },
     {
-      "slotKey": "page-detail.dp-header.row",
+      "slotKey": "page-detail.social-feed-row-38.row",
       "pageKey": "page-detail",
       "regionKey": "page-detail.item-3",
-      "nodeId": "dp-header",
+      "nodeId": "social-feed-row-38",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1225,12 +715,14 @@
         "align",
         "tone"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "row",
+      "label": "海盐"
     },
     {
-      "slotKey": "page-detail.dp-avatar.image",
+      "slotKey": "page-detail.social-feed-image-34.image",
       "pageKey": "page-detail",
-      "nodeId": "dp-avatar",
+      "regionKey": "page-detail.item-3",
+      "nodeId": "social-feed-image-34",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -1239,217 +731,144 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "image",
+      "label": "social-feed-image-34"
     },
     {
-      "slotKey": "page-detail.dp-info.stack",
+      "slotKey": "page-detail.social-feed-stack-37.stack",
       "pageKey": "page-detail",
-      "nodeId": "dp-info",
+      "regionKey": "page-detail.item-3",
+      "nodeId": "social-feed-stack-37",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "小明"
+      "aiRole": "stack",
+      "label": "海盐"
     },
     {
-      "slotKey": "page-detail.dp-name.text",
-      "pageKey": "page-detail",
-      "nodeId": "dp-name",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "小明"
-    },
-    {
-      "slotKey": "page-detail.dp-time.text",
-      "pageKey": "page-detail",
-      "nodeId": "dp-time",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "10分钟前 · 北京"
-    },
-    {
-      "slotKey": "page-detail.dp-text.text",
+      "slotKey": "page-detail.social-feed-text-35.text",
       "pageKey": "page-detail",
       "regionKey": "page-detail.item-3",
-      "nodeId": "dp-text",
+      "nodeId": "social-feed-text-35",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "今天天气真好，出去走走拍了些照片分享给大家～阳光明媚，心情也跟着好起来了！"
+      "aiRole": "text",
+      "label": "海盐"
     },
     {
-      "slotKey": "page-detail.dp-images.grid",
+      "slotKey": "page-detail.social-feed-text-36.text",
       "pageKey": "page-detail",
       "regionKey": "page-detail.item-3",
-      "nodeId": "dp-images",
-      "component": "core.grid",
-      "editableProps": [
-        "gap",
-        "columns"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-detail.dp-img1.image",
-      "pageKey": "page-detail",
-      "nodeId": "dp-img1",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-detail.dp-img2.image",
-      "pageKey": "page-detail",
-      "nodeId": "dp-img2",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-detail.dp-img3.image",
-      "pageKey": "page-detail",
-      "nodeId": "dp-img3",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-detail.comment-section.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-3",
-      "nodeId": "comment-section",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "评论 (3)"
-    },
-    {
-      "slotKey": "page-detail.comment-title.text",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-3",
-      "nodeId": "comment-title",
+      "nodeId": "social-feed-text-36",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "评论 (3)"
+      "aiRole": "text",
+      "label": "上周也去了，日落时的湖面特别美。"
     },
     {
-      "slotKey": "page-detail.comment-item.row",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-3",
-      "nodeId": "comment-item",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-detail.ci-avatar.image",
-      "pageKey": "page-detail",
-      "nodeId": "ci-avatar",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-detail.ci-body.stack",
-      "pageKey": "page-detail",
-      "nodeId": "ci-body",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "热心网友"
-    },
-    {
-      "slotKey": "page-detail.ci-name.text",
-      "pageKey": "page-detail",
-      "nodeId": "ci-name",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "热心网友"
-    },
-    {
-      "slotKey": "page-detail.ci-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "ci-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "拍得真好看！"
-    },
-    {
-      "slotKey": "page-detail.ci-time.text",
-      "pageKey": "page-detail",
-      "nodeId": "ci-time",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "5分钟前"
-    },
-    {
-      "slotKey": "page-detail.page-detail-primary-action.button",
+      "slotKey": "page-detail.social-feed-row-43.row",
       "pageKey": "page-detail",
       "regionKey": "page-detail.item-4",
-      "nodeId": "page-detail-primary-action",
+      "nodeId": "social-feed-row-43",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "阿禾"
+    },
+    {
+      "slotKey": "page-detail.social-feed-image-39.image",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item-4",
+      "nodeId": "social-feed-image-39",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "social-feed-image-39"
+    },
+    {
+      "slotKey": "page-detail.social-feed-stack-42.stack",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item-4",
+      "nodeId": "social-feed-stack-42",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "阿禾"
+    },
+    {
+      "slotKey": "page-detail.social-feed-text-40.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item-4",
+      "nodeId": "social-feed-text-40",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "阿禾"
+    },
+    {
+      "slotKey": "page-detail.social-feed-text-41.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item-4",
+      "nodeId": "social-feed-text-41",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "想知道最后一班渡船几点开。"
+    },
+    {
+      "slotKey": "page-detail.social-feed-row-46.row",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item-5",
+      "nodeId": "social-feed-row-46",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "返回动态"
+    },
+    {
+      "slotKey": "page-detail.social-feed-button-44.button",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item-5",
+      "nodeId": "social-feed-button-44",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -1458,48 +877,78 @@
         "disabled",
         "icon"
       ],
-      "label": "发布动态"
+      "aiRole": "secondary_action",
+      "label": "返回动态"
     },
     {
-      "slotKey": "page-detail.page-detail-bottom-tabs.tabs",
+      "slotKey": "page-detail.social-feed-button-45.button",
       "pageKey": "page-detail",
-      "nodeId": "page-detail-bottom-tabs",
-      "component": "core.tabs",
+      "regionKey": "page-detail.item-5",
+      "nodeId": "social-feed-button-45",
+      "component": "core.button",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "label",
+        "variant",
+        "active",
+        "disabled",
+        "icon"
       ],
-      "label": "page-detail-bottom-tabs"
+      "aiRole": "secondary_action",
+      "label": "发布动态"
     },
     {
       "slotKey": "page-publish.page-publish-screen.screen",
       "pageKey": "page-publish",
+      "regionKey": "page-publish",
       "nodeId": "page-publish-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
+      "aiRole": "page_header",
       "label": "发布动态"
     },
     {
-      "slotKey": "page-publish.page-publish-quick-search.search",
+      "slotKey": "page-publish.social-feed-input-48.input",
       "pageKey": "page-publish",
-      "regionKey": "page-publish.item-2",
-      "nodeId": "page-publish-quick-search",
-      "component": "core.search",
+      "regionKey": "page-publish.item",
+      "nodeId": "social-feed-input-48",
+      "component": "core.input",
       "editableProps": [
         "placeholder",
-        "value"
+        "label",
+        "type",
+        "value",
+        "disabled"
       ],
-      "label": "搜索发布动态"
+      "aiRole": "form_field",
+      "label": "正文"
     },
     {
-      "slotKey": "page-publish.pub-header.row",
+      "slotKey": "page-publish.social-feed-image-49.image",
       "pageKey": "page-publish",
-      "regionKey": "page-publish.item-3",
-      "nodeId": "pub-header",
+      "regionKey": "page-publish.social-feed-image-49",
+      "nodeId": "social-feed-image-49",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "social-feed-image-49"
+    },
+    {
+      "slotKey": "page-publish.social-feed-row-52.row",
+      "pageKey": "page-publish",
+      "regionKey": "page-publish.item-2",
+      "nodeId": "social-feed-row-52",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1508,39 +957,86 @@
         "align",
         "tone"
       ],
-      "label": "取消"
+      "aiRole": "row",
+      "label": "所在位置"
     },
     {
-      "slotKey": "page-publish.pub-cancel.text",
+      "slotKey": "page-publish.social-feed-text-50.text",
       "pageKey": "page-publish",
-      "regionKey": "page-publish.item-3",
-      "nodeId": "pub-cancel",
+      "regionKey": "page-publish.item-2",
+      "nodeId": "social-feed-text-50",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "取消"
+      "aiRole": "text",
+      "label": "所在位置"
     },
     {
-      "slotKey": "page-publish.pub-title.text",
+      "slotKey": "page-publish.social-feed-text-51.text",
       "pageKey": "page-publish",
-      "regionKey": "page-publish.item-3",
-      "nodeId": "pub-title",
+      "regionKey": "page-publish.item-2",
+      "nodeId": "social-feed-text-51",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "发布动态"
+      "aiRole": "text",
+      "label": "大理 · 洱海"
     },
     {
-      "slotKey": "page-publish.pub-submit.button",
+      "slotKey": "page-publish.social-feed-row-55.row",
       "pageKey": "page-publish",
       "regionKey": "page-publish.item-3",
-      "nodeId": "pub-submit",
+      "nodeId": "social-feed-row-55",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "可见范围"
+    },
+    {
+      "slotKey": "page-publish.social-feed-text-53.text",
+      "pageKey": "page-publish",
+      "regionKey": "page-publish.item-3",
+      "nodeId": "social-feed-text-53",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "可见范围"
+    },
+    {
+      "slotKey": "page-publish.social-feed-text-54.text",
+      "pageKey": "page-publish",
+      "regionKey": "page-publish.item-3",
+      "nodeId": "social-feed-text-54",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "所有人"
+    },
+    {
+      "slotKey": "page-publish.social-feed-button-56.button",
+      "pageKey": "page-publish",
+      "regionKey": "page-publish.item-4",
+      "nodeId": "social-feed-button-56",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -1549,338 +1045,282 @@
         "disabled",
         "icon"
       ],
-      "label": "发布"
+      "aiRole": "secondary_action",
+      "label": "取消"
     },
     {
-      "slotKey": "page-publish.pub-content.panel",
-      "pageKey": "page-publish",
-      "regionKey": "page-publish.item-4",
-      "nodeId": "pub-content",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "分享你的新鲜事..."
-    },
-    {
-      "slotKey": "page-publish.pub-textarea.text",
-      "pageKey": "page-publish",
-      "regionKey": "page-publish.item-4",
-      "nodeId": "pub-textarea",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "分享你的新鲜事..."
-    },
-    {
-      "slotKey": "page-publish.pub-images.panel",
+      "slotKey": "page-publish.social-feed-button-57.button",
       "pageKey": "page-publish",
       "regionKey": "page-publish.item-5",
-      "nodeId": "pub-images",
-      "component": "core.panel",
+      "nodeId": "social-feed-button-57",
+      "component": "core.button",
       "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-publish.pub-img-grid.grid",
-      "pageKey": "page-publish",
-      "regionKey": "page-publish.item-5",
-      "nodeId": "pub-img-grid",
-      "component": "core.grid",
-      "editableProps": [
-        "gap",
-        "columns"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-publish.pub-add-img.panel",
-      "pageKey": "page-publish",
-      "nodeId": "pub-add-img",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-publish.pub-add-icon.image",
-      "pageKey": "page-publish",
-      "nodeId": "pub-add-icon",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-publish.pub-options.panel",
-      "pageKey": "page-publish",
-      "regionKey": "page-publish.item-6",
-      "nodeId": "pub-options",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-publish.pub-location.row",
-      "pageKey": "page-publish",
-      "regionKey": "page-publish.item-6",
-      "nodeId": "pub-location",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-publish.loc-left.row",
-      "pageKey": "page-publish",
-      "nodeId": "loc-left",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-publish.loc-icon.image",
-      "pageKey": "page-publish",
-      "nodeId": "loc-icon",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-publish.loc-text.text",
-      "pageKey": "page-publish",
-      "nodeId": "loc-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
+        "label",
         "variant",
-        "as"
+        "active",
+        "disabled",
+        "icon"
       ],
-      "label": "所在位置"
-    },
-    {
-      "slotKey": "page-publish.loc-arrow.text",
-      "pageKey": "page-publish",
-      "nodeId": "loc-arrow",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": ">"
-    },
-    {
-      "slotKey": "page-publish.pub-visibility.row",
-      "pageKey": "page-publish",
-      "regionKey": "page-publish.item-6",
-      "nodeId": "pub-visibility",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-publish.vis-left.row",
-      "pageKey": "page-publish",
-      "nodeId": "vis-left",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-publish.vis-icon.image",
-      "pageKey": "page-publish",
-      "nodeId": "vis-icon",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-publish.vis-text.text",
-      "pageKey": "page-publish",
-      "nodeId": "vis-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "谁可以看"
-    },
-    {
-      "slotKey": "page-publish.vis-value.text",
-      "pageKey": "page-publish",
-      "nodeId": "vis-value",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "公开"
-    },
-    {
-      "slotKey": "page-publish.page-publish-bottom-tabs.tabs",
-      "pageKey": "page-publish",
-      "nodeId": "page-publish-bottom-tabs",
-      "component": "core.tabs",
-      "editableProps": [
-        "tabs",
-        "activeTab"
-      ],
-      "label": "page-publish-bottom-tabs"
+      "aiRole": "primary_cta",
+      "label": "发布并返回动态"
     },
     {
       "slotKey": "page-user.page-user-screen.screen",
       "pageKey": "page-user",
+      "regionKey": "page-user",
       "nodeId": "page-user-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "用户主页"
+      "aiRole": "page_header",
+      "label": "个人主页"
     },
     {
-      "slotKey": "page-user.user-cover.image",
+      "slotKey": "page-user.social-feed-grid-64.grid",
+      "pageKey": "page-user",
+      "regionKey": "page-user.item",
+      "nodeId": "social-feed-grid-64",
+      "component": "core.grid",
+      "editableProps": [
+        "gap",
+        "columns"
+      ],
+      "aiRole": "grid",
+      "label": "南风"
+    },
+    {
+      "slotKey": "page-user.social-feed-image-62.image",
+      "pageKey": "page-user",
+      "regionKey": "page-user.item",
+      "nodeId": "social-feed-image-62",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "social-feed-image-62"
+    },
+    {
+      "slotKey": "page-user.social-feed-stack-63.stack",
+      "pageKey": "page-user",
+      "regionKey": "page-user.item",
+      "nodeId": "social-feed-stack-63",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "南风"
+    },
+    {
+      "slotKey": "page-user.social-feed-image-59.image",
+      "pageKey": "page-user",
+      "regionKey": "page-user.item",
+      "nodeId": "social-feed-image-59",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "social-feed-image-59"
+    },
+    {
+      "slotKey": "page-user.social-feed-text-60.text",
+      "pageKey": "page-user",
+      "regionKey": "page-user.item",
+      "nodeId": "social-feed-text-60",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "南风"
+    },
+    {
+      "slotKey": "page-user.social-feed-text-61.text",
+      "pageKey": "page-user",
+      "regionKey": "page-user.item",
+      "nodeId": "social-feed-text-61",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "记录旅途中的每一片海"
+    },
+    {
+      "slotKey": "page-user.social-feed-grid-74.grid",
+      "pageKey": "page-user",
+      "regionKey": "page-user.k-38",
+      "nodeId": "social-feed-grid-74",
+      "component": "core.grid",
+      "editableProps": [
+        "gap",
+        "columns"
+      ],
+      "aiRole": "grid",
+      "label": "38"
+    },
+    {
+      "slotKey": "page-user.social-feed-stack-67.stack",
+      "pageKey": "page-user",
+      "regionKey": "page-user.k-38",
+      "nodeId": "social-feed-stack-67",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "38"
+    },
+    {
+      "slotKey": "page-user.social-feed-text-65.text",
+      "pageKey": "page-user",
+      "regionKey": "page-user.k-38",
+      "nodeId": "social-feed-text-65",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "38"
+    },
+    {
+      "slotKey": "page-user.social-feed-text-66.text",
+      "pageKey": "page-user",
+      "regionKey": "page-user.k-38",
+      "nodeId": "social-feed-text-66",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "动态"
+    },
+    {
+      "slotKey": "page-user.social-feed-stack-70.stack",
+      "pageKey": "page-user",
+      "regionKey": "page-user.k-38",
+      "nodeId": "social-feed-stack-70",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "126"
+    },
+    {
+      "slotKey": "page-user.social-feed-text-68.text",
+      "pageKey": "page-user",
+      "regionKey": "page-user.k-38",
+      "nodeId": "social-feed-text-68",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "126"
+    },
+    {
+      "slotKey": "page-user.social-feed-text-69.text",
+      "pageKey": "page-user",
+      "regionKey": "page-user.k-38",
+      "nodeId": "social-feed-text-69",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "关注"
+    },
+    {
+      "slotKey": "page-user.social-feed-stack-73.stack",
+      "pageKey": "page-user",
+      "regionKey": "page-user.k-38",
+      "nodeId": "social-feed-stack-73",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "806"
+    },
+    {
+      "slotKey": "page-user.social-feed-text-71.text",
+      "pageKey": "page-user",
+      "regionKey": "page-user.k-38",
+      "nodeId": "social-feed-text-71",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "806"
+    },
+    {
+      "slotKey": "page-user.social-feed-text-72.text",
+      "pageKey": "page-user",
+      "regionKey": "page-user.k-38",
+      "nodeId": "social-feed-text-72",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "粉丝"
+    },
+    {
+      "slotKey": "page-user.social-feed-text-75.text",
       "pageKey": "page-user",
       "regionKey": "page-user.item-2",
-      "nodeId": "user-cover",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-user.user-profile.panel",
-      "pageKey": "page-user",
-      "regionKey": "page-user.item-3",
-      "nodeId": "user-profile",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-user.up-card.panel",
-      "pageKey": "page-user",
-      "regionKey": "page-user.item-3",
-      "nodeId": "up-card",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-user.up-avatar.image",
-      "pageKey": "page-user",
-      "nodeId": "up-avatar",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-user.up-name.text",
-      "pageKey": "page-user",
-      "nodeId": "up-name",
+      "nodeId": "social-feed-text-75",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "小明"
+      "aiRole": "section_header",
+      "label": "最近动态"
     },
     {
-      "slotKey": "page-user.up-bio.text",
+      "slotKey": "page-user.social-feed-row-81.row",
       "pageKey": "page-user",
-      "nodeId": "up-bio",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "热爱生活，分享美好"
-    },
-    {
-      "slotKey": "page-user.up-stats.row",
-      "pageKey": "page-user",
-      "nodeId": "up-stats",
+      "regionKey": "page-user.item-3",
+      "nodeId": "social-feed-row-81",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1889,179 +1329,14 @@
         "align",
         "tone"
       ],
-      "label": "56"
+      "aiRole": "row",
+      "label": "今天的风刚刚好"
     },
     {
-      "slotKey": "page-user.up-posts.stack",
+      "slotKey": "page-user.social-feed-image-76.image",
       "pageKey": "page-user",
-      "nodeId": "up-posts",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "56"
-    },
-    {
-      "slotKey": "page-user.posts-num.text",
-      "pageKey": "page-user",
-      "nodeId": "posts-num",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "56"
-    },
-    {
-      "slotKey": "page-user.posts-label.text",
-      "pageKey": "page-user",
-      "nodeId": "posts-label",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "动态"
-    },
-    {
-      "slotKey": "page-user.up-followers.stack",
-      "pageKey": "page-user",
-      "nodeId": "up-followers",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "230"
-    },
-    {
-      "slotKey": "page-user.followers-num.text",
-      "pageKey": "page-user",
-      "nodeId": "followers-num",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "230"
-    },
-    {
-      "slotKey": "page-user.followers-label.text",
-      "pageKey": "page-user",
-      "nodeId": "followers-label",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "粉丝"
-    },
-    {
-      "slotKey": "page-user.up-following.stack",
-      "pageKey": "page-user",
-      "nodeId": "up-following",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "128"
-    },
-    {
-      "slotKey": "page-user.following-num.text",
-      "pageKey": "page-user",
-      "nodeId": "following-num",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "128"
-    },
-    {
-      "slotKey": "page-user.following-label.text",
-      "pageKey": "page-user",
-      "nodeId": "following-label",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "关注"
-    },
-    {
-      "slotKey": "page-user.user-posts.panel",
-      "pageKey": "page-user",
-      "regionKey": "page-user.item-4",
-      "nodeId": "user-posts",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "好友动态"
-    },
-    {
-      "slotKey": "page-user.posts-title.text",
-      "pageKey": "page-user",
-      "regionKey": "page-user.item-4",
-      "nodeId": "posts-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "好友动态"
-    },
-    {
-      "slotKey": "page-user.posts-list.stack",
-      "pageKey": "page-user",
-      "regionKey": "page-user.item-4",
-      "nodeId": "posts-list",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "周末的午后，来杯咖啡☕"
-    },
-    {
-      "slotKey": "page-user.upost-1.panel",
-      "pageKey": "page-user",
-      "nodeId": "upost-1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "周末的午后，来杯咖啡☕"
-    },
-    {
-      "slotKey": "page-user.upost1-text.text",
-      "pageKey": "page-user",
-      "nodeId": "upost1-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "周末的午后，来杯咖啡☕"
-    },
-    {
-      "slotKey": "page-user.upost1-img.image",
-      "pageKey": "page-user",
-      "nodeId": "upost1-img",
+      "regionKey": "page-user.item-3",
+      "nodeId": "social-feed-image-76",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -2070,33 +1345,150 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "image",
+      "label": "social-feed-image-76"
     },
     {
-      "slotKey": "page-user.page-user-primary-action.button",
+      "slotKey": "page-user.social-feed-stack-79.stack",
       "pageKey": "page-user",
-      "regionKey": "page-user.item-5",
-      "nodeId": "page-user-primary-action",
-      "component": "core.button",
+      "regionKey": "page-user.item-3",
+      "nodeId": "social-feed-stack-79",
+      "component": "core.stack",
       "editableProps": [
-        "label",
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "今天的风刚刚好"
+    },
+    {
+      "slotKey": "page-user.social-feed-text-77.text",
+      "pageKey": "page-user",
+      "regionKey": "page-user.item-3",
+      "nodeId": "social-feed-text-77",
+      "component": "core.text",
+      "editableProps": [
+        "text",
         "variant",
-        "active",
-        "disabled",
-        "icon"
+        "as"
       ],
-      "label": "发布动态"
+      "aiRole": "text",
+      "label": "今天的风刚刚好"
     },
     {
-      "slotKey": "page-user.page-user-bottom-tabs.tabs",
+      "slotKey": "page-user.social-feed-text-78.text",
       "pageKey": "page-user",
-      "nodeId": "page-user-bottom-tabs",
-      "component": "core.tabs",
+      "regionKey": "page-user.item-3",
+      "nodeId": "social-feed-text-78",
+      "component": "core.text",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "text",
+        "variant",
+        "as"
       ],
-      "label": "page-user-bottom-tabs"
+      "aiRole": "text",
+      "label": "18 分钟前"
+    },
+    {
+      "slotKey": "page-user.social-feed-text-80.text",
+      "pageKey": "page-user",
+      "regionKey": "page-user.item-3",
+      "nodeId": "social-feed-text-80",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "›"
+    },
+    {
+      "slotKey": "page-user.social-feed-row-86.row",
+      "pageKey": "page-user",
+      "regionKey": "page-user.item-4",
+      "nodeId": "social-feed-row-86",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "黄昏时的湖岸"
+    },
+    {
+      "slotKey": "page-user.social-feed-image-82.image",
+      "pageKey": "page-user",
+      "regionKey": "page-user.item-4",
+      "nodeId": "social-feed-image-82",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "social-feed-image-82"
+    },
+    {
+      "slotKey": "page-user.social-feed-stack-85.stack",
+      "pageKey": "page-user",
+      "regionKey": "page-user.item-4",
+      "nodeId": "social-feed-stack-85",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "黄昏时的湖岸"
+    },
+    {
+      "slotKey": "page-user.social-feed-text-83.text",
+      "pageKey": "page-user",
+      "regionKey": "page-user.item-4",
+      "nodeId": "social-feed-text-83",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "黄昏时的湖岸"
+    },
+    {
+      "slotKey": "page-user.social-feed-text-84.text",
+      "pageKey": "page-user",
+      "regionKey": "page-user.item-4",
+      "nodeId": "social-feed-text-84",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "昨天 18:30"
+    },
+    {
+      "slotKey": "page-user.social-feed-tabbar-87.tabbar",
+      "pageKey": "page-user",
+      "regionKey": "page-user.social-feed-tabbar-87",
+      "nodeId": "social-feed-tabbar-87",
+      "component": "core.tabbar",
+      "editableProps": [
+        "items",
+        "active",
+        "icons"
+      ],
+      "aiRole": "page_footer_nav",
+      "label": "social-feed-tabbar-87"
     }
   ],
   "patterns": [
@@ -2104,18 +1496,18 @@
       "patternKey": "page-feed.item.pattern",
       "pageKey": "page-feed",
       "regionKey": "page-feed.item",
-      "sourceRootNodeId": "social-story-0",
-      "parentNodeId": "social-story-row",
+      "sourceRootNodeId": "social-feed-stack-4",
+      "parentNodeId": "social-feed-row-6",
       "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-feed.social-story-img-0.image",
-          "prop": "alt"
+          "fieldKey": "social-feed-text-2",
+          "slotKey": "page-feed.social-feed-text-2.text",
+          "prop": "text"
         },
         {
-          "fieldKey": "social-story-name-0",
-          "slotKey": "page-feed.social-story-name-0.text",
+          "fieldKey": "social-feed-text-3",
+          "slotKey": "page-feed.social-feed-text-3.text",
           "prop": "text"
         }
       ],
@@ -2125,25 +1517,15 @@
     {
       "patternKey": "page-feed.item.pattern-2",
       "pageKey": "page-feed",
-      "regionKey": "page-feed.item-2",
-      "sourceRootNodeId": "social-composer-row",
-      "parentNodeId": "social-composer-card",
-      "itemAlias": "core.row",
+      "regionKey": "page-feed.item-3",
+      "sourceRootNodeId": "social-feed-text-9",
+      "parentNodeId": "social-feed-row-11",
+      "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-feed.social-my-avatar.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "social-input-text",
-          "slotKey": "page-feed.social-input-text.text",
+          "fieldKey": "social-feed-text-9",
+          "slotKey": "page-feed.social-feed-text-9.text",
           "prop": "text"
-        },
-        {
-          "fieldKey": "label",
-          "slotKey": "page-feed.social-photo-action.button",
-          "prop": "label"
         }
       ],
       "minItems": 0,
@@ -2152,49 +1534,24 @@
     {
       "patternKey": "page-feed.item.pattern-3",
       "pageKey": "page-feed",
-      "regionKey": "page-feed.item-3",
-      "sourceRootNodeId": "social-card-0",
-      "parentNodeId": "social-card-feed",
-      "itemAlias": "core.panel",
+      "regionKey": "page-feed.item-4",
+      "sourceRootNodeId": "social-feed-row-16",
+      "parentNodeId": "social-feed-stack-19",
+      "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-feed.social-card-avatar-0.image",
-          "prop": "alt"
+          "fieldKey": "src",
+          "slotKey": "page-feed.social-feed-image-12.image",
+          "prop": "src"
         },
         {
-          "fieldKey": "social-card-name-0",
-          "slotKey": "page-feed.social-card-name-0.text",
+          "fieldKey": "social-feed-text-13",
+          "slotKey": "page-feed.social-feed-text-13.text",
           "prop": "text"
         },
         {
-          "fieldKey": "social-card-time-0",
-          "slotKey": "page-feed.social-card-time-0.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "social-card-text-0",
-          "slotKey": "page-feed.social-card-text-0.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "alt",
-          "slotKey": "page-feed.social-img-0-0.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "alt",
-          "slotKey": "page-feed.social-img-0-1.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "alt",
-          "slotKey": "page-feed.social-img-0-2.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "social-like-0",
-          "slotKey": "page-feed.social-like-0.text",
+          "fieldKey": "social-feed-text-14",
+          "slotKey": "page-feed.social-feed-text-14.text",
           "prop": "text"
         }
       ],
@@ -2204,24 +1561,19 @@
     {
       "patternKey": "page-detail.item.pattern",
       "pageKey": "page-detail",
-      "regionKey": "page-detail.item-3",
-      "sourceRootNodeId": "dp-header",
-      "parentNodeId": "detail-post",
-      "itemAlias": "core.row",
+      "regionKey": "page-detail.item",
+      "sourceRootNodeId": "social-feed-stack-25",
+      "parentNodeId": "social-feed-row-27",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-detail.dp-avatar.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "dp-name",
-          "slotKey": "page-detail.dp-name.text",
+          "fieldKey": "social-feed-text-23",
+          "slotKey": "page-detail.social-feed-text-23.text",
           "prop": "text"
         },
         {
-          "fieldKey": "dp-time",
-          "slotKey": "page-detail.dp-time.text",
+          "fieldKey": "social-feed-text-24",
+          "slotKey": "page-detail.social-feed-text-24.text",
           "prop": "text"
         }
       ],
@@ -2229,32 +1581,61 @@
       "maxItems": 50
     },
     {
-      "patternKey": "page-detail.k-3.pattern",
+      "patternKey": "page-detail.item.pattern-2",
       "pageKey": "page-detail",
-      "regionKey": "page-detail.k-3",
-      "sourceRootNodeId": "comment-item",
-      "parentNodeId": "comment-section",
-      "itemAlias": "core.row",
+      "regionKey": "page-detail.item-3",
+      "sourceRootNodeId": "social-feed-stack-37",
+      "parentNodeId": "social-feed-row-38",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-detail.ci-avatar.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "ci-name",
-          "slotKey": "page-detail.ci-name.text",
+          "fieldKey": "social-feed-text-35",
+          "slotKey": "page-detail.social-feed-text-35.text",
           "prop": "text"
         },
         {
-          "fieldKey": "ci-text",
-          "slotKey": "page-detail.ci-text.text",
+          "fieldKey": "social-feed-text-36",
+          "slotKey": "page-detail.social-feed-text-36.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-detail.item.pattern-3",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item-4",
+      "sourceRootNodeId": "social-feed-stack-42",
+      "parentNodeId": "social-feed-row-43",
+      "itemAlias": "core.stack",
+      "fields": [
+        {
+          "fieldKey": "social-feed-text-40",
+          "slotKey": "page-detail.social-feed-text-40.text",
           "prop": "text"
         },
         {
-          "fieldKey": "ci-time",
-          "slotKey": "page-detail.ci-time.text",
+          "fieldKey": "social-feed-text-41",
+          "slotKey": "page-detail.social-feed-text-41.text",
           "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-detail.item.pattern-4",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item-5",
+      "sourceRootNodeId": "social-feed-button-44",
+      "parentNodeId": "social-feed-row-46",
+      "itemAlias": "core.button",
+      "fields": [
+        {
+          "fieldKey": "label",
+          "slotKey": "page-detail.social-feed-button-44.button",
+          "prop": "label"
         }
       ],
       "minItems": 0,
@@ -2263,14 +1644,14 @@
     {
       "patternKey": "page-publish.item.pattern",
       "pageKey": "page-publish",
-      "regionKey": "page-publish.item-3",
-      "sourceRootNodeId": "pub-cancel",
-      "parentNodeId": "pub-header",
+      "regionKey": "page-publish.item-2",
+      "sourceRootNodeId": "social-feed-text-50",
+      "parentNodeId": "social-feed-row-52",
       "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "pub-cancel",
-          "slotKey": "page-publish.pub-cancel.text",
+          "fieldKey": "social-feed-text-50",
+          "slotKey": "page-publish.social-feed-text-50.text",
           "prop": "text"
         }
       ],
@@ -2280,58 +1661,14 @@
     {
       "patternKey": "page-publish.item.pattern-2",
       "pageKey": "page-publish",
-      "regionKey": "page-publish.item-4",
-      "sourceRootNodeId": "pub-textarea",
-      "parentNodeId": "pub-content",
+      "regionKey": "page-publish.item-3",
+      "sourceRootNodeId": "social-feed-text-53",
+      "parentNodeId": "social-feed-row-55",
       "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "pub-textarea",
-          "slotKey": "page-publish.pub-textarea.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-publish.item.pattern-3",
-      "pageKey": "page-publish",
-      "regionKey": "page-publish.item-5",
-      "sourceRootNodeId": "pub-img-grid",
-      "parentNodeId": "pub-images",
-      "itemAlias": "core.grid",
-      "fields": [
-        {
-          "fieldKey": "alt",
-          "slotKey": "page-publish.pub-add-icon.image",
-          "prop": "alt"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-publish.item.pattern-4",
-      "pageKey": "page-publish",
-      "regionKey": "page-publish.item-6",
-      "sourceRootNodeId": "pub-location",
-      "parentNodeId": "pub-options",
-      "itemAlias": "core.row",
-      "fields": [
-        {
-          "fieldKey": "alt",
-          "slotKey": "page-publish.loc-icon.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "loc-text",
-          "slotKey": "page-publish.loc-text.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "loc-arrow",
-          "slotKey": "page-publish.loc-arrow.text",
+          "fieldKey": "social-feed-text-53",
+          "slotKey": "page-publish.social-feed-text-53.text",
           "prop": "text"
         }
       ],
@@ -2341,49 +1678,46 @@
     {
       "patternKey": "page-user.item.pattern",
       "pageKey": "page-user",
-      "regionKey": "page-user.item-3",
-      "sourceRootNodeId": "up-card",
-      "parentNodeId": "user-profile",
-      "itemAlias": "core.panel",
+      "regionKey": "page-user.item",
+      "sourceRootNodeId": "social-feed-stack-63",
+      "parentNodeId": "social-feed-grid-64",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-user.up-avatar.image",
-          "prop": "alt"
+          "fieldKey": "src",
+          "slotKey": "page-user.social-feed-image-59.image",
+          "prop": "src"
         },
         {
-          "fieldKey": "up-name",
-          "slotKey": "page-user.up-name.text",
+          "fieldKey": "social-feed-text-60",
+          "slotKey": "page-user.social-feed-text-60.text",
           "prop": "text"
         },
         {
-          "fieldKey": "up-bio",
-          "slotKey": "page-user.up-bio.text",
+          "fieldKey": "social-feed-text-61",
+          "slotKey": "page-user.social-feed-text-61.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-user.k-38.pattern",
+      "pageKey": "page-user",
+      "regionKey": "page-user.k-38",
+      "sourceRootNodeId": "social-feed-stack-67",
+      "parentNodeId": "social-feed-grid-74",
+      "itemAlias": "core.stack",
+      "fields": [
+        {
+          "fieldKey": "social-feed-text-65",
+          "slotKey": "page-user.social-feed-text-65.text",
           "prop": "text"
         },
         {
-          "fieldKey": "posts-num",
-          "slotKey": "page-user.posts-num.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "posts-label",
-          "slotKey": "page-user.posts-label.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "followers-num",
-          "slotKey": "page-user.followers-num.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "followers-label",
-          "slotKey": "page-user.followers-label.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "following-num",
-          "slotKey": "page-user.following-num.text",
+          "fieldKey": "social-feed-text-66",
+          "slotKey": "page-user.social-feed-text-66.text",
           "prop": "text"
         }
       ],
@@ -2393,20 +1727,42 @@
     {
       "patternKey": "page-user.item.pattern-2",
       "pageKey": "page-user",
-      "regionKey": "page-user.item-4",
-      "sourceRootNodeId": "posts-list",
-      "parentNodeId": "user-posts",
+      "regionKey": "page-user.item-3",
+      "sourceRootNodeId": "social-feed-stack-79",
+      "parentNodeId": "social-feed-row-81",
       "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "upost1-text",
-          "slotKey": "page-user.upost1-text.text",
+          "fieldKey": "social-feed-text-77",
+          "slotKey": "page-user.social-feed-text-77.text",
           "prop": "text"
         },
         {
-          "fieldKey": "alt",
-          "slotKey": "page-user.upost1-img.image",
-          "prop": "alt"
+          "fieldKey": "social-feed-text-78",
+          "slotKey": "page-user.social-feed-text-78.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-user.item.pattern-3",
+      "pageKey": "page-user",
+      "regionKey": "page-user.item-4",
+      "sourceRootNodeId": "social-feed-stack-85",
+      "parentNodeId": "social-feed-row-86",
+      "itemAlias": "core.stack",
+      "fields": [
+        {
+          "fieldKey": "social-feed-text-83",
+          "slotKey": "page-user.social-feed-text-83.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "social-feed-text-84",
+          "slotKey": "page-user.social-feed-text-84.text",
+          "prop": "text"
         }
       ],
       "minItems": 0,
@@ -2418,7 +1774,7 @@
     "items": [
       {
         "key": "page-feed",
-        "label": "动态首页",
+        "label": "同好圈",
         "pageKey": "page-feed",
         "pageId": "page-feed"
       },
@@ -2436,7 +1792,7 @@
       },
       {
         "key": "page-user",
-        "label": "用户主页",
+        "label": "个人主页",
         "pageKey": "page-user",
         "pageId": "page-user"
       }
@@ -2444,34 +1800,52 @@
   },
   "constraints": {
     "devices": [
-      "miniapp",
       "mobile"
     ]
   },
   "styleProfile": {
     "colors": [
-      "#a21caf",
-      "#86198f",
-      "#f0abfc",
-      "#2a1a2e",
-      "#6a5a6e",
-      "#eedeee",
-      "#fbf5fc",
+      "#12618b",
+      "#18232e",
+      "#647182",
       "#ffffff"
     ],
-    "fontSizes": [],
-    "fontWeights": [],
-    "spacing": [],
-    "radius": [],
-    "shadows": [],
+    "fontSizes": [
+      "10px"
+    ],
+    "fontWeights": [
+      "var(--app-font-weight-regular)",
+      "var(--app-font-weight-medium)",
+      "var(--app-font-weight-bold)"
+    ],
+    "spacing": [
+      "var(--app-space-1)",
+      "var(--app-space-2)",
+      "var(--app-space-3)",
+      "var(--app-space-4)",
+      "var(--app-space-6)",
+      "var(--app-space-8)",
+      "var(--app-space-12)"
+    ],
+    "radius": [
+      "10px"
+    ],
+    "shadows": [
+      "var(--app-shadow-xs)",
+      "var(--app-shadow-sm)",
+      "var(--app-shadow-md)",
+      "var(--app-shadow-lg)",
+      "var(--app-shadow-brand-md)"
+    ],
     "commonLayoutPatterns": [
-      "row",
-      "panel",
-      "stack",
       "button",
-      "biz-hero-banner",
-      "search",
-      "image"
+      "grid",
+      "image",
+      "input",
+      "row",
+      "stack",
+      "tabbar",
+      "text"
     ]
   }
 }

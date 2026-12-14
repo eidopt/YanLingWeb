@@ -6,7 +6,7 @@ import { type FormEvent, type KeyboardEvent, type ReactNode, type RefObject, use
 import type { Components } from 'react-markdown';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Box, Button, Heading, Stack, Text, TextArea } from 'ui/base';
+import { Box, Button, Heading, Stack, Text, TextArea, TextLink } from 'ui/base';
 
 export interface ChatClarification {
   question: string;
@@ -51,27 +51,27 @@ export interface ChatPanelProps {
 }
 
 const markdownComponents: Components = {
-  a({ children, href, ...props }) {
+  a({ children, href, node: _node, ...props }) {
     return (
-      <a {...props} href={href} target="_blank" rel="noreferrer">
+      <TextLink {...props} href={href} target="_blank" rel="noreferrer">
         {children}
-      </a>
+      </TextLink>
     );
   },
-  code({ children, className, ...props }) {
+  code({ children, className, node: _node, ...props }) {
     const codeClassName = className ? `${className} ${styles.blockCode}` : styles.inlineCode;
 
     return (
-      <code {...props} className={codeClassName}>
+      <Text as="code" {...props} className={codeClassName}>
         {children}
-      </code>
+      </Text>
     );
   },
-  pre({ children, ...props }) {
+  pre({ children, node: _node, ...props }) {
     return (
-      <pre {...props} className={styles.codeBlock}>
+      <Text as="pre" {...props} className={styles.codeBlock}>
         {children}
-      </pre>
+      </Text>
     );
   },
 };
@@ -216,12 +216,16 @@ export function ChatPanel({
                       size="sm"
                       variant="secondary"
                     >
-                      <span className={styles.optionContent}>
-                        <span className={styles.optionLabel}>{option.label}</span>
+                      <Text as="span" className={styles.optionContent}>
+                        <Text as="span" className={styles.optionLabel}>
+                          {option.label}
+                        </Text>
                         {option.description ? (
-                          <span className={styles.optionDescription}>{option.description}</span>
+                          <Text as="span" className={styles.optionDescription}>
+                            {option.description}
+                          </Text>
                         ) : null}
-                      </span>
+                      </Text>
                     </Button>
                   ))}
                 </Box>

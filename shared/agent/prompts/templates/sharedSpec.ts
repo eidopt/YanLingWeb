@@ -1,3 +1,4 @@
+import { MOBILE_LAYOUT_SPEC } from '../../../theme-layout/mobileLayout';
 import { TEMPLATE_DESIGN_PRINCIPLES } from './designPrinciples';
 
 export const TEMPLATE_PIPELINE_SHARED_SPEC = [
@@ -45,7 +46,7 @@ export const TEMPLATE_PIPELINE_SHARED_SPEC = [
   '',
   '## 图片/视觉资产规则',
   '',
-  '每页至少 2-3 个 visualAsset，总计 8-15 个。provider="ai-image" 的 prompt 写英文 30-50 字，',
+  '每页 2-3 个 visualAsset，全站控制在 6-12 个，关键封面/主卡片用 ai-image（上限 6 张）。provider="ai-image" 的 prompt 写英文 30-45 字，',
   '描述具体场景（如 "Fresh blueberries in clear box, white background, food photo"）。',
   '人物默认东亚/亚洲。placeholder 用 iconColor + cssVars 主色。',
   '每个 visualAsset: { id, nodeId, pageId, role, prompt, alt, status:"pending", provider }',
@@ -60,4 +61,5 @@ export const TEMPLATE_PIPELINE_SHARED_SPEC = [
   'biz-service-card: root=panel>stack(image,text(title),row(tag,button))',
   '',
   TEMPLATE_DESIGN_PRINCIPLES,
+  MOBILE_LAYOUT_SPEC,
 ].join('\n');

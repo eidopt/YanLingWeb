@@ -1,9 +1,10 @@
 import type { ProviderMessage } from '../providers/types';
+import { getContextWindow } from '../utils/tokens';
 import { autoCompactIfNeeded, createAutoCompactState } from './autoCompact';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-function largeToolExchange(index: number): ProviderMessage[] {
+function largeToolExchange(index: number, length: number): ProviderMessage[] {
   const toolCallId = `tool-${index}`;
   return [
     {
@@ -15,7 +16,7 @@ function largeToolExchange(index: number): ProviderMessage[] {
     },
     {
       role: 'tool_result',
-      content: JSON.stringify({ success: true, data: 'x'.repeat(400_000), index }),
+      content: JSON.stringify({ success: true, data: 'x'.repeat(length), index }),
       toolCallId,
     },
   ];
@@ -27,9 +28,11 @@ function contentText(message: ProviderMessage | undefined): string {
 
 void describe('autoCompactIfNeeded', () => {
   void it('uses prefix-safe micro compaction for moderate overflow', async () => {
+    // 8 ASCII payloads at ~3 characters per estimated token, targeting 125% of the window.
+    const length = Math.floor((getContextWindow('gpt-5') * 1.25 * 3) / 8);
     const messages: ProviderMessage[] = [
       { role: 'system', content: 'stable prefix' },
-      ...Array.from({ length: 8 }, (_, index) => largeToolExchange(index)).flat(),
+      ...Array.from({ length: 8 }, (_, index) => largeToolExchange(index, length)).flat(),
       { role: 'user', content: 'continue' },
     ];
 

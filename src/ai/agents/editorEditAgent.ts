@@ -1,5 +1,4 @@
-﻿import { resolveSemanticTargetNodeId } from '../../ui/editor/services/semanticTargets';
-import { autoCompactIfNeeded, createAutoCompactState } from '../core/compact/autoCompact';
+﻿import { autoCompactIfNeeded, createAutoCompactState } from '../core/compact/autoCompact';
 import type { AIProvider, ProviderMessage } from '../core/providers/types';
 import { formatUiIntentPlanForPrompt, planUiIntent } from '../planning/uiIntentRouter';
 import {
@@ -23,6 +22,7 @@ import {
   inferUiDesignSkillContext,
   QueryLoop,
 } from '@shared/agent/browser';
+import { compileEditorTargets, resolveEditorSemanticTarget } from '@shared/agent/browser/editorInstructions';
 import type {
   AgentConversationMessage,
   AgentEvalScenario,
@@ -197,7 +197,11 @@ export class EditorEditAgent {
         }
         try {
           const edit = editorToolCallToOperations(name, args);
-          const operations = parseOperations(edit.operations);
+          const operations = parseOperations(
+            compileEditorTargets(currentDocument, parseOperations(edit.operations), {
+              selectedNodeId: input.selectedNode?.id,
+            }),
+          );
           const missing = firstMissingExistingNode(currentDocument, operations);
           if (missing) {
             call.error = missing.error;
@@ -212,7 +216,7 @@ export class EditorEditAgent {
             reason,
             selectedNodeId: input.selectedNode?.id ?? null,
             resolveSemanticTarget: (document, target, selectedNodeId) =>
-              resolveSemanticTargetNodeId(document, { target, selectedNodeId }),
+              resolveEditorSemanticTarget(document, target, selectedNodeId),
           });
           const isFullSuccess = result.errors.length === 0;
           const hasAppliedOps = result.applied.length > 0;

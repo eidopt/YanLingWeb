@@ -32,7 +32,8 @@ export function ThemeToggleButton({ variant = 'nav' }: ThemeToggleButtonProps) {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <button
+    <Button
+      variant="embedded"
       type="button"
       className={styles.themeToggle}
       data-variant={variant}
@@ -41,7 +42,7 @@ export function ThemeToggleButton({ variant = 'nav' }: ThemeToggleButtonProps) {
       title={theme === 'dark' ? '浅色模式' : '深色模式'}
     >
       {theme === 'dark' ? <SunIcon width={16} height={16} /> : <MoonIcon width={16} height={16} />}
-    </button>
+    </Button>
   );
 }
 

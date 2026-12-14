@@ -4,6 +4,7 @@ import { asBoolean, asNumber, asString } from '../../valueResolvers';
 import type { RateProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './RateNode.module.css';
+import { Text } from 'ui/base';
 
 export function RateNode({ props, nodeLayoutStyle }: CoreNodeProps<RateProps>) {
   const value = asNumber(props.value, 0);
@@ -16,19 +17,20 @@ export function RateNode({ props, nodeLayoutStyle }: CoreNodeProps<RateProps>) {
   }));
 
   return (
-    <span
+    <Text
+      as="span"
       className={styles.rate}
       data-disabled={disabled ? 'true' : undefined}
       style={{
-        ...nodeLayoutStyle,
         fontSize: size || undefined,
+        ...nodeLayoutStyle,
       }}
     >
       {stars.map((star) => (
-        <span key={star.key} className={star.filled ? styles.starFilled : styles.starEmpty}>
+        <Text as="span" key={star.key} className={star.filled ? styles.starFilled : styles.starEmpty}>
           {star.filled ? '★' : '☆'}
-        </span>
+        </Text>
       ))}
-    </span>
+    </Text>
   );
 }

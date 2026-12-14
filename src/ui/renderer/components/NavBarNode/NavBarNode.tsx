@@ -5,6 +5,7 @@ import type { NavBarProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './NavBarNode.module.css';
 import { cx } from 'base/classname';
+import { Box, Text } from 'ui/base';
 
 export function NavBarNode({ props, children, nodeLayoutStyle }: CoreNodeProps<NavBarProps>) {
   const title = asString(props.title);
@@ -14,21 +15,26 @@ export function NavBarNode({ props, children, nodeLayoutStyle }: CoreNodeProps<N
   const transparent = asBoolean(props.transparent);
 
   return (
-    <nav
+    <Box
+      as="nav"
       className={cx(styles.navbar, fixed && styles.fixed, transparent && styles.transparent)}
       style={nodeLayoutStyle}
     >
-      <div className={styles.inner}>
-        <div className={styles.left}>
-          {leftArrow ? <span className={styles.arrow} aria-hidden="true">&larr;</span> : null}
-        </div>
-        <div className={styles.center}>
-          {title ? <div className={styles.title}>{title}</div> : null}
-          {subtitle ? <div className={styles.subtitle}>{subtitle}</div> : null}
-        </div>
-        <div className={styles.right} />
-      </div>
-      {children.length > 0 ? <div className={styles.body}>{children}</div> : null}
-    </nav>
+      <Box className={styles.inner}>
+        <Box className={styles.left}>
+          {leftArrow ? (
+            <Text as="span" className={styles.arrow} aria-hidden="true">
+              &larr;
+            </Text>
+          ) : null}
+        </Box>
+        <Box className={styles.center}>
+          {title ? <Box className={styles.title}>{title}</Box> : null}
+          {subtitle ? <Box className={styles.subtitle}>{subtitle}</Box> : null}
+        </Box>
+        <Box className={styles.right} />
+      </Box>
+      {children.length > 0 ? <Box className={styles.body}>{children}</Box> : null}
+    </Box>
   );
 }

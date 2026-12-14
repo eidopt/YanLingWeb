@@ -1,6 +1,7 @@
 'use client';
 
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { Box, Text } from 'ui/base';
 
 type ResetKeys = readonly unknown[];
 
@@ -58,10 +59,12 @@ export class RendererErrorBoundary extends Component<RendererErrorBoundaryProps,
   render() {
     if (this.state.error) {
       return (
-        <div className="renderer-error-boundary" role="alert">
-          <strong>此区域渲染失败</strong>
-          <p>该模板节点存在异常，已跳过渲染。请调整内容或切换页面后重试。</p>
-        </div>
+        <Box className="renderer-error-boundary" role="alert">
+          <Text as="strong" weight="bold">
+            此区域渲染失败
+          </Text>
+          <Text>该模板节点存在异常，已跳过渲染。请调整内容或切换页面后重试。</Text>
+        </Box>
       );
     }
 

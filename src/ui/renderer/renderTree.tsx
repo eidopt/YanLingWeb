@@ -11,6 +11,7 @@ import { resolveNodeStyle } from './styleResolvers';
 import { renderComponentTemplate } from './templateInterpreter';
 import type { DynamicThemeNodeShellContext, DynamicThemeRendererState, ThemeRuntime } from './types';
 import { Fragment, memo, type ReactNode } from 'react';
+import { Box } from 'ui/base';
 
 interface ThemeNodeViewProps {
   runtime: ThemeRuntime;
@@ -80,6 +81,7 @@ function ThemeNodeView({ runtime, state, node, renderNodeShell, parent, index }:
     // 即使 SchemaGen 没显式标 slot:"footer" 也能正确固定 —— 否则 tabbar 混进可滚动
     // body 区、看起来"没有底栏"。存量与未来模板通治。
     __slots: node.children?.map((child) => child.slot ?? (child.alias === 'core.tabbar' ? 'footer' : 'body')) ?? [],
+    __childPins: node.children?.map((child) => child.layout.pin ?? 'none') ?? [],
     __childFlowRows: node.children?.map((child, childIndex) => child.layout.flowRow ?? childIndex + 1) ?? [],
     __hasAbsoluteChildren: node.children?.some((child) => child.layout.mode === 'absolute') ?? false,
     __applyNodeLayoutStyle: !(renderNodeShell && !isRoot),
@@ -101,9 +103,9 @@ function ThemeNodeView({ runtime, state, node, renderNodeShell, parent, index }:
 
   if (!node.alias.startsWith('core.')) {
     return (
-      <div key={node.id} style={nodeStyle} data-parent-alias={parent?.alias ?? ''}>
+      <Box key={node.id} style={nodeStyle} data-parent-alias={parent?.alias ?? ''}>
         {resolved}
-      </div>
+      </Box>
     );
   }
 

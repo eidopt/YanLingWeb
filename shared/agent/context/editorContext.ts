@@ -1,3 +1,4 @@
+import { indexPage } from '../../theme-layout/nodeSemantics';
 import { CONTAINER_ALIASES } from '../editor/applyEditorInstructions.helpers';
 import { formatEditorSemanticTargetLandmarks } from '../editor/semanticTargetResolver';
 import { buildTemplateProfile } from '../template/buildTemplateProfile';
@@ -12,6 +13,7 @@ import type {
 
 const MAX_NODE_SUMMARY_COUNT = 80;
 const MAX_TRIMMED_CANDIDATE_COUNT = 36;
+const MAX_FOLLOWUP_CANDIDATE_COUNT = 12;
 const MAX_CONVERSATION_CONTEXT_CHARS = 500_000;
 const MAX_CONVERSATION_MESSAGE_CHARS = 40_000;
 const MAX_TEMPLATE_CONFIG_JSON_CHARS = 16_000;
@@ -49,6 +51,8 @@ function summarizeProps(props: Record<string, unknown> | undefined): string {
 function summarizeLayout(node: ThemeLayoutNode): string {
   return [
     `mode=${node.layout.mode}`,
+    node.layout.pin ? `pin=${node.layout.pin}` : '',
+    node.layout.scroll ? `scroll=${node.layout.scroll}` : '',
     node.layout.width ? `width=${String(node.layout.width)}` : '',
     typeof node.layout.flowRow === 'number' ? `row=${String(node.layout.flowRow)}` : '',
     typeof node.layout.order === 'number' ? `order=${String(node.layout.order)}` : '',
@@ -209,6 +213,7 @@ export function buildNodeCandidateSet(root: ThemeLayoutNode, allowedIds?: Set<st
   let totalCount = 0;
   let emittedCount = 0;
   const MAX_LINES = 80;
+  const semantics = new Map(indexPage(root, root.id).map((e) => [e.node.id, e]));
 
   const collect = (node: ThemeLayoutNode, depth: number) => {
     totalCount += 1;
@@ -219,6 +224,13 @@ export function buildNodeCandidateSet(root: ThemeLayoutNode, allowedIds?: Set<st
 
       // 关键消歧 props
       const keyProps: string[] = [];
+      const entry = semantics.get(node.id);
+      if (entry?.role && entry.role !== node.alias.slice(5)) {
+        keyProps.push('role=' + entry.role);
+      }
+      if (entry?.row) {
+        keyProps.push('grid=' + entry.row + ',' + entry.column);
+      }
       if (node.props?.variant && typeof node.props.variant === 'string') {
         keyProps.push(`variant=${node.props.variant}`);
       }
@@ -442,6 +454,8 @@ export function buildEditorContext(
 }
 
 export function buildEditorStablePrefixContext(components: readonly ThemeComponentDescriptor[]): string {
+  const coreOnly = components.filter((component) => component.alias.startsWith('core.'));
+  const stableComponents = coreOnly.length > 0 ? coreOnly : [...components];
   return [
     'Stable editor contract:',
     '- The component catalog below is stable prefix context. Use only these aliases.',
@@ -449,8 +463,16 @@ export function buildEditorStablePrefixContext(components: readonly ThemeCompone
     '- Prefer exact prop updates over broad rewrites.',
     '',
     'Available component catalog:',
-    summarizeComponents([...components]),
+    summarizeComponents(stableComponents),
   ].join('\n');
+}
+
+export function buildEditorCustomComponentsContext(components: readonly ThemeComponentDescriptor[]): string {
+  const customOnly = components.filter((component) => !component.alias.startsWith('core.'));
+  if (customOnly.length === 0) {
+    return '';
+  }
+  return ['Custom template components:', summarizeComponents(customOnly)].join('\n');
 }
 
 export function buildEditorVolatileContext(
@@ -498,6 +520,49 @@ export function buildEditorVolatileContext(
     .join('\n');
 }
 
+function buildRankedCandidateSet(
+  layout: ThemeLayoutNode,
+  selectedNodeId: string | undefined,
+  prompt: string,
+  maxCandidates: number,
+  alwaysTrim: boolean,
+): string {
+  const nodes: { node: ThemeLayoutNode; depth: number; parentId?: string }[] = [];
+  collectNodes(layout, nodes);
+  if (!alwaysTrim && nodes.length <= MAX_NODE_SUMMARY_COUNT) {
+    return buildNodeCandidateSet(layout);
+  }
+  const promptTokens = normalizedSearchTokens(prompt);
+  const parentById = new Map<string, string>();
+  for (const item of nodes) {
+    if (item.parentId) {
+      parentById.set(item.node.id, item.parentId);
+    }
+  }
+  const allowedIds = new Set<string>();
+  const addWithAncestors = (nodeId: string): void => {
+    let current: string | undefined = nodeId;
+    while (current && !allowedIds.has(current)) {
+      allowedIds.add(current);
+      current = parentById.get(current);
+    }
+  };
+  if (selectedNodeId) {
+    addWithAncestors(selectedNodeId);
+  }
+  const topScored = nodes
+    .map((item) => ({
+      item,
+      score: scoreNodeForPrompt(item, promptTokens, selectedNodeId),
+    }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, maxCandidates);
+  for (const { item } of topScored) {
+    addWithAncestors(item.node.id);
+  }
+  return buildNodeCandidateSet(layout, allowedIds);
+}
+
 export function buildEditorTrimmedVolatileContext(
   document: ThemeLayoutDocument,
   pages: AgentPageContext[] | undefined,
@@ -505,44 +570,14 @@ export function buildEditorTrimmedVolatileContext(
   selectedDescriptor: ThemeComponentDescriptor | null | undefined,
   prompt: string,
 ): string {
-  const nodes: { node: ThemeLayoutNode; depth: number; parentId?: string }[] = [];
-  collectNodes(document.layout, nodes);
   const selectedNodeId = selectedNode?.id;
-
-  let candidateSetText: string;
-  if (nodes.length <= MAX_NODE_SUMMARY_COUNT) {
-    candidateSetText = buildNodeCandidateSet(document.layout);
-  } else {
-    const promptTokens = normalizedSearchTokens(prompt);
-    const parentById = new Map<string, string>();
-    for (const item of nodes) {
-      if (item.parentId) {
-        parentById.set(item.node.id, item.parentId);
-      }
-    }
-    const allowedIds = new Set<string>();
-    const addWithAncestors = (nodeId: string): void => {
-      let current: string | undefined = nodeId;
-      while (current && !allowedIds.has(current)) {
-        allowedIds.add(current);
-        current = parentById.get(current);
-      }
-    };
-    if (selectedNodeId) {
-      addWithAncestors(selectedNodeId);
-    }
-    const topScored = nodes
-      .map((item) => ({
-        item,
-        score: scoreNodeForPrompt(item, promptTokens, selectedNodeId),
-      }))
-      .sort((a, b) => b.score - a.score)
-      .slice(0, MAX_TRIMMED_CANDIDATE_COUNT);
-    for (const { item } of topScored) {
-      addWithAncestors(item.node.id);
-    }
-    candidateSetText = buildNodeCandidateSet(document.layout, allowedIds);
-  }
+  const candidateSetText = buildRankedCandidateSet(
+    document.layout,
+    selectedNodeId,
+    prompt,
+    MAX_TRIMMED_CANDIDATE_COUNT,
+    false,
+  );
 
   return [
     'Current editor context:',
@@ -564,6 +599,50 @@ export function buildEditorTrimmedVolatileContext(
       : 'none',
     '',
     'Editable nodes (use exact full IDs in tool calls; [C] = container, can be parentId for insert):',
+    candidateSetText,
+    '',
+    'Semantic Landmarks (use these as fallback via semanticTarget):',
+    formatEditorSemanticTargetLandmarks(document.layout),
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
+export function buildEditorFollowUpVolatileContext(
+  document: ThemeLayoutDocument,
+  pages: AgentPageContext[] | undefined,
+  selectedNode: ThemeLayoutNode | null | undefined,
+  selectedDescriptor: ThemeComponentDescriptor | null | undefined,
+  prompt: string,
+): string {
+  const selectedNodeId = selectedNode?.id;
+  const candidateSetText = buildRankedCandidateSet(
+    document.layout,
+    selectedNodeId,
+    prompt,
+    MAX_FOLLOWUP_CANDIDATE_COUNT,
+    true,
+  );
+
+  return [
+    'Current editor context:',
+    `themeId: ${document.themeId}`,
+    `pageName: ${document.pageName ?? document.defaultPageId}`,
+    '',
+    'Known editor pages:',
+    summarizePages(pages),
+    '',
+    'Selected node:',
+    selectedNode
+      ? [
+          `id: ${selectedNode.id}`,
+          `alias: ${selectedNode.alias}`,
+          `name: ${selectedDescriptor?.name ?? selectedNode.alias}`,
+          `props: ${summarizeProps(selectedNode.props)}`,
+        ].join('\n')
+      : 'none',
+    '',
+    'Focused editable nodes:',
     candidateSetText,
     '',
     'Semantic Landmarks (use these as fallback via semanticTarget):',

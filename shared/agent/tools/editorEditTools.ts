@@ -1,3 +1,4 @@
+import type { CanvasViewIndex } from '../../theme-layout/nodeSemantics';
 import type { ProviderTool } from '../contracts/provider';
 import { searchEditorNodes } from '../editor/searchEditorNodes';
 import type { ThemeLayoutDocument } from '../types';
@@ -15,6 +16,11 @@ export const EDITOR_SEMANTIC_TARGET_ROLE_VALUES = [
   'main_content',
   'section_header',
   'selected_node',
+  'product_price',
+  'product_name',
+  'product_image',
+  'product_card',
+  'secondary_action',
 ] as const;
 
 const commonTargetProperties = {
@@ -240,7 +246,11 @@ export const EDITOR_SET_LAYOUT_TOOL = tool(
       enum: EDITOR_SEMANTIC_TARGET_ROLE_VALUES,
       description: 'Semantic target role (alternative to nodeId).',
     },
-    layout: { type: 'object', description: 'Layout patch.' },
+    layout: {
+      type: 'object',
+      description:
+        'pin: sticky|floating|none on screen children, scroll: x on row, y on stack/panel/grid, none to clear.',
+    },
   },
 );
 
@@ -380,7 +390,9 @@ export const EDITOR_REPLACE_SECTION_TOOL = tool(
 export const EDITOR_SEARCH_NODES_TOOL = tool(
   'editor_search_nodes',
   [
-    'Find existing nodes by visible text, alias, or page.',
+    'Find exact nodes by text, alias, role, region or position. Grid row and column start at 1.',
+    'Use side with anchorId for a nearest neighbor. Bounds are current viewport CSS pixels, not persisted.',
+    'Use pageId from hits. Ambiguous results require clarification, never choose the first by default.',
     'Returns real node ids. Call this before editing an existing node when its id is not already',
     'in the selected node, a Resolved target line, or a previous candidates list.',
     'This does not modify the document.',
@@ -399,6 +411,16 @@ export const EDITOR_SEARCH_NODES_TOOL = tool(
       type: 'string',
       description: 'Optional page id to search.',
     },
+    role: {
+      type: 'string',
+      description: 'product_price, product_name, product_image, primary_cta, page_footer_nav, search_box etc.',
+    },
+    region: { type: 'string' },
+    row: { type: 'integer', minimum: 1 },
+    column: { type: 'integer', minimum: 1 },
+    side: { type: 'string', enum: ['left', 'right', 'top', 'bottom'] },
+    anchorId: { type: 'string' },
+    visibleOnly: { type: 'boolean' },
   },
 );
 
@@ -406,6 +428,7 @@ export function runEditorSearchTool(
   name: string,
   args: Record<string, unknown>,
   document: ThemeLayoutDocument | undefined,
+  view?: CanvasViewIndex,
 ): { output: string } | null {
   if (name !== EDITOR_SEARCH_NODES_TOOL.name) {
     return null;
@@ -416,14 +439,26 @@ export function runEditorSearchTool(
   const text = typeof args.text === 'string' ? args.text : undefined;
   const alias = typeof args.alias === 'string' ? args.alias : undefined;
   const pageId = typeof args.pageId === 'string' ? args.pageId : undefined;
-  if (!text?.trim() && !alias?.trim()) {
+  const role = typeof args.role === 'string' ? args.role : undefined;
+  const region = typeof args.region === 'string' ? args.region : undefined;
+  const side = ['left', 'right', 'top', 'bottom'].includes(String(args.side))
+    ? (args.side as 'left' | 'right' | 'top' | 'bottom')
+    : undefined;
+  const row = typeof args.row === 'number' ? args.row : undefined;
+  const column = typeof args.column === 'number' ? args.column : undefined;
+  const anchorId = typeof args.anchorId === 'string' ? args.anchorId : undefined;
+  if (!text?.trim() && !alias?.trim() && !role && !region && !side && !row && !column) {
     return {
       output: JSON.stringify({ error: 'Provide text or alias to search existing nodes.' }),
     };
   }
   return {
     output: JSON.stringify({
-      nodes: searchEditorNodes(document, { text, alias, pageId }),
+      nodes: searchEditorNodes(
+        document,
+        { text, alias, pageId, role, region, side, row, column, anchorId, visibleOnly: args.visibleOnly === true },
+        view,
+      ),
     }),
   };
 }
@@ -569,6 +604,14 @@ export function editorToolCallToOperations(
     }
     case EDITOR_UPDATE_SLOT_TOOL.name: {
       const base = cleanBaseArgs(args);
+      const mergedProps = mergeFlatProps(args);
+      if (Object.keys(mergedProps).length === 0) {
+        throw new Error(
+          'update_slot requires at least one prop to update. ' +
+            'Provide props={"key":"value"} with at least one property.',
+        );
+      }
+      base.props = mergedProps;
       return { operations: [{ ...base, type: 'update_slot' }], reason };
     }
     case EDITOR_FILL_PATTERN_TOOL.name: {

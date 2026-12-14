@@ -1,14 +1,21 @@
+import { type CanvasViewIndex, indexPage, type ViewBox } from '../../theme-layout/nodeSemantics';
+import { filterPosition, type PositionQuery } from '../../theme-layout/spatialTargets';
 import type { ThemeLayoutDocument, ThemeLayoutNode } from '../types';
 
 export interface EditorNodeSearchHit {
   id: string;
   alias: string;
   text: string;
+  role: string;
+  region: string;
+  bounds?: ViewBox;
+  row?: number;
+  column?: number;
   parentId?: string;
   pageId?: string;
 }
 
-export interface EditorNodeSearchInput {
+export interface EditorNodeSearchInput extends PositionQuery {
   text?: string;
   alias?: string;
   pageId?: string;
@@ -17,29 +24,11 @@ export interface EditorNodeSearchInput {
 
 const DEFAULT_LIMIT = 8;
 
-interface CollectedNode {
-  node: ThemeLayoutNode;
-  parentId?: string;
-  pageId?: string;
-  depth: number;
-}
-
 function propText(node: ThemeLayoutNode): string {
   const props = node.props ?? {};
   return [props.text, props.label, props.title, props.placeholder, props.name, props.activeTab]
     .filter((value): value is string => typeof value === 'string' && value.trim().length > 0)
     .join(' ');
-}
-
-function collect(
-  node: ThemeLayoutNode,
-  pageId: string | undefined,
-  output: CollectedNode[],
-  depth = 0,
-  parentId?: string,
-): void {
-  output.push({ node, parentId, pageId, depth });
-  node.children?.forEach((child) => collect(child, pageId, output, depth + 1, node.id));
 }
 
 function aliasMatches(nodeAlias: string, requested: string): boolean {
@@ -79,70 +68,57 @@ function scoreText(haystack: string, query: string): number {
 export function searchEditorNodes(
   document: ThemeLayoutDocument,
   input: EditorNodeSearchInput,
+  view?: CanvasViewIndex,
 ): EditorNodeSearchHit[] {
   const text = input.text?.trim().toLowerCase() ?? '';
   const alias = input.alias?.trim() ?? '';
-  if (!text && !alias) {
+  if (!text && !alias && !input.role && !input.region && !input.side && !input.column && !input.row) {
     return [];
   }
-
   const pages = input.pageId
-    ? document.pages.filter((page) => page.id === input.pageId)
-    : document.pages;
-  const collected: CollectedNode[] = [];
-  const seenRoots = new Set<ThemeLayoutNode>();
-  const pushRoot = (root: ThemeLayoutNode | undefined, pageId: string | undefined) => {
-    if (!root || seenRoots.has(root)) {
-      return;
-    }
-    seenRoots.add(root);
-    collect(root, pageId, collected);
-  };
-
-  if (!input.pageId || input.pageId === document.defaultPageId) {
-    pushRoot(document.layout, document.defaultPageId);
-  }
-  for (const page of pages) {
-    pushRoot(page.layout, page.id);
-  }
-
-  const limit = input.limit ?? DEFAULT_LIMIT;
-  const ranked = collected
-    .map((item) => {
-      if (alias && !aliasMatches(item.node.alias, alias)) {
-        return null;
-      }
-      const textValue = propText(item.node);
-      const haystack = `${item.node.id} ${item.node.alias} ${textValue}`.toLowerCase();
-      const textScore = scoreText(haystack, text);
-      if (text && textScore === 0) {
-        return null;
-      }
-      return {
-        score: textScore + (alias ? 20 : 0) + Math.max(0, 6 - item.depth),
-        hit: {
-          id: item.node.id,
-          alias: item.node.alias,
-          text: textValue,
-          ...(item.parentId ? { parentId: item.parentId } : {}),
-          ...(item.pageId ? { pageId: item.pageId } : {}),
-        } satisfies EditorNodeSearchHit,
-      };
-    })
-    .filter((item): item is { score: number; hit: EditorNodeSearchHit } => Boolean(item))
-    .sort((left, right) => right.score - left.score || left.hit.id.localeCompare(right.hit.id));
-
+    ? document.pages.filter((p) => p.id === input.pageId)
+    : [
+        { id: document.defaultPageId, layout: document.layout },
+        ...document.pages.filter((p) => p.id !== document.defaultPageId),
+      ];
   const hits: EditorNodeSearchHit[] = [];
-  const seen = new Set<string>();
-  for (const item of ranked) {
-    if (seen.has(item.hit.id)) {
-      continue;
+  for (const page of pages) {
+    const entries = indexPage(page.layout, page.id, view);
+    const scored = new Map<string, number>();
+    const candidates = entries.filter((e) => {
+      if (e.node.id === input.anchorId) {
+        return true;
+      }
+      if (alias && !aliasMatches(e.node.alias, alias)) {
+        return false;
+      }
+      const score = scoreText(
+        [e.node.id, e.node.alias, e.label, e.role, e.region, propText(e.node)].join(' ').toLowerCase(),
+        text,
+      );
+      scored.set(e.node.id, score);
+      return !text || score > 0;
+    });
+    const sorted = filterPosition(candidates, input)
+      .filter((e) => e.node.id !== input.anchorId)
+      .sort((a, b) => (scored.get(b.node.id) ?? 0) - (scored.get(a.node.id) ?? 0));
+    for (const e of sorted) {
+      hits.push({
+        id: e.node.id,
+        alias: e.node.alias,
+        text: e.label,
+        parentId: e.parentId,
+        pageId: page.id,
+        role: e.role,
+        region: e.region,
+        row: e.row,
+        column: e.column,
+        bounds: e.bounds,
+      });
     }
-    seen.add(item.hit.id);
-    hits.push(item.hit);
-    if (hits.length >= limit) {
+    if (hits.length && !input.pageId) {
       break;
     }
   }
-  return hits;
+  return hits.slice(0, input.limit ?? DEFAULT_LIMIT);
 }

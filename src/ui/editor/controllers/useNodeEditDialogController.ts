@@ -62,6 +62,13 @@ export function useNodeEditDialogController({
       if (key === 'parentId' && value !== currentDocument.layout.id && nextDraft.slot === 'footer') {
         nextDraft.slot = 'body';
       }
+      if (
+        nextDraft.parentId !== currentDocument.layout.id ||
+        nextDraft.slot === 'footer' ||
+        nextDraft.layoutMode === 'absolute'
+      ) {
+        delete nextDraft.pin;
+      }
       return { ...current, draft: nextDraft };
     });
   }
@@ -98,6 +105,27 @@ export function useNodeEditDialogController({
 
     const existingNode = dialogState.draft.nodeId ? findNode(currentDocument.layout, dialogState.draft.nodeId) : null;
     const nextNode = buildNodeFromDraft(dialogState.descriptor, dialogState.draft, existingNode?.children);
+
+    const pin = nextNode.layout.pin;
+    if (
+      pin &&
+      pin !== 'none' &&
+      currentDocument.layout.children?.some((child) => child.id !== nextNode.id && child.layout.pin === pin)
+    ) {
+      setDialogError(
+        pin === 'sticky' ? '此页面已有吸顶区域，请先取消原设置。' : '此页面已有悬浮区域，请先取消原设置。',
+      );
+      return;
+    }
+    // Keep interaction bindings and style fields not exposed by the component descriptor.
+    if (existingNode) {
+      const remaining = { ...existingNode.props };
+      for (const prop of dialogState.descriptor.props) {
+        delete remaining[prop.name];
+      }
+      nextNode.props = { ...remaining, ...nextNode.props };
+      nextNode.interactions = existingNode.interactions;
+    }
 
     setEditorDocument((current) => {
       if (!current) {

@@ -3,7 +3,7 @@
 import styles from './HeroSection.module.css';
 import { homePageContent as c } from './HomePage.content';
 import { useEffect, useState } from 'react';
-import { Box, Heading, Text } from 'ui/base';
+import { Box, Button, Heading, Text } from 'ui/base';
 import { PageButton } from 'ui/pages';
 
 interface HeroSectionProps {
@@ -82,7 +82,8 @@ export function HeroSection({ onCtaPrimary, onCtaSecondary }: HeroSectionProps) 
               </Box>
               <Box className={styles.scenarioTabs} role="tablist" aria-label="场景预览切换">
                 {c.heroScenarios.map((item, idx) => (
-                  <button
+                  <Button
+                    variant="embedded"
                     key={item.id}
                     type="button"
                     role="tab"
@@ -91,7 +92,7 @@ export function HeroSection({ onCtaPrimary, onCtaSecondary }: HeroSectionProps) 
                     onClick={() => handleSelectScenario(idx)}
                   >
                     {item.tabLabel}
-                  </button>
+                  </Button>
                 ))}
               </Box>
               <Box className={styles.heroLivePill} aria-hidden="true">
@@ -131,11 +132,7 @@ export function HeroSection({ onCtaPrimary, onCtaSecondary }: HeroSectionProps) 
                   <Box className={styles.heroPhoneSectionLabel}>{scenario.canvasTitle}</Box>
                   <Box className={styles.heroPhoneCards}>
                     {scenario.cards.map((card, cardIdx) => (
-                      <Box
-                        key={card}
-                        className={styles.heroPhoneCard}
-                        style={{ animationDelay: `${cardIdx * 70}ms` }}
-                      >
+                      <Box key={card} className={styles.heroPhoneCard} style={{ animationDelay: `${cardIdx * 70}ms` }}>
                         <Box
                           className={styles.heroPhoneThumb}
                           style={{

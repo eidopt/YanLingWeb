@@ -381,26 +381,39 @@ function convertMessages(
       }
 
       case 'tool_call': {
-        // Represent a tool call request as an assistant message with tool_calls
+        // Represent a tool call request as an assistant message with tool_calls.
+        // Merge consecutive tool_call messages (or text + tool_call) into the same assistant turn.
         let args: Record<string, unknown>;
         try {
           args = JSON.parse(msg.toolArguments ?? '{}') as Record<string, unknown>;
         } catch {
           args = {};
         }
+        const wireToolCall = {
+          id: msg.toolCallId ?? '',
+          type: 'function' as const,
+          function: {
+            name: msg.toolName ?? '',
+            arguments: JSON.stringify(args),
+          },
+        };
+        const prev = result.at(-1);
+        if (prev?.role === 'assistant') {
+          const prevAssistant = prev as CompatibleAssistantMessageParam;
+          prevAssistant.tool_calls = [...(prevAssistant.tool_calls ?? []), wireToolCall];
+          if (
+            typeof msg.reasoningContent === 'string' &&
+            (prevAssistant.reasoning_content === undefined ||
+              (prevAssistant.reasoning_content === '' && msg.reasoningContent.length > 0))
+          ) {
+            prevAssistant.reasoning_content = msg.reasoningContent;
+          }
+          break;
+        }
         const assistantMsg: CompatibleAssistantMessageParam = {
           role: 'assistant',
           content: null,
-          tool_calls: [
-            {
-              id: msg.toolCallId ?? '',
-              type: 'function',
-              function: {
-                name: msg.toolName ?? '',
-                arguments: JSON.stringify(args),
-              },
-            },
-          ],
+          tool_calls: [wireToolCall],
         };
         if (typeof msg.reasoningContent === 'string') {
           assistantMsg.reasoning_content = msg.reasoningContent;

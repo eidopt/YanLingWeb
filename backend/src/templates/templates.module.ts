@@ -48,7 +48,10 @@ import { TemplatesService } from './templates.service';
   ],
   controllers: [TemplatesController, TemplateAssetsController],
   providers: [
-    GenerationQueue,
+    {
+      provide: GenerationQueue,
+      useFactory: () => new GenerationQueue(),
+    },
     TemplatesService,
     TemplateAssetService,
     TemplateCategoryRegistryService,

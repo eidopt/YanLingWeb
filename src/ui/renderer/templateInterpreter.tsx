@@ -24,12 +24,26 @@ function resolveProps(
   return resolved;
 }
 
-function renderTemplateNode(node: TemplateNode, outerProps: Record<string, unknown>, runtime: ThemeRuntime): ReactNode {
+function renderTemplateNode(
+  node: TemplateNode,
+  outerProps: Record<string, unknown>,
+  runtime: ThemeRuntime,
+  parentAlias?: string,
+): ReactNode {
   const resolvedProps = resolveProps(node.props, outerProps);
+  if (node.layout) {
+    Object.assign(resolvedProps, {
+      __applyNodeLayoutStyle: true,
+      __layout: node.layout,
+      __frame: node.frame,
+      __parentAlias: parentAlias,
+      __hasAbsoluteChildren: node.children?.some((child) => child.layout?.mode === 'absolute'),
+    });
+  }
   const childNodes: ReactNode[] = (node.children ?? []).map((child, i) => (
     // children are template-defined and lack stable ids; alias + position is the best available key
     // eslint-disable-next-line react/no-array-index-key -- template nodes have no stable id
-    <Fragment key={i}>{renderTemplateNode(child, outerProps, runtime)}</Fragment>
+    <Fragment key={i}>{renderTemplateNode(child, outerProps, runtime, node.alias)}</Fragment>
   ));
   return renderCoreAlias(runtime, node.alias, resolvedProps, childNodes);
 }

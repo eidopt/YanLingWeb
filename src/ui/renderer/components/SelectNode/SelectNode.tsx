@@ -4,6 +4,7 @@ import { asBoolean, asString, asStringArray } from '../../valueResolvers';
 import type { SelectProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './SelectNode.module.css';
+import { Dropdown, Label, Text } from 'ui/base';
 
 export function SelectNode({ props, nodeLayoutStyle }: CoreNodeProps<SelectProps>) {
   const label = asString(props.label);
@@ -13,24 +14,20 @@ export function SelectNode({ props, nodeLayoutStyle }: CoreNodeProps<SelectProps
   const multiple = asBoolean(props.multiple);
 
   return (
-    <label className={styles.field} style={nodeLayoutStyle}>
-      {label ? <span className={styles.label}>{label}</span> : null}
-      <select
+    <Label embedded className={styles.field} style={nodeLayoutStyle}>
+      {label ? (
+        <Text as="span" className={styles.label}>
+          {label}
+        </Text>
+      ) : null}
+      <Dropdown
+        embedded
         className={styles.select}
-        defaultValue={value || undefined}
+        defaultValue={multiple ? (value ? [value] : []) : value || ''}
         multiple={multiple}
-      >
-        {placeholder && !multiple ? (
-          <option value="" disabled hidden>
-            {placeholder}
-          </option>
-        ) : null}
-        {options.map((opt) => (
-          <option key={opt} value={opt}>
-            {opt}
-          </option>
-        ))}
-      </select>
-    </label>
+        placeholder={multiple ? undefined : placeholder}
+        options={options.map((option) => ({ value: option, label: option }))}
+      />
+    </Label>
   );
 }

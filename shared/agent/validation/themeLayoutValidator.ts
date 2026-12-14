@@ -5,6 +5,7 @@ import type {
   ValidationIssue,
   ValidationResult,
 } from '../types';
+import { mobileLayoutIssues } from './mobileLayout';
 import { validateCssVarsContract } from './cssVarsContract';
 import {
   collectAliases,
@@ -93,6 +94,7 @@ export function validateThemeLayoutDocument(
       );
     }
     if (pageLayout) {
+      errors.push(...mobileLayoutIssues(pageLayout, `pages[${pageIndex}].layout`, !!options.requireMobileQuality));
       validateNode(
         document,
         pageLayout,

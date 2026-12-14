@@ -11,7 +11,13 @@ const TARGET = path.join(ROOT, 'public/template-assets/generated');
 
 function isBundledImage(fileName) {
   const lower = fileName.toLowerCase();
-  return lower.endsWith('.png') || lower.endsWith('.avif') || lower.endsWith('.webp');
+  return (
+    lower.endsWith('.jpg') ||
+    lower.endsWith('.jpeg') ||
+    lower.endsWith('.png') ||
+    lower.endsWith('.avif') ||
+    lower.endsWith('.webp')
+  );
 }
 
 function collectImageRelativePaths(directory, prefix = '') {

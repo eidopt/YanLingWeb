@@ -41,6 +41,7 @@ export type { LabelProps } from './Label';
 export { Label } from './Label';
 export type { InlineProps, LayoutProps, StackProps } from './Layout';
 export { Inline, Layout, Stack } from './Layout';
+export { AudioPlayer, Image, TextLink, VideoPlayer } from './Media';
 export type { MultiSelectDropdownProps, MultiSelectOption } from './MultiSelectDropdown';
 export { MultiSelectDropdown } from './MultiSelectDropdown';
 export type { RadioButtonProps, RadioGroupOption, RadioGroupProps } from './RadioButton';

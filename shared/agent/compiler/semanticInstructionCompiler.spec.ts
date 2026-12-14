@@ -178,6 +178,7 @@ function profileWithFixture(): {
   // both happy and failure paths without depending on inference quirks.
   const syntheticSlot: TemplateProfileSlot = {
     slotKey: 'feed-item-1',
+    component: 'core.panel',
     nodeId: 'feed-1',
     pageKey: homeId,
     regionKey: 'feed',
@@ -197,11 +198,13 @@ function profileWithFixture(): {
   };
   const replaceableRegion: TemplateProfileRegion = {
     regionKey: 'hero',
+    nodeId: 'hero',
     pageKey: homeId,
     replaceable: true,
   };
   const nonReplaceableRegion: TemplateProfileRegion = {
     regionKey: 'footer',
+    nodeId: 'footer',
     pageKey: homeId,
     replaceable: false,
   };
@@ -254,6 +257,7 @@ void describe('compileSemanticEditorInstruction — update_slot', () => {
     const result = compileSemanticEditorInstruction(doc, instr, profile);
     assert.strictEqual(result.success, true);
     if (result.success) {
+      assert.ok(result.data);
       expect(result.data.operations).toHaveLength(1);
       expect(result.data.operations[0]).toMatchObject({
         type: 'update_props',
@@ -274,6 +278,7 @@ void describe('compileSemanticEditorInstruction — update_slot', () => {
     const result = compileSemanticEditorInstruction(doc, instr, profile);
     assert.strictEqual(result.success, false);
     if (!result.success) {
+      assert.ok(result.error);
       assert.strictEqual(result.error.code, 'slot_not_found');
       if (result.error.code === 'slot_not_found') {
         assert.strictEqual(result.error.slotKey, 'no-such-slot');
@@ -294,6 +299,7 @@ void describe('compileSemanticEditorInstruction — update_slot', () => {
     const result = compileSemanticEditorInstruction(doc, instr, profile);
     assert.strictEqual(result.success, false);
     if (!result.success) {
+      assert.ok(result.error);
       assert.strictEqual(result.error.code, 'invalid_props');
       if (result.error.code === 'invalid_props') {
         expect(result.error.invalidProps).toEqual(['color', 'label']);
@@ -314,6 +320,7 @@ void describe('compileSemanticEditorInstruction — create_page_from_page_kind',
     const result = compileSemanticEditorInstruction(doc, instr, profile);
     assert.strictEqual(result.success, true);
     if (result.success) {
+      assert.ok(result.data);
       expect(result.data.operations[0]).toMatchObject({
         type: 'create_page_from_reference',
         name: '我的首页',
@@ -353,6 +360,7 @@ void describe('compileSemanticEditorInstruction — create_page_from_page_kind',
     const result = compileSemanticEditorInstruction(doc, instr, profile);
     assert.strictEqual(result.success, false);
     if (!result.success) {
+      assert.ok(result.error);
       assert.strictEqual(result.error.code, 'page_kind_not_found');
     }
   });
@@ -373,6 +381,7 @@ void describe('compileSemanticEditorInstruction — create_page_from_page_kind',
     const result = compileSemanticEditorInstruction(doc, instr, profile);
     assert.strictEqual(result.success, true);
     if (result.success) {
+      assert.ok(result.data);
       const op = result.data.operations[0] as Extract<
         (typeof result.data.operations)[0],
         { type: 'create_page_from_reference' }
@@ -397,6 +406,7 @@ void describe('compileSemanticEditorInstruction — fill_pattern', () => {
     const result = compileSemanticEditorInstruction(doc, instr, profile);
     assert.strictEqual(result.success, true);
     if (result.success) {
+      assert.ok(result.data);
       expect(result.data.operations[0]).toMatchObject({
         type: 'clone_pattern_items',
         replaceExisting: true,
@@ -421,6 +431,7 @@ void describe('compileSemanticEditorInstruction — fill_pattern', () => {
     const result = compileSemanticEditorInstruction(doc, instr, profile);
     assert.strictEqual(result.success, true);
     if (result.success) {
+      assert.ok(result.data);
       const op = result.data.operations[0] as Extract<
         (typeof result.data.operations)[0],
         { type: 'clone_pattern_items' }
@@ -441,6 +452,7 @@ void describe('compileSemanticEditorInstruction — fill_pattern', () => {
     const result = compileSemanticEditorInstruction(doc, instr, profile);
     assert.strictEqual(result.success, true);
     if (result.success) {
+      assert.ok(result.data);
       expect(result.data.warnings.length).toBeGreaterThan(0);
       expect(result.data.warnings[0]).toMatch(/below minItems/);
     }
@@ -457,6 +469,7 @@ void describe('compileSemanticEditorInstruction — fill_pattern', () => {
     const result = compileSemanticEditorInstruction(doc, instr, profile);
     assert.strictEqual(result.success, false);
     if (!result.success) {
+      assert.ok(result.error);
       assert.strictEqual(result.error.code, 'pattern_not_found');
     }
   });
@@ -480,6 +493,7 @@ void describe('compileSemanticEditorInstruction — fill_pattern', () => {
     const result = compileSemanticEditorInstruction(doc, instr, profileWithGhost);
     assert.strictEqual(result.success, true);
     if (result.success) {
+      assert.ok(result.data);
       const hasWarning = result.data.warnings.some((w) => w.includes('missing slot'));
       assert.ok(hasWarning, 'expected a "missing slot" warning');
     }
@@ -499,6 +513,7 @@ void describe('compileSemanticEditorInstruction — replace_section', () => {
     const result = compileSemanticEditorInstruction(doc, instr, profile);
     assert.strictEqual(result.success, true);
     if (result.success) {
+      assert.ok(result.data);
       expect(result.data.operations[0]).toMatchObject({
         type: 'update_props',
         props: { text: '限时特惠' },
@@ -519,6 +534,7 @@ void describe('compileSemanticEditorInstruction — replace_section', () => {
     const result = compileSemanticEditorInstruction(doc, instr, profile);
     assert.strictEqual(result.success, false);
     if (!result.success) {
+      assert.ok(result.error);
       assert.strictEqual(result.error.code, 'compile_failed');
       if (result.error.code === 'compile_failed') {
         expect(result.error.reason).toMatch(/not replaceable/);
@@ -538,6 +554,7 @@ void describe('compileSemanticEditorInstruction — replace_section', () => {
     const result = compileSemanticEditorInstruction(doc, instr, profile);
     assert.strictEqual(result.success, false);
     if (!result.success) {
+      assert.ok(result.error);
       assert.strictEqual(result.error.code, 'region_not_found');
     }
   });
@@ -559,6 +576,7 @@ void describe('compileSemanticEditorInstruction — replace_section', () => {
     const result = compileSemanticEditorInstruction(doc, instr, stripped);
     assert.strictEqual(result.success, false);
     if (!result.success) {
+      assert.ok(result.error);
       assert.strictEqual(result.error.code, 'compile_failed');
       if (result.error.code === 'compile_failed') {
         expect(result.error.reason).toMatch(/No editable slots/);
@@ -577,6 +595,7 @@ void describe('compileSemanticEditorInstruction — submit_page_spec', () => {
     const result = compileSemanticEditorInstruction(doc, instr, profile);
     assert.strictEqual(result.success, false);
     if (!result.success) {
+      assert.ok(result.error);
       assert.strictEqual(result.error.code, 'invalid_spec');
     }
   });
@@ -599,6 +618,7 @@ void describe('compileSemanticEditorInstruction — submit_page_spec', () => {
     const result = compileSemanticEditorInstruction(doc, instr, profile);
     assert.strictEqual(result.success, true);
     if (result.success) {
+      assert.ok(result.data);
       // create_page branch only emits the create op; sections are processed for update_page.
       expect(result.data.operations).toHaveLength(1);
       expect(result.data.operations[0]).toMatchObject({ type: 'create_page_from_reference' });
@@ -621,6 +641,7 @@ void describe('compileSemanticEditorInstruction — submit_page_spec', () => {
     const result = compileSemanticEditorInstruction(doc, instr, profile);
     assert.strictEqual(result.success, true);
     if (result.success) {
+      assert.ok(result.data);
       // update_page routes to clone_pattern_items + update_props
       expect(result.data.operations).toHaveLength(2);
       const types = result.data.operations.map((o) => o.type);
@@ -645,6 +666,7 @@ void describe('compileSemanticEditorInstruction — submit_page_spec', () => {
     const result = compileSemanticEditorInstruction(doc, instr, profile);
     assert.strictEqual(result.success, false);
     if (!result.success) {
+      assert.ok(result.error);
       assert.strictEqual(result.error.code, 'pattern_not_found');
     }
   });

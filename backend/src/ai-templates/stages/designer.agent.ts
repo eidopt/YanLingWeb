@@ -83,7 +83,13 @@ export class DesignerAgent {
       systemPrompt: STAGE_DESIGNER_SYSTEM_PROMPT,
       userMessage,
       tool: SUBMIT_TEMPLATE_BRIEF_TOOL,
-      parse: (args) => this.parseBrief(args),
+      parse: (args) => {
+        const brief = this.parseBrief(args);
+        if (attempt < 3 && existing && existing.length > 0) {
+          this.assertDiversityQuotaInLoop(brief, seed, existing);
+        }
+        return brief;
+      },
       aiProvider: this.aiProvider,
       ownerUserId,
       cacheKey: 'pipeline-designer',
@@ -192,6 +198,71 @@ export class DesignerAgent {
         '优先从 recommendedHeroModes 与 recommendedArchetypes 选择，' +
         '避开 usedPrimaryHues 与 usedComponentAliases。',
     };
+  }
+
+  private assertDiversityQuotaInLoop(
+    brief: DesignerOutput,
+    seed: TemplateSeed,
+    existing: ExistingTemplateSummary[],
+  ): void {
+    const scoped = existing.filter((e) => e.displayCategory === brief.displayCategory);
+
+    if (!seed.forceHeroMode) {
+      const heroCounts = new Map<string, number>();
+      for (const mode of VALID_HERO_MODES) {
+        heroCounts.set(mode, 0);
+      }
+      for (const item of scoped) {
+        if (heroCounts.has(item.heroMode)) {
+          heroCounts.set(item.heroMode, (heroCounts.get(item.heroMode) ?? 0) + 1);
+        }
+      }
+      const minHeroCount = Math.min(...heroCounts.values());
+      const currentHeroCount = heroCounts.get(brief.heroMode) ?? 0;
+      if (currentHeroCount >= Math.max(1, minHeroCount + 1)) {
+        const recommended = [...VALID_HERO_MODES].filter(
+          (mode) => (heroCounts.get(mode) ?? 0) === minHeroCount,
+        );
+        throw new Error(
+          `heroMode "${brief.heroMode}" 在 "${brief.displayCategory}" 下已饱和，` +
+            `请改用: ${recommended.join(', ')}`,
+        );
+      }
+    }
+
+    if (!seed.forceArchetype) {
+      const archCounts = new Map<string, number>();
+      for (const arch of VALID_ARCHETYPES) {
+        archCounts.set(arch, 0);
+      }
+      for (const item of scoped) {
+        if (archCounts.has(item.archetype)) {
+          archCounts.set(item.archetype, (archCounts.get(item.archetype) ?? 0) + 1);
+        }
+      }
+      const minArchCount = Math.min(...archCounts.values());
+      const archQuota = Math.max(2, minArchCount + 1);
+      const currentArchCount = archCounts.get(brief.archetype) ?? 0;
+      if (currentArchCount >= archQuota) {
+        const recommended = [...VALID_ARCHETYPES].filter(
+          (arch) => (archCounts.get(arch) ?? 0) < archQuota,
+        );
+        throw new Error(
+          `archetype "${brief.archetype}" 在 "${brief.displayCategory}" 下已达配额上限，` +
+            `请改用: ${recommended.join(', ')}`,
+        );
+      }
+    }
+
+    const usedAliases = new Set(existing.flatMap((item) => item.componentTemplateAliases));
+    const collided = brief.componentTemplatesDraft
+      .map((c) => c.alias)
+      .filter((alias) => usedAliases.has(alias));
+    if (collided.length > 0) {
+      throw new Error(
+        `componentTemplatesDraft alias 与已有模板冲突: ${collided.join(', ')}，请更换全新别名或传 []`,
+      );
+    }
   }
 
   private parseBrief(args: Record<string, unknown>): DesignerOutput {

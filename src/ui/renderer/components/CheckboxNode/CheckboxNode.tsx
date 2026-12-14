@@ -4,6 +4,7 @@ import { asBoolean, asString } from '../../valueResolvers';
 import type { CheckboxProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './CheckboxNode.module.css';
+import { Box, Input, Label, Text } from 'ui/base';
 
 export function CheckboxNode({ props, nodeLayoutStyle }: CoreNodeProps<CheckboxProps>) {
   const label = asString(props.label);
@@ -11,21 +12,16 @@ export function CheckboxNode({ props, nodeLayoutStyle }: CoreNodeProps<CheckboxP
   const disabled = asBoolean(props.disabled);
 
   return (
-    <label
-      className={styles.field}
-      data-disabled={disabled ? 'true' : undefined}
-      style={nodeLayoutStyle}
-    >
-      <span className={styles.box}>
-        <input
-          type="checkbox"
-          className={styles.input}
-          defaultChecked={checked}
-          disabled={disabled}
-        />
-        <span className={styles.checkmark} />
-      </span>
-      {label ? <span className={styles.label}>{label}</span> : null}
-    </label>
+    <Label embedded className={styles.field} data-disabled={disabled ? 'true' : undefined} style={nodeLayoutStyle}>
+      <Text as="span" className={styles.box}>
+        <Input embedded type="checkbox" className={styles.input} defaultChecked={checked} disabled={disabled} />
+        <Box as="span" className={styles.checkmark} />
+      </Text>
+      {label ? (
+        <Text as="span" className={styles.label}>
+          {label}
+        </Text>
+      ) : null}
+    </Label>
   );
 }

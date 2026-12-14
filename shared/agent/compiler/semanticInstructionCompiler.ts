@@ -84,13 +84,25 @@ function uniquePageId(document: ThemeLayoutDocument, base: string): string {
   return candidate;
 }
 
-function allowedPropsForSlot(profile: TemplateProfile, slotKey: string, props: Record<string, unknown>) {
+function allowedPropsForSlot(profile: TemplateProfile, slotKey: string, props: unknown) {
   const slotResult = resolveSlot(profile, slotKey);
   if (!slotResult.success || !slotResult.data) {
     return slotResult;
   }
+  if (!props || typeof props !== 'object' || Array.isArray(props)) {
+    return {
+      success: false as const,
+      error: {
+        code: 'invalid_props' as const,
+        slot: slotKey,
+        invalidProps: [],
+        allowedProps: slotResult.data.editableProps,
+        recoverable: true as const,
+      },
+    };
+  }
   const allowed = new Set(slotResult.data.editableProps);
-  const invalid = Object.keys(props).filter((prop) => !allowed.has(prop));
+  const invalid = Object.keys(props as Record<string, unknown>).filter((prop) => !allowed.has(prop));
   if (invalid.length > 0) {
     return {
       success: false as const,

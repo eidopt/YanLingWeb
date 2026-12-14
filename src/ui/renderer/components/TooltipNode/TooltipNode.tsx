@@ -5,6 +5,7 @@ import type { TooltipProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './TooltipNode.module.css';
 import { cx } from 'base/classname';
+import { Text } from 'ui/base';
 
 export function TooltipNode({ props, nodeLayoutStyle }: CoreNodeProps<TooltipProps>) {
   const text = asString(props.text);
@@ -19,12 +20,8 @@ export function TooltipNode({ props, nodeLayoutStyle }: CoreNodeProps<TooltipPro
           : styles.tooltipTop;
 
   return (
-    <span
-      className={cx(styles.tooltip, placementClass)}
-      data-tooltip={text}
-      style={nodeLayoutStyle}
-    >
+    <Text as="span" className={cx(styles.tooltip, placementClass)} data-tooltip={text} style={nodeLayoutStyle}>
       {text}
-    </span>
+    </Text>
   );
 }

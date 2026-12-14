@@ -5,6 +5,7 @@ import {
   type AgentTemplateKnowledgeContext,
   buildTemplateProfile,
   commitEditorDocumentSnapshot,
+  compileEditorTargets,
   firstMissingExistingNode,
   QueryLoop,
   type TemplateProfile,
@@ -36,6 +37,7 @@ import {
   type ProviderCacheOptions,
   type RateLimitEntry,
   type SaveGeneratedTemplateResult,
+  selectEditorTurnModel,
   type StreamRequest,
   type StreamSseEvent,
   withRequestScopedCache,
@@ -368,6 +370,34 @@ export class AiService {
     }
   }
 
+  private async hydrateEditorDocumentComponentTemplates(
+    ownerUserId: string,
+    document: ThemeLayoutDocument,
+    templateId?: string,
+  ): Promise<ThemeLayoutDocument> {
+    if (document.componentTemplates && Object.keys(document.componentTemplates).length > 0) {
+      return document;
+    }
+    const needsCustomTemplates = document.components.some(
+      (component) => !component.alias.startsWith('core.'),
+    );
+    if (!needsCustomTemplates) {
+      return document;
+    }
+    const targetTemplateId = templateId ?? document.themeId;
+    if (!targetTemplateId) {
+      return document;
+    }
+    const componentTemplates = await this.templates.findAccessibleComponentTemplates?.(
+      ownerUserId,
+      targetTemplateId,
+    );
+    if (!componentTemplates || Object.keys(componentTemplates).length === 0) {
+      return document;
+    }
+    return { ...document, componentTemplates };
+  }
+
   private async loadTemplateAgentKnowledge(
     ownerUserId: string,
     document: ThemeLayoutDocument,
@@ -462,18 +492,12 @@ export class AiService {
       this.provider.name,
     );
     const persistedResponseId = persistedSession?.previousResponseId;
-    await this.editorConversations.saveEditorProviderSession(
-      ownerUserId,
-      cacheOptions?.conversationId,
-      model,
-      this.provider.name,
-      persistedResponseId,
-    );
     const scopedRequest = withRequestScopedCache(
       this.provider,
       { model, messages: req.messages, tools: editorTools },
       {
         conversationId: cacheOptions?.conversationId,
+        previousResponseId: persistedResponseId,
       },
     );
     let balanceExhausted = false;
@@ -565,6 +589,7 @@ export class AiService {
       document: req.document,
       pages: req.pages,
       selectedNode: req.selectedNode,
+      viewIndex: req.viewIndex,
       selectedDescriptor: req.selectedDescriptor,
       clarificationChoice: req.clarificationChoice,
     });
@@ -584,50 +609,42 @@ export class AiService {
       return;
     }
 
-    const model = this.resolveConfiguredModel(req.model);
     const selectedChoiceText = extractClarificationChoiceText(req.clarificationChoice);
-
-    const providerLog = await this.editorConversations.loadEditorProviderLog(
-      ownerUserId,
-      cacheOptions?.conversationId,
-    );
-    const persistedSession = await this.editorConversations.loadEditorProviderSession(
-      ownerUserId,
-      cacheOptions?.conversationId,
-      model,
-      this.provider.name,
-    );
-    // PR-E: 读取上次发送的 prefix 摘要, 供本轮 cache_diagnostic 计算 prefixChanged 用.
-    // 没有 conversationId (旧客户端) 或会话首次发送时, 返回 null → prefixChanged = false.
-    const resolvedTemplateId = EditorConversationService.templateIdFromConversationId(
-      cacheOptions?.conversationId,
-    );
-    const lastPrefixHash = resolvedTemplateId
-      ? await this.editorConversations
-          .loadLastPrefixHash(ownerUserId, resolvedTemplateId)
-          .catch(() => null)
-      : null;
-    const persistedResponseId = persistedSession?.previousResponseId;
-    await this.editorConversations.saveEditorProviderSession(
-      ownerUserId,
-      cacheOptions?.conversationId,
-      model,
-      this.provider.name,
-      persistedResponseId,
-    );
-    const templateKnowledge = await this.loadTemplateAgentKnowledge(
-      ownerUserId,
-      req.document,
-      cacheOptions?.conversationId,
-    );
     const boundTarget = bindEditorEditTarget({
       prompt,
       document: req.document,
       pages: req.pages,
       selectedNode: req.selectedNode,
+      viewIndex: req.viewIndex,
       selectedDescriptor: req.selectedDescriptor,
       clarificationChoice: req.clarificationChoice,
     });
+    const model = selectEditorTurnModel({
+      requestedModel: req.model,
+      models: this.aiConfig.models,
+      prompt,
+      hasBoundTarget: Boolean(boundTarget),
+      hasClarificationChoice: Boolean(selectedChoiceText),
+    });
+
+    const turnState = await this.editorConversations.loadEditorTurnState(
+      ownerUserId,
+      cacheOptions?.conversationId,
+      model,
+      this.provider.name,
+    );
+    const {
+      providerLog,
+      providerSession,
+      lastPrefixHash,
+      templateId: resolvedTemplateId,
+    } = turnState;
+    const persistedResponseId = providerSession?.previousResponseId;
+    const templateKnowledge = await this.loadTemplateAgentKnowledge(
+      ownerUserId,
+      req.document,
+      cacheOptions?.conversationId,
+    );
     const { prefixMessages, messages, effectiveTemplateProfile } = buildStructuredEditorMessages({
       req,
       prompt,
@@ -637,12 +654,38 @@ export class AiService {
       boundTargetText: boundTarget ? formatBoundEditorTarget(boundTarget) : '',
     });
 
+    const prefixHash = hashJson(prefixMessages);
+    const prefixChanged = EditorConversationService.computePrefixChanged(
+      lastPrefixHash,
+      prefixHash,
+    );
+    const canContinueResponseChain =
+      !prefixChanged && providerLog.length > 0 && Boolean(persistedResponseId);
+
     const editorTools = selectEditorEditTools([prompt, selectedChoiceText].join('\n'));
+    const fallbackTemplateId =
+      resolvedTemplateId ??
+      EditorConversationService.templateIdFromConversationId(cacheOptions?.conversationId) ??
+      undefined;
+    const hydratedDocument = await this.hydrateEditorDocumentComponentTemplates(
+      ownerUserId,
+      req.document,
+      fallbackTemplateId,
+    );
+    const snapshotBox = {
+      document: hydratedDocument,
+      viewIndex: req.viewIndex,
+      selectedNodeId: req.selectedNode?.id,
+      exactId: boundTarget?.exact ? boundTarget.nodeId : undefined,
+    };
     const scopedRequest = withRequestScopedCache(
       this.provider,
       { model, messages, tools: editorTools },
       {
         conversationId: cacheOptions?.conversationId,
+        ...(canContinueResponseChain && persistedResponseId
+          ? { previousResponseId: persistedResponseId }
+          : {}),
       },
     );
     let balanceExhausted = false;
@@ -655,6 +698,9 @@ export class AiService {
       toolSpecs: editorToolSpecs(editorTools),
       maxIterations: this.config.ai.editorAgentMaxIterations,
       maxContextTokens: getContextWindow(model, this.aiConfig.contextWindow),
+      ...(canContinueResponseChain
+        ? { initialChainCursor: prefixMessages.length + providerLog.length }
+        : {}),
       isCancelled: () => subject.closed || Boolean(signal?.aborted) || balanceExhausted,
       ...(signal ? { signal } : {}),
       onTextDelta: (text) => {
@@ -693,29 +739,10 @@ export class AiService {
       ...(scopedRequest.cache ? { requestCache: scopedRequest.cache } : {}),
       ...(scopedRequest.cacheKey ? { requestCacheKey: scopedRequest.cacheKey } : {}),
       toolExecutor: (name, args) =>
-        this.executeEditorTool(
-          subject,
-          ownerUserId,
-          name,
-          args,
-          { document: req.document },
-          profileBox,
-        ),
+        this.executeEditorTool(subject, ownerUserId, name, args, snapshotBox, profileBox),
     });
 
     const result = await loop.run(scopedRequest.messages);
-    await this.editorConversations.saveEditorProviderLog(
-      ownerUserId,
-      cacheOptions?.conversationId,
-      result.messages.slice(prefixMessages.length),
-    );
-    await this.editorConversations.saveEditorProviderSession(
-      ownerUserId,
-      cacheOptions?.conversationId,
-      model,
-      this.provider.name,
-      result.responseId ?? persistedResponseId,
-    );
     if (result.stopReason === 'error') {
       this.emitEditorEvent(subject, 'error', { message: result.error ?? 'Unknown error' });
     }
@@ -723,53 +750,39 @@ export class AiService {
       this.emitEditorEvent(subject, 'usage_summary', { model, usage: lastUsage });
     }
     // 缓存诊断 (P0 可观测性): 每轮结束后 emit 一次, 前端可用于诊断 cache 命中率与 prefix 稳定性.
-    // 字段含义详见 shared/agent/contracts/sseEvents.ts 的 cache_diagnostic payload.
-    // PR-E 接入: prefixChanged 与 lastPrefixHash 真实联动; compactionStrategy 仍为 null
-    // (editor 流暂未启用 autoCompact).
-    {
-      const prefixHash = hashJson(prefixMessages);
-      const hit = lastUsage.cacheHitTokens;
-      const miss = lastUsage.cacheMissTokens;
-      const cacheHitRate =
-        typeof hit === 'number' && typeof miss === 'number' && hit + miss > 0
-          ? hit / (hit + miss)
-          : null;
-      const prefixChanged = EditorConversationService.computePrefixChanged(
-        lastPrefixHash,
-        prefixHash,
-      );
-      this.emitEditorEvent(subject, 'cache_diagnostic', {
-        prefixHash,
-        cacheHitRate,
-        compactionStrategy: null,
-        prefixChanged,
-      });
-      // PR-E 持久化: 把本轮 prefix 摘要 + cache 快照写回 DB, 供下次启动时比较.
-      // 失败仅记录, 不中断主流程 (诊断数据是 best-effort).
-      if (resolvedTemplateId) {
-        try {
-          const providerCaps = this.provider.getCapabilities();
-          await this.editorConversations.saveCacheContext(
-            ownerUserId,
-            resolvedTemplateId,
-            prefixHash,
-            {
-              provider: this.provider.name,
-              model,
-              cacheStrategy: providerCaps.cacheStrategy,
-              lastCompactionStrategy: null,
-              lastCacheHitRate: cacheHitRate,
+    const hit = lastUsage.cacheHitTokens;
+    const miss = lastUsage.cacheMissTokens;
+    const cacheHitRate =
+      typeof hit === 'number' && typeof miss === 'number' && hit + miss > 0
+        ? hit / (hit + miss)
+        : null;
+    this.emitEditorEvent(subject, 'cache_diagnostic', {
+      prefixHash,
+      cacheHitRate,
+      compactionStrategy: null,
+      prefixChanged,
+    });
+    const providerCaps = this.provider.getCapabilities();
+    await this.editorConversations.saveEditorTurnState(ownerUserId, cacheOptions?.conversationId, {
+      model,
+      providerName: this.provider.name,
+      providerMessages: result.messages.slice(prefixMessages.length),
+      previousResponseId: result.responseId ?? persistedResponseId,
+      ...(resolvedTemplateId
+        ? {
+            cacheContext: {
+              prefixHash,
+              context: {
+                provider: this.provider.name,
+                model,
+                cacheStrategy: providerCaps.cacheStrategy,
+                lastCompactionStrategy: null,
+                lastCacheHitRate: cacheHitRate,
+              },
             },
-          );
-        } catch (err) {
-          this.logger.warn(
-            `saveCacheContext failed for ${resolvedTemplateId}: ${
-              err instanceof Error ? err.message : String(err)
-            }`,
-          );
-        }
-      }
-    }
+          }
+        : {}),
+    });
     this.emitEditorEvent(subject, 'done', { stopReason: result.stopReason });
     subject.complete();
   }
@@ -787,7 +800,12 @@ export class AiService {
     ownerUserId: string,
     name: string,
     args: Record<string, unknown>,
-    snapshot?: { document: ThemeLayoutDocument },
+    snapshot?: {
+      document: ThemeLayoutDocument;
+      viewIndex?: EditorAgentStreamRequest['viewIndex'];
+      selectedNodeId?: string;
+      exactId?: string;
+    },
     profileBox?: { profile?: TemplateProfile },
   ): Promise<ToolResult> {
     if (!EDITOR_EDIT_TOOL_NAMES.has(name)) {
@@ -796,7 +814,7 @@ export class AiService {
       });
     }
 
-    const search = runEditorSearchTool(name, args, snapshot?.document);
+    const search = runEditorSearchTool(name, args, snapshot?.document, snapshot?.viewIndex);
     if (search) {
       return Promise.resolve(search);
     }
@@ -809,9 +827,11 @@ export class AiService {
         profileBox?.profile,
       );
       assertEditorOperations(compiledEdit);
-      const operations = Array.isArray(compiledEdit.operations) ? compiledEdit.operations : [];
+      let operations = Array.isArray(compiledEdit.operations) ? compiledEdit.operations : [];
       let nextDocument: ThemeLayoutDocument | undefined;
       if (snapshot?.document) {
+        operations = compileEditorTargets(snapshot.document, operations, snapshot);
+        compiledEdit.operations = operations;
         const missing = firstMissingExistingNode(snapshot.document, operations);
         if (missing) {
           return Promise.resolve({ output: JSON.stringify(missing) });
@@ -836,6 +856,7 @@ export class AiService {
       }
       if (snapshot && nextDocument) {
         snapshot.document = nextDocument;
+        snapshot.viewIndex = undefined;
         if (profileBox) {
           try {
             profileBox.profile = buildTemplateProfile(nextDocument);

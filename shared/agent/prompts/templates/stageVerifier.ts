@@ -32,23 +32,14 @@ const LENS_SPEC_COMPLIANCE = [
   '',
   '## 必须检查的硬规则',
   '',
-  '1. core.screen.surface / chrome 与 platformCategories 一致',
-  '2. 没有未知 alias，所有 alias 在 components 表中声明',
-  '3. 没有 rpx / wxs / 小程序专属单位',
-  '4. core.image.props.src 是 HTTPS / /template-assets/... 或省略',
-  '5. 所有可编辑 prop 有中文 label（仅检查 components 数组里的 props[].label）',
-  '6. componentTemplates 的 root 只展开 core.* 节点',
-  '7. category 等于 functionalCategories[0]',
-  '8. displayCategory 在合法枚举（commerce / service / content / education /',
-  '   health / social / finance / marketing / utility / dashboard / profile /',
-  '   other）',
-  '9. 用户可见文案全简体中文',
-  '10. visualAssets 至少 1 项（如果模板包含 core.image 节点）',
-  '11. 主题色契约完整：cssVars 必须显式包含 --accent, --surface, --surface-muted,',
-  '    --text-heading-color, --text-body-color, --text-muted-color, --panel-bg,',
-  '    --panel-border, --border-color（缺任一为 error，渲染器不会回退平台色）',
+  '结构合法性、未知 alias/prop、rpx 单位、图片 URL、简体中文文案、prop 中文 label 及 9 个必填主题 cssVars 契约已由前置程序化校验器严格检查。',
+  '你无需重复逐条核对基础字段，只需补充检查：',
+  '1. core.screen.surface / chrome 是否与 brief.platform 一致',
+  '2. componentTemplates 是否真实展开 core.* 节点（若为 {} 纯用 core.* 拼装完全合法）',
   '',
   '## 必须检查的设计规则',
+  '手机端检查320px窄屏下长文案、按钮与配图争宽、重复顶栏、悬浮遮挡和固定操作区。给出具体页面、节点和修复建议。',
+  '仅依据文档不能断言像素级还原率。不要将结构校验分数作为参考图相似度。',
   '',
   '- 不踩 AI 套路：没有「紫蓝渐变铺底 + 通体 glow + 居中卡片网格」的默认审美；',
   '  主色按品类合理（不是默认紫蓝）；前景/背景对比满足可读性',
@@ -126,4 +117,20 @@ export function buildVerifierSystemPrompt(lens: VerifierLens): string {
   const tail =
     lens === 'spec-compliance' ? LENS_SPEC_COMPLIANCE : lens === 'diversity' ? LENS_DIVERSITY : LENS_BUSINESS_FIDELITY;
   return TEMPLATE_PIPELINE_SHARED_SPEC + tail;
+}
+
+export function buildCombinedVerifierSystemPrompt(lenses: readonly VerifierLens[]): string {
+  const sections = lenses.map((lens) =>
+    lens === 'spec-compliance' ? LENS_SPEC_COMPLIANCE : lens === 'diversity' ? LENS_DIVERSITY : LENS_BUSINESS_FIDELITY,
+  );
+  return [
+    TEMPLATE_PIPELINE_SHARED_SPEC,
+    ...sections,
+    '',
+    '# 合并输出要求',
+    '',
+    `本次需要一次性完成以下 ${lenses.length} 个审查视角：${lenses.join(', ')}。`,
+    '请调用工具 `submit_verifier_verdicts` 一次，在 `verdicts` 数组中为上述每一个 lens 各返回一条完整 verdict（含 lens, pass, failures, summary）。',
+    '不要输出 markdown 或额外解释文字。',
+  ].join('\n');
 }

@@ -75,13 +75,15 @@
 .previewViewport {
   border-radius: var(--app-radius-xl);
   overflow: hidden;
-  border: 1px solid var(--app-border);
-  box-shadow: var(--app-shadow-md);
+  box-shadow:
+    0 0 0 1px var(--app-border),
+    var(--app-shadow-md);
   flex: 0 0 auto;
   position: relative;
 }
 
 .previewViewport[data-preset='mobile'] {
+  --preview-phone-radius: 0px;
   width: var(--app-unit-45);
   height: var(--app-unit-80);
 }

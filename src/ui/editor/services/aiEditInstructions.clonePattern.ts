@@ -1,6 +1,7 @@
 import type { ThemeLayoutDocument, ThemeLayoutNode } from '../../layout/types';
 import { coerceProps } from './aiEditInstructions.sanitize';
 import type { ApplyOneResult, EditorAiEditInstruction } from './aiEditInstructions.types';
+import { clearCopiedIdentity } from '@shared/theme-layout/nodeSemantics';
 import { cloneDocument, CONTAINER_ALIASES, descriptorForAlias, findNode, normalizeChildOrder } from 'domain/template';
 
 function slugNodeId(value: string) {
@@ -62,6 +63,7 @@ function clonePatternNode(
     ...structuredClone(node),
     id: nextId,
   };
+  clearCopiedIdentity(cloned);
   cloned.children = (node.children ?? []).map((child) => clonePatternNode(child, options));
   if (!cloned.children.length && !CONTAINER_ALIASES.has(cloned.alias)) {
     delete cloned.children;

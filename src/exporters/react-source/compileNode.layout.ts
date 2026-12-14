@@ -250,7 +250,7 @@ const compileCollapse: CaseHandler = ({ props, children, nextContext, context, c
   ].join('\n'),
 });
 
-export const layoutHandlers: Record<string, CaseHandler> = {
+export const layoutHandlers = {
   'core.screen': compileScreen,
   'core.panel': compilePanel,
   'core.stack': compileStack,
@@ -265,4 +265,4 @@ export const layoutHandlers: Record<string, CaseHandler> = {
   'core.timeline': compileTimeline,
   'core.tree': compileTree,
   'core.collapse': compileCollapse,
-};
+} satisfies Record<string, CaseHandler>;

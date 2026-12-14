@@ -188,4 +188,24 @@ describe('ProviderLogCompactionService', () => {
     );
     expect(provider.requests).toHaveLength(0);
   });
+
+  it('triggers default folding at tighter 48k token budget on large-context models', async () => {
+    const provider = new FakeProvider([{ type: 'text_delta', text: 'Tighter fold summary' }]);
+    const service = new ProviderLogCompactionService();
+    service.configure(
+      createAiConfig({ model: 'gpt-5', contextWindow: 400_000 }),
+      provider,
+      true,
+    );
+
+    const folded = await service.foldEditorProviderMessagesByTokenBudget([
+      { role: 'user', content: 'Initial editor goal' },
+      { role: 'assistant', content: 'a'.repeat(210_000) },
+      { role: 'user', content: 'Recent edit request' },
+    ]);
+
+    expect(provider.requests).toHaveLength(1);
+    expect(folded[0].content).toContain('Tighter fold summary');
+    expect(folded[1]).toEqual({ role: 'user', content: 'Recent edit request' });
+  });
 });

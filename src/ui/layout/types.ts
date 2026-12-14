@@ -1,4 +1,7 @@
-export interface LayoutNodeLayout {
+import type { ThemeLayoutNode as AgentNode } from '@shared/agent/contracts/agent';
+import type { MobileLayout } from '@shared/theme-layout/mobileLayout';
+
+export interface LayoutNodeLayout extends MobileLayout {
   mode: 'flow' | 'grid' | 'absolute';
   flowRow?: number;
   order?: number;
@@ -80,6 +83,7 @@ export interface ThemeLayoutNodeInteractions {
 }
 
 export interface ThemeLayoutNode {
+  meta?: AgentNode['meta'];
   id: string;
   alias: string;
   slot?: 'body' | 'footer';
@@ -137,6 +141,7 @@ export interface ThemeLayoutDocument {
   dependencies?: ThemeLibraryDependency[];
   widgetPolicy?: ThemeLayoutWidgetPolicy;
   dataSources?: ThemeLayoutDataSource[];
+  componentTemplates?: Record<string, unknown>;
   cssVars?: Record<string, string>;
   cssAnimations?: Record<string, string> | null;
   style?: ThemeLayoutStyleManifest;
@@ -156,6 +161,7 @@ export interface ThemeLayoutDocumentSource {
   dependencies?: ThemeLibraryDependency[];
   widgetPolicy?: ThemeLayoutWidgetPolicy;
   dataSources?: ThemeLayoutDataSource[];
+  componentTemplates?: Record<string, unknown>;
   cssVars?: Record<string, string>;
   cssAnimations?: Record<string, string> | null;
   style?: ThemeLayoutStyleManifest;
@@ -222,6 +228,7 @@ export function normalizeThemeLayoutDocument(document: ThemeLayoutDocumentSource
     layout: activePage.layout,
     dependencies: document.dependencies ? [...document.dependencies] : undefined,
     dataSources: document.dataSources ? [...document.dataSources] : undefined,
+    componentTemplates: document.componentTemplates ? { ...document.componentTemplates } : undefined,
     cssVars: document.cssVars ? { ...document.cssVars } : undefined,
     cssAnimations: document.cssAnimations ? { ...document.cssAnimations } : undefined,
     style: document.style

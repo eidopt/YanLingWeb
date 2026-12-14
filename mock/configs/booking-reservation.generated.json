@@ -1,9 +1,8 @@
 {
   "templateId": "booking-reservation",
-  "templateVersion": "1",
+  "templateVersion": "2",
   "profileVersion": "1.0.0",
   "devices": [
-    "miniapp",
     "mobile"
   ],
   "pages": [
@@ -11,8 +10,8 @@
       "pageKey": "page-home",
       "pageId": "page-home",
       "pageKind": "home",
-      "name": "预约首页",
-      "description": "预约服务",
+      "name": "泊岸民宿",
+      "description": "泊岸民宿",
       "rootNodeId": "page-home-screen",
       "isDefault": true
     },
@@ -20,8 +19,8 @@
       "pageKey": "page-list",
       "pageId": "page-list",
       "pageKind": "list",
-      "name": "服务列表",
-      "description": "酒店预订",
+      "name": "选择房型",
+      "description": "选择房型",
       "rootNodeId": "page-list-screen",
       "isDefault": false
     },
@@ -29,15 +28,15 @@
       "pageKey": "page-detail",
       "pageId": "page-detail",
       "pageKind": "detail",
-      "name": "服务详情",
-      "description": "城市精品酒店 · 豪华大床房",
+      "name": "湖景大床房",
+      "description": "湖景大床房",
       "rootNodeId": "page-detail-screen",
       "isDefault": false
     },
     {
       "pageKey": "page-confirm",
       "pageId": "page-confirm",
-      "pageKind": "unknown",
+      "pageKind": "product",
       "name": "确认预约",
       "description": "确认预约",
       "rootNodeId": "page-confirm-screen",
@@ -48,168 +47,136 @@
     {
       "regionKey": "page-home.item",
       "pageKey": "page-home",
-      "nodeId": "mini-booking-location-card",
-      "name": "上海 · 静安区",
-      "sectionKind": "panel",
+      "nodeId": "booking-reservation-grid-5",
+      "name": "大理   /   双廊古镇",
+      "sectionKind": "grid",
       "replaceable": true
     },
     {
       "regionKey": "page-home.item-2",
       "pageKey": "page-home",
-      "nodeId": "mini-booking-search",
-      "name": "酒店、餐厅、服务项目",
-      "sectionKind": "search",
-      "replaceable": false
+      "nodeId": "booking-reservation-stack-17",
+      "name": "入住   周六",
+      "sectionKind": "stack",
+      "replaceable": true
     },
     {
       "regionKey": "page-home.item-3",
       "pageKey": "page-home",
-      "nodeId": "mini-booking-service-grid",
-      "name": "酒店图标",
-      "sectionKind": "grid",
+      "nodeId": "booking-reservation-row-20",
+      "name": "客房一览",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-home.item-4",
       "pageKey": "page-home",
-      "nodeId": "mini-booking-times",
-      "name": "可约时间",
-      "sectionKind": "panel",
+      "nodeId": "booking-reservation-stack-39",
+      "name": "湖景大床房",
+      "sectionKind": "stack",
       "replaceable": true
     },
     {
-      "regionKey": "page-home.item-5",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-map-card",
-      "name": "附近地图",
-      "sectionKind": "panel",
+      "regionKey": "page-list.k-06-12-06-13",
+      "pageKey": "page-list",
+      "nodeId": "booking-reservation-row-43",
+      "name": "06.12 — 06.13",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-list.item",
       "pageKey": "page-list",
-      "nodeId": "page-list-hero-banner",
-      "name": "服务列表",
-      "sectionKind": "biz-hero-banner",
-      "replaceable": false
+      "nodeId": "booking-reservation-stack-62",
+      "name": "湖景大床房",
+      "sectionKind": "stack",
+      "replaceable": true
     },
     {
       "regionKey": "page-list.item-2",
       "pageKey": "page-list",
-      "nodeId": "page-list-quick-search",
-      "name": "搜索服务",
-      "sectionKind": "search",
+      "nodeId": "booking-reservation-button-63",
+      "name": "查看湖景大床房",
+      "sectionKind": "button",
       "replaceable": false
     },
     {
       "regionKey": "page-list.item-3",
       "pageKey": "page-list",
-      "nodeId": "list-header",
-      "name": "酒店预订",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-list.item-4",
-      "pageKey": "page-list",
-      "nodeId": "list-filters",
-      "name": "区域",
-      "sectionKind": "row",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-list.item-5",
-      "pageKey": "page-list",
-      "nodeId": "list-items",
-      "name": "业务视觉元素",
-      "sectionKind": "stack",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-list.item-6",
-      "pageKey": "page-list",
-      "nodeId": "page-list-primary-action",
-      "name": "立即预约",
+      "nodeId": "booking-reservation-button-64",
+      "name": "返回首页",
       "sectionKind": "button",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-detail.booking-reservation-image-66",
+      "pageKey": "page-detail",
+      "nodeId": "booking-reservation-image-66",
+      "name": "booking-reservation-image-66",
+      "sectionKind": "image",
       "replaceable": false
     },
     {
       "regionKey": "page-detail.item",
       "pageKey": "page-detail",
-      "nodeId": "page-detail-hero-banner",
-      "name": "服务详情",
-      "sectionKind": "biz-hero-banner",
-      "replaceable": false
+      "nodeId": "booking-reservation-stack-79",
+      "name": "湖景大床房",
+      "sectionKind": "stack",
+      "replaceable": true
     },
     {
       "regionKey": "page-detail.item-2",
       "pageKey": "page-detail",
-      "nodeId": "detail-swiper",
-      "name": "业务视觉元素",
-      "sectionKind": "image",
-      "replaceable": false
-    },
-    {
-      "regionKey": "page-detail.item-3",
-      "pageKey": "page-detail",
-      "nodeId": "detail-info",
-      "name": "城市精品酒店 · 豪华大床房",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-detail.item-4",
-      "pageKey": "page-detail",
-      "nodeId": "detail-book-btn",
-      "name": "立即预订",
+      "nodeId": "booking-reservation-button-80",
+      "name": "其他房型",
       "sectionKind": "button",
       "replaceable": false
     },
     {
+      "regionKey": "page-detail.k-568",
+      "pageKey": "page-detail",
+      "nodeId": "booking-reservation-row-83",
+      "name": "¥568 / 晚",
+      "sectionKind": "row",
+      "replaceable": true
+    },
+    {
       "regionKey": "page-confirm.item",
       "pageKey": "page-confirm",
-      "nodeId": "page-confirm-hero-banner",
-      "name": "确认预约",
-      "sectionKind": "biz-hero-banner",
-      "replaceable": false
+      "nodeId": "booking-reservation-row-90",
+      "name": "湖景大床房",
+      "sectionKind": "row",
+      "replaceable": true
     },
     {
       "regionKey": "page-confirm.item-2",
       "pageKey": "page-confirm",
-      "nodeId": "confirm-header",
-      "name": "确认预约",
-      "sectionKind": "panel",
+      "nodeId": "booking-reservation-stack-97",
+      "name": "入住信息",
+      "sectionKind": "stack",
+      "replaceable": true
+    },
+    {
+      "regionKey": "page-confirm.k-1",
+      "pageKey": "page-confirm",
+      "nodeId": "booking-reservation-stack-104",
+      "name": "房费 · 1 间夜",
+      "sectionKind": "stack",
       "replaceable": true
     },
     {
       "regionKey": "page-confirm.item-3",
       "pageKey": "page-confirm",
-      "nodeId": "confirm-service",
-      "name": "业务视觉元素",
-      "sectionKind": "panel",
-      "replaceable": true
+      "nodeId": "booking-reservation-button-105",
+      "name": "返回房型详情",
+      "sectionKind": "button",
+      "replaceable": false
     },
     {
       "regionKey": "page-confirm.item-4",
       "pageKey": "page-confirm",
-      "nodeId": "confirm-contact",
-      "name": "入住人",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-confirm.item-5",
-      "pageKey": "page-confirm",
-      "nodeId": "confirm-total",
-      "name": "合计",
-      "sectionKind": "row",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-confirm.item-6",
-      "pageKey": "page-confirm",
-      "nodeId": "confirm-btn",
-      "name": "提交预约",
+      "nodeId": "booking-reservation-button-106",
+      "name": "完成预订并返回首页",
       "sectionKind": "button",
       "replaceable": false
     }
@@ -218,671 +185,596 @@
     {
       "slotKey": "page-home.page-home-screen.screen",
       "pageKey": "page-home",
+      "regionKey": "page-home",
       "nodeId": "page-home-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "预约首页"
+      "aiRole": "page_header",
+      "label": "泊岸民宿"
     },
     {
-      "slotKey": "page-home.mini-booking-location-card.panel",
+      "slotKey": "page-home.booking-reservation-grid-5.grid",
       "pageKey": "page-home",
       "regionKey": "page-home.item",
-      "nodeId": "mini-booking-location-card",
-      "component": "core.panel",
+      "nodeId": "booking-reservation-grid-5",
+      "component": "core.grid",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "columns"
       ],
-      "label": "上海 · 静安区"
+      "aiRole": "grid",
+      "label": "大理   /   双廊古镇"
     },
     {
-      "slotKey": "page-home.mini-booking-location-row.row",
+      "slotKey": "page-home.booking-reservation-image-3.image",
       "pageKey": "page-home",
       "regionKey": "page-home.item",
-      "nodeId": "mini-booking-location-row",
-      "component": "core.row",
+      "nodeId": "booking-reservation-image-3",
+      "component": "core.image",
       "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
       ],
-      "label": "上海 · 静安区"
+      "aiRole": "image",
+      "label": "booking-reservation-image-3"
     },
     {
-      "slotKey": "page-home.mini-booking-location-copy.stack",
+      "slotKey": "page-home.booking-reservation-stack-4.stack",
       "pageKey": "page-home",
-      "nodeId": "mini-booking-location-copy",
+      "regionKey": "page-home.item",
+      "nodeId": "booking-reservation-stack-4",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "上海 · 静安区"
+      "aiRole": "stack",
+      "label": "大理   /   双廊古镇"
     },
     {
-      "slotKey": "page-home.mini-booking-city.text",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-city",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "上海 · 静安区"
-    },
-    {
-      "slotKey": "page-home.mini-booking-title.text",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "今晚住哪儿"
-    },
-    {
-      "slotKey": "page-home.mini-booking-distance.tag",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-distance",
-      "component": "core.tag",
-      "editableProps": [
-        "label",
-        "tone"
-      ],
-      "label": "附近优先"
-    },
-    {
-      "slotKey": "page-home.mini-booking-date-strip.row",
+      "slotKey": "page-home.booking-reservation-text-1.text",
       "pageKey": "page-home",
       "regionKey": "page-home.item",
-      "nodeId": "mini-booking-date-strip",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "今天\n¥398"
-    },
-    {
-      "slotKey": "page-home.mini-booking-date-0.panel",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-date-0",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "今天\n¥398"
-    },
-    {
-      "slotKey": "page-home.mini-booking-date-text-0.text",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-date-text-0",
+      "nodeId": "booking-reservation-text-1",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "今天\n¥398"
+      "aiRole": "text",
+      "label": "大理   /   双廊古镇"
     },
     {
-      "slotKey": "page-home.mini-booking-date-1.panel",
+      "slotKey": "page-home.booking-reservation-text-2.text",
       "pageKey": "page-home",
-      "nodeId": "mini-booking-date-1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "明天\n¥428"
-    },
-    {
-      "slotKey": "page-home.mini-booking-date-text-1.text",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-date-text-1",
+      "regionKey": "page-home.item",
+      "nodeId": "booking-reservation-text-2",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "明天\n¥428"
+      "aiRole": "section_header",
+      "label": "住在洱海边"
     },
     {
-      "slotKey": "page-home.mini-booking-date-2.panel",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-date-2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "周五\n¥459"
-    },
-    {
-      "slotKey": "page-home.mini-booking-date-text-2.text",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-date-text-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "周五\n¥459"
-    },
-    {
-      "slotKey": "page-home.mini-booking-date-3.panel",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-date-3",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "周六\n¥520"
-    },
-    {
-      "slotKey": "page-home.mini-booking-date-text-3.text",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-date-text-3",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "周六\n¥520"
-    },
-    {
-      "slotKey": "page-home.mini-booking-search.search",
+      "slotKey": "page-home.booking-reservation-stack-17.stack",
       "pageKey": "page-home",
       "regionKey": "page-home.item-2",
-      "nodeId": "mini-booking-search",
-      "component": "core.search",
-      "editableProps": [
-        "placeholder",
-        "value"
-      ],
-      "label": "酒店、餐厅、服务项目"
-    },
-    {
-      "slotKey": "page-home.mini-booking-service-grid.grid",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-3",
-      "nodeId": "mini-booking-service-grid",
-      "component": "core.grid",
-      "editableProps": [
-        "gap",
-        "columns"
-      ],
-      "label": "酒店图标"
-    },
-    {
-      "slotKey": "page-home.mini-booking-tile-0.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-3",
-      "nodeId": "mini-booking-tile-0",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "酒店图标"
-    },
-    {
-      "slotKey": "page-home.mini-booking-tile-icon-0.image",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-tile-icon-0",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "酒店图标"
-    },
-    {
-      "slotKey": "page-home.mini-booking-tile-text-0.text",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-tile-text-0",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "酒店"
-    },
-    {
-      "slotKey": "page-home.mini-booking-tile-1.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-3",
-      "nodeId": "mini-booking-tile-1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "餐厅图标"
-    },
-    {
-      "slotKey": "page-home.mini-booking-tile-icon-1.image",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-tile-icon-1",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "餐厅图标"
-    },
-    {
-      "slotKey": "page-home.mini-booking-tile-text-1.text",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-tile-text-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "餐厅"
-    },
-    {
-      "slotKey": "page-home.mini-booking-tile-2.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-3",
-      "nodeId": "mini-booking-tile-2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "美甲图标"
-    },
-    {
-      "slotKey": "page-home.mini-booking-tile-icon-2.image",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-tile-icon-2",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "美甲图标"
-    },
-    {
-      "slotKey": "page-home.mini-booking-tile-text-2.text",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-tile-text-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "美甲"
-    },
-    {
-      "slotKey": "page-home.mini-booking-tile-3.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-3",
-      "nodeId": "mini-booking-tile-3",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "摄影图标"
-    },
-    {
-      "slotKey": "page-home.mini-booking-tile-icon-3.image",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-tile-icon-3",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "摄影图标"
-    },
-    {
-      "slotKey": "page-home.mini-booking-tile-text-3.text",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-tile-text-3",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "摄影"
-    },
-    {
-      "slotKey": "page-home.mini-booking-times.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-4",
-      "nodeId": "mini-booking-times",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "可约时间"
-    },
-    {
-      "slotKey": "page-home.mini-booking-times-head.row",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-4",
-      "nodeId": "mini-booking-times-head",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "可约时间"
-    },
-    {
-      "slotKey": "page-home.mini-booking-times-title.text",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-times-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "可约时间"
-    },
-    {
-      "slotKey": "page-home.mini-booking-times-more.text",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-times-more",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "全部时段"
-    },
-    {
-      "slotKey": "page-home.mini-booking-times-grid.grid",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-4",
-      "nodeId": "mini-booking-times-grid",
-      "component": "core.grid",
-      "editableProps": [
-        "gap",
-        "columns"
-      ],
-      "label": "10:00"
-    },
-    {
-      "slotKey": "page-home.mini-booking-slot-0.button",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-slot-0",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "10:00"
-    },
-    {
-      "slotKey": "page-home.mini-booking-slot-1.button",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-slot-1",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "13:30"
-    },
-    {
-      "slotKey": "page-home.mini-booking-slot-2.button",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-slot-2",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "16:00"
-    },
-    {
-      "slotKey": "page-home.mini-booking-slot-3.button",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-slot-3",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "19:00"
-    },
-    {
-      "slotKey": "page-home.mini-booking-slot-4.button",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-slot-4",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "20:30"
-    },
-    {
-      "slotKey": "page-home.mini-booking-slot-5.button",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-slot-5",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "明早"
-    },
-    {
-      "slotKey": "page-home.mini-booking-map-card.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-5",
-      "nodeId": "mini-booking-map-card",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "附近地图"
-    },
-    {
-      "slotKey": "page-home.mini-booking-map-row.row",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-5",
-      "nodeId": "mini-booking-map-row",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "附近地图"
-    },
-    {
-      "slotKey": "page-home.mini-booking-map-img.image",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-map-img",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "附近地图"
-    },
-    {
-      "slotKey": "page-home.mini-booking-map-copy.stack",
-      "pageKey": "page-home",
-      "nodeId": "mini-booking-map-copy",
+      "nodeId": "booking-reservation-stack-17",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "3 家门店 2 公里内可约"
+      "aiRole": "stack",
+      "label": "入住   周六"
     },
     {
-      "slotKey": "page-home.mini-booking-map-title.text",
+      "slotKey": "page-home.booking-reservation-grid-12.grid",
       "pageKey": "page-home",
-      "nodeId": "mini-booking-map-title",
+      "regionKey": "page-home.item-2",
+      "nodeId": "booking-reservation-grid-12",
+      "component": "core.grid",
+      "editableProps": [
+        "gap",
+        "columns"
+      ],
+      "aiRole": "grid",
+      "label": "入住   周六"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-stack-8.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "booking-reservation-stack-8",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "入住   周六"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-text-6.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "booking-reservation-text-6",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "3 家门店 2 公里内可约"
+      "aiRole": "text",
+      "label": "入住   周六"
     },
     {
-      "slotKey": "page-home.mini-booking-map-desc.text",
+      "slotKey": "page-home.booking-reservation-text-7.text",
       "pageKey": "page-home",
-      "nodeId": "mini-booking-map-desc",
+      "regionKey": "page-home.item-2",
+      "nodeId": "booking-reservation-text-7",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "支持到店、上门和在线确认"
+      "aiRole": "section_header",
+      "label": "06 月 12 日"
     },
     {
-      "slotKey": "page-home.page-home-bottom-tabs.tabs",
+      "slotKey": "page-home.booking-reservation-stack-11.stack",
       "pageKey": "page-home",
-      "nodeId": "page-home-bottom-tabs",
-      "component": "core.tabs",
+      "regionKey": "page-home.item-2",
+      "nodeId": "booking-reservation-stack-11",
+      "component": "core.stack",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "gap",
+        "alignItems"
       ],
-      "label": "page-home-bottom-tabs"
+      "aiRole": "stack",
+      "label": "离店   周日"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-text-9.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "booking-reservation-text-9",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "离店   周日"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-text-10.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "booking-reservation-text-10",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "06 月 13 日"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-row-15.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "booking-reservation-row-15",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "1 间房   ·   2 位成人"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-text-13.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "booking-reservation-text-13",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "1 间房   ·   2 位成人"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-text-14.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "booking-reservation-text-14",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "共 1 晚"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-button-16.button",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "booking-reservation-button-16",
+      "component": "core.button",
+      "editableProps": [
+        "label",
+        "variant",
+        "active",
+        "disabled",
+        "icon"
+      ],
+      "aiRole": "primary_cta",
+      "label": "查询空房"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-row-20.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-3",
+      "nodeId": "booking-reservation-row-20",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "客房一览"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-text-18.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-3",
+      "nodeId": "booking-reservation-text-18",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "客房一览"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-text-19.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-3",
+      "nodeId": "booking-reservation-text-19",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "仅剩 1 种房型"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-stack-39.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "booking-reservation-stack-39",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "湖景大床房"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-row-26.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "booking-reservation-row-26",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "湖景大床房"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-image-21.image",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "booking-reservation-image-21",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "booking-reservation-image-21"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-stack-24.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "booking-reservation-stack-24",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "湖景大床房"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-text-22.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "booking-reservation-text-22",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "湖景大床房"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-text-23.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "booking-reservation-text-23",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "32 平方米 · 含双早"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-text-25.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "booking-reservation-text-25",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥568"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-row-32.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "booking-reservation-row-32",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "山景双床房"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-image-27.image",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "booking-reservation-image-27",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "booking-reservation-image-27"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-stack-30.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "booking-reservation-stack-30",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "山景双床房"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-text-28.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "booking-reservation-text-28",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "山景双床房"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-text-29.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "booking-reservation-text-29",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "36 平方米 · 带露台"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-text-31.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "booking-reservation-text-31",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "满房"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-row-38.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "booking-reservation-row-38",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "夕照套房"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-image-33.image",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "booking-reservation-image-33",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "booking-reservation-image-33"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-stack-36.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "booking-reservation-stack-36",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "夕照套房"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-text-34.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "booking-reservation-text-34",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "夕照套房"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-text-35.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "booking-reservation-text-35",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "56 平方米 · 独立客厅"
+    },
+    {
+      "slotKey": "page-home.booking-reservation-text-37.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "booking-reservation-text-37",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "满房"
     },
     {
       "slotKey": "page-list.page-list-screen.screen",
       "pageKey": "page-list",
+      "regionKey": "page-list",
       "nodeId": "page-list-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "服务列表"
+      "aiRole": "page_header",
+      "label": "选择房型"
     },
     {
-      "slotKey": "page-list.page-list-quick-search.search",
+      "slotKey": "page-list.booking-reservation-row-43.row",
       "pageKey": "page-list",
-      "regionKey": "page-list.item-2",
-      "nodeId": "page-list-quick-search",
-      "component": "core.search",
-      "editableProps": [
-        "placeholder",
-        "value"
-      ],
-      "label": "搜索服务"
-    },
-    {
-      "slotKey": "page-list.list-header.panel",
-      "pageKey": "page-list",
-      "regionKey": "page-list.item-3",
-      "nodeId": "list-header",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "酒店预订"
-    },
-    {
-      "slotKey": "page-list.list-title.text",
-      "pageKey": "page-list",
-      "regionKey": "page-list.item-3",
-      "nodeId": "list-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "酒店预订"
-    },
-    {
-      "slotKey": "page-list.list-filters.row",
-      "pageKey": "page-list",
-      "regionKey": "page-list.item-4",
-      "nodeId": "list-filters",
+      "regionKey": "page-list.k-06-12-06-13",
+      "nodeId": "booking-reservation-row-43",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -891,100 +783,55 @@
         "align",
         "tone"
       ],
-      "label": "区域"
+      "aiRole": "row",
+      "label": "06.12 — 06.13"
     },
     {
-      "slotKey": "page-list.filter-area.panel",
+      "slotKey": "page-list.booking-reservation-text-41.text",
       "pageKey": "page-list",
-      "regionKey": "page-list.item-4",
-      "nodeId": "filter-area",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "区域"
-    },
-    {
-      "slotKey": "page-list.area-text.text",
-      "pageKey": "page-list",
-      "nodeId": "area-text",
+      "regionKey": "page-list.k-06-12-06-13",
+      "nodeId": "booking-reservation-text-41",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "区域"
+      "aiRole": "section_header",
+      "label": "06.12 — 06.13"
     },
     {
-      "slotKey": "page-list.filter-price.panel",
+      "slotKey": "page-list.booking-reservation-text-42.text",
       "pageKey": "page-list",
-      "regionKey": "page-list.item-4",
-      "nodeId": "filter-price",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "价格"
-    },
-    {
-      "slotKey": "page-list.price-text.text",
-      "pageKey": "page-list",
-      "nodeId": "price-text",
+      "regionKey": "page-list.k-06-12-06-13",
+      "nodeId": "booking-reservation-text-42",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "价格"
+      "aiRole": "text",
+      "label": "1 晚 · 2 人"
     },
     {
-      "slotKey": "page-list.filter-sort.panel",
+      "slotKey": "page-list.booking-reservation-stack-62.stack",
       "pageKey": "page-list",
-      "regionKey": "page-list.item-4",
-      "nodeId": "filter-sort",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "好评优先"
-    },
-    {
-      "slotKey": "page-list.sort-text.text",
-      "pageKey": "page-list",
-      "nodeId": "sort-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "好评优先"
-    },
-    {
-      "slotKey": "page-list.list-items.stack",
-      "pageKey": "page-list",
-      "regionKey": "page-list.item-5",
-      "nodeId": "list-items",
+      "regionKey": "page-list.item",
+      "nodeId": "booking-reservation-stack-62",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "stack",
+      "label": "湖景大床房"
     },
     {
-      "slotKey": "page-list.list-item-1.row",
+      "slotKey": "page-list.booking-reservation-row-49.row",
       "pageKey": "page-list",
-      "regionKey": "page-list.item-5",
-      "nodeId": "list-item-1",
+      "regionKey": "page-list.item",
+      "nodeId": "booking-reservation-row-49",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -993,12 +840,14 @@
         "align",
         "tone"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "row",
+      "label": "湖景大床房"
     },
     {
-      "slotKey": "page-list.li1-img.image",
+      "slotKey": "page-list.booking-reservation-image-44.image",
       "pageKey": "page-list",
-      "nodeId": "li1-img",
+      "regionKey": "page-list.item",
+      "nodeId": "booking-reservation-image-44",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -1007,47 +856,69 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "image",
+      "label": "booking-reservation-image-44"
     },
     {
-      "slotKey": "page-list.li1-info.stack",
+      "slotKey": "page-list.booking-reservation-stack-47.stack",
       "pageKey": "page-list",
-      "nodeId": "li1-info",
+      "regionKey": "page-list.item",
+      "nodeId": "booking-reservation-stack-47",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "城市精品酒店"
+      "aiRole": "stack",
+      "label": "湖景大床房"
     },
     {
-      "slotKey": "page-list.li1-name.text",
+      "slotKey": "page-list.booking-reservation-text-45.text",
       "pageKey": "page-list",
-      "nodeId": "li1-name",
+      "regionKey": "page-list.item",
+      "nodeId": "booking-reservation-text-45",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "城市精品酒店"
+      "aiRole": "text",
+      "label": "湖景大床房"
     },
     {
-      "slotKey": "page-list.li1-loc.text",
+      "slotKey": "page-list.booking-reservation-text-46.text",
       "pageKey": "page-list",
-      "nodeId": "li1-loc",
+      "regionKey": "page-list.item",
+      "nodeId": "booking-reservation-text-46",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "市中心 · 距您1.2公里"
+      "aiRole": "text",
+      "label": "32 平方米 · 含双早"
     },
     {
-      "slotKey": "page-list.li1-bottom.row",
+      "slotKey": "page-list.booking-reservation-text-48.text",
       "pageKey": "page-list",
-      "nodeId": "li1-bottom",
+      "regionKey": "page-list.item",
+      "nodeId": "booking-reservation-text-48",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥568"
+    },
+    {
+      "slotKey": "page-list.booking-reservation-row-55.row",
+      "pageKey": "page-list",
+      "regionKey": "page-list.item",
+      "nodeId": "booking-reservation-row-55",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1056,37 +927,172 @@
         "align",
         "tone"
       ],
-      "label": "4.8分 · 326条评价"
+      "aiRole": "row",
+      "label": "山景双床房"
     },
     {
-      "slotKey": "page-list.li1-rating.text",
+      "slotKey": "page-list.booking-reservation-image-50.image",
       "pageKey": "page-list",
-      "nodeId": "li1-rating",
+      "regionKey": "page-list.item",
+      "nodeId": "booking-reservation-image-50",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "booking-reservation-image-50"
+    },
+    {
+      "slotKey": "page-list.booking-reservation-stack-53.stack",
+      "pageKey": "page-list",
+      "regionKey": "page-list.item",
+      "nodeId": "booking-reservation-stack-53",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "山景双床房"
+    },
+    {
+      "slotKey": "page-list.booking-reservation-text-51.text",
+      "pageKey": "page-list",
+      "regionKey": "page-list.item",
+      "nodeId": "booking-reservation-text-51",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "4.8分 · 326条评价"
+      "aiRole": "text",
+      "label": "山景双床房"
     },
     {
-      "slotKey": "page-list.li1-price.text",
+      "slotKey": "page-list.booking-reservation-text-52.text",
       "pageKey": "page-list",
-      "nodeId": "li1-price",
+      "regionKey": "page-list.item",
+      "nodeId": "booking-reservation-text-52",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "¥388"
+      "aiRole": "text",
+      "label": "36 平方米 · 带露台"
     },
     {
-      "slotKey": "page-list.page-list-primary-action.button",
+      "slotKey": "page-list.booking-reservation-text-54.text",
       "pageKey": "page-list",
-      "regionKey": "page-list.item-6",
-      "nodeId": "page-list-primary-action",
+      "regionKey": "page-list.item",
+      "nodeId": "booking-reservation-text-54",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "满房"
+    },
+    {
+      "slotKey": "page-list.booking-reservation-row-61.row",
+      "pageKey": "page-list",
+      "regionKey": "page-list.item",
+      "nodeId": "booking-reservation-row-61",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "夕照套房"
+    },
+    {
+      "slotKey": "page-list.booking-reservation-image-56.image",
+      "pageKey": "page-list",
+      "regionKey": "page-list.item",
+      "nodeId": "booking-reservation-image-56",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "booking-reservation-image-56"
+    },
+    {
+      "slotKey": "page-list.booking-reservation-stack-59.stack",
+      "pageKey": "page-list",
+      "regionKey": "page-list.item",
+      "nodeId": "booking-reservation-stack-59",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "夕照套房"
+    },
+    {
+      "slotKey": "page-list.booking-reservation-text-57.text",
+      "pageKey": "page-list",
+      "regionKey": "page-list.item",
+      "nodeId": "booking-reservation-text-57",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "夕照套房"
+    },
+    {
+      "slotKey": "page-list.booking-reservation-text-58.text",
+      "pageKey": "page-list",
+      "regionKey": "page-list.item",
+      "nodeId": "booking-reservation-text-58",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "56 平方米 · 独立客厅"
+    },
+    {
+      "slotKey": "page-list.booking-reservation-text-60.text",
+      "pageKey": "page-list",
+      "regionKey": "page-list.item",
+      "nodeId": "booking-reservation-text-60",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "满房"
+    },
+    {
+      "slotKey": "page-list.booking-reservation-button-63.button",
+      "pageKey": "page-list",
+      "regionKey": "page-list.item-2",
+      "nodeId": "booking-reservation-button-63",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -1095,36 +1101,46 @@
         "disabled",
         "icon"
       ],
-      "label": "立即预约"
+      "aiRole": "primary_cta",
+      "label": "查看湖景大床房"
     },
     {
-      "slotKey": "page-list.page-list-bottom-tabs.tabs",
+      "slotKey": "page-list.booking-reservation-button-64.button",
       "pageKey": "page-list",
-      "nodeId": "page-list-bottom-tabs",
-      "component": "core.tabs",
+      "regionKey": "page-list.item-3",
+      "nodeId": "booking-reservation-button-64",
+      "component": "core.button",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "label",
+        "variant",
+        "active",
+        "disabled",
+        "icon"
       ],
-      "label": "page-list-bottom-tabs"
+      "aiRole": "secondary_action",
+      "label": "返回首页"
     },
     {
       "slotKey": "page-detail.page-detail-screen.screen",
       "pageKey": "page-detail",
+      "regionKey": "page-detail",
       "nodeId": "page-detail-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "服务详情"
+      "aiRole": "page_header",
+      "label": "湖景大床房"
     },
     {
-      "slotKey": "page-detail.detail-swiper.image",
+      "slotKey": "page-detail.booking-reservation-image-66.image",
       "pageKey": "page-detail",
-      "regionKey": "page-detail.item-2",
-      "nodeId": "detail-swiper",
+      "regionKey": "page-detail.booking-reservation-image-66",
+      "nodeId": "booking-reservation-image-66",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -1133,331 +1149,55 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "image",
+      "label": "booking-reservation-image-66"
     },
     {
-      "slotKey": "page-detail.detail-info.panel",
+      "slotKey": "page-detail.booking-reservation-stack-79.stack",
       "pageKey": "page-detail",
-      "regionKey": "page-detail.item-3",
-      "nodeId": "detail-info",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "城市精品酒店 · 豪华大床房"
-    },
-    {
-      "slotKey": "page-detail.detail-name.text",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-3",
-      "nodeId": "detail-name",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "城市精品酒店 · 豪华大床房"
-    },
-    {
-      "slotKey": "page-detail.detail-tags.row",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-3",
-      "nodeId": "detail-tags",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "含早餐"
-    },
-    {
-      "slotKey": "page-detail.tag1.panel",
-      "pageKey": "page-detail",
-      "nodeId": "tag1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "含早餐"
-    },
-    {
-      "slotKey": "page-detail.tag1-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "tag1-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "含早餐"
-    },
-    {
-      "slotKey": "page-detail.tag2.panel",
-      "pageKey": "page-detail",
-      "nodeId": "tag2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "免费无线网络"
-    },
-    {
-      "slotKey": "page-detail.tag2-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "tag2-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "免费无线网络"
-    },
-    {
-      "slotKey": "page-detail.tag3.panel",
-      "pageKey": "page-detail",
-      "nodeId": "tag3",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "可取消"
-    },
-    {
-      "slotKey": "page-detail.tag3-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "tag3-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "可取消"
-    },
-    {
-      "slotKey": "page-detail.detail-price-row.row",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-3",
-      "nodeId": "detail-price-row",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "¥388"
-    },
-    {
-      "slotKey": "page-detail.detail-price.text",
-      "pageKey": "page-detail",
-      "nodeId": "detail-price",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "¥388"
-    },
-    {
-      "slotKey": "page-detail.detail-unit.text",
-      "pageKey": "page-detail",
-      "nodeId": "detail-unit",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "/晚"
-    },
-    {
-      "slotKey": "page-detail.detail-book-btn.button",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "nodeId": "detail-book-btn",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "立即预订"
-    },
-    {
-      "slotKey": "page-detail.page-detail-bottom-tabs.tabs",
-      "pageKey": "page-detail",
-      "nodeId": "page-detail-bottom-tabs",
-      "component": "core.tabs",
-      "editableProps": [
-        "tabs",
-        "activeTab"
-      ],
-      "label": "page-detail-bottom-tabs"
-    },
-    {
-      "slotKey": "page-confirm.page-confirm-screen.screen",
-      "pageKey": "page-confirm",
-      "nodeId": "page-confirm-screen",
-      "component": "core.screen",
-      "editableProps": [
-        "title",
-        "statusTime",
-        "headerActionLabel"
-      ],
-      "label": "确认预约"
-    },
-    {
-      "slotKey": "page-confirm.confirm-header.panel",
-      "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-2",
-      "nodeId": "confirm-header",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "确认预约"
-    },
-    {
-      "slotKey": "page-confirm.confirm-title.text",
-      "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-2",
-      "nodeId": "confirm-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "确认预约"
-    },
-    {
-      "slotKey": "page-confirm.confirm-service.panel",
-      "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-3",
-      "nodeId": "confirm-service",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-confirm.cs-row.row",
-      "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-3",
-      "nodeId": "cs-row",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-confirm.cs-img.image",
-      "pageKey": "page-confirm",
-      "nodeId": "cs-img",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-confirm.cs-info.stack",
-      "pageKey": "page-confirm",
-      "nodeId": "cs-info",
+      "regionKey": "page-detail.item",
+      "nodeId": "booking-reservation-stack-79",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "城市精品酒店"
+      "aiRole": "stack",
+      "label": "湖景大床房"
     },
     {
-      "slotKey": "page-confirm.cs-name.text",
-      "pageKey": "page-confirm",
-      "nodeId": "cs-name",
+      "slotKey": "page-detail.booking-reservation-text-67.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "booking-reservation-text-67",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "城市精品酒店"
+      "aiRole": "section_header",
+      "label": "湖景大床房"
     },
     {
-      "slotKey": "page-confirm.cs-room.text",
-      "pageKey": "page-confirm",
-      "nodeId": "cs-room",
+      "slotKey": "page-detail.booking-reservation-text-68.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "booking-reservation-text-68",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "豪华大床房"
+      "aiRole": "text",
+      "label": "32 平方米 · 1.8 米大床 · 可住 2 人"
     },
     {
-      "slotKey": "page-confirm.cs-date.text",
-      "pageKey": "page-confirm",
-      "nodeId": "cs-date",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "2024-01-20 至 2024-01-21"
-    },
-    {
-      "slotKey": "page-confirm.confirm-contact.panel",
-      "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-4",
-      "nodeId": "confirm-contact",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "入住人"
-    },
-    {
-      "slotKey": "page-confirm.contact-name-row.row",
-      "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-4",
-      "nodeId": "contact-name-row",
+      "slotKey": "page-detail.booking-reservation-row-71.row",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "booking-reservation-row-71",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1466,37 +1206,42 @@
         "align",
         "tone"
       ],
-      "label": "入住人"
+      "aiRole": "row",
+      "label": "入住时间"
     },
     {
-      "slotKey": "page-confirm.cn-label.text",
-      "pageKey": "page-confirm",
-      "nodeId": "cn-label",
+      "slotKey": "page-detail.booking-reservation-text-69.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "booking-reservation-text-69",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "入住人"
+      "aiRole": "text",
+      "label": "入住时间"
     },
     {
-      "slotKey": "page-confirm.cn-input.text",
-      "pageKey": "page-confirm",
-      "nodeId": "cn-input",
+      "slotKey": "page-detail.booking-reservation-text-70.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "booking-reservation-text-70",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "请输入姓名"
+      "aiRole": "text",
+      "label": "14:00 后"
     },
     {
-      "slotKey": "page-confirm.contact-phone-row.row",
-      "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-4",
-      "nodeId": "contact-phone-row",
+      "slotKey": "page-detail.booking-reservation-row-74.row",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "booking-reservation-row-74",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1505,37 +1250,42 @@
         "align",
         "tone"
       ],
-      "label": "联系电话"
+      "aiRole": "row",
+      "label": "离店时间"
     },
     {
-      "slotKey": "page-confirm.cp-label.text",
-      "pageKey": "page-confirm",
-      "nodeId": "cp-label",
+      "slotKey": "page-detail.booking-reservation-text-72.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "booking-reservation-text-72",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "联系电话"
+      "aiRole": "text",
+      "label": "离店时间"
     },
     {
-      "slotKey": "page-confirm.cp-input.text",
-      "pageKey": "page-confirm",
-      "nodeId": "cp-input",
+      "slotKey": "page-detail.booking-reservation-text-73.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "booking-reservation-text-73",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "请输入手机号"
+      "aiRole": "text",
+      "label": "12:00 前"
     },
     {
-      "slotKey": "page-confirm.confirm-total.row",
-      "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-5",
-      "nodeId": "confirm-total",
+      "slotKey": "page-detail.booking-reservation-row-77.row",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "booking-reservation-row-77",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1544,39 +1294,56 @@
         "align",
         "tone"
       ],
-      "label": "合计"
+      "aiRole": "row",
+      "label": "早餐"
     },
     {
-      "slotKey": "page-confirm.total-label.text",
-      "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-5",
-      "nodeId": "total-label",
+      "slotKey": "page-detail.booking-reservation-text-75.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "booking-reservation-text-75",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "合计"
+      "aiRole": "text",
+      "label": "早餐"
     },
     {
-      "slotKey": "page-confirm.total-price.text",
-      "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-5",
-      "nodeId": "total-price",
+      "slotKey": "page-detail.booking-reservation-text-76.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "booking-reservation-text-76",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "¥388"
+      "aiRole": "text",
+      "label": "双人早餐"
     },
     {
-      "slotKey": "page-confirm.confirm-btn.button",
-      "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-6",
-      "nodeId": "confirm-btn",
+      "slotKey": "page-detail.booking-reservation-text-78.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "booking-reservation-text-78",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "入住前一天 18:00 前可免费取消"
+    },
+    {
+      "slotKey": "page-detail.booking-reservation-button-80.button",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item-2",
+      "nodeId": "booking-reservation-button-80",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -1585,18 +1352,393 @@
         "disabled",
         "icon"
       ],
-      "label": "提交预约"
+      "aiRole": "secondary_action",
+      "label": "其他房型"
     },
     {
-      "slotKey": "page-confirm.page-confirm-bottom-tabs.tabs",
-      "pageKey": "page-confirm",
-      "nodeId": "page-confirm-bottom-tabs",
-      "component": "core.tabs",
+      "slotKey": "page-detail.booking-reservation-row-83.row",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.k-568",
+      "nodeId": "booking-reservation-row-83",
+      "component": "core.row",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
       ],
-      "label": "page-confirm-bottom-tabs"
+      "aiRole": "row",
+      "label": "¥568 / 晚"
+    },
+    {
+      "slotKey": "page-detail.booking-reservation-text-81.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.k-568",
+      "nodeId": "booking-reservation-text-81",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥568 / 晚"
+    },
+    {
+      "slotKey": "page-detail.booking-reservation-button-82.button",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.k-568",
+      "nodeId": "booking-reservation-button-82",
+      "component": "core.button",
+      "editableProps": [
+        "label",
+        "variant",
+        "active",
+        "disabled",
+        "icon"
+      ],
+      "aiRole": "primary_cta",
+      "label": "立即预订"
+    },
+    {
+      "slotKey": "page-confirm.page-confirm-screen.screen",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm",
+      "nodeId": "page-confirm-screen",
+      "component": "core.screen",
+      "editableProps": [
+        "title",
+        "statusTime",
+        "headerActionLabel",
+        "surface",
+        "chrome"
+      ],
+      "aiRole": "page_header",
+      "label": "确认预约"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-row-90.row",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item",
+      "nodeId": "booking-reservation-row-90",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "湖景大床房"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-image-85.image",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item",
+      "nodeId": "booking-reservation-image-85",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "booking-reservation-image-85"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-stack-88.stack",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item",
+      "nodeId": "booking-reservation-stack-88",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "湖景大床房"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-text-86.text",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item",
+      "nodeId": "booking-reservation-text-86",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "湖景大床房"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-text-87.text",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item",
+      "nodeId": "booking-reservation-text-87",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "06.12 — 06.13 · 共 1 晚"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-text-89.text",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item",
+      "nodeId": "booking-reservation-text-89",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "›"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-stack-97.stack",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item-2",
+      "nodeId": "booking-reservation-stack-97",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "入住信息"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-text-91.text",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item-2",
+      "nodeId": "booking-reservation-text-91",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "入住信息"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-input-92.input",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item-2",
+      "nodeId": "booking-reservation-input-92",
+      "component": "core.input",
+      "editableProps": [
+        "placeholder",
+        "label",
+        "type",
+        "value",
+        "disabled"
+      ],
+      "aiRole": "form_field",
+      "label": "入住人"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-input-93.input",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item-2",
+      "nodeId": "booking-reservation-input-93",
+      "component": "core.input",
+      "editableProps": [
+        "placeholder",
+        "label",
+        "type",
+        "value",
+        "disabled"
+      ],
+      "aiRole": "form_field",
+      "label": "联系手机"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-row-96.row",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item-2",
+      "nodeId": "booking-reservation-row-96",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "预计到店"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-text-94.text",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item-2",
+      "nodeId": "booking-reservation-text-94",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "预计到店"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-text-95.text",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item-2",
+      "nodeId": "booking-reservation-text-95",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "14:00 — 15:00"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-stack-104.stack",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.k-1",
+      "nodeId": "booking-reservation-stack-104",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "房费 · 1 间夜"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-row-100.row",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.k-1",
+      "nodeId": "booking-reservation-row-100",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "房费 · 1 间夜"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-text-98.text",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.k-1",
+      "nodeId": "booking-reservation-text-98",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "房费 · 1 间夜"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-text-99.text",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.k-1",
+      "nodeId": "booking-reservation-text-99",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥568"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-row-103.row",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.k-1",
+      "nodeId": "booking-reservation-row-103",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "到店支付"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-text-101.text",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.k-1",
+      "nodeId": "booking-reservation-text-101",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "到店支付"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-text-102.text",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.k-1",
+      "nodeId": "booking-reservation-text-102",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥568"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-button-105.button",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item-3",
+      "nodeId": "booking-reservation-button-105",
+      "component": "core.button",
+      "editableProps": [
+        "label",
+        "variant",
+        "active",
+        "disabled",
+        "icon"
+      ],
+      "aiRole": "secondary_action",
+      "label": "返回房型详情"
+    },
+    {
+      "slotKey": "page-confirm.booking-reservation-button-106.button",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item-4",
+      "nodeId": "booking-reservation-button-106",
+      "component": "core.button",
+      "editableProps": [
+        "label",
+        "variant",
+        "active",
+        "disabled",
+        "icon"
+      ],
+      "aiRole": "primary_cta",
+      "label": "完成预订并返回首页"
     }
   ],
   "patterns": [
@@ -1604,24 +1746,19 @@
       "patternKey": "page-home.item.pattern",
       "pageKey": "page-home",
       "regionKey": "page-home.item",
-      "sourceRootNodeId": "mini-booking-location-row",
-      "parentNodeId": "mini-booking-location-card",
-      "itemAlias": "core.row",
+      "sourceRootNodeId": "booking-reservation-stack-4",
+      "parentNodeId": "booking-reservation-grid-5",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "mini-booking-city",
-          "slotKey": "page-home.mini-booking-city.text",
+          "fieldKey": "booking-reservation-text-1",
+          "slotKey": "page-home.booking-reservation-text-1.text",
           "prop": "text"
         },
         {
-          "fieldKey": "mini-booking-title",
-          "slotKey": "page-home.mini-booking-title.text",
+          "fieldKey": "booking-reservation-text-2",
+          "slotKey": "page-home.booking-reservation-text-2.text",
           "prop": "text"
-        },
-        {
-          "fieldKey": "label",
-          "slotKey": "page-home.mini-booking-distance.tag",
-          "prop": "label"
         }
       ],
       "minItems": 0,
@@ -1630,19 +1767,29 @@
     {
       "patternKey": "page-home.item.pattern-2",
       "pageKey": "page-home",
-      "regionKey": "page-home.item-3",
-      "sourceRootNodeId": "mini-booking-tile-0",
-      "parentNodeId": "mini-booking-service-grid",
-      "itemAlias": "core.panel",
+      "regionKey": "page-home.item-2",
+      "sourceRootNodeId": "booking-reservation-grid-12",
+      "parentNodeId": "booking-reservation-stack-17",
+      "itemAlias": "core.grid",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-home.mini-booking-tile-icon-0.image",
-          "prop": "alt"
+          "fieldKey": "booking-reservation-text-6",
+          "slotKey": "page-home.booking-reservation-text-6.text",
+          "prop": "text"
         },
         {
-          "fieldKey": "mini-booking-tile-text-0",
-          "slotKey": "page-home.mini-booking-tile-text-0.text",
+          "fieldKey": "booking-reservation-text-7",
+          "slotKey": "page-home.booking-reservation-text-7.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "booking-reservation-text-9",
+          "slotKey": "page-home.booking-reservation-text-9.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "booking-reservation-text-10",
+          "slotKey": "page-home.booking-reservation-text-10.text",
           "prop": "text"
         }
       ],
@@ -1652,19 +1799,14 @@
     {
       "patternKey": "page-home.item.pattern-3",
       "pageKey": "page-home",
-      "regionKey": "page-home.item-4",
-      "sourceRootNodeId": "mini-booking-times-head",
-      "parentNodeId": "mini-booking-times",
-      "itemAlias": "core.row",
+      "regionKey": "page-home.item-3",
+      "sourceRootNodeId": "booking-reservation-text-18",
+      "parentNodeId": "booking-reservation-row-20",
+      "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "mini-booking-times-title",
-          "slotKey": "page-home.mini-booking-times-title.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "mini-booking-times-more",
-          "slotKey": "page-home.mini-booking-times-more.text",
+          "fieldKey": "booking-reservation-text-18",
+          "slotKey": "page-home.booking-reservation-text-18.text",
           "prop": "text"
         }
       ],
@@ -1674,24 +1816,46 @@
     {
       "patternKey": "page-home.item.pattern-4",
       "pageKey": "page-home",
-      "regionKey": "page-home.item-5",
-      "sourceRootNodeId": "mini-booking-map-row",
-      "parentNodeId": "mini-booking-map-card",
+      "regionKey": "page-home.item-4",
+      "sourceRootNodeId": "booking-reservation-row-26",
+      "parentNodeId": "booking-reservation-stack-39",
       "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-home.mini-booking-map-img.image",
-          "prop": "alt"
+          "fieldKey": "src",
+          "slotKey": "page-home.booking-reservation-image-21.image",
+          "prop": "src"
         },
         {
-          "fieldKey": "mini-booking-map-title",
-          "slotKey": "page-home.mini-booking-map-title.text",
+          "fieldKey": "booking-reservation-text-22",
+          "slotKey": "page-home.booking-reservation-text-22.text",
           "prop": "text"
         },
         {
-          "fieldKey": "mini-booking-map-desc",
-          "slotKey": "page-home.mini-booking-map-desc.text",
+          "fieldKey": "booking-reservation-text-23",
+          "slotKey": "page-home.booking-reservation-text-23.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "booking-reservation-text-25",
+          "slotKey": "page-home.booking-reservation-text-25.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-list.k-06-12-06-13.pattern",
+      "pageKey": "page-list",
+      "regionKey": "page-list.k-06-12-06-13",
+      "sourceRootNodeId": "booking-reservation-text-41",
+      "parentNodeId": "booking-reservation-row-43",
+      "itemAlias": "core.text",
+      "fields": [
+        {
+          "fieldKey": "booking-reservation-text-41",
+          "slotKey": "page-list.booking-reservation-text-41.text",
           "prop": "text"
         }
       ],
@@ -1701,68 +1865,29 @@
     {
       "patternKey": "page-list.item.pattern",
       "pageKey": "page-list",
-      "regionKey": "page-list.item-3",
-      "sourceRootNodeId": "list-title",
-      "parentNodeId": "list-header",
-      "itemAlias": "core.text",
-      "fields": [
-        {
-          "fieldKey": "list-title",
-          "slotKey": "page-list.list-title.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-list.item.pattern-2",
-      "pageKey": "page-list",
-      "regionKey": "page-list.item-4",
-      "sourceRootNodeId": "filter-area",
-      "parentNodeId": "list-filters",
-      "itemAlias": "core.panel",
-      "fields": [
-        {
-          "fieldKey": "area-text",
-          "slotKey": "page-list.area-text.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-list.item.pattern-3",
-      "pageKey": "page-list",
-      "regionKey": "page-list.item-5",
-      "sourceRootNodeId": "list-item-1",
-      "parentNodeId": "list-items",
+      "regionKey": "page-list.item",
+      "sourceRootNodeId": "booking-reservation-row-49",
+      "parentNodeId": "booking-reservation-stack-62",
       "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-list.li1-img.image",
-          "prop": "alt"
+          "fieldKey": "src",
+          "slotKey": "page-list.booking-reservation-image-44.image",
+          "prop": "src"
         },
         {
-          "fieldKey": "li1-name",
-          "slotKey": "page-list.li1-name.text",
+          "fieldKey": "booking-reservation-text-45",
+          "slotKey": "page-list.booking-reservation-text-45.text",
           "prop": "text"
         },
         {
-          "fieldKey": "li1-loc",
-          "slotKey": "page-list.li1-loc.text",
+          "fieldKey": "booking-reservation-text-46",
+          "slotKey": "page-list.booking-reservation-text-46.text",
           "prop": "text"
         },
         {
-          "fieldKey": "li1-rating",
-          "slotKey": "page-list.li1-rating.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "li1-price",
-          "slotKey": "page-list.li1-price.text",
+          "fieldKey": "booking-reservation-text-48",
+          "slotKey": "page-list.booking-reservation-text-48.text",
           "prop": "text"
         }
       ],
@@ -1772,24 +1897,36 @@
     {
       "patternKey": "page-detail.item.pattern",
       "pageKey": "page-detail",
-      "regionKey": "page-detail.item-3",
-      "sourceRootNodeId": "detail-tags",
-      "parentNodeId": "detail-info",
+      "regionKey": "page-detail.item",
+      "sourceRootNodeId": "booking-reservation-row-71",
+      "parentNodeId": "booking-reservation-stack-79",
       "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "tag1-text",
-          "slotKey": "page-detail.tag1-text.text",
+          "fieldKey": "booking-reservation-text-69",
+          "slotKey": "page-detail.booking-reservation-text-69.text",
           "prop": "text"
         },
         {
-          "fieldKey": "tag2-text",
-          "slotKey": "page-detail.tag2-text.text",
+          "fieldKey": "booking-reservation-text-70",
+          "slotKey": "page-detail.booking-reservation-text-70.text",
           "prop": "text"
-        },
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-detail.k-568.pattern",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.k-568",
+      "sourceRootNodeId": "booking-reservation-text-81",
+      "parentNodeId": "booking-reservation-row-83",
+      "itemAlias": "core.text",
+      "fields": [
         {
-          "fieldKey": "tag3-text",
-          "slotKey": "page-detail.tag3-text.text",
+          "fieldKey": "booking-reservation-text-81",
+          "slotKey": "page-detail.booking-reservation-text-81.text",
           "prop": "text"
         }
       ],
@@ -1799,14 +1936,19 @@
     {
       "patternKey": "page-confirm.item.pattern",
       "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-2",
-      "sourceRootNodeId": "confirm-title",
-      "parentNodeId": "confirm-header",
-      "itemAlias": "core.text",
+      "regionKey": "page-confirm.item",
+      "sourceRootNodeId": "booking-reservation-stack-88",
+      "parentNodeId": "booking-reservation-row-90",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "confirm-title",
-          "slotKey": "page-confirm.confirm-title.text",
+          "fieldKey": "booking-reservation-text-86",
+          "slotKey": "page-confirm.booking-reservation-text-86.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "booking-reservation-text-87",
+          "slotKey": "page-confirm.booking-reservation-text-87.text",
           "prop": "text"
         }
       ],
@@ -1816,29 +1958,19 @@
     {
       "patternKey": "page-confirm.item.pattern-2",
       "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-3",
-      "sourceRootNodeId": "cs-row",
-      "parentNodeId": "confirm-service",
+      "regionKey": "page-confirm.item-2",
+      "sourceRootNodeId": "booking-reservation-row-96",
+      "parentNodeId": "booking-reservation-stack-97",
       "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-confirm.cs-img.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "cs-name",
-          "slotKey": "page-confirm.cs-name.text",
+          "fieldKey": "booking-reservation-text-94",
+          "slotKey": "page-confirm.booking-reservation-text-94.text",
           "prop": "text"
         },
         {
-          "fieldKey": "cs-room",
-          "slotKey": "page-confirm.cs-room.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "cs-date",
-          "slotKey": "page-confirm.cs-date.text",
+          "fieldKey": "booking-reservation-text-95",
+          "slotKey": "page-confirm.booking-reservation-text-95.text",
           "prop": "text"
         }
       ],
@@ -1846,38 +1978,21 @@
       "maxItems": 50
     },
     {
-      "patternKey": "page-confirm.item.pattern-3",
+      "patternKey": "page-confirm.k-1.pattern",
       "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-4",
-      "sourceRootNodeId": "contact-name-row",
-      "parentNodeId": "confirm-contact",
+      "regionKey": "page-confirm.k-1",
+      "sourceRootNodeId": "booking-reservation-row-100",
+      "parentNodeId": "booking-reservation-stack-104",
       "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "cn-label",
-          "slotKey": "page-confirm.cn-label.text",
+          "fieldKey": "booking-reservation-text-98",
+          "slotKey": "page-confirm.booking-reservation-text-98.text",
           "prop": "text"
         },
         {
-          "fieldKey": "cn-input",
-          "slotKey": "page-confirm.cn-input.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-confirm.item.pattern-4",
-      "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-5",
-      "sourceRootNodeId": "total-label",
-      "parentNodeId": "confirm-total",
-      "itemAlias": "core.text",
-      "fields": [
-        {
-          "fieldKey": "total-label",
-          "slotKey": "page-confirm.total-label.text",
+          "fieldKey": "booking-reservation-text-99",
+          "slotKey": "page-confirm.booking-reservation-text-99.text",
           "prop": "text"
         }
       ],
@@ -1890,19 +2005,19 @@
     "items": [
       {
         "key": "page-home",
-        "label": "预约首页",
+        "label": "泊岸民宿",
         "pageKey": "page-home",
         "pageId": "page-home"
       },
       {
         "key": "page-list",
-        "label": "服务列表",
+        "label": "选择房型",
         "pageKey": "page-list",
         "pageId": "page-list"
       },
       {
         "key": "page-detail",
-        "label": "服务详情",
+        "label": "湖景大床房",
         "pageKey": "page-detail",
         "pageId": "page-detail"
       },
@@ -1916,35 +2031,50 @@
   },
   "constraints": {
     "devices": [
-      "miniapp",
       "mobile"
     ]
   },
   "styleProfile": {
     "colors": [
-      "#6d28d9",
-      "#5b21b6",
-      "#c4b5fd",
-      "#221c35",
-      "#5f5a75",
-      "#e4def2",
-      "#f7f5fc",
+      "#18232e",
+      "#196653",
+      "#647182",
+      "#f5f7f4",
       "#ffffff"
     ],
-    "fontSizes": [],
-    "fontWeights": [],
-    "spacing": [],
-    "radius": [],
-    "shadows": [],
+    "fontSizes": [
+      "10px"
+    ],
+    "fontWeights": [
+      "var(--app-font-weight-regular)",
+      "var(--app-font-weight-medium)",
+      "var(--app-font-weight-bold)"
+    ],
+    "spacing": [
+      "var(--app-space-1)",
+      "var(--app-space-2)",
+      "var(--app-space-3)",
+      "var(--app-space-4)",
+      "var(--app-space-6)",
+      "var(--app-space-8)",
+      "var(--app-space-12)"
+    ],
+    "radius": [
+      "10px"
+    ],
+    "shadows": [
+      "var(--app-shadow-xs)",
+      "var(--app-shadow-sm)",
+      "var(--app-shadow-md)",
+      "var(--app-shadow-lg)",
+      "var(--app-shadow-brand-md)"
+    ],
     "commonLayoutPatterns": [
-      "panel",
-      "search",
-      "grid",
-      "biz-hero-banner",
-      "row",
-      "stack",
       "button",
-      "image"
+      "grid",
+      "image",
+      "row",
+      "stack"
     ]
   }
 }

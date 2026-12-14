@@ -7,6 +7,7 @@ import type { WidgetProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import { isWidgetRuntimePolicyEnabled, resolveSafeWidgetRenderer } from '@shared/agent/contracts/widgetSafety';
 import { useEffect, useRef } from 'react';
+import { Box } from 'ui/base';
 
 const WIDGET_RUNTIME_ENABLED = process.env.NEXT_PUBLIC_ENABLE_AI_WIDGETS !== 'false';
 
@@ -277,7 +278,7 @@ export function WidgetNode({
   }, [library, renderer, props.data, widgetRuntimeEnabled]);
 
   return (
-    <div
+    <Box
       ref={containerRef}
       style={{ minHeight: 240, ...nodeLayoutStyle }}
       aria-label={renderer ? `${renderer} 组件` : '暂不支持的组件'}

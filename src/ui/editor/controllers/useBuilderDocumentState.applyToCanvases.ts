@@ -53,7 +53,6 @@ export function applyAiEditInstructionsToCanvases({
   const errors: string[] = [];
   const pageIdAliases = new Map<string, string>();
   const nodeIdAliases = new Map<string, string>();
-  const newlyCreatedCanvasIds = new Set<string>();
   let activeWorkingCanvasId = activeCanvas.id;
   let selectedNodeIdFromAi: string | null | undefined;
   let aborted = false;
@@ -126,18 +125,7 @@ export function applyAiEditInstructionsToCanvases({
     }
 
     const resolvedPageId = resolvePageIdAlias(requestedPageId);
-    const resolvedCanvasIndex = findCanvasIndexByPageId(resolvedPageId);
-    if (resolvedCanvasIndex >= 0) {
-      return resolvedCanvasIndex;
-    }
-
-    const activeCanvasIndex = findCanvasIndexById(activeWorkingCanvasId);
-    if (activeCanvasIndex >= 0 && newlyCreatedCanvasIds.has(activeWorkingCanvasId)) {
-      rememberPageIdAlias(requestedPageId, nextCanvases[activeCanvasIndex].document.defaultPageId);
-      return activeCanvasIndex;
-    }
-
-    return -1;
+    return findCanvasIndexByPageId(resolvedPageId);
   }
 
   function findCanvasIndexForPageDeletion(instruction: PageDeletionInstruction) {
@@ -181,6 +169,11 @@ export function applyAiEditInstructionsToCanvases({
       return;
     }
 
+    if (instruction.type === 'insert_node' && instruction.alias === 'core.screen') {
+      errors.push(c.instructionPrefix(index) + '请使用 create_page 新建页面。');
+      aborted = true;
+      return;
+    }
     if (isPageCreationInstruction(instruction)) {
       if (instruction.type === 'create_page_from_reference') {
         const shapeError = validateReferencePageInstructionShape(instruction);
@@ -242,7 +235,6 @@ export function applyAiEditInstructionsToCanvases({
 
         nextCanvases.push(createdCanvas);
         activeWorkingCanvasId = createdCanvas.id;
-        newlyCreatedCanvasIds.add(createdCanvas.id);
         rememberCreatedPageAliases(instruction, createdCanvas);
         rememberReferenceNodeAliases(created.idMap);
         applied.push(c.createdFromReferencePage(createdCanvas.name));
@@ -254,7 +246,6 @@ export function applyAiEditInstructionsToCanvases({
       const nextCanvas = createCanvasFromAiPageInstruction(activeTheme, nextCanvases.length, instruction);
       nextCanvases.push(nextCanvas);
       activeWorkingCanvasId = nextCanvas.id;
-      newlyCreatedCanvasIds.add(nextCanvas.id);
       rememberCreatedPageAliases(instruction, nextCanvas);
       applied.push(c.createdPage(nextCanvas.name));
       const shouldSelectNewPageRoot = instruction.type === 'insert_node' || instruction.activate !== false;
@@ -321,19 +312,12 @@ export function applyAiEditInstructionsToCanvases({
     }
   });
 
+  if (errors.length > 0) {
+    return { applied: [], canvases, activeCanvasId: activeCanvas.id, document: activeCanvas.document, errors };
+  }
+
   const finalCanvases = syncPageNavigation(nextCanvases);
   const nextActiveCanvas = finalCanvases.find((canvas) => canvas.id === activeWorkingCanvasId) ?? finalCanvases[0];
-
-  if (errors.length > 0) {
-    return {
-      applied,
-      canvases: finalCanvases,
-      activeCanvasId: nextActiveCanvas.id,
-      document: nextActiveCanvas.document,
-      errors,
-      selectedNodeId: selectedNodeIdFromAi,
-    };
-  }
 
   return {
     applied,

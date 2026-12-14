@@ -1,9 +1,8 @@
 {
   "templateId": "utility-tools",
-  "templateVersion": "1",
+  "templateVersion": "2",
   "profileVersion": "1.0.0",
   "devices": [
-    "miniapp",
     "mobile"
   ],
   "pages": [
@@ -11,8 +10,8 @@
       "pageKey": "page-home",
       "pageId": "page-home",
       "pageKind": "home",
-      "name": "工具首页",
-      "description": "实用工具",
+      "name": "随身工具",
+      "description": "随身工具",
       "rootNodeId": "page-home-screen",
       "isDefault": true
     },
@@ -20,8 +19,8 @@
       "pageKey": "page-detail",
       "pageId": "page-detail",
       "pageKind": "detail",
-      "name": "工具详情",
-      "description": "计算器",
+      "name": "长度换算",
+      "description": "长度换算",
       "rootNodeId": "page-detail-screen",
       "isDefault": false
     },
@@ -29,8 +28,8 @@
       "pageKey": "page-history",
       "pageId": "page-history",
       "pageKind": "unknown",
-      "name": "历史结果",
-      "description": "计算历史",
+      "name": "历史记录",
+      "description": "历史记录",
       "rootNodeId": "page-history-screen",
       "isDefault": false
     },
@@ -39,7 +38,7 @@
       "pageId": "page-settings",
       "pageKind": "unknown",
       "name": "工具设置",
-      "description": "设置",
+      "description": "工具设置",
       "rootNodeId": "page-settings-screen",
       "isDefault": false
     }
@@ -48,152 +47,168 @@
     {
       "regionKey": "page-home.item",
       "pageKey": "page-home",
-      "nodeId": "tools-smart-panel",
-      "name": "快捷工具台",
-      "sectionKind": "panel",
+      "nodeId": "utility-tools-row-3",
+      "name": "上次使用",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-home.item-2",
       "pageKey": "page-home",
-      "nodeId": "tools-quick-grid",
-      "name": "计算图标",
-      "sectionKind": "grid",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-home.k-123-456",
-      "pageKey": "page-home",
-      "nodeId": "tools-calculator-widget",
-      "name": "123 + 456",
-      "sectionKind": "panel",
+      "nodeId": "utility-tools-row-12",
+      "name": "长度换算",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-home.item-3",
       "pageKey": "page-home",
-      "nodeId": "tools-automation-card",
-      "name": "一键组合工具",
-      "sectionKind": "panel",
+      "nodeId": "utility-tools-text-13",
+      "name": "常用工具",
+      "sectionKind": "text",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-home.item-4",
+      "pageKey": "page-home",
+      "nodeId": "utility-tools-stack-47",
+      "name": "计算器",
+      "sectionKind": "stack",
+      "replaceable": true
+    },
+    {
+      "regionKey": "page-home.item-5",
+      "pageKey": "page-home",
+      "nodeId": "utility-tools-row-50",
+      "name": "最近使用",
+      "sectionKind": "row",
+      "replaceable": true
+    },
+    {
+      "regionKey": "page-home.item-6",
+      "pageKey": "page-home",
+      "nodeId": "utility-tools-stack-67",
+      "name": "长度换算",
+      "sectionKind": "stack",
+      "replaceable": true
+    },
+    {
+      "regionKey": "page-home.utility-tools-tabbar-68",
+      "pageKey": "page-home",
+      "nodeId": "utility-tools-tabbar-68",
+      "name": "utility-tools-tabbar-68",
+      "sectionKind": "tabbar",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-detail.k-1-5",
+      "pageKey": "page-detail",
+      "nodeId": "utility-tools-stack-79",
+      "name": "1.5",
+      "sectionKind": "stack",
       "replaceable": true
     },
     {
       "regionKey": "page-detail.item",
       "pageKey": "page-detail",
-      "nodeId": "page-detail-hero-banner",
-      "name": "工具详情",
-      "sectionKind": "biz-hero-banner",
-      "replaceable": false
+      "nodeId": "utility-tools-stack-86",
+      "name": "厘米",
+      "sectionKind": "stack",
+      "replaceable": true
     },
     {
       "regionKey": "page-detail.item-2",
       "pageKey": "page-detail",
-      "nodeId": "page-detail-quick-search",
-      "name": "搜索工具",
-      "sectionKind": "search",
+      "nodeId": "utility-tools-button-87",
+      "name": "查看历史记录",
+      "sectionKind": "button",
       "replaceable": false
     },
     {
       "regionKey": "page-detail.item-3",
       "pageKey": "page-detail",
-      "nodeId": "tool-header",
-      "name": "计算器",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-detail.k-123-456",
-      "pageKey": "page-detail",
-      "nodeId": "calc-display",
-      "name": "123 + 456",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-detail.item-4",
-      "pageKey": "page-detail",
-      "nodeId": "calc-buttons",
-      "name": "清除",
-      "sectionKind": "grid",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-detail.item-5",
-      "pageKey": "page-detail",
-      "nodeId": "page-detail-primary-action",
-      "name": "立即使用",
+      "nodeId": "utility-tools-button-88",
+      "name": "返回工具箱",
       "sectionKind": "button",
       "replaceable": false
     },
     {
       "regionKey": "page-history.item",
       "pageKey": "page-history",
-      "nodeId": "page-history-hero-banner",
-      "name": "历史结果",
-      "sectionKind": "biz-hero-banner",
-      "replaceable": false
+      "nodeId": "utility-tools-row-92",
+      "name": "最近使用",
+      "sectionKind": "row",
+      "replaceable": true
     },
     {
       "regionKey": "page-history.item-2",
       "pageKey": "page-history",
-      "nodeId": "history-header",
-      "name": "计算历史",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-history.k-123-456",
-      "pageKey": "page-history",
-      "nodeId": "history-list",
-      "name": "123 + 456",
+      "nodeId": "utility-tools-stack-109",
+      "name": "长度换算",
       "sectionKind": "stack",
       "replaceable": true
     },
     {
       "regionKey": "page-history.item-3",
       "pageKey": "page-history",
-      "nodeId": "page-history-primary-action",
-      "name": "立即使用",
+      "nodeId": "utility-tools-button-110",
+      "name": "记录设置",
+      "sectionKind": "button",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-history.item-4",
+      "pageKey": "page-history",
+      "nodeId": "utility-tools-button-111",
+      "name": "返回工具箱",
       "sectionKind": "button",
       "replaceable": false
     },
     {
       "regionKey": "page-settings.item",
       "pageKey": "page-settings",
-      "nodeId": "page-settings-hero-banner",
-      "name": "工具设置",
-      "sectionKind": "biz-hero-banner",
+      "nodeId": "utility-tools-text-113",
+      "name": "换算偏好",
+      "sectionKind": "text",
       "replaceable": false
     },
     {
       "regionKey": "page-settings.item-2",
       "pageKey": "page-settings",
-      "nodeId": "page-settings-quick-search",
-      "name": "搜索工具设置",
-      "sectionKind": "search",
-      "replaceable": false
+      "nodeId": "utility-tools-stack-120",
+      "name": "小数精度",
+      "sectionKind": "stack",
+      "replaceable": true
     },
     {
       "regionKey": "page-settings.item-3",
       "pageKey": "page-settings",
-      "nodeId": "settings-header",
-      "name": "设置",
-      "sectionKind": "panel",
-      "replaceable": true
+      "nodeId": "utility-tools-text-121",
+      "name": "通用设置",
+      "sectionKind": "text",
+      "replaceable": false
     },
     {
       "regionKey": "page-settings.item-4",
       "pageKey": "page-settings",
-      "nodeId": "settings-list",
-      "name": "小数位数",
-      "sectionKind": "panel",
+      "nodeId": "utility-tools-stack-128",
+      "name": "保留历史记录",
+      "sectionKind": "stack",
       "replaceable": true
     },
     {
       "regionKey": "page-settings.item-5",
       "pageKey": "page-settings",
-      "nodeId": "page-settings-primary-action",
-      "name": "立即使用",
+      "nodeId": "utility-tools-button-129",
+      "name": "查看历史记录",
+      "sectionKind": "button",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-settings.item-6",
+      "pageKey": "page-settings",
+      "nodeId": "utility-tools-button-130",
+      "name": "返回工具箱",
       "sectionKind": "button",
       "replaceable": false
     }
@@ -202,33 +217,24 @@
     {
       "slotKey": "page-home.page-home-screen.screen",
       "pageKey": "page-home",
+      "regionKey": "page-home",
       "nodeId": "page-home-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "工具首页"
+      "aiRole": "page_header",
+      "label": "随身工具"
     },
     {
-      "slotKey": "page-home.tools-smart-panel.panel",
+      "slotKey": "page-home.utility-tools-row-3.row",
       "pageKey": "page-home",
       "regionKey": "page-home.item",
-      "nodeId": "tools-smart-panel",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "快捷工具台"
-    },
-    {
-      "slotKey": "page-home.tools-smart-top.row",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item",
-      "nodeId": "tools-smart-top",
+      "nodeId": "utility-tools-row-3",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -237,628 +243,42 @@
         "align",
         "tone"
       ],
-      "label": "快捷工具台"
+      "aiRole": "row",
+      "label": "上次使用"
     },
     {
-      "slotKey": "page-home.tools-smart-title.text",
-      "pageKey": "page-home",
-      "nodeId": "tools-smart-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "快捷工具台"
-    },
-    {
-      "slotKey": "page-home.tools-smart-tag.tag",
-      "pageKey": "page-home",
-      "nodeId": "tools-smart-tag",
-      "component": "core.tag",
-      "editableProps": [
-        "label",
-        "tone"
-      ],
-      "label": "常用 6 个"
-    },
-    {
-      "slotKey": "page-home.tools-smart-search.search",
+      "slotKey": "page-home.utility-tools-text-1.text",
       "pageKey": "page-home",
       "regionKey": "page-home.item",
-      "nodeId": "tools-smart-search",
-      "component": "core.search",
+      "nodeId": "utility-tools-text-1",
+      "component": "core.text",
       "editableProps": [
-        "placeholder",
-        "value"
+        "text",
+        "variant",
+        "as"
       ],
-      "label": "搜索计算、换算、记事"
+      "aiRole": "text",
+      "label": "上次使用"
     },
     {
-      "slotKey": "page-home.tools-quick-grid.grid",
+      "slotKey": "page-home.utility-tools-text-2.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item",
+      "nodeId": "utility-tools-text-2",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "今天 09:20"
+    },
+    {
+      "slotKey": "page-home.utility-tools-row-12.row",
       "pageKey": "page-home",
       "regionKey": "page-home.item-2",
-      "nodeId": "tools-quick-grid",
-      "component": "core.grid",
-      "editableProps": [
-        "gap",
-        "columns"
-      ],
-      "label": "计算图标"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-0.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-2",
-      "nodeId": "tools-quick-tile-0",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "计算图标"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-icon-0.image",
-      "pageKey": "page-home",
-      "nodeId": "tools-quick-tile-icon-0",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "计算图标"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-text-0.text",
-      "pageKey": "page-home",
-      "nodeId": "tools-quick-tile-text-0",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "计算"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-1.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-2",
-      "nodeId": "tools-quick-tile-1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "天气图标"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-icon-1.image",
-      "pageKey": "page-home",
-      "nodeId": "tools-quick-tile-icon-1",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "天气图标"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-text-1.text",
-      "pageKey": "page-home",
-      "nodeId": "tools-quick-tile-text-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "天气"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-2.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-2",
-      "nodeId": "tools-quick-tile-2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "汇率图标"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-icon-2.image",
-      "pageKey": "page-home",
-      "nodeId": "tools-quick-tile-icon-2",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "汇率图标"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-text-2.text",
-      "pageKey": "page-home",
-      "nodeId": "tools-quick-tile-text-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "汇率"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-3.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-2",
-      "nodeId": "tools-quick-tile-3",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "便签图标"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-icon-3.image",
-      "pageKey": "page-home",
-      "nodeId": "tools-quick-tile-icon-3",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "便签图标"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-text-3.text",
-      "pageKey": "page-home",
-      "nodeId": "tools-quick-tile-text-3",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "便签"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-4.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-2",
-      "nodeId": "tools-quick-tile-4",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "计时图标"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-icon-4.image",
-      "pageKey": "page-home",
-      "nodeId": "tools-quick-tile-icon-4",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "计时图标"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-text-4.text",
-      "pageKey": "page-home",
-      "nodeId": "tools-quick-tile-text-4",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "计时"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-5.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-2",
-      "nodeId": "tools-quick-tile-5",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "扫码图标"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-icon-5.image",
-      "pageKey": "page-home",
-      "nodeId": "tools-quick-tile-icon-5",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "扫码图标"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-text-5.text",
-      "pageKey": "page-home",
-      "nodeId": "tools-quick-tile-text-5",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "扫码"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-6.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-2",
-      "nodeId": "tools-quick-tile-6",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "日历图标"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-icon-6.image",
-      "pageKey": "page-home",
-      "nodeId": "tools-quick-tile-icon-6",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "日历图标"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-text-6.text",
-      "pageKey": "page-home",
-      "nodeId": "tools-quick-tile-text-6",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "日历"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-7.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-2",
-      "nodeId": "tools-quick-tile-7",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "单位图标"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-icon-7.image",
-      "pageKey": "page-home",
-      "nodeId": "tools-quick-tile-icon-7",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "单位图标"
-    },
-    {
-      "slotKey": "page-home.tools-quick-tile-text-7.text",
-      "pageKey": "page-home",
-      "nodeId": "tools-quick-tile-text-7",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "单位"
-    },
-    {
-      "slotKey": "page-home.tools-calculator-widget.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.k-123-456",
-      "nodeId": "tools-calculator-widget",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "123 + 456"
-    },
-    {
-      "slotKey": "page-home.tools-calc-expression.text",
-      "pageKey": "page-home",
-      "regionKey": "page-home.k-123-456",
-      "nodeId": "tools-calc-expression",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "123 + 456"
-    },
-    {
-      "slotKey": "page-home.tools-calc-result.text",
-      "pageKey": "page-home",
-      "regionKey": "page-home.k-123-456",
-      "nodeId": "tools-calc-result",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "579"
-    },
-    {
-      "slotKey": "page-home.tools-calc-mini-grid.grid",
-      "pageKey": "page-home",
-      "regionKey": "page-home.k-123-456",
-      "nodeId": "tools-calc-mini-grid",
-      "component": "core.grid",
-      "editableProps": [
-        "gap",
-        "columns"
-      ],
-      "label": "7"
-    },
-    {
-      "slotKey": "page-home.tools-calc-key-0.panel",
-      "pageKey": "page-home",
-      "nodeId": "tools-calc-key-0",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "7"
-    },
-    {
-      "slotKey": "page-home.tools-calc-key-text-0.text",
-      "pageKey": "page-home",
-      "nodeId": "tools-calc-key-text-0",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "7"
-    },
-    {
-      "slotKey": "page-home.tools-calc-key-1.panel",
-      "pageKey": "page-home",
-      "nodeId": "tools-calc-key-1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "8"
-    },
-    {
-      "slotKey": "page-home.tools-calc-key-text-1.text",
-      "pageKey": "page-home",
-      "nodeId": "tools-calc-key-text-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "8"
-    },
-    {
-      "slotKey": "page-home.tools-calc-key-2.panel",
-      "pageKey": "page-home",
-      "nodeId": "tools-calc-key-2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "9"
-    },
-    {
-      "slotKey": "page-home.tools-calc-key-text-2.text",
-      "pageKey": "page-home",
-      "nodeId": "tools-calc-key-text-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "9"
-    },
-    {
-      "slotKey": "page-home.tools-calc-key-3.panel",
-      "pageKey": "page-home",
-      "nodeId": "tools-calc-key-3",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "除"
-    },
-    {
-      "slotKey": "page-home.tools-calc-key-text-3.text",
-      "pageKey": "page-home",
-      "nodeId": "tools-calc-key-text-3",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "除"
-    },
-    {
-      "slotKey": "page-home.tools-calc-key-4.panel",
-      "pageKey": "page-home",
-      "nodeId": "tools-calc-key-4",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "4"
-    },
-    {
-      "slotKey": "page-home.tools-calc-key-text-4.text",
-      "pageKey": "page-home",
-      "nodeId": "tools-calc-key-text-4",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "4"
-    },
-    {
-      "slotKey": "page-home.tools-calc-key-5.panel",
-      "pageKey": "page-home",
-      "nodeId": "tools-calc-key-5",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "5"
-    },
-    {
-      "slotKey": "page-home.tools-calc-key-text-5.text",
-      "pageKey": "page-home",
-      "nodeId": "tools-calc-key-text-5",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "5"
-    },
-    {
-      "slotKey": "page-home.tools-calc-key-6.panel",
-      "pageKey": "page-home",
-      "nodeId": "tools-calc-key-6",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "6"
-    },
-    {
-      "slotKey": "page-home.tools-calc-key-text-6.text",
-      "pageKey": "page-home",
-      "nodeId": "tools-calc-key-text-6",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "6"
-    },
-    {
-      "slotKey": "page-home.tools-calc-key-7.panel",
-      "pageKey": "page-home",
-      "nodeId": "tools-calc-key-7",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "乘"
-    },
-    {
-      "slotKey": "page-home.tools-calc-key-text-7.text",
-      "pageKey": "page-home",
-      "nodeId": "tools-calc-key-text-7",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "乘"
-    },
-    {
-      "slotKey": "page-home.tools-automation-card.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-3",
-      "nodeId": "tools-automation-card",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "一键组合工具"
-    },
-    {
-      "slotKey": "page-home.tools-auto-row.row",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-3",
-      "nodeId": "tools-auto-row",
+      "nodeId": "utility-tools-row-12",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -867,47 +287,671 @@
         "align",
         "tone"
       ],
-      "label": "一键组合工具"
+      "aiRole": "row",
+      "label": "长度换算"
     },
     {
-      "slotKey": "page-home.tools-auto-copy.stack",
+      "slotKey": "page-home.utility-tools-stack-11.stack",
       "pageKey": "page-home",
-      "nodeId": "tools-auto-copy",
+      "regionKey": "page-home.item-2",
+      "nodeId": "utility-tools-stack-11",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "一键组合工具"
+      "aiRole": "stack",
+      "label": "长度换算"
     },
     {
-      "slotKey": "page-home.tools-auto-title.text",
+      "slotKey": "page-home.utility-tools-text-4.text",
       "pageKey": "page-home",
-      "nodeId": "tools-auto-title",
+      "regionKey": "page-home.item-2",
+      "nodeId": "utility-tools-text-4",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "一键组合工具"
+      "aiRole": "text",
+      "label": "长度换算"
     },
     {
-      "slotKey": "page-home.tools-auto-desc.text",
+      "slotKey": "page-home.utility-tools-row-7.row",
       "pageKey": "page-home",
-      "nodeId": "tools-auto-desc",
+      "regionKey": "page-home.item-2",
+      "nodeId": "utility-tools-row-7",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "1.5"
+    },
+    {
+      "slotKey": "page-home.utility-tools-text-5.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "utility-tools-text-5",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "扫码后自动记账并生成提醒"
+      "aiRole": "section_header",
+      "label": "1.5"
     },
     {
-      "slotKey": "page-home.tools-auto-action.button",
+      "slotKey": "page-home.utility-tools-text-6.text",
       "pageKey": "page-home",
-      "nodeId": "tools-auto-action",
+      "regionKey": "page-home.item-2",
+      "nodeId": "utility-tools-text-6",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "千米"
+    },
+    {
+      "slotKey": "page-home.utility-tools-row-10.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "utility-tools-row-10",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "1,500"
+    },
+    {
+      "slotKey": "page-home.utility-tools-text-8.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "utility-tools-text-8",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "1,500"
+    },
+    {
+      "slotKey": "page-home.utility-tools-text-9.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "utility-tools-text-9",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "米"
+    },
+    {
+      "slotKey": "page-home.utility-tools-text-13.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-3",
+      "nodeId": "utility-tools-text-13",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "常用工具"
+    },
+    {
+      "slotKey": "page-home.utility-tools-stack-47.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-stack-47",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "计算器"
+    },
+    {
+      "slotKey": "page-home.utility-tools-grid-46.grid",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-grid-46",
+      "component": "core.grid",
+      "editableProps": [
+        "gap",
+        "columns"
+      ],
+      "aiRole": "grid",
+      "label": "计算器"
+    },
+    {
+      "slotKey": "page-home.utility-tools-row-17.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-row-17",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "计算器"
+    },
+    {
+      "slotKey": "page-home.utility-tools-stack-16.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-stack-16",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "计算器"
+    },
+    {
+      "slotKey": "page-home.utility-tools-image-14.image",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-image-14",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "utility-tools-image-14"
+    },
+    {
+      "slotKey": "page-home.utility-tools-text-15.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-text-15",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "计算器"
+    },
+    {
+      "slotKey": "page-home.utility-tools-row-21.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-row-21",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "天气"
+    },
+    {
+      "slotKey": "page-home.utility-tools-stack-20.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-stack-20",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "天气"
+    },
+    {
+      "slotKey": "page-home.utility-tools-image-18.image",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-image-18",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "utility-tools-image-18"
+    },
+    {
+      "slotKey": "page-home.utility-tools-text-19.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-text-19",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "天气"
+    },
+    {
+      "slotKey": "page-home.utility-tools-row-25.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-row-25",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "汇率"
+    },
+    {
+      "slotKey": "page-home.utility-tools-stack-24.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-stack-24",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "汇率"
+    },
+    {
+      "slotKey": "page-home.utility-tools-image-22.image",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-image-22",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "utility-tools-image-22"
+    },
+    {
+      "slotKey": "page-home.utility-tools-text-23.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-text-23",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "汇率"
+    },
+    {
+      "slotKey": "page-home.utility-tools-row-29.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-row-29",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "笔记"
+    },
+    {
+      "slotKey": "page-home.utility-tools-stack-28.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-stack-28",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "笔记"
+    },
+    {
+      "slotKey": "page-home.utility-tools-image-26.image",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-image-26",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "utility-tools-image-26"
+    },
+    {
+      "slotKey": "page-home.utility-tools-text-27.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-text-27",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "笔记"
+    },
+    {
+      "slotKey": "page-home.utility-tools-row-33.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-row-33",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "计时器"
+    },
+    {
+      "slotKey": "page-home.utility-tools-stack-32.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-stack-32",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "计时器"
+    },
+    {
+      "slotKey": "page-home.utility-tools-image-30.image",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-image-30",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "utility-tools-image-30"
+    },
+    {
+      "slotKey": "page-home.utility-tools-text-31.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-text-31",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "计时器"
+    },
+    {
+      "slotKey": "page-home.utility-tools-row-37.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-row-37",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "扫码"
+    },
+    {
+      "slotKey": "page-home.utility-tools-stack-36.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-stack-36",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "扫码"
+    },
+    {
+      "slotKey": "page-home.utility-tools-image-34.image",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-image-34",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "utility-tools-image-34"
+    },
+    {
+      "slotKey": "page-home.utility-tools-text-35.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-text-35",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "扫码"
+    },
+    {
+      "slotKey": "page-home.utility-tools-row-41.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-row-41",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "日历"
+    },
+    {
+      "slotKey": "page-home.utility-tools-stack-40.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-stack-40",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "日历"
+    },
+    {
+      "slotKey": "page-home.utility-tools-image-38.image",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-image-38",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "utility-tools-image-38"
+    },
+    {
+      "slotKey": "page-home.utility-tools-text-39.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-text-39",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "日历"
+    },
+    {
+      "slotKey": "page-home.utility-tools-row-45.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-row-45",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "换算"
+    },
+    {
+      "slotKey": "page-home.utility-tools-stack-44.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-stack-44",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "换算"
+    },
+    {
+      "slotKey": "page-home.utility-tools-image-42.image",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-image-42",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "utility-tools-image-42"
+    },
+    {
+      "slotKey": "page-home.utility-tools-text-43.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "utility-tools-text-43",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "换算"
+    },
+    {
+      "slotKey": "page-home.utility-tools-row-50.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-5",
+      "nodeId": "utility-tools-row-50",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "最近使用"
+    },
+    {
+      "slotKey": "page-home.utility-tools-text-48.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-5",
+      "nodeId": "utility-tools-text-48",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "最近使用"
+    },
+    {
+      "slotKey": "page-home.utility-tools-button-49.button",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-5",
+      "nodeId": "utility-tools-button-49",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -916,774 +960,536 @@
         "disabled",
         "icon"
       ],
-      "label": "创建"
+      "aiRole": "secondary_action",
+      "label": "全部记录  ›"
     },
     {
-      "slotKey": "page-home.page-home-bottom-tabs.tabs",
+      "slotKey": "page-home.utility-tools-stack-67.stack",
       "pageKey": "page-home",
-      "nodeId": "page-home-bottom-tabs",
-      "component": "core.tabs",
+      "regionKey": "page-home.item-6",
+      "nodeId": "utility-tools-stack-67",
+      "component": "core.stack",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "gap",
+        "alignItems"
       ],
-      "label": "page-home-bottom-tabs"
+      "aiRole": "stack",
+      "label": "长度换算"
+    },
+    {
+      "slotKey": "page-home.utility-tools-row-56.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-6",
+      "nodeId": "utility-tools-row-56",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "长度换算"
+    },
+    {
+      "slotKey": "page-home.utility-tools-image-51.image",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-6",
+      "nodeId": "utility-tools-image-51",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "utility-tools-image-51"
+    },
+    {
+      "slotKey": "page-home.utility-tools-stack-54.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-6",
+      "nodeId": "utility-tools-stack-54",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "长度换算"
+    },
+    {
+      "slotKey": "page-home.utility-tools-text-52.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-6",
+      "nodeId": "utility-tools-text-52",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "长度换算"
+    },
+    {
+      "slotKey": "page-home.utility-tools-text-53.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-6",
+      "nodeId": "utility-tools-text-53",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "1.5 千米 = 1,500 米"
+    },
+    {
+      "slotKey": "page-home.utility-tools-text-55.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-6",
+      "nodeId": "utility-tools-text-55",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "›"
+    },
+    {
+      "slotKey": "page-home.utility-tools-row-61.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-6",
+      "nodeId": "utility-tools-row-61",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "计算器"
+    },
+    {
+      "slotKey": "page-home.utility-tools-image-57.image",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-6",
+      "nodeId": "utility-tools-image-57",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "utility-tools-image-57"
+    },
+    {
+      "slotKey": "page-home.utility-tools-stack-60.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-6",
+      "nodeId": "utility-tools-stack-60",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "计算器"
+    },
+    {
+      "slotKey": "page-home.utility-tools-text-58.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-6",
+      "nodeId": "utility-tools-text-58",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "计算器"
+    },
+    {
+      "slotKey": "page-home.utility-tools-text-59.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-6",
+      "nodeId": "utility-tools-text-59",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "128 × 3 = 384"
+    },
+    {
+      "slotKey": "page-home.utility-tools-row-66.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-6",
+      "nodeId": "utility-tools-row-66",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "计时器"
+    },
+    {
+      "slotKey": "page-home.utility-tools-image-62.image",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-6",
+      "nodeId": "utility-tools-image-62",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "utility-tools-image-62"
+    },
+    {
+      "slotKey": "page-home.utility-tools-stack-65.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-6",
+      "nodeId": "utility-tools-stack-65",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "计时器"
+    },
+    {
+      "slotKey": "page-home.utility-tools-text-63.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-6",
+      "nodeId": "utility-tools-text-63",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "计时器"
+    },
+    {
+      "slotKey": "page-home.utility-tools-text-64.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-6",
+      "nodeId": "utility-tools-text-64",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "25 分钟"
+    },
+    {
+      "slotKey": "page-home.utility-tools-tabbar-68.tabbar",
+      "pageKey": "page-home",
+      "regionKey": "page-home.utility-tools-tabbar-68",
+      "nodeId": "utility-tools-tabbar-68",
+      "component": "core.tabbar",
+      "editableProps": [
+        "items",
+        "active",
+        "icons"
+      ],
+      "aiRole": "page_footer_nav",
+      "label": "utility-tools-tabbar-68"
     },
     {
       "slotKey": "page-detail.page-detail-screen.screen",
       "pageKey": "page-detail",
+      "regionKey": "page-detail",
       "nodeId": "page-detail-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "工具详情"
+      "aiRole": "page_header",
+      "label": "长度换算"
     },
     {
-      "slotKey": "page-detail.page-detail-quick-search.search",
+      "slotKey": "page-detail.utility-tools-stack-79.stack",
       "pageKey": "page-detail",
-      "regionKey": "page-detail.item-2",
-      "nodeId": "page-detail-quick-search",
-      "component": "core.search",
-      "editableProps": [
-        "placeholder",
-        "value"
-      ],
-      "label": "搜索工具"
-    },
-    {
-      "slotKey": "page-detail.tool-header.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-3",
-      "nodeId": "tool-header",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "计算器"
-    },
-    {
-      "slotKey": "page-detail.tool-name.text",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-3",
-      "nodeId": "tool-name",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "计算器"
-    },
-    {
-      "slotKey": "page-detail.calc-display.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-123-456",
-      "nodeId": "calc-display",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "123 + 456"
-    },
-    {
-      "slotKey": "page-detail.calc-expression.text",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-123-456",
-      "nodeId": "calc-expression",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "123 + 456"
-    },
-    {
-      "slotKey": "page-detail.calc-result.text",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-123-456",
-      "nodeId": "calc-result",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "579"
-    },
-    {
-      "slotKey": "page-detail.calc-buttons.grid",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "nodeId": "calc-buttons",
-      "component": "core.grid",
-      "editableProps": [
-        "gap",
-        "columns"
-      ],
-      "label": "清除"
-    },
-    {
-      "slotKey": "page-detail.btn-c.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "nodeId": "btn-c",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "清除"
-    },
-    {
-      "slotKey": "page-detail.c-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "c-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "清除"
-    },
-    {
-      "slotKey": "page-detail.btn-del.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "nodeId": "btn-del",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "⌫"
-    },
-    {
-      "slotKey": "page-detail.del-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "del-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "⌫"
-    },
-    {
-      "slotKey": "page-detail.btn-percent.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "nodeId": "btn-percent",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "%"
-    },
-    {
-      "slotKey": "page-detail.percent-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "percent-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "%"
-    },
-    {
-      "slotKey": "page-detail.btn-div.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "nodeId": "btn-div",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "÷"
-    },
-    {
-      "slotKey": "page-detail.div-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "div-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "÷"
-    },
-    {
-      "slotKey": "page-detail.btn-7.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "nodeId": "btn-7",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "7"
-    },
-    {
-      "slotKey": "page-detail.n7-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "n7-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "7"
-    },
-    {
-      "slotKey": "page-detail.btn-8.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "nodeId": "btn-8",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "8"
-    },
-    {
-      "slotKey": "page-detail.n8-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "n8-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "8"
-    },
-    {
-      "slotKey": "page-detail.btn-9.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "nodeId": "btn-9",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "9"
-    },
-    {
-      "slotKey": "page-detail.n9-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "n9-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "9"
-    },
-    {
-      "slotKey": "page-detail.btn-mul.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "nodeId": "btn-mul",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "×"
-    },
-    {
-      "slotKey": "page-detail.mul-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "mul-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "×"
-    },
-    {
-      "slotKey": "page-detail.btn-4.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "nodeId": "btn-4",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "4"
-    },
-    {
-      "slotKey": "page-detail.n4-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "n4-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "4"
-    },
-    {
-      "slotKey": "page-detail.btn-5.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "nodeId": "btn-5",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "5"
-    },
-    {
-      "slotKey": "page-detail.n5-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "n5-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "5"
-    },
-    {
-      "slotKey": "page-detail.btn-6.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "nodeId": "btn-6",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "6"
-    },
-    {
-      "slotKey": "page-detail.n6-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "n6-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "6"
-    },
-    {
-      "slotKey": "page-detail.btn-sub.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "nodeId": "btn-sub",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "-"
-    },
-    {
-      "slotKey": "page-detail.sub-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "sub-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "-"
-    },
-    {
-      "slotKey": "page-detail.btn-1.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "nodeId": "btn-1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "1"
-    },
-    {
-      "slotKey": "page-detail.n1-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "n1-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "1"
-    },
-    {
-      "slotKey": "page-detail.btn-2.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "nodeId": "btn-2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "2"
-    },
-    {
-      "slotKey": "page-detail.n2-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "n2-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "2"
-    },
-    {
-      "slotKey": "page-detail.btn-3.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "nodeId": "btn-3",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "3"
-    },
-    {
-      "slotKey": "page-detail.n3-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "n3-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "3"
-    },
-    {
-      "slotKey": "page-detail.btn-add.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "nodeId": "btn-add",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "+"
-    },
-    {
-      "slotKey": "page-detail.add-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "add-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "+"
-    },
-    {
-      "slotKey": "page-detail.btn-0.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "nodeId": "btn-0",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "0"
-    },
-    {
-      "slotKey": "page-detail.n0-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "n0-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "0"
-    },
-    {
-      "slotKey": "page-detail.btn-dot.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "nodeId": "btn-dot",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "."
-    },
-    {
-      "slotKey": "page-detail.dot-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "dot-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "."
-    },
-    {
-      "slotKey": "page-detail.btn-equal.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "nodeId": "btn-equal",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "="
-    },
-    {
-      "slotKey": "page-detail.equal-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "equal-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "="
-    },
-    {
-      "slotKey": "page-detail.page-detail-primary-action.button",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-5",
-      "nodeId": "page-detail-primary-action",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "立即使用"
-    },
-    {
-      "slotKey": "page-detail.page-detail-bottom-tabs.tabs",
-      "pageKey": "page-detail",
-      "nodeId": "page-detail-bottom-tabs",
-      "component": "core.tabs",
-      "editableProps": [
-        "tabs",
-        "activeTab"
-      ],
-      "label": "page-detail-bottom-tabs"
-    },
-    {
-      "slotKey": "page-history.page-history-screen.screen",
-      "pageKey": "page-history",
-      "nodeId": "page-history-screen",
-      "component": "core.screen",
-      "editableProps": [
-        "title",
-        "statusTime",
-        "headerActionLabel"
-      ],
-      "label": "历史结果"
-    },
-    {
-      "slotKey": "page-history.history-header.panel",
-      "pageKey": "page-history",
-      "regionKey": "page-history.item-2",
-      "nodeId": "history-header",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "计算历史"
-    },
-    {
-      "slotKey": "page-history.history-title.text",
-      "pageKey": "page-history",
-      "regionKey": "page-history.item-2",
-      "nodeId": "history-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "计算历史"
-    },
-    {
-      "slotKey": "page-history.history-list.stack",
-      "pageKey": "page-history",
-      "regionKey": "page-history.k-123-456",
-      "nodeId": "history-list",
+      "regionKey": "page-detail.k-1-5",
+      "nodeId": "utility-tools-stack-79",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "123 + 456"
+      "aiRole": "stack",
+      "label": "1.5"
     },
     {
-      "slotKey": "page-history.history-1.panel",
-      "pageKey": "page-history",
-      "regionKey": "page-history.k-123-456",
-      "nodeId": "history-1",
-      "component": "core.panel",
+      "slotKey": "page-detail.utility-tools-row-72.row",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.k-1-5",
+      "nodeId": "utility-tools-row-72",
+      "component": "core.row",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "wrap",
+        "justify",
+        "align",
+        "tone"
       ],
-      "label": "123 + 456"
+      "aiRole": "row",
+      "label": "1.5"
     },
     {
-      "slotKey": "page-history.h1-expr.text",
-      "pageKey": "page-history",
-      "nodeId": "h1-expr",
+      "slotKey": "page-detail.utility-tools-text-70.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.k-1-5",
+      "nodeId": "utility-tools-text-70",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "123 + 456"
+      "aiRole": "section_header",
+      "label": "1.5"
     },
     {
-      "slotKey": "page-history.h1-result.text",
-      "pageKey": "page-history",
-      "nodeId": "h1-result",
+      "slotKey": "page-detail.utility-tools-text-71.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.k-1-5",
+      "nodeId": "utility-tools-text-71",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "= 579"
+      "aiRole": "text",
+      "label": "千米"
     },
     {
-      "slotKey": "page-history.h1-time.text",
-      "pageKey": "page-history",
-      "nodeId": "h1-time",
-      "component": "core.text",
+      "slotKey": "page-detail.utility-tools-row-75.row",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.k-1-5",
+      "nodeId": "utility-tools-row-75",
+      "component": "core.row",
       "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "今天 14:30"
-    },
-    {
-      "slotKey": "page-history.history-2.panel",
-      "pageKey": "page-history",
-      "regionKey": "page-history.k-123-456",
-      "nodeId": "history-2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "wrap",
+        "justify",
+        "align",
+        "tone"
       ],
-      "label": "100 × 0.85"
+      "aiRole": "row",
+      "label": "换算比例"
     },
     {
-      "slotKey": "page-history.h2-expr.text",
-      "pageKey": "page-history",
-      "nodeId": "h2-expr",
+      "slotKey": "page-detail.utility-tools-text-73.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.k-1-5",
+      "nodeId": "utility-tools-text-73",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "100 × 0.85"
+      "aiRole": "text",
+      "label": "换算比例"
     },
     {
-      "slotKey": "page-history.h2-result.text",
-      "pageKey": "page-history",
-      "nodeId": "h2-result",
+      "slotKey": "page-detail.utility-tools-text-74.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.k-1-5",
+      "nodeId": "utility-tools-text-74",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "= 85"
+      "aiRole": "text",
+      "label": "1 千米 = 1,000 米"
     },
     {
-      "slotKey": "page-history.h2-time.text",
-      "pageKey": "page-history",
-      "nodeId": "h2-time",
+      "slotKey": "page-detail.utility-tools-row-78.row",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.k-1-5",
+      "nodeId": "utility-tools-row-78",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "1,500"
+    },
+    {
+      "slotKey": "page-detail.utility-tools-text-76.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.k-1-5",
+      "nodeId": "utility-tools-text-76",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "今天 10:15"
+      "aiRole": "section_header",
+      "label": "1,500"
     },
     {
-      "slotKey": "page-history.page-history-primary-action.button",
-      "pageKey": "page-history",
-      "regionKey": "page-history.item-3",
-      "nodeId": "page-history-primary-action",
+      "slotKey": "page-detail.utility-tools-text-77.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.k-1-5",
+      "nodeId": "utility-tools-text-77",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "米"
+    },
+    {
+      "slotKey": "page-detail.utility-tools-stack-86.stack",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "utility-tools-stack-86",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "厘米"
+    },
+    {
+      "slotKey": "page-detail.utility-tools-row-82.row",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "utility-tools-row-82",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "厘米"
+    },
+    {
+      "slotKey": "page-detail.utility-tools-text-80.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "utility-tools-text-80",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "厘米"
+    },
+    {
+      "slotKey": "page-detail.utility-tools-text-81.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "utility-tools-text-81",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "150,000"
+    },
+    {
+      "slotKey": "page-detail.utility-tools-row-85.row",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "utility-tools-row-85",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "毫米"
+    },
+    {
+      "slotKey": "page-detail.utility-tools-text-83.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "utility-tools-text-83",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "毫米"
+    },
+    {
+      "slotKey": "page-detail.utility-tools-text-84.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "utility-tools-text-84",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "1,500,000"
+    },
+    {
+      "slotKey": "page-detail.utility-tools-button-87.button",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item-2",
+      "nodeId": "utility-tools-button-87",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -1692,87 +1498,526 @@
         "disabled",
         "icon"
       ],
-      "label": "立即使用"
+      "aiRole": "primary_cta",
+      "label": "查看历史记录"
     },
     {
-      "slotKey": "page-history.page-history-bottom-tabs.tabs",
-      "pageKey": "page-history",
-      "nodeId": "page-history-bottom-tabs",
-      "component": "core.tabs",
+      "slotKey": "page-detail.utility-tools-button-88.button",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item-3",
+      "nodeId": "utility-tools-button-88",
+      "component": "core.button",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "label",
+        "variant",
+        "active",
+        "disabled",
+        "icon"
       ],
-      "label": "page-history-bottom-tabs"
+      "aiRole": "secondary_action",
+      "label": "返回工具箱"
+    },
+    {
+      "slotKey": "page-history.page-history-screen.screen",
+      "pageKey": "page-history",
+      "regionKey": "page-history",
+      "nodeId": "page-history-screen",
+      "component": "core.screen",
+      "editableProps": [
+        "title",
+        "statusTime",
+        "headerActionLabel",
+        "surface",
+        "chrome"
+      ],
+      "aiRole": "page_header",
+      "label": "历史记录"
+    },
+    {
+      "slotKey": "page-history.utility-tools-row-92.row",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item",
+      "nodeId": "utility-tools-row-92",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "最近使用"
+    },
+    {
+      "slotKey": "page-history.utility-tools-text-90.text",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item",
+      "nodeId": "utility-tools-text-90",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "最近使用"
+    },
+    {
+      "slotKey": "page-history.utility-tools-text-91.text",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item",
+      "nodeId": "utility-tools-text-91",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "近 30 天"
+    },
+    {
+      "slotKey": "page-history.utility-tools-stack-109.stack",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item-2",
+      "nodeId": "utility-tools-stack-109",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "长度换算"
+    },
+    {
+      "slotKey": "page-history.utility-tools-row-98.row",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item-2",
+      "nodeId": "utility-tools-row-98",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "长度换算"
+    },
+    {
+      "slotKey": "page-history.utility-tools-image-93.image",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item-2",
+      "nodeId": "utility-tools-image-93",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "utility-tools-image-93"
+    },
+    {
+      "slotKey": "page-history.utility-tools-stack-96.stack",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item-2",
+      "nodeId": "utility-tools-stack-96",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "长度换算"
+    },
+    {
+      "slotKey": "page-history.utility-tools-text-94.text",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item-2",
+      "nodeId": "utility-tools-text-94",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "长度换算"
+    },
+    {
+      "slotKey": "page-history.utility-tools-text-95.text",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item-2",
+      "nodeId": "utility-tools-text-95",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "1.5 千米 = 1,500 米"
+    },
+    {
+      "slotKey": "page-history.utility-tools-text-97.text",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item-2",
+      "nodeId": "utility-tools-text-97",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "›"
+    },
+    {
+      "slotKey": "page-history.utility-tools-row-103.row",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item-2",
+      "nodeId": "utility-tools-row-103",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "计算器"
+    },
+    {
+      "slotKey": "page-history.utility-tools-image-99.image",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item-2",
+      "nodeId": "utility-tools-image-99",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "utility-tools-image-99"
+    },
+    {
+      "slotKey": "page-history.utility-tools-stack-102.stack",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item-2",
+      "nodeId": "utility-tools-stack-102",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "计算器"
+    },
+    {
+      "slotKey": "page-history.utility-tools-text-100.text",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item-2",
+      "nodeId": "utility-tools-text-100",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "计算器"
+    },
+    {
+      "slotKey": "page-history.utility-tools-text-101.text",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item-2",
+      "nodeId": "utility-tools-text-101",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "128 × 3 = 384"
+    },
+    {
+      "slotKey": "page-history.utility-tools-row-108.row",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item-2",
+      "nodeId": "utility-tools-row-108",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "计时器"
+    },
+    {
+      "slotKey": "page-history.utility-tools-image-104.image",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item-2",
+      "nodeId": "utility-tools-image-104",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "utility-tools-image-104"
+    },
+    {
+      "slotKey": "page-history.utility-tools-stack-107.stack",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item-2",
+      "nodeId": "utility-tools-stack-107",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "计时器"
+    },
+    {
+      "slotKey": "page-history.utility-tools-text-105.text",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item-2",
+      "nodeId": "utility-tools-text-105",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "计时器"
+    },
+    {
+      "slotKey": "page-history.utility-tools-text-106.text",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item-2",
+      "nodeId": "utility-tools-text-106",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "25 分钟"
+    },
+    {
+      "slotKey": "page-history.utility-tools-button-110.button",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item-3",
+      "nodeId": "utility-tools-button-110",
+      "component": "core.button",
+      "editableProps": [
+        "label",
+        "variant",
+        "active",
+        "disabled",
+        "icon"
+      ],
+      "aiRole": "primary_cta",
+      "label": "记录设置"
+    },
+    {
+      "slotKey": "page-history.utility-tools-button-111.button",
+      "pageKey": "page-history",
+      "regionKey": "page-history.item-4",
+      "nodeId": "utility-tools-button-111",
+      "component": "core.button",
+      "editableProps": [
+        "label",
+        "variant",
+        "active",
+        "disabled",
+        "icon"
+      ],
+      "aiRole": "secondary_action",
+      "label": "返回工具箱"
     },
     {
       "slotKey": "page-settings.page-settings-screen.screen",
       "pageKey": "page-settings",
+      "regionKey": "page-settings",
       "nodeId": "page-settings-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
+      "aiRole": "page_header",
       "label": "工具设置"
     },
     {
-      "slotKey": "page-settings.page-settings-quick-search.search",
+      "slotKey": "page-settings.utility-tools-text-113.text",
+      "pageKey": "page-settings",
+      "regionKey": "page-settings.item",
+      "nodeId": "utility-tools-text-113",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "换算偏好"
+    },
+    {
+      "slotKey": "page-settings.utility-tools-stack-120.stack",
       "pageKey": "page-settings",
       "regionKey": "page-settings.item-2",
-      "nodeId": "page-settings-quick-search",
-      "component": "core.search",
+      "nodeId": "utility-tools-stack-120",
+      "component": "core.stack",
       "editableProps": [
-        "placeholder",
-        "value"
+        "gap",
+        "alignItems"
       ],
-      "label": "搜索工具设置"
+      "aiRole": "stack",
+      "label": "小数精度"
     },
     {
-      "slotKey": "page-settings.settings-header.panel",
+      "slotKey": "page-settings.utility-tools-row-116.row",
+      "pageKey": "page-settings",
+      "regionKey": "page-settings.item-2",
+      "nodeId": "utility-tools-row-116",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "小数精度"
+    },
+    {
+      "slotKey": "page-settings.utility-tools-text-114.text",
+      "pageKey": "page-settings",
+      "regionKey": "page-settings.item-2",
+      "nodeId": "utility-tools-text-114",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "小数精度"
+    },
+    {
+      "slotKey": "page-settings.utility-tools-text-115.text",
+      "pageKey": "page-settings",
+      "regionKey": "page-settings.item-2",
+      "nodeId": "utility-tools-text-115",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "2 位"
+    },
+    {
+      "slotKey": "page-settings.utility-tools-row-119.row",
+      "pageKey": "page-settings",
+      "regionKey": "page-settings.item-2",
+      "nodeId": "utility-tools-row-119",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "单位制"
+    },
+    {
+      "slotKey": "page-settings.utility-tools-text-117.text",
+      "pageKey": "page-settings",
+      "regionKey": "page-settings.item-2",
+      "nodeId": "utility-tools-text-117",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "单位制"
+    },
+    {
+      "slotKey": "page-settings.utility-tools-text-118.text",
+      "pageKey": "page-settings",
+      "regionKey": "page-settings.item-2",
+      "nodeId": "utility-tools-text-118",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "公制"
+    },
+    {
+      "slotKey": "page-settings.utility-tools-text-121.text",
       "pageKey": "page-settings",
       "regionKey": "page-settings.item-3",
-      "nodeId": "settings-header",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "设置"
-    },
-    {
-      "slotKey": "page-settings.settings-title.text",
-      "pageKey": "page-settings",
-      "regionKey": "page-settings.item-3",
-      "nodeId": "settings-title",
+      "nodeId": "utility-tools-text-121",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "设置"
+      "aiRole": "section_header",
+      "label": "通用设置"
     },
     {
-      "slotKey": "page-settings.settings-list.panel",
+      "slotKey": "page-settings.utility-tools-stack-128.stack",
       "pageKey": "page-settings",
       "regionKey": "page-settings.item-4",
-      "nodeId": "settings-list",
-      "component": "core.panel",
+      "nodeId": "utility-tools-stack-128",
+      "component": "core.stack",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "小数位数"
+      "aiRole": "stack",
+      "label": "保留历史记录"
     },
     {
-      "slotKey": "page-settings.set-decimal.row",
+      "slotKey": "page-settings.utility-tools-row-124.row",
       "pageKey": "page-settings",
       "regionKey": "page-settings.item-4",
-      "nodeId": "set-decimal",
+      "nodeId": "utility-tools-row-124",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1781,37 +2026,42 @@
         "align",
         "tone"
       ],
-      "label": "小数位数"
+      "aiRole": "row",
+      "label": "保留历史记录"
     },
     {
-      "slotKey": "page-settings.decimal-text.text",
-      "pageKey": "page-settings",
-      "nodeId": "decimal-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "小数位数"
-    },
-    {
-      "slotKey": "page-settings.decimal-value.text",
-      "pageKey": "page-settings",
-      "nodeId": "decimal-value",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "2位"
-    },
-    {
-      "slotKey": "page-settings.set-history.row",
+      "slotKey": "page-settings.utility-tools-text-122.text",
       "pageKey": "page-settings",
       "regionKey": "page-settings.item-4",
-      "nodeId": "set-history",
+      "nodeId": "utility-tools-text-122",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "保留历史记录"
+    },
+    {
+      "slotKey": "page-settings.utility-tools-text-123.text",
+      "pageKey": "page-settings",
+      "regionKey": "page-settings.item-4",
+      "nodeId": "utility-tools-text-123",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "30 天"
+    },
+    {
+      "slotKey": "page-settings.utility-tools-row-127.row",
+      "pageKey": "page-settings",
+      "regionKey": "page-settings.item-4",
+      "nodeId": "utility-tools-row-127",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1820,100 +2070,42 @@
         "align",
         "tone"
       ],
-      "label": "保存历史"
+      "aiRole": "row",
+      "label": "外观"
     },
     {
-      "slotKey": "page-settings.history-text.text",
-      "pageKey": "page-settings",
-      "nodeId": "history-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "保存历史"
-    },
-    {
-      "slotKey": "page-settings.history-switch.panel",
-      "pageKey": "page-settings",
-      "nodeId": "history-switch",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "history-switch"
-    },
-    {
-      "slotKey": "page-settings.switch-dot.panel",
-      "pageKey": "page-settings",
-      "nodeId": "switch-dot",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "switch-dot"
-    },
-    {
-      "slotKey": "page-settings.set-vibrate.row",
+      "slotKey": "page-settings.utility-tools-text-125.text",
       "pageKey": "page-settings",
       "regionKey": "page-settings.item-4",
-      "nodeId": "set-vibrate",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "按键震动"
-    },
-    {
-      "slotKey": "page-settings.vibrate-text.text",
-      "pageKey": "page-settings",
-      "nodeId": "vibrate-text",
+      "nodeId": "utility-tools-text-125",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "按键震动"
+      "aiRole": "text",
+      "label": "外观"
     },
     {
-      "slotKey": "page-settings.vibrate-switch.panel",
+      "slotKey": "page-settings.utility-tools-text-126.text",
       "pageKey": "page-settings",
-      "nodeId": "vibrate-switch",
-      "component": "core.panel",
+      "regionKey": "page-settings.item-4",
+      "nodeId": "utility-tools-text-126",
+      "component": "core.text",
       "editableProps": [
-        "tone",
-        "gap",
-        "title"
+        "text",
+        "variant",
+        "as"
       ],
-      "label": "vibrate-switch"
+      "aiRole": "text",
+      "label": "跟随系统"
     },
     {
-      "slotKey": "page-settings.vibrate-dot.panel",
-      "pageKey": "page-settings",
-      "nodeId": "vibrate-dot",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "vibrate-dot"
-    },
-    {
-      "slotKey": "page-settings.page-settings-primary-action.button",
+      "slotKey": "page-settings.utility-tools-button-129.button",
       "pageKey": "page-settings",
       "regionKey": "page-settings.item-5",
-      "nodeId": "page-settings-primary-action",
+      "nodeId": "utility-tools-button-129",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -1922,18 +2114,24 @@
         "disabled",
         "icon"
       ],
-      "label": "立即使用"
+      "aiRole": "primary_cta",
+      "label": "查看历史记录"
     },
     {
-      "slotKey": "page-settings.page-settings-bottom-tabs.tabs",
+      "slotKey": "page-settings.utility-tools-button-130.button",
       "pageKey": "page-settings",
-      "nodeId": "page-settings-bottom-tabs",
-      "component": "core.tabs",
+      "regionKey": "page-settings.item-6",
+      "nodeId": "utility-tools-button-130",
+      "component": "core.button",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "label",
+        "variant",
+        "active",
+        "disabled",
+        "icon"
       ],
-      "label": "page-settings-bottom-tabs"
+      "aiRole": "secondary_action",
+      "label": "返回工具箱"
     }
   ],
   "patterns": [
@@ -1941,19 +2139,14 @@
       "patternKey": "page-home.item.pattern",
       "pageKey": "page-home",
       "regionKey": "page-home.item",
-      "sourceRootNodeId": "tools-smart-top",
-      "parentNodeId": "tools-smart-panel",
-      "itemAlias": "core.row",
+      "sourceRootNodeId": "utility-tools-text-1",
+      "parentNodeId": "utility-tools-row-3",
+      "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "tools-smart-title",
-          "slotKey": "page-home.tools-smart-title.text",
+          "fieldKey": "utility-tools-text-1",
+          "slotKey": "page-home.utility-tools-text-1.text",
           "prop": "text"
-        },
-        {
-          "fieldKey": "label",
-          "slotKey": "page-home.tools-smart-tag.tag",
-          "prop": "label"
         }
       ],
       "minItems": 0,
@@ -1963,70 +2156,33 @@
       "patternKey": "page-home.item.pattern-2",
       "pageKey": "page-home",
       "regionKey": "page-home.item-2",
-      "sourceRootNodeId": "tools-quick-tile-0",
-      "parentNodeId": "tools-quick-grid",
-      "itemAlias": "core.panel",
+      "sourceRootNodeId": "utility-tools-stack-11",
+      "parentNodeId": "utility-tools-row-12",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-home.tools-quick-tile-icon-0.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "tools-quick-tile-text-0",
-          "slotKey": "page-home.tools-quick-tile-text-0.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-home.k-123-456.pattern",
-      "pageKey": "page-home",
-      "regionKey": "page-home.k-123-456",
-      "sourceRootNodeId": "tools-calc-mini-grid",
-      "parentNodeId": "tools-calculator-widget",
-      "itemAlias": "core.grid",
-      "fields": [
-        {
-          "fieldKey": "tools-calc-key-text-0",
-          "slotKey": "page-home.tools-calc-key-text-0.text",
+          "fieldKey": "utility-tools-text-4",
+          "slotKey": "page-home.utility-tools-text-4.text",
           "prop": "text"
         },
         {
-          "fieldKey": "tools-calc-key-text-1",
-          "slotKey": "page-home.tools-calc-key-text-1.text",
+          "fieldKey": "utility-tools-text-5",
+          "slotKey": "page-home.utility-tools-text-5.text",
           "prop": "text"
         },
         {
-          "fieldKey": "tools-calc-key-text-2",
-          "slotKey": "page-home.tools-calc-key-text-2.text",
+          "fieldKey": "utility-tools-text-6",
+          "slotKey": "page-home.utility-tools-text-6.text",
           "prop": "text"
         },
         {
-          "fieldKey": "tools-calc-key-text-3",
-          "slotKey": "page-home.tools-calc-key-text-3.text",
+          "fieldKey": "utility-tools-text-8",
+          "slotKey": "page-home.utility-tools-text-8.text",
           "prop": "text"
         },
         {
-          "fieldKey": "tools-calc-key-text-4",
-          "slotKey": "page-home.tools-calc-key-text-4.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "tools-calc-key-text-5",
-          "slotKey": "page-home.tools-calc-key-text-5.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "tools-calc-key-text-6",
-          "slotKey": "page-home.tools-calc-key-text-6.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "tools-calc-key-text-7",
-          "slotKey": "page-home.tools-calc-key-text-7.text",
+          "fieldKey": "utility-tools-text-9",
+          "slotKey": "page-home.utility-tools-text-9.text",
           "prop": "text"
         }
       ],
@@ -2036,25 +2192,121 @@
     {
       "patternKey": "page-home.item.pattern-3",
       "pageKey": "page-home",
-      "regionKey": "page-home.item-3",
-      "sourceRootNodeId": "tools-auto-row",
-      "parentNodeId": "tools-automation-card",
+      "regionKey": "page-home.item-4",
+      "sourceRootNodeId": "utility-tools-grid-46",
+      "parentNodeId": "utility-tools-stack-47",
+      "itemAlias": "core.grid",
+      "fields": [
+        {
+          "fieldKey": "src",
+          "slotKey": "page-home.utility-tools-image-14.image",
+          "prop": "src"
+        },
+        {
+          "fieldKey": "utility-tools-text-15",
+          "slotKey": "page-home.utility-tools-text-15.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "src",
+          "slotKey": "page-home.utility-tools-image-18.image",
+          "prop": "src"
+        },
+        {
+          "fieldKey": "utility-tools-text-19",
+          "slotKey": "page-home.utility-tools-text-19.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "src",
+          "slotKey": "page-home.utility-tools-image-22.image",
+          "prop": "src"
+        },
+        {
+          "fieldKey": "utility-tools-text-23",
+          "slotKey": "page-home.utility-tools-text-23.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "src",
+          "slotKey": "page-home.utility-tools-image-26.image",
+          "prop": "src"
+        },
+        {
+          "fieldKey": "utility-tools-text-27",
+          "slotKey": "page-home.utility-tools-text-27.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-home.item.pattern-4",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-5",
+      "sourceRootNodeId": "utility-tools-text-48",
+      "parentNodeId": "utility-tools-row-50",
+      "itemAlias": "core.text",
+      "fields": [
+        {
+          "fieldKey": "utility-tools-text-48",
+          "slotKey": "page-home.utility-tools-text-48.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-home.item.pattern-5",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-6",
+      "sourceRootNodeId": "utility-tools-row-56",
+      "parentNodeId": "utility-tools-stack-67",
       "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "tools-auto-title",
-          "slotKey": "page-home.tools-auto-title.text",
+          "fieldKey": "src",
+          "slotKey": "page-home.utility-tools-image-51.image",
+          "prop": "src"
+        },
+        {
+          "fieldKey": "utility-tools-text-52",
+          "slotKey": "page-home.utility-tools-text-52.text",
           "prop": "text"
         },
         {
-          "fieldKey": "tools-auto-desc",
-          "slotKey": "page-home.tools-auto-desc.text",
+          "fieldKey": "utility-tools-text-53",
+          "slotKey": "page-home.utility-tools-text-53.text",
           "prop": "text"
         },
         {
-          "fieldKey": "label",
-          "slotKey": "page-home.tools-auto-action.button",
-          "prop": "label"
+          "fieldKey": "utility-tools-text-55",
+          "slotKey": "page-home.utility-tools-text-55.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-detail.k-1-5.pattern",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.k-1-5",
+      "sourceRootNodeId": "utility-tools-row-72",
+      "parentNodeId": "utility-tools-stack-79",
+      "itemAlias": "core.row",
+      "fields": [
+        {
+          "fieldKey": "utility-tools-text-70",
+          "slotKey": "page-detail.utility-tools-text-70.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "utility-tools-text-71",
+          "slotKey": "page-detail.utility-tools-text-71.text",
+          "prop": "text"
         }
       ],
       "minItems": 0,
@@ -2063,48 +2315,19 @@
     {
       "patternKey": "page-detail.item.pattern",
       "pageKey": "page-detail",
-      "regionKey": "page-detail.item-3",
-      "sourceRootNodeId": "tool-name",
-      "parentNodeId": "tool-header",
-      "itemAlias": "core.text",
+      "regionKey": "page-detail.item",
+      "sourceRootNodeId": "utility-tools-row-82",
+      "parentNodeId": "utility-tools-stack-86",
+      "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "tool-name",
-          "slotKey": "page-detail.tool-name.text",
+          "fieldKey": "utility-tools-text-80",
+          "slotKey": "page-detail.utility-tools-text-80.text",
           "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-detail.k-123-456.pattern",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-123-456",
-      "sourceRootNodeId": "calc-expression",
-      "parentNodeId": "calc-display",
-      "itemAlias": "core.text",
-      "fields": [
+        },
         {
-          "fieldKey": "calc-expression",
-          "slotKey": "page-detail.calc-expression.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-detail.item.pattern-2",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-4",
-      "sourceRootNodeId": "btn-c",
-      "parentNodeId": "calc-buttons",
-      "itemAlias": "core.panel",
-      "fields": [
-        {
-          "fieldKey": "c-text",
-          "slotKey": "page-detail.c-text.text",
+          "fieldKey": "utility-tools-text-81",
+          "slotKey": "page-detail.utility-tools-text-81.text",
           "prop": "text"
         }
       ],
@@ -2114,14 +2337,14 @@
     {
       "patternKey": "page-history.item.pattern",
       "pageKey": "page-history",
-      "regionKey": "page-history.item-2",
-      "sourceRootNodeId": "history-title",
-      "parentNodeId": "history-header",
+      "regionKey": "page-history.item",
+      "sourceRootNodeId": "utility-tools-text-90",
+      "parentNodeId": "utility-tools-row-92",
       "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "history-title",
-          "slotKey": "page-history.history-title.text",
+          "fieldKey": "utility-tools-text-90",
+          "slotKey": "page-history.utility-tools-text-90.text",
           "prop": "text"
         }
       ],
@@ -2129,26 +2352,31 @@
       "maxItems": 50
     },
     {
-      "patternKey": "page-history.k-123-456.pattern",
+      "patternKey": "page-history.item.pattern-2",
       "pageKey": "page-history",
-      "regionKey": "page-history.k-123-456",
-      "sourceRootNodeId": "history-1",
-      "parentNodeId": "history-list",
-      "itemAlias": "core.panel",
+      "regionKey": "page-history.item-2",
+      "sourceRootNodeId": "utility-tools-row-98",
+      "parentNodeId": "utility-tools-stack-109",
+      "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "h1-expr",
-          "slotKey": "page-history.h1-expr.text",
+          "fieldKey": "src",
+          "slotKey": "page-history.utility-tools-image-93.image",
+          "prop": "src"
+        },
+        {
+          "fieldKey": "utility-tools-text-94",
+          "slotKey": "page-history.utility-tools-text-94.text",
           "prop": "text"
         },
         {
-          "fieldKey": "h1-result",
-          "slotKey": "page-history.h1-result.text",
+          "fieldKey": "utility-tools-text-95",
+          "slotKey": "page-history.utility-tools-text-95.text",
           "prop": "text"
         },
         {
-          "fieldKey": "h1-time",
-          "slotKey": "page-history.h1-time.text",
+          "fieldKey": "utility-tools-text-97",
+          "slotKey": "page-history.utility-tools-text-97.text",
           "prop": "text"
         }
       ],
@@ -2158,14 +2386,19 @@
     {
       "patternKey": "page-settings.item.pattern",
       "pageKey": "page-settings",
-      "regionKey": "page-settings.item-3",
-      "sourceRootNodeId": "settings-title",
-      "parentNodeId": "settings-header",
-      "itemAlias": "core.text",
+      "regionKey": "page-settings.item-2",
+      "sourceRootNodeId": "utility-tools-row-116",
+      "parentNodeId": "utility-tools-stack-120",
+      "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "settings-title",
-          "slotKey": "page-settings.settings-title.text",
+          "fieldKey": "utility-tools-text-114",
+          "slotKey": "page-settings.utility-tools-text-114.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "utility-tools-text-115",
+          "slotKey": "page-settings.utility-tools-text-115.text",
           "prop": "text"
         }
       ],
@@ -2176,18 +2409,18 @@
       "patternKey": "page-settings.item.pattern-2",
       "pageKey": "page-settings",
       "regionKey": "page-settings.item-4",
-      "sourceRootNodeId": "set-decimal",
-      "parentNodeId": "settings-list",
+      "sourceRootNodeId": "utility-tools-row-124",
+      "parentNodeId": "utility-tools-stack-128",
       "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "decimal-text",
-          "slotKey": "page-settings.decimal-text.text",
+          "fieldKey": "utility-tools-text-122",
+          "slotKey": "page-settings.utility-tools-text-122.text",
           "prop": "text"
         },
         {
-          "fieldKey": "decimal-value",
-          "slotKey": "page-settings.decimal-value.text",
+          "fieldKey": "utility-tools-text-123",
+          "slotKey": "page-settings.utility-tools-text-123.text",
           "prop": "text"
         }
       ],
@@ -2200,19 +2433,19 @@
     "items": [
       {
         "key": "page-home",
-        "label": "工具首页",
+        "label": "随身工具",
         "pageKey": "page-home",
         "pageId": "page-home"
       },
       {
         "key": "page-detail",
-        "label": "工具详情",
+        "label": "长度换算",
         "pageKey": "page-detail",
         "pageId": "page-detail"
       },
       {
         "key": "page-history",
-        "label": "历史结果",
+        "label": "历史记录",
         "pageKey": "page-history",
         "pageId": "page-history"
       },
@@ -2226,33 +2459,50 @@
   },
   "constraints": {
     "devices": [
-      "miniapp",
       "mobile"
     ]
   },
   "styleProfile": {
     "colors": [
-      "#475569",
-      "#334155",
-      "#cbd5e1",
-      "#1e293b",
-      "#475569",
-      "#dfe4ea",
-      "#f5f7f9",
+      "#18232e",
+      "#2655c4",
+      "#647182",
+      "#f3f6fc",
       "#ffffff"
     ],
-    "fontSizes": [],
-    "fontWeights": [],
-    "spacing": [],
-    "radius": [],
-    "shadows": [],
+    "fontSizes": [
+      "10px"
+    ],
+    "fontWeights": [
+      "var(--app-font-weight-regular)",
+      "var(--app-font-weight-medium)",
+      "var(--app-font-weight-bold)"
+    ],
+    "spacing": [
+      "var(--app-space-1)",
+      "var(--app-space-2)",
+      "var(--app-space-3)",
+      "var(--app-space-4)",
+      "var(--app-space-6)",
+      "var(--app-space-8)",
+      "var(--app-space-12)"
+    ],
+    "radius": [
+      "10px"
+    ],
+    "shadows": [
+      "var(--app-shadow-xs)",
+      "var(--app-shadow-sm)",
+      "var(--app-shadow-md)",
+      "var(--app-shadow-lg)",
+      "var(--app-shadow-brand-md)"
+    ],
     "commonLayoutPatterns": [
-      "panel",
-      "grid",
-      "biz-hero-banner",
-      "search",
       "button",
-      "stack"
+      "row",
+      "stack",
+      "tabbar",
+      "text"
     ]
   }
 }

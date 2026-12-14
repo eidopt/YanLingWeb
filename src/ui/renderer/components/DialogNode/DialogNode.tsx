@@ -4,6 +4,7 @@ import { asBoolean, asString } from '../../valueResolvers';
 import type { DialogProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './DialogNode.module.css';
+import { Box, Button, Text } from 'ui/base';
 
 export function DialogNode({ props, children, nodeLayoutStyle }: CoreNodeProps<DialogProps>) {
   const title = asString(props.title);
@@ -11,26 +12,30 @@ export function DialogNode({ props, children, nodeLayoutStyle }: CoreNodeProps<D
   const confirmText = asString(props.confirmText, '确定');
   const cancelText = asString(props.cancelText, '取消');
 
-  if (!visible) {return null;}
+  if (!visible) {
+    return null;
+  }
 
   return (
-    <div className={styles.overlay} style={nodeLayoutStyle}>
-      <div className={styles.dialog}>
+    <Box className={styles.overlay} style={nodeLayoutStyle}>
+      <Box className={styles.dialog}>
         {title ? (
-          <div className={styles.header}>
-            <span className={styles.title}>{title}</span>
-          </div>
+          <Box className={styles.header}>
+            <Text as="span" className={styles.title}>
+              {title}
+            </Text>
+          </Box>
         ) : null}
-        <div className={styles.body}>{children}</div>
-        <div className={styles.footer}>
-          <button type="button" className={styles.cancelBtn}>
+        <Box className={styles.body}>{children}</Box>
+        <Box className={styles.footer}>
+          <Button variant="embedded" type="button" className={styles.cancelBtn}>
             {cancelText}
-          </button>
-          <button type="button" className={styles.confirmBtn}>
+          </Button>
+          <Button variant="embedded" type="button" className={styles.confirmBtn}>
             {confirmText}
-          </button>
-        </div>
-      </div>
-    </div>
+          </Button>
+        </Box>
+      </Box>
+    </Box>
   );
 }

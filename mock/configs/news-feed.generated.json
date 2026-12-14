@@ -1,9 +1,8 @@
 {
   "templateId": "news-feed",
-  "templateVersion": "1",
+  "templateVersion": "2",
   "profileVersion": "1.0.0",
   "devices": [
-    "miniapp",
     "mobile"
   ],
   "pages": [
@@ -11,8 +10,8 @@
       "pageKey": "page-home",
       "pageId": "page-home",
       "pageKind": "home",
-      "name": "资讯首页",
-      "description": "新闻资讯",
+      "name": "城市日报",
+      "description": "城市日报",
       "rootNodeId": "page-home-screen",
       "isDefault": true
     },
@@ -21,7 +20,7 @@
       "pageId": "page-detail",
       "pageKind": "detail",
       "name": "新闻详情",
-      "description": "2024年科技发展新趋势：智能将如何改变我们的生活",
+      "description": "新闻详情",
       "rootNodeId": "page-detail-screen",
       "isDefault": false
     },
@@ -29,16 +28,16 @@
       "pageKey": "page-topic",
       "pageId": "page-topic",
       "pageKind": "unknown",
-      "name": "专题频道",
-      "description": "专题频道",
+      "name": "城市专题",
+      "description": "城市专题",
       "rootNodeId": "page-topic-screen",
       "isDefault": false
     },
     {
       "pageKey": "page-favorites",
       "pageId": "page-favorites",
-      "pageKind": "unknown",
-      "name": "评论收藏",
+      "pageKind": "profile",
+      "name": "我的收藏",
       "description": "我的收藏",
       "rootNodeId": "page-favorites-screen",
       "isDefault": false
@@ -48,161 +47,169 @@
     {
       "regionKey": "page-home.item",
       "pageKey": "page-home",
-      "nodeId": "news-flash-card",
-      "name": "快讯",
-      "sectionKind": "panel",
+      "nodeId": "news-feed-row-3",
+      "name": "早间速览",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-home.item-2",
       "pageKey": "page-home",
-      "nodeId": "news-channel-row",
-      "name": "关注",
+      "nodeId": "news-feed-row-10",
+      "name": "滨江步道全线贯通，串起六座公园",
       "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-home.item-3",
       "pageKey": "page-home",
-      "nodeId": "news-topic-grid",
-      "name": "热点追踪图标",
-      "sectionKind": "grid",
+      "nodeId": "news-feed-row-15",
+      "name": "三条环湖徒步线路发布，周末去走走",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-home.item-4",
       "pageKey": "page-home",
-      "nodeId": "news-waterfall-list",
-      "name": "社区商业街完成改造",
-      "sectionKind": "stack",
+      "nodeId": "news-feed-row-20",
+      "name": "城市绿地调查：家门口的自然课堂",
+      "sectionKind": "row",
       "replaceable": true
+    },
+    {
+      "regionKey": "page-home.news-feed-tabbar-21",
+      "pageKey": "page-home",
+      "nodeId": "news-feed-tabbar-21",
+      "name": "news-feed-tabbar-21",
+      "sectionKind": "tabbar",
+      "replaceable": false
     },
     {
       "regionKey": "page-detail.item",
       "pageKey": "page-detail",
-      "nodeId": "page-detail-hero-banner",
-      "name": "新闻详情",
-      "sectionKind": "biz-hero-banner",
+      "nodeId": "news-feed-text-23",
+      "name": "滨江步道全线贯通，串起六座公园",
+      "sectionKind": "text",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-detail.k-08-30",
+      "pageKey": "page-detail",
+      "nodeId": "news-feed-text-24",
+      "name": "城市日报   ·   记者 陈舟   ·   08:30",
+      "sectionKind": "text",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-detail.news-feed-image-25",
+      "pageKey": "page-detail",
+      "nodeId": "news-feed-image-25",
+      "name": "news-feed-image-25",
+      "sectionKind": "image",
       "replaceable": false
     },
     {
       "regionKey": "page-detail.item-2",
       "pageKey": "page-detail",
-      "nodeId": "detail-cover",
-      "name": "业务视觉元素",
-      "sectionKind": "image",
+      "nodeId": "news-feed-text-26",
+      "name": "今天上午，滨江慢行道最后一段向公众开放。沿线六座公园通过步道相连，居民可以从老码头一路步行至新城。",
+      "sectionKind": "text",
       "replaceable": false
-    },
-    {
-      "regionKey": "page-detail.k-2024",
-      "pageKey": "page-detail",
-      "nodeId": "detail-header",
-      "name": "2024年科技发展新趋势：智能将如何改变我们的生活",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-detail.k-2024-2",
-      "pageKey": "page-detail",
-      "nodeId": "detail-content",
-      "name": "在快速发展的科技领域，2024年注定是不平凡的一年。人工智能技术的突破性进展正在深刻改变着我们的生活方式和工作模式。",
-      "sectionKind": "panel",
-      "replaceable": true
     },
     {
       "regionKey": "page-detail.item-3",
       "pageKey": "page-detail",
-      "nodeId": "detail-actions",
-      "name": "图标",
-      "sectionKind": "row",
-      "replaceable": true
+      "nodeId": "news-feed-text-27",
+      "name": "沿途设有饮水点、休息长椅和自行车停放区。周末将加开往返地铁站的接驳车。",
+      "sectionKind": "text",
+      "replaceable": false
     },
     {
       "regionKey": "page-detail.item-4",
       "pageKey": "page-detail",
-      "nodeId": "page-detail-primary-action",
-      "name": "继续阅读",
-      "sectionKind": "button",
-      "replaceable": false
+      "nodeId": "news-feed-row-30",
+      "name": "返回要闻",
+      "sectionKind": "row",
+      "replaceable": true
     },
     {
       "regionKey": "page-topic.item",
       "pageKey": "page-topic",
-      "nodeId": "page-topic-hero-banner",
-      "name": "专题频道",
-      "sectionKind": "biz-hero-banner",
-      "replaceable": false
+      "nodeId": "news-feed-grid-36",
+      "name": "专题策划   /   城市更新",
+      "sectionKind": "grid",
+      "replaceable": true
     },
     {
       "regionKey": "page-topic.item-2",
       "pageKey": "page-topic",
-      "nodeId": "topic-header",
-      "name": "专题频道",
-      "sectionKind": "panel",
+      "nodeId": "news-feed-row-42",
+      "name": "滨江步道全线贯通，串起六座公园",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-topic.item-3",
       "pageKey": "page-topic",
-      "nodeId": "featured-topic",
-      "name": "业务视觉元素",
-      "sectionKind": "panel",
+      "nodeId": "news-feed-row-47",
+      "name": "三条环湖徒步线路发布",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-topic.item-4",
       "pageKey": "page-topic",
-      "nodeId": "topic-list",
-      "name": "业务视觉元素",
-      "sectionKind": "stack",
+      "nodeId": "news-feed-row-52",
+      "name": "家门口的自然课堂",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
-      "regionKey": "page-topic.item-5",
+      "regionKey": "page-topic.news-feed-tabbar-53",
       "pageKey": "page-topic",
-      "nodeId": "page-topic-primary-action",
-      "name": "继续阅读",
-      "sectionKind": "button",
+      "nodeId": "news-feed-tabbar-53",
+      "name": "news-feed-tabbar-53",
+      "sectionKind": "tabbar",
       "replaceable": false
     },
     {
       "regionKey": "page-favorites.item",
       "pageKey": "page-favorites",
-      "nodeId": "page-favorites-hero-banner",
-      "name": "评论收藏",
-      "sectionKind": "biz-hero-banner",
-      "replaceable": false
+      "nodeId": "news-feed-row-57",
+      "name": "收藏报道",
+      "sectionKind": "row",
+      "replaceable": true
     },
     {
       "regionKey": "page-favorites.item-2",
       "pageKey": "page-favorites",
-      "nodeId": "fav-header",
-      "name": "我的收藏",
-      "sectionKind": "panel",
+      "nodeId": "news-feed-row-63",
+      "name": "滨江步道全线贯通，串起六座公园",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-favorites.item-3",
       "pageKey": "page-favorites",
-      "nodeId": "fav-tabs",
-      "name": "收藏文章",
-      "sectionKind": "row",
-      "replaceable": true
+      "nodeId": "news-feed-text-64",
+      "name": "我的评论",
+      "sectionKind": "text",
+      "replaceable": false
     },
     {
       "regionKey": "page-favorites.item-4",
       "pageKey": "page-favorites",
-      "nodeId": "fav-list",
-      "name": "智能技术发展新趋势分析",
+      "nodeId": "news-feed-stack-67",
+      "name": "从家骑车去公园终于不用绕路了。",
       "sectionKind": "stack",
       "replaceable": true
     },
     {
-      "regionKey": "page-favorites.item-5",
+      "regionKey": "page-favorites.news-feed-tabbar-68",
       "pageKey": "page-favorites",
-      "nodeId": "page-favorites-primary-action",
-      "name": "查看最新资讯",
-      "sectionKind": "button",
+      "nodeId": "news-feed-tabbar-68",
+      "name": "news-feed-tabbar-68",
+      "sectionKind": "tabbar",
       "replaceable": false
     }
   ],
@@ -210,33 +217,24 @@
     {
       "slotKey": "page-home.page-home-screen.screen",
       "pageKey": "page-home",
+      "regionKey": "page-home",
       "nodeId": "page-home-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "资讯首页"
+      "aiRole": "page_header",
+      "label": "城市日报"
     },
     {
-      "slotKey": "page-home.news-flash-card.panel",
+      "slotKey": "page-home.news-feed-row-3.row",
       "pageKey": "page-home",
       "regionKey": "page-home.item",
-      "nodeId": "news-flash-card",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "快讯"
-    },
-    {
-      "slotKey": "page-home.news-flash-top.row",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item",
-      "nodeId": "news-flash-top",
+      "nodeId": "news-feed-row-3",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -245,62 +243,42 @@
         "align",
         "tone"
       ],
-      "label": "快讯"
+      "aiRole": "row",
+      "label": "早间速览"
     },
     {
-      "slotKey": "page-home.news-flash-tag.tag",
-      "pageKey": "page-home",
-      "nodeId": "news-flash-tag",
-      "component": "core.tag",
-      "editableProps": [
-        "label",
-        "tone"
-      ],
-      "label": "快讯"
-    },
-    {
-      "slotKey": "page-home.news-flash-time.text",
-      "pageKey": "page-home",
-      "nodeId": "news-flash-time",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "刚刚"
-    },
-    {
-      "slotKey": "page-home.news-flash-title.text",
+      "slotKey": "page-home.news-feed-text-1.text",
       "pageKey": "page-home",
       "regionKey": "page-home.item",
-      "nodeId": "news-flash-title",
+      "nodeId": "news-feed-text-1",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "城市低空航线试运行，首批站点公布"
+      "aiRole": "section_header",
+      "label": "早间速览"
     },
     {
-      "slotKey": "page-home.news-flash-desc.text",
+      "slotKey": "page-home.news-feed-text-2.text",
       "pageKey": "page-home",
       "regionKey": "page-home.item",
-      "nodeId": "news-flash-desc",
+      "nodeId": "news-feed-text-2",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "滚动更新 · 12 条相关报道"
+      "aiRole": "text",
+      "label": "06 月 12 日   星期六"
     },
     {
-      "slotKey": "page-home.news-channel-row.row",
+      "slotKey": "page-home.news-feed-row-10.row",
       "pageKey": "page-home",
       "regionKey": "page-home.item-2",
-      "nodeId": "news-channel-row",
+      "nodeId": "news-feed-row-10",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -309,332 +287,27 @@
         "align",
         "tone"
       ],
-      "label": "关注"
+      "aiRole": "row",
+      "label": "滨江步道全线贯通，串起六座公园"
     },
     {
-      "slotKey": "page-home.news-channel-0.button",
+      "slotKey": "page-home.news-feed-stack-9.stack",
       "pageKey": "page-home",
       "regionKey": "page-home.item-2",
-      "nodeId": "news-channel-0",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "关注"
-    },
-    {
-      "slotKey": "page-home.news-channel-1.button",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-2",
-      "nodeId": "news-channel-1",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "本地"
-    },
-    {
-      "slotKey": "page-home.news-channel-2.button",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-2",
-      "nodeId": "news-channel-2",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "科技"
-    },
-    {
-      "slotKey": "page-home.news-channel-3.button",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-2",
-      "nodeId": "news-channel-3",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "财经"
-    },
-    {
-      "slotKey": "page-home.news-channel-4.button",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-2",
-      "nodeId": "news-channel-4",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "生活"
-    },
-    {
-      "slotKey": "page-home.news-channel-5.button",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-2",
-      "nodeId": "news-channel-5",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "视频"
-    },
-    {
-      "slotKey": "page-home.news-topic-grid.grid",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-3",
-      "nodeId": "news-topic-grid",
-      "component": "core.grid",
-      "editableProps": [
-        "gap",
-        "columns"
-      ],
-      "label": "热点追踪图标"
-    },
-    {
-      "slotKey": "page-home.news-topic-0.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-3",
-      "nodeId": "news-topic-0",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "热点追踪图标"
-    },
-    {
-      "slotKey": "page-home.news-topic-icon-0.image",
-      "pageKey": "page-home",
-      "nodeId": "news-topic-icon-0",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "热点追踪图标"
-    },
-    {
-      "slotKey": "page-home.news-topic-title-0.text",
-      "pageKey": "page-home",
-      "nodeId": "news-topic-title-0",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "热点追踪"
-    },
-    {
-      "slotKey": "page-home.news-topic-1.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-3",
-      "nodeId": "news-topic-1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "深度专题图标"
-    },
-    {
-      "slotKey": "page-home.news-topic-icon-1.image",
-      "pageKey": "page-home",
-      "nodeId": "news-topic-icon-1",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "深度专题图标"
-    },
-    {
-      "slotKey": "page-home.news-topic-title-1.text",
-      "pageKey": "page-home",
-      "nodeId": "news-topic-title-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "深度专题"
-    },
-    {
-      "slotKey": "page-home.news-topic-2.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-3",
-      "nodeId": "news-topic-2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "视频新闻图标"
-    },
-    {
-      "slotKey": "page-home.news-topic-icon-2.image",
-      "pageKey": "page-home",
-      "nodeId": "news-topic-icon-2",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "视频新闻图标"
-    },
-    {
-      "slotKey": "page-home.news-topic-title-2.text",
-      "pageKey": "page-home",
-      "nodeId": "news-topic-title-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "视频新闻"
-    },
-    {
-      "slotKey": "page-home.news-topic-3.panel",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-3",
-      "nodeId": "news-topic-3",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "早晚报图标"
-    },
-    {
-      "slotKey": "page-home.news-topic-icon-3.image",
-      "pageKey": "page-home",
-      "nodeId": "news-topic-icon-3",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "早晚报图标"
-    },
-    {
-      "slotKey": "page-home.news-topic-title-3.text",
-      "pageKey": "page-home",
-      "nodeId": "news-topic-title-3",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "早晚报"
-    },
-    {
-      "slotKey": "page-home.news-waterfall-list.stack",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-4",
-      "nodeId": "news-waterfall-list",
+      "nodeId": "news-feed-stack-9",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "社区商业街完成改造"
+      "aiRole": "stack",
+      "label": "滨江步道全线贯通，串起六座公园"
     },
     {
-      "slotKey": "page-home.news-item-0.row",
+      "slotKey": "page-home.news-feed-image-4.image",
       "pageKey": "page-home",
-      "regionKey": "page-home.item-4",
-      "nodeId": "news-item-0",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "社区商业街完成改造"
-    },
-    {
-      "slotKey": "page-home.news-item-copy-0.stack",
-      "pageKey": "page-home",
-      "nodeId": "news-item-copy-0",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "社区商业街完成改造"
-    },
-    {
-      "slotKey": "page-home.news-item-title-0.text",
-      "pageKey": "page-home",
-      "nodeId": "news-item-title-0",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "社区商业街完成改造"
-    },
-    {
-      "slotKey": "page-home.news-item-meta-0.text",
-      "pageKey": "page-home",
-      "nodeId": "news-item-meta-0",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "1小时前 · 1200 阅读"
-    },
-    {
-      "slotKey": "page-home.news-item-img-0.image",
-      "pageKey": "page-home",
-      "nodeId": "news-item-img-0",
+      "regionKey": "page-home.item-2",
+      "nodeId": "news-feed-image-4",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -643,13 +316,28 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "新闻缩略图"
+      "aiRole": "image",
+      "label": "news-feed-image-4"
     },
     {
-      "slotKey": "page-home.news-item-1.row",
+      "slotKey": "page-home.news-feed-text-5.text",
       "pageKey": "page-home",
-      "regionKey": "page-home.item-4",
-      "nodeId": "news-item-1",
+      "regionKey": "page-home.item-2",
+      "nodeId": "news-feed-text-5",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "滨江步道全线贯通，串起六座公园"
+    },
+    {
+      "slotKey": "page-home.news-feed-row-8.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "news-feed-row-8",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -658,62 +346,42 @@
         "align",
         "tone"
       ],
-      "label": "新能源车补能地图上线"
+      "aiRole": "row",
+      "label": "本地头条"
     },
     {
-      "slotKey": "page-home.news-item-copy-1.stack",
+      "slotKey": "page-home.news-feed-text-6.text",
       "pageKey": "page-home",
-      "nodeId": "news-item-copy-1",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "新能源车补能地图上线"
-    },
-    {
-      "slotKey": "page-home.news-item-title-1.text",
-      "pageKey": "page-home",
-      "nodeId": "news-item-title-1",
+      "regionKey": "page-home.item-2",
+      "nodeId": "news-feed-text-6",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "新能源车补能地图上线"
+      "aiRole": "text",
+      "label": "本地头条"
     },
     {
-      "slotKey": "page-home.news-item-meta-1.text",
+      "slotKey": "page-home.news-feed-text-7.text",
       "pageKey": "page-home",
-      "nodeId": "news-item-meta-1",
+      "regionKey": "page-home.item-2",
+      "nodeId": "news-feed-text-7",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "2小时前 · 1560 阅读"
+      "aiRole": "text",
+      "label": "24 分钟前"
     },
     {
-      "slotKey": "page-home.news-item-img-1.image",
+      "slotKey": "page-home.news-feed-row-15.row",
       "pageKey": "page-home",
-      "nodeId": "news-item-img-1",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "新闻缩略图"
-    },
-    {
-      "slotKey": "page-home.news-item-2.row",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-4",
-      "nodeId": "news-item-2",
+      "regionKey": "page-home.item-3",
+      "nodeId": "news-feed-row-15",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -722,47 +390,55 @@
         "align",
         "tone"
       ],
-      "label": "青年夜校新增 20 门课程"
+      "aiRole": "row",
+      "label": "三条环湖徒步线路发布，周末去走走"
     },
     {
-      "slotKey": "page-home.news-item-copy-2.stack",
+      "slotKey": "page-home.news-feed-stack-13.stack",
       "pageKey": "page-home",
-      "nodeId": "news-item-copy-2",
+      "regionKey": "page-home.item-3",
+      "nodeId": "news-feed-stack-13",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "青年夜校新增 20 门课程"
+      "aiRole": "stack",
+      "label": "三条环湖徒步线路发布，周末去走走"
     },
     {
-      "slotKey": "page-home.news-item-title-2.text",
+      "slotKey": "page-home.news-feed-text-11.text",
       "pageKey": "page-home",
-      "nodeId": "news-item-title-2",
+      "regionKey": "page-home.item-3",
+      "nodeId": "news-feed-text-11",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "青年夜校新增 20 门课程"
+      "aiRole": "text",
+      "label": "三条环湖徒步线路发布，周末去走走"
     },
     {
-      "slotKey": "page-home.news-item-meta-2.text",
+      "slotKey": "page-home.news-feed-text-12.text",
       "pageKey": "page-home",
-      "nodeId": "news-item-meta-2",
+      "regionKey": "page-home.item-3",
+      "nodeId": "news-feed-text-12",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "3小时前 · 1920 阅读"
+      "aiRole": "text",
+      "label": "文旅   ·   1 小时前"
     },
     {
-      "slotKey": "page-home.news-item-img-2.image",
+      "slotKey": "page-home.news-feed-image-14.image",
       "pageKey": "page-home",
-      "nodeId": "news-item-img-2",
+      "regionKey": "page-home.item-3",
+      "nodeId": "news-feed-image-14",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -771,402 +447,205 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "新闻缩略图"
+      "aiRole": "image",
+      "label": "news-feed-image-14"
     },
     {
-      "slotKey": "page-home.page-home-bottom-tabs.tabs",
+      "slotKey": "page-home.news-feed-row-20.row",
       "pageKey": "page-home",
-      "nodeId": "page-home-bottom-tabs",
-      "component": "core.tabs",
+      "regionKey": "page-home.item-4",
+      "nodeId": "news-feed-row-20",
+      "component": "core.row",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
       ],
-      "label": "page-home-bottom-tabs"
+      "aiRole": "row",
+      "label": "城市绿地调查：家门口的自然课堂"
+    },
+    {
+      "slotKey": "page-home.news-feed-stack-18.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "news-feed-stack-18",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "城市绿地调查：家门口的自然课堂"
+    },
+    {
+      "slotKey": "page-home.news-feed-text-16.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "news-feed-text-16",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "城市绿地调查：家门口的自然课堂"
+    },
+    {
+      "slotKey": "page-home.news-feed-text-17.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "news-feed-text-17",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "观察   ·   2 小时前"
+    },
+    {
+      "slotKey": "page-home.news-feed-image-19.image",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "news-feed-image-19",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "news-feed-image-19"
+    },
+    {
+      "slotKey": "page-home.news-feed-tabbar-21.tabbar",
+      "pageKey": "page-home",
+      "regionKey": "page-home.news-feed-tabbar-21",
+      "nodeId": "news-feed-tabbar-21",
+      "component": "core.tabbar",
+      "editableProps": [
+        "items",
+        "active",
+        "icons"
+      ],
+      "aiRole": "page_footer_nav",
+      "label": "news-feed-tabbar-21"
     },
     {
       "slotKey": "page-detail.page-detail-screen.screen",
       "pageKey": "page-detail",
+      "regionKey": "page-detail",
       "nodeId": "page-detail-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
+      "aiRole": "page_header",
       "label": "新闻详情"
     },
     {
-      "slotKey": "page-detail.detail-cover.image",
+      "slotKey": "page-detail.news-feed-text-23.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item",
+      "nodeId": "news-feed-text-23",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "滨江步道全线贯通，串起六座公园"
+    },
+    {
+      "slotKey": "page-detail.news-feed-text-24.text",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.k-08-30",
+      "nodeId": "news-feed-text-24",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "城市日报   ·   记者 陈舟   ·   08:30"
+    },
+    {
+      "slotKey": "page-detail.news-feed-image-25.image",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.news-feed-image-25",
+      "nodeId": "news-feed-image-25",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "news-feed-image-25"
+    },
+    {
+      "slotKey": "page-detail.news-feed-text-26.text",
       "pageKey": "page-detail",
       "regionKey": "page-detail.item-2",
-      "nodeId": "detail-cover",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-detail.detail-header.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-2024",
-      "nodeId": "detail-header",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "2024年科技发展新趋势：智能将如何改变我们的生活"
-    },
-    {
-      "slotKey": "page-detail.detail-title.text",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-2024",
-      "nodeId": "detail-title",
+      "nodeId": "news-feed-text-26",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "2024年科技发展新趋势：智能将如何改变我们的生活"
+      "aiRole": "text",
+      "label": "今天上午，滨江慢行道最后一段向公众开放。沿线六座公园通过步道相连，居民可以从老码头一路步行至新城。"
     },
     {
-      "slotKey": "page-detail.detail-meta.row",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-2024",
-      "nodeId": "detail-meta",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-detail.detail-source.row",
-      "pageKey": "page-detail",
-      "nodeId": "detail-source",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-detail.source-avatar.image",
-      "pageKey": "page-detail",
-      "nodeId": "source-avatar",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-detail.source-name.text",
-      "pageKey": "page-detail",
-      "nodeId": "source-name",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "科技日报"
-    },
-    {
-      "slotKey": "page-detail.detail-time.text",
-      "pageKey": "page-detail",
-      "nodeId": "detail-time",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "2小时前"
-    },
-    {
-      "slotKey": "page-detail.detail-views.text",
-      "pageKey": "page-detail",
-      "nodeId": "detail-views",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "3.2万阅读"
-    },
-    {
-      "slotKey": "page-detail.detail-content.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-2024-2",
-      "nodeId": "detail-content",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "在快速发展的科技领域，2024年注定是不平凡的一年。人工智能技术的突破性进展正在深刻改变着我们的生活方式和工作模式。"
-    },
-    {
-      "slotKey": "page-detail.content-p1.text",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-2024-2",
-      "nodeId": "content-p1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "在快速发展的科技领域，2024年注定是不平凡的一年。人工智能技术的突破性进展正在深刻改变着我们的生活方式和工作模式。"
-    },
-    {
-      "slotKey": "page-detail.content-p2.text",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-2024-2",
-      "nodeId": "content-p2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "从智能家居到自动驾驶，从医疗诊断到金融风控，智能技术的应用场景正在不断扩展。专家预测，未来五年内，智能将在更多领域实现商业化落地。"
-    },
-    {
-      "slotKey": "page-detail.content-img.image",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-2024-2",
-      "nodeId": "content-img",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-detail.content-p3.text",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-2024-2",
-      "nodeId": "content-p3",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "然而，智能技术的快速发展也带来了一系列挑战。数据隐私、算法偏见、就业替代等问题引发了广泛讨论。如何在推动技术进步的同时保障社会公平，成为各国政府和企业面临的重要"
-    },
-    {
-      "slotKey": "page-detail.detail-actions.row",
+      "slotKey": "page-detail.news-feed-text-27.text",
       "pageKey": "page-detail",
       "regionKey": "page-detail.item-3",
-      "nodeId": "detail-actions",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-detail.action-like.row",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-3",
-      "nodeId": "action-like",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-detail.like-icon.image",
-      "pageKey": "page-detail",
-      "nodeId": "like-icon",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-detail.like-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "like-text",
+      "nodeId": "news-feed-text-27",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "1.2k"
+      "aiRole": "text",
+      "label": "沿途设有饮水点、休息长椅和自行车停放区。周末将加开往返地铁站的接驳车。"
     },
     {
-      "slotKey": "page-detail.action-comment.row",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-3",
-      "nodeId": "action-comment",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-detail.comment-icon.image",
-      "pageKey": "page-detail",
-      "nodeId": "comment-icon",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-detail.comment-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "comment-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "328"
-    },
-    {
-      "slotKey": "page-detail.action-fav.row",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-3",
-      "nodeId": "action-fav",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-detail.fav-icon.image",
-      "pageKey": "page-detail",
-      "nodeId": "fav-icon",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-detail.fav-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "fav-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "收藏"
-    },
-    {
-      "slotKey": "page-detail.action-share.row",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-3",
-      "nodeId": "action-share",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-detail.share-icon.image",
-      "pageKey": "page-detail",
-      "nodeId": "share-icon",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-detail.share-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "share-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "分享"
-    },
-    {
-      "slotKey": "page-detail.page-detail-primary-action.button",
+      "slotKey": "page-detail.news-feed-row-30.row",
       "pageKey": "page-detail",
       "regionKey": "page-detail.item-4",
-      "nodeId": "page-detail-primary-action",
+      "nodeId": "news-feed-row-30",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "返回要闻"
+    },
+    {
+      "slotKey": "page-detail.news-feed-button-28.button",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item-4",
+      "nodeId": "news-feed-button-28",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -1175,75 +654,59 @@
         "disabled",
         "icon"
       ],
-      "label": "继续阅读"
+      "aiRole": "secondary_action",
+      "label": "返回要闻"
     },
     {
-      "slotKey": "page-detail.page-detail-bottom-tabs.tabs",
+      "slotKey": "page-detail.news-feed-button-29.button",
       "pageKey": "page-detail",
-      "nodeId": "page-detail-bottom-tabs",
-      "component": "core.tabs",
+      "regionKey": "page-detail.item-4",
+      "nodeId": "news-feed-button-29",
+      "component": "core.button",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "label",
+        "variant",
+        "active",
+        "disabled",
+        "icon"
       ],
-      "label": "page-detail-bottom-tabs"
+      "aiRole": "secondary_action",
+      "label": "查看收藏"
     },
     {
       "slotKey": "page-topic.page-topic-screen.screen",
       "pageKey": "page-topic",
+      "regionKey": "page-topic",
       "nodeId": "page-topic-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "专题频道"
+      "aiRole": "page_header",
+      "label": "城市专题"
     },
     {
-      "slotKey": "page-topic.topic-header.panel",
+      "slotKey": "page-topic.news-feed-grid-36.grid",
       "pageKey": "page-topic",
-      "regionKey": "page-topic.item-2",
-      "nodeId": "topic-header",
-      "component": "core.panel",
+      "regionKey": "page-topic.item",
+      "nodeId": "news-feed-grid-36",
+      "component": "core.grid",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "columns"
       ],
-      "label": "专题频道"
+      "aiRole": "grid",
+      "label": "专题策划   /   城市更新"
     },
     {
-      "slotKey": "page-topic.topic-title.text",
+      "slotKey": "page-topic.news-feed-image-34.image",
       "pageKey": "page-topic",
-      "regionKey": "page-topic.item-2",
-      "nodeId": "topic-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "专题频道"
-    },
-    {
-      "slotKey": "page-topic.featured-topic.panel",
-      "pageKey": "page-topic",
-      "regionKey": "page-topic.item-3",
-      "nodeId": "featured-topic",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-topic.ft-img.image",
-      "pageKey": "page-topic",
-      "regionKey": "page-topic.item-3",
-      "nodeId": "ft-img",
+      "regionKey": "page-topic.item",
+      "nodeId": "news-feed-image-34",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -1252,86 +715,55 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "image",
+      "label": "news-feed-image-34"
     },
     {
-      "slotKey": "page-topic.ft-overlay.panel",
+      "slotKey": "page-topic.news-feed-stack-35.stack",
       "pageKey": "page-topic",
-      "regionKey": "page-topic.item-3",
-      "nodeId": "ft-overlay",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "精选专题"
-    },
-    {
-      "slotKey": "page-topic.ft-tag.panel",
-      "pageKey": "page-topic",
-      "nodeId": "ft-tag",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "精选专题"
-    },
-    {
-      "slotKey": "page-topic.ft-tag-text.text",
-      "pageKey": "page-topic",
-      "nodeId": "ft-tag-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "精选专题"
-    },
-    {
-      "slotKey": "page-topic.ft-title.text",
-      "pageKey": "page-topic",
-      "nodeId": "ft-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "2024科技趋势深度解读"
-    },
-    {
-      "slotKey": "page-topic.ft-desc.text",
-      "pageKey": "page-topic",
-      "nodeId": "ft-desc",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "12篇文章 · 5.6万阅读"
-    },
-    {
-      "slotKey": "page-topic.topic-list.stack",
-      "pageKey": "page-topic",
-      "regionKey": "page-topic.item-4",
-      "nodeId": "topic-list",
+      "regionKey": "page-topic.item",
+      "nodeId": "news-feed-stack-35",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "stack",
+      "label": "专题策划   /   城市更新"
     },
     {
-      "slotKey": "page-topic.topic-item.row",
+      "slotKey": "page-topic.news-feed-text-32.text",
       "pageKey": "page-topic",
-      "regionKey": "page-topic.item-4",
-      "nodeId": "topic-item",
+      "regionKey": "page-topic.item",
+      "nodeId": "news-feed-text-32",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "专题策划   /   城市更新"
+    },
+    {
+      "slotKey": "page-topic.news-feed-text-33.text",
+      "pageKey": "page-topic",
+      "regionKey": "page-topic.item",
+      "nodeId": "news-feed-text-33",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "走进城市的绿色空间"
+    },
+    {
+      "slotKey": "page-topic.news-feed-row-42.row",
+      "pageKey": "page-topic",
+      "regionKey": "page-topic.item-2",
+      "nodeId": "news-feed-row-42",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1340,12 +772,14 @@
         "align",
         "tone"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "row",
+      "label": "滨江步道全线贯通，串起六座公园"
     },
     {
-      "slotKey": "page-topic.ti-img.image",
+      "slotKey": "page-topic.news-feed-image-37.image",
       "pageKey": "page-topic",
-      "nodeId": "ti-img",
+      "regionKey": "page-topic.item-2",
+      "nodeId": "news-feed-image-37",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -1354,112 +788,289 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "image",
+      "label": "news-feed-image-37"
     },
     {
-      "slotKey": "page-topic.ti-info.stack",
+      "slotKey": "page-topic.news-feed-stack-40.stack",
       "pageKey": "page-topic",
-      "nodeId": "ti-info",
+      "regionKey": "page-topic.item-2",
+      "nodeId": "news-feed-stack-40",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "人工智能应用专题"
+      "aiRole": "stack",
+      "label": "滨江步道全线贯通，串起六座公园"
     },
     {
-      "slotKey": "page-topic.ti-title.text",
+      "slotKey": "page-topic.news-feed-text-38.text",
       "pageKey": "page-topic",
-      "nodeId": "ti-title",
+      "regionKey": "page-topic.item-2",
+      "nodeId": "news-feed-text-38",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "人工智能应用专题"
+      "aiRole": "text",
+      "label": "滨江步道全线贯通，串起六座公园"
     },
     {
-      "slotKey": "page-topic.ti-desc.text",
+      "slotKey": "page-topic.news-feed-text-39.text",
       "pageKey": "page-topic",
-      "nodeId": "ti-desc",
+      "regionKey": "page-topic.item-2",
+      "nodeId": "news-feed-text-39",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "8篇文章 · 2.3万阅读"
+      "aiRole": "text",
+      "label": "城市日报   ·   24 分钟前"
     },
     {
-      "slotKey": "page-topic.page-topic-primary-action.button",
+      "slotKey": "page-topic.news-feed-text-41.text",
       "pageKey": "page-topic",
-      "regionKey": "page-topic.item-5",
-      "nodeId": "page-topic-primary-action",
-      "component": "core.button",
+      "regionKey": "page-topic.item-2",
+      "nodeId": "news-feed-text-41",
+      "component": "core.text",
       "editableProps": [
-        "label",
+        "text",
         "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "›"
+    },
+    {
+      "slotKey": "page-topic.news-feed-row-47.row",
+      "pageKey": "page-topic",
+      "regionKey": "page-topic.item-3",
+      "nodeId": "news-feed-row-47",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "三条环湖徒步线路发布"
+    },
+    {
+      "slotKey": "page-topic.news-feed-image-43.image",
+      "pageKey": "page-topic",
+      "regionKey": "page-topic.item-3",
+      "nodeId": "news-feed-image-43",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "news-feed-image-43"
+    },
+    {
+      "slotKey": "page-topic.news-feed-stack-46.stack",
+      "pageKey": "page-topic",
+      "regionKey": "page-topic.item-3",
+      "nodeId": "news-feed-stack-46",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "三条环湖徒步线路发布"
+    },
+    {
+      "slotKey": "page-topic.news-feed-text-44.text",
+      "pageKey": "page-topic",
+      "regionKey": "page-topic.item-3",
+      "nodeId": "news-feed-text-44",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "三条环湖徒步线路发布"
+    },
+    {
+      "slotKey": "page-topic.news-feed-text-45.text",
+      "pageKey": "page-topic",
+      "regionKey": "page-topic.item-3",
+      "nodeId": "news-feed-text-45",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "从码头出发，沿北岸向东"
+    },
+    {
+      "slotKey": "page-topic.news-feed-row-52.row",
+      "pageKey": "page-topic",
+      "regionKey": "page-topic.item-4",
+      "nodeId": "news-feed-row-52",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "家门口的自然课堂"
+    },
+    {
+      "slotKey": "page-topic.news-feed-image-48.image",
+      "pageKey": "page-topic",
+      "regionKey": "page-topic.item-4",
+      "nodeId": "news-feed-image-48",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "news-feed-image-48"
+    },
+    {
+      "slotKey": "page-topic.news-feed-stack-51.stack",
+      "pageKey": "page-topic",
+      "regionKey": "page-topic.item-4",
+      "nodeId": "news-feed-stack-51",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "家门口的自然课堂"
+    },
+    {
+      "slotKey": "page-topic.news-feed-text-49.text",
+      "pageKey": "page-topic",
+      "regionKey": "page-topic.item-4",
+      "nodeId": "news-feed-text-49",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "家门口的自然课堂"
+    },
+    {
+      "slotKey": "page-topic.news-feed-text-50.text",
+      "pageKey": "page-topic",
+      "regionKey": "page-topic.item-4",
+      "nodeId": "news-feed-text-50",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "社区公园新增观鸟平台"
+    },
+    {
+      "slotKey": "page-topic.news-feed-tabbar-53.tabbar",
+      "pageKey": "page-topic",
+      "regionKey": "page-topic.news-feed-tabbar-53",
+      "nodeId": "news-feed-tabbar-53",
+      "component": "core.tabbar",
+      "editableProps": [
+        "items",
         "active",
-        "disabled",
-        "icon"
+        "icons"
       ],
-      "label": "继续阅读"
-    },
-    {
-      "slotKey": "page-topic.page-topic-bottom-tabs.tabs",
-      "pageKey": "page-topic",
-      "nodeId": "page-topic-bottom-tabs",
-      "component": "core.tabs",
-      "editableProps": [
-        "tabs",
-        "activeTab"
-      ],
-      "label": "page-topic-bottom-tabs"
+      "aiRole": "page_footer_nav",
+      "label": "news-feed-tabbar-53"
     },
     {
       "slotKey": "page-favorites.page-favorites-screen.screen",
       "pageKey": "page-favorites",
+      "regionKey": "page-favorites",
       "nodeId": "page-favorites-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "评论收藏"
-    },
-    {
-      "slotKey": "page-favorites.fav-header.panel",
-      "pageKey": "page-favorites",
-      "regionKey": "page-favorites.item-2",
-      "nodeId": "fav-header",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
+      "aiRole": "page_header",
       "label": "我的收藏"
     },
     {
-      "slotKey": "page-favorites.fav-title.text",
+      "slotKey": "page-favorites.news-feed-row-57.row",
+      "pageKey": "page-favorites",
+      "regionKey": "page-favorites.item",
+      "nodeId": "news-feed-row-57",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "收藏报道"
+    },
+    {
+      "slotKey": "page-favorites.news-feed-text-55.text",
+      "pageKey": "page-favorites",
+      "regionKey": "page-favorites.item",
+      "nodeId": "news-feed-text-55",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "收藏报道"
+    },
+    {
+      "slotKey": "page-favorites.news-feed-text-56.text",
+      "pageKey": "page-favorites",
+      "regionKey": "page-favorites.item",
+      "nodeId": "news-feed-text-56",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "共 1 篇"
+    },
+    {
+      "slotKey": "page-favorites.news-feed-row-63.row",
       "pageKey": "page-favorites",
       "regionKey": "page-favorites.item-2",
-      "nodeId": "fav-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "我的收藏"
-    },
-    {
-      "slotKey": "page-favorites.fav-tabs.row",
-      "pageKey": "page-favorites",
-      "regionKey": "page-favorites.item-3",
-      "nodeId": "fav-tabs",
+      "nodeId": "news-feed-row-63",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1468,126 +1079,14 @@
         "align",
         "tone"
       ],
-      "label": "收藏文章"
+      "aiRole": "row",
+      "label": "滨江步道全线贯通，串起六座公园"
     },
     {
-      "slotKey": "page-favorites.tab-fav-article.text",
+      "slotKey": "page-favorites.news-feed-image-58.image",
       "pageKey": "page-favorites",
-      "regionKey": "page-favorites.item-3",
-      "nodeId": "tab-fav-article",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "收藏文章"
-    },
-    {
-      "slotKey": "page-favorites.tab-fav-comment.text",
-      "pageKey": "page-favorites",
-      "regionKey": "page-favorites.item-3",
-      "nodeId": "tab-fav-comment",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "我的评论"
-    },
-    {
-      "slotKey": "page-favorites.fav-list.stack",
-      "pageKey": "page-favorites",
-      "regionKey": "page-favorites.item-4",
-      "nodeId": "fav-list",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "智能技术发展新趋势分析"
-    },
-    {
-      "slotKey": "page-favorites.fav-item-1.row",
-      "pageKey": "page-favorites",
-      "regionKey": "page-favorites.item-4",
-      "nodeId": "fav-item-1",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "智能技术发展新趋势分析"
-    },
-    {
-      "slotKey": "page-favorites.fi1-content.stack",
-      "pageKey": "page-favorites",
-      "nodeId": "fi1-content",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "智能技术发展新趋势分析"
-    },
-    {
-      "slotKey": "page-favorites.fi1-title.text",
-      "pageKey": "page-favorites",
-      "nodeId": "fi1-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "智能技术发展新趋势分析"
-    },
-    {
-      "slotKey": "page-favorites.fi1-meta.row",
-      "pageKey": "page-favorites",
-      "nodeId": "fi1-meta",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "科技日报"
-    },
-    {
-      "slotKey": "page-favorites.fi1-source.text",
-      "pageKey": "page-favorites",
-      "nodeId": "fi1-source",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "科技日报"
-    },
-    {
-      "slotKey": "page-favorites.fi1-time.text",
-      "pageKey": "page-favorites",
-      "nodeId": "fi1-time",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "收藏于 2天前"
-    },
-    {
-      "slotKey": "page-favorites.fi1-img.image",
-      "pageKey": "page-favorites",
-      "nodeId": "fi1-img",
+      "regionKey": "page-favorites.item-2",
+      "nodeId": "news-feed-image-58",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -1596,33 +1095,132 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "image",
+      "label": "news-feed-image-58"
     },
     {
-      "slotKey": "page-favorites.page-favorites-primary-action.button",
+      "slotKey": "page-favorites.news-feed-stack-61.stack",
       "pageKey": "page-favorites",
-      "regionKey": "page-favorites.item-5",
-      "nodeId": "page-favorites-primary-action",
-      "component": "core.button",
+      "regionKey": "page-favorites.item-2",
+      "nodeId": "news-feed-stack-61",
+      "component": "core.stack",
       "editableProps": [
-        "label",
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "滨江步道全线贯通，串起六座公园"
+    },
+    {
+      "slotKey": "page-favorites.news-feed-text-59.text",
+      "pageKey": "page-favorites",
+      "regionKey": "page-favorites.item-2",
+      "nodeId": "news-feed-text-59",
+      "component": "core.text",
+      "editableProps": [
+        "text",
         "variant",
-        "active",
-        "disabled",
-        "icon"
+        "as"
       ],
-      "label": "查看最新资讯"
+      "aiRole": "text",
+      "label": "滨江步道全线贯通，串起六座公园"
     },
     {
-      "slotKey": "page-favorites.page-favorites-bottom-tabs.tabs",
+      "slotKey": "page-favorites.news-feed-text-60.text",
       "pageKey": "page-favorites",
-      "nodeId": "page-favorites-bottom-tabs",
-      "component": "core.tabs",
+      "regionKey": "page-favorites.item-2",
+      "nodeId": "news-feed-text-60",
+      "component": "core.text",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "text",
+        "variant",
+        "as"
       ],
-      "label": "page-favorites-bottom-tabs"
+      "aiRole": "text",
+      "label": "城市日报   ·   24 分钟前"
+    },
+    {
+      "slotKey": "page-favorites.news-feed-text-62.text",
+      "pageKey": "page-favorites",
+      "regionKey": "page-favorites.item-2",
+      "nodeId": "news-feed-text-62",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "›"
+    },
+    {
+      "slotKey": "page-favorites.news-feed-text-64.text",
+      "pageKey": "page-favorites",
+      "regionKey": "page-favorites.item-3",
+      "nodeId": "news-feed-text-64",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "我的评论"
+    },
+    {
+      "slotKey": "page-favorites.news-feed-stack-67.stack",
+      "pageKey": "page-favorites",
+      "regionKey": "page-favorites.item-4",
+      "nodeId": "news-feed-stack-67",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "从家骑车去公园终于不用绕路了。"
+    },
+    {
+      "slotKey": "page-favorites.news-feed-text-65.text",
+      "pageKey": "page-favorites",
+      "regionKey": "page-favorites.item-4",
+      "nodeId": "news-feed-text-65",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "从家骑车去公园终于不用绕路了。"
+    },
+    {
+      "slotKey": "page-favorites.news-feed-text-66.text",
+      "pageKey": "page-favorites",
+      "regionKey": "page-favorites.item-4",
+      "nodeId": "news-feed-text-66",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "今天 09:12   ·   来自滨江慢行道报道"
+    },
+    {
+      "slotKey": "page-favorites.news-feed-tabbar-68.tabbar",
+      "pageKey": "page-favorites",
+      "regionKey": "page-favorites.news-feed-tabbar-68",
+      "nodeId": "news-feed-tabbar-68",
+      "component": "core.tabbar",
+      "editableProps": [
+        "items",
+        "active",
+        "icons"
+      ],
+      "aiRole": "page_footer_nav",
+      "label": "news-feed-tabbar-68"
     }
   ],
   "patterns": [
@@ -1630,18 +1228,13 @@
       "patternKey": "page-home.item.pattern",
       "pageKey": "page-home",
       "regionKey": "page-home.item",
-      "sourceRootNodeId": "news-flash-top",
-      "parentNodeId": "news-flash-card",
-      "itemAlias": "core.row",
+      "sourceRootNodeId": "news-feed-text-1",
+      "parentNodeId": "news-feed-row-3",
+      "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "label",
-          "slotKey": "page-home.news-flash-tag.tag",
-          "prop": "label"
-        },
-        {
-          "fieldKey": "news-flash-time",
-          "slotKey": "page-home.news-flash-time.text",
+          "fieldKey": "news-feed-text-1",
+          "slotKey": "page-home.news-feed-text-1.text",
           "prop": "text"
         }
       ],
@@ -1652,14 +1245,29 @@
       "patternKey": "page-home.item.pattern-2",
       "pageKey": "page-home",
       "regionKey": "page-home.item-2",
-      "sourceRootNodeId": "news-channel-0",
-      "parentNodeId": "news-channel-row",
-      "itemAlias": "core.button",
+      "sourceRootNodeId": "news-feed-stack-9",
+      "parentNodeId": "news-feed-row-10",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "label",
-          "slotKey": "page-home.news-channel-0.button",
-          "prop": "label"
+          "fieldKey": "src",
+          "slotKey": "page-home.news-feed-image-4.image",
+          "prop": "src"
+        },
+        {
+          "fieldKey": "news-feed-text-5",
+          "slotKey": "page-home.news-feed-text-5.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "news-feed-text-6",
+          "slotKey": "page-home.news-feed-text-6.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "news-feed-text-7",
+          "slotKey": "page-home.news-feed-text-7.text",
+          "prop": "text"
         }
       ],
       "minItems": 0,
@@ -1669,18 +1277,18 @@
       "patternKey": "page-home.item.pattern-3",
       "pageKey": "page-home",
       "regionKey": "page-home.item-3",
-      "sourceRootNodeId": "news-topic-0",
-      "parentNodeId": "news-topic-grid",
-      "itemAlias": "core.panel",
+      "sourceRootNodeId": "news-feed-stack-13",
+      "parentNodeId": "news-feed-row-15",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-home.news-topic-icon-0.image",
-          "prop": "alt"
+          "fieldKey": "news-feed-text-11",
+          "slotKey": "page-home.news-feed-text-11.text",
+          "prop": "text"
         },
         {
-          "fieldKey": "news-topic-title-0",
-          "slotKey": "page-home.news-topic-title-0.text",
+          "fieldKey": "news-feed-text-12",
+          "slotKey": "page-home.news-feed-text-12.text",
           "prop": "text"
         }
       ],
@@ -1691,72 +1299,18 @@
       "patternKey": "page-home.item.pattern-4",
       "pageKey": "page-home",
       "regionKey": "page-home.item-4",
-      "sourceRootNodeId": "news-item-0",
-      "parentNodeId": "news-waterfall-list",
-      "itemAlias": "core.row",
+      "sourceRootNodeId": "news-feed-stack-18",
+      "parentNodeId": "news-feed-row-20",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "news-item-title-0",
-          "slotKey": "page-home.news-item-title-0.text",
+          "fieldKey": "news-feed-text-16",
+          "slotKey": "page-home.news-feed-text-16.text",
           "prop": "text"
         },
         {
-          "fieldKey": "news-item-meta-0",
-          "slotKey": "page-home.news-item-meta-0.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "alt",
-          "slotKey": "page-home.news-item-img-0.image",
-          "prop": "alt"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-detail.k-2024.pattern",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-2024",
-      "sourceRootNodeId": "detail-meta",
-      "parentNodeId": "detail-header",
-      "itemAlias": "core.row",
-      "fields": [
-        {
-          "fieldKey": "alt",
-          "slotKey": "page-detail.source-avatar.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "source-name",
-          "slotKey": "page-detail.source-name.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "detail-time",
-          "slotKey": "page-detail.detail-time.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "detail-views",
-          "slotKey": "page-detail.detail-views.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-detail.k-2024.pattern-2",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-2024-2",
-      "sourceRootNodeId": "content-p1",
-      "parentNodeId": "detail-content",
-      "itemAlias": "core.text",
-      "fields": [
-        {
-          "fieldKey": "content-p1",
-          "slotKey": "page-detail.content-p1.text",
+          "fieldKey": "news-feed-text-17",
+          "slotKey": "page-home.news-feed-text-17.text",
           "prop": "text"
         }
       ],
@@ -1766,20 +1320,15 @@
     {
       "patternKey": "page-detail.item.pattern",
       "pageKey": "page-detail",
-      "regionKey": "page-detail.item-3",
-      "sourceRootNodeId": "action-like",
-      "parentNodeId": "detail-actions",
-      "itemAlias": "core.row",
+      "regionKey": "page-detail.item-4",
+      "sourceRootNodeId": "news-feed-button-28",
+      "parentNodeId": "news-feed-row-30",
+      "itemAlias": "core.button",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-detail.like-icon.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "like-text",
-          "slotKey": "page-detail.like-text.text",
-          "prop": "text"
+          "fieldKey": "label",
+          "slotKey": "page-detail.news-feed-button-28.button",
+          "prop": "label"
         }
       ],
       "minItems": 0,
@@ -1788,14 +1337,19 @@
     {
       "patternKey": "page-topic.item.pattern",
       "pageKey": "page-topic",
-      "regionKey": "page-topic.item-2",
-      "sourceRootNodeId": "topic-title",
-      "parentNodeId": "topic-header",
-      "itemAlias": "core.text",
+      "regionKey": "page-topic.item",
+      "sourceRootNodeId": "news-feed-stack-35",
+      "parentNodeId": "news-feed-grid-36",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "topic-title",
-          "slotKey": "page-topic.topic-title.text",
+          "fieldKey": "news-feed-text-32",
+          "slotKey": "page-topic.news-feed-text-32.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "news-feed-text-33",
+          "slotKey": "page-topic.news-feed-text-33.text",
           "prop": "text"
         }
       ],
@@ -1805,24 +1359,19 @@
     {
       "patternKey": "page-topic.item.pattern-2",
       "pageKey": "page-topic",
-      "regionKey": "page-topic.item-3",
-      "sourceRootNodeId": "ft-overlay",
-      "parentNodeId": "featured-topic",
-      "itemAlias": "core.panel",
+      "regionKey": "page-topic.item-2",
+      "sourceRootNodeId": "news-feed-stack-40",
+      "parentNodeId": "news-feed-row-42",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "ft-tag-text",
-          "slotKey": "page-topic.ft-tag-text.text",
+          "fieldKey": "news-feed-text-38",
+          "slotKey": "page-topic.news-feed-text-38.text",
           "prop": "text"
         },
         {
-          "fieldKey": "ft-title",
-          "slotKey": "page-topic.ft-title.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "ft-desc",
-          "slotKey": "page-topic.ft-desc.text",
+          "fieldKey": "news-feed-text-39",
+          "slotKey": "page-topic.news-feed-text-39.text",
           "prop": "text"
         }
       ],
@@ -1832,24 +1381,41 @@
     {
       "patternKey": "page-topic.item.pattern-3",
       "pageKey": "page-topic",
-      "regionKey": "page-topic.item-4",
-      "sourceRootNodeId": "topic-item",
-      "parentNodeId": "topic-list",
-      "itemAlias": "core.row",
+      "regionKey": "page-topic.item-3",
+      "sourceRootNodeId": "news-feed-stack-46",
+      "parentNodeId": "news-feed-row-47",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-topic.ti-img.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "ti-title",
-          "slotKey": "page-topic.ti-title.text",
+          "fieldKey": "news-feed-text-44",
+          "slotKey": "page-topic.news-feed-text-44.text",
           "prop": "text"
         },
         {
-          "fieldKey": "ti-desc",
-          "slotKey": "page-topic.ti-desc.text",
+          "fieldKey": "news-feed-text-45",
+          "slotKey": "page-topic.news-feed-text-45.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-topic.item.pattern-4",
+      "pageKey": "page-topic",
+      "regionKey": "page-topic.item-4",
+      "sourceRootNodeId": "news-feed-stack-51",
+      "parentNodeId": "news-feed-row-52",
+      "itemAlias": "core.stack",
+      "fields": [
+        {
+          "fieldKey": "news-feed-text-49",
+          "slotKey": "page-topic.news-feed-text-49.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "news-feed-text-50",
+          "slotKey": "page-topic.news-feed-text-50.text",
           "prop": "text"
         }
       ],
@@ -1859,14 +1425,14 @@
     {
       "patternKey": "page-favorites.item.pattern",
       "pageKey": "page-favorites",
-      "regionKey": "page-favorites.item-2",
-      "sourceRootNodeId": "fav-title",
-      "parentNodeId": "fav-header",
+      "regionKey": "page-favorites.item",
+      "sourceRootNodeId": "news-feed-text-55",
+      "parentNodeId": "news-feed-row-57",
       "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "fav-title",
-          "slotKey": "page-favorites.fav-title.text",
+          "fieldKey": "news-feed-text-55",
+          "slotKey": "page-favorites.news-feed-text-55.text",
           "prop": "text"
         }
       ],
@@ -1876,14 +1442,19 @@
     {
       "patternKey": "page-favorites.item.pattern-2",
       "pageKey": "page-favorites",
-      "regionKey": "page-favorites.item-3",
-      "sourceRootNodeId": "tab-fav-article",
-      "parentNodeId": "fav-tabs",
-      "itemAlias": "core.text",
+      "regionKey": "page-favorites.item-2",
+      "sourceRootNodeId": "news-feed-stack-61",
+      "parentNodeId": "news-feed-row-63",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "tab-fav-article",
-          "slotKey": "page-favorites.tab-fav-article.text",
+          "fieldKey": "news-feed-text-59",
+          "slotKey": "page-favorites.news-feed-text-59.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "news-feed-text-60",
+          "slotKey": "page-favorites.news-feed-text-60.text",
           "prop": "text"
         }
       ],
@@ -1894,29 +1465,14 @@
       "patternKey": "page-favorites.item.pattern-3",
       "pageKey": "page-favorites",
       "regionKey": "page-favorites.item-4",
-      "sourceRootNodeId": "fav-item-1",
-      "parentNodeId": "fav-list",
-      "itemAlias": "core.row",
+      "sourceRootNodeId": "news-feed-text-65",
+      "parentNodeId": "news-feed-stack-67",
+      "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "fi1-title",
-          "slotKey": "page-favorites.fi1-title.text",
+          "fieldKey": "news-feed-text-65",
+          "slotKey": "page-favorites.news-feed-text-65.text",
           "prop": "text"
-        },
-        {
-          "fieldKey": "fi1-source",
-          "slotKey": "page-favorites.fi1-source.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "fi1-time",
-          "slotKey": "page-favorites.fi1-time.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "alt",
-          "slotKey": "page-favorites.fi1-img.image",
-          "prop": "alt"
         }
       ],
       "minItems": 0,
@@ -1928,7 +1484,7 @@
     "items": [
       {
         "key": "page-home",
-        "label": "资讯首页",
+        "label": "城市日报",
         "pageKey": "page-home",
         "pageId": "page-home"
       },
@@ -1940,13 +1496,13 @@
       },
       {
         "key": "page-topic",
-        "label": "专题频道",
+        "label": "城市专题",
         "pageKey": "page-topic",
         "pageId": "page-topic"
       },
       {
         "key": "page-favorites",
-        "label": "评论收藏",
+        "label": "我的收藏",
         "pageKey": "page-favorites",
         "pageId": "page-favorites"
       }
@@ -1954,34 +1510,50 @@
   },
   "constraints": {
     "devices": [
-      "miniapp",
       "mobile"
     ]
   },
   "styleProfile": {
     "colors": [
-      "#b91c1c",
-      "#991b1b",
-      "#f87171",
-      "#241a16",
-      "#655a55",
-      "#e9dfdb",
-      "#faf7f5",
+      "#18232e",
+      "#647182",
+      "#be302c",
       "#ffffff"
     ],
-    "fontSizes": [],
-    "fontWeights": [],
-    "spacing": [],
-    "radius": [],
-    "shadows": [],
+    "fontSizes": [
+      "10px"
+    ],
+    "fontWeights": [
+      "var(--app-font-weight-regular)",
+      "var(--app-font-weight-medium)",
+      "var(--app-font-weight-bold)"
+    ],
+    "spacing": [
+      "var(--app-space-1)",
+      "var(--app-space-2)",
+      "var(--app-space-3)",
+      "var(--app-space-4)",
+      "var(--app-space-6)",
+      "var(--app-space-8)",
+      "var(--app-space-12)"
+    ],
+    "radius": [
+      "10px"
+    ],
+    "shadows": [
+      "var(--app-shadow-xs)",
+      "var(--app-shadow-sm)",
+      "var(--app-shadow-md)",
+      "var(--app-shadow-lg)",
+      "var(--app-shadow-brand-md)"
+    ],
     "commonLayoutPatterns": [
-      "panel",
-      "row",
       "grid",
-      "stack",
-      "biz-hero-banner",
       "image",
-      "button"
+      "row",
+      "stack",
+      "tabbar",
+      "text"
     ]
   }
 }

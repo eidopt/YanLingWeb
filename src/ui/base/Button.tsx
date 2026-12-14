@@ -1,10 +1,9 @@
 import styles from './Button.module.css';
-import type {
-  ButtonHTMLAttributes,
-  ReactNode,
-} from 'react';
+import { cx } from 'base/classname';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 
 export type ButtonVariant =
+  | 'embedded'
   | 'primary'
   | 'secondary'
   | 'outline'
@@ -26,10 +25,7 @@ export type ButtonVariant =
 
 export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'icon-sm' | 'icon-md' | 'fab';
 
-export type ButtonProps = Omit<
-  ButtonHTMLAttributes<HTMLButtonElement>,
-  'className' | 'style' | 'color'
-> & {
+export type ButtonProps = Omit<ComponentPropsWithRef<'button'>, 'color'> & {
   children?: ReactNode;
   fullWidth?: boolean;
   leadingIcon?: ReactNode;
@@ -41,6 +37,7 @@ export type ButtonProps = Omit<
 
 export function Button({
   children,
+  className,
   fullWidth = false,
   leadingIcon,
   loading = false,
@@ -58,7 +55,7 @@ export function Button({
       data-loading={loading ? true : undefined}
       data-size={size}
       data-variant={variant}
-      className={styles.button}
+      className={cx(variant === 'embedded' ? styles.embedded : styles.button, className)}
       disabled={props.disabled ?? loading}
     >
       {leadingIcon && <span className={styles.buttonIcon}>{leadingIcon}</span>}
@@ -73,13 +70,7 @@ export interface IconButtonProps extends Omit<ButtonProps, 'aria-label' | 'child
   label: string;
 }
 
-export function IconButton({
-  icon,
-  label,
-  size = 'icon-md',
-  variant = 'icon',
-  ...props
-}: IconButtonProps) {
+export function IconButton({ icon, label, size = 'icon-md', variant = 'icon', ...props }: IconButtonProps) {
   return (
     <Button {...props} aria-label={label} size={size} variant={variant}>
       {icon}

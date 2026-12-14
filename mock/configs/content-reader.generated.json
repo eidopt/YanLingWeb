@@ -1,18 +1,17 @@
 {
   "templateId": "content-reader",
-  "templateVersion": "1",
+  "templateVersion": "2",
   "profileVersion": "1.0.0",
   "devices": [
-    "miniapp",
     "mobile"
   ],
   "pages": [
     {
       "pageKey": "page-list",
       "pageId": "page-list",
-      "pageKind": "home",
-      "name": "阅读首页",
-      "description": "今日阅读与书架",
+      "pageKind": "list",
+      "name": "日常来信",
+      "description": "日常来信",
       "rootNodeId": "page-list-screen",
       "isDefault": true
     },
@@ -20,8 +19,8 @@
       "pageKey": "page-detail",
       "pageId": "page-detail",
       "pageKind": "detail",
-      "name": "文章详情",
-      "description": "2024年最值得关注的技术趋势",
+      "name": "旅行手记",
+      "description": "旅行手记",
       "rootNodeId": "page-detail-screen",
       "isDefault": false
     },
@@ -29,8 +28,8 @@
       "pageKey": "page-comments",
       "pageId": "page-comments",
       "pageKind": "unknown",
-      "name": "评论区",
-      "description": "评论 (128)",
+      "name": "读者留言",
+      "description": "读者留言",
       "rootNodeId": "page-comments-screen",
       "isDefault": false
     }
@@ -39,200 +38,186 @@
     {
       "regionKey": "page-list.item",
       "pageKey": "page-list",
-      "nodeId": "reader-daily-cover",
-      "name": "今日精选",
-      "sectionKind": "panel",
+      "nodeId": "content-reader-row-3",
+      "name": "周末读物",
+      "sectionKind": "row",
       "replaceable": true
+    },
+    {
+      "regionKey": "page-list.content-reader-image-4",
+      "pageKey": "page-list",
+      "nodeId": "content-reader-image-4",
+      "name": "content-reader-image-4",
+      "sectionKind": "image",
+      "replaceable": false
     },
     {
       "regionKey": "page-list.item-2",
       "pageKey": "page-list",
-      "nodeId": "reader-chip-row",
-      "name": "推荐",
-      "sectionKind": "row",
+      "nodeId": "content-reader-stack-11",
+      "name": "旅行手记     /     沈青",
+      "sectionKind": "stack",
       "replaceable": true
     },
     {
       "regionKey": "page-list.item-3",
       "pageKey": "page-list",
-      "nodeId": "reader-book-shelf",
-      "name": "书架式阅读",
-      "sectionKind": "panel",
+      "nodeId": "content-reader-row-14",
+      "name": "往期来信",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-list.item-4",
       "pageKey": "page-list",
-      "nodeId": "reader-news-list",
-      "name": "文章封面",
-      "sectionKind": "stack",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-detail.item",
-      "pageKey": "page-detail",
-      "nodeId": "page-detail-hero-banner",
-      "name": "文章详情",
-      "sectionKind": "biz-hero-banner",
-      "replaceable": false
-    },
-    {
-      "regionKey": "page-detail.k-2024",
-      "pageKey": "page-detail",
-      "nodeId": "detail-header",
-      "name": "2024年最值得关注的技术趋势",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-detail.item-2",
-      "pageKey": "page-detail",
-      "nodeId": "detail-cover",
-      "name": "业务视觉元素",
-      "sectionKind": "image",
-      "replaceable": false
-    },
-    {
-      "regionKey": "page-detail.k-2024-2",
-      "pageKey": "page-detail",
-      "nodeId": "detail-content",
-      "name": "在快速发展的科技领域，每年都会出现新的技术趋势和创新。2024年，我们见证了人工智能、边缘计算、第三代互联网等技术的快速发展，这些技术正在深刻改变着我们的生活方",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-detail.item-3",
-      "pageKey": "page-detail",
-      "nodeId": "detail-actions",
-      "name": "图标",
+      "nodeId": "content-reader-row-19",
+      "name": "从山谷寄来的明信片",
       "sectionKind": "row",
       "replaceable": true
     },
     {
+      "regionKey": "page-list.item-5",
+      "pageKey": "page-list",
+      "nodeId": "content-reader-row-24",
+      "name": "一座城的清晨",
+      "sectionKind": "row",
+      "replaceable": true
+    },
+    {
+      "regionKey": "page-detail.k-028",
+      "pageKey": "page-detail",
+      "nodeId": "content-reader-text-26",
+      "name": "日常来信   /   第 028 期",
+      "sectionKind": "text",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-detail.item",
+      "pageKey": "page-detail",
+      "nodeId": "content-reader-text-27",
+      "name": "湖边，一段没有目的地的散步",
+      "sectionKind": "text",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-detail.k-6",
+      "pageKey": "page-detail",
+      "nodeId": "content-reader-text-28",
+      "name": "沈青   ·   6 分钟阅读",
+      "sectionKind": "text",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-detail.content-reader-image-29",
+      "pageKey": "page-detail",
+      "nodeId": "content-reader-image-29",
+      "name": "content-reader-image-29",
+      "sectionKind": "image",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-detail.item-2",
+      "pageKey": "page-detail",
+      "nodeId": "content-reader-text-30",
+      "name": "沿着湖岸走到尽头，城市的声音慢慢低了下去。风从水面吹过来，帆船在远处转了一个弯。",
+      "sectionKind": "text",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-detail.item-3",
+      "pageKey": "page-detail",
+      "nodeId": "content-reader-text-31",
+      "name": "码头旁的小店还开着，老板把两把藤椅搬到了门外。我买了杯热茶，坐下来等最后一班渡船。",
+      "sectionKind": "text",
+      "replaceable": false
+    },
+    {
       "regionKey": "page-detail.item-4",
       "pageKey": "page-detail",
-      "nodeId": "page-detail-primary-action",
-      "name": "继续阅读",
-      "sectionKind": "button",
+      "nodeId": "content-reader-text-32",
+      "name": "有时候，一天里最值得记住的，恰好是没有安排的那几个小时。",
+      "sectionKind": "text",
       "replaceable": false
+    },
+    {
+      "regionKey": "page-detail.item-5",
+      "pageKey": "page-detail",
+      "nodeId": "content-reader-row-35",
+      "name": "返回书架",
+      "sectionKind": "row",
+      "replaceable": true
     },
     {
       "regionKey": "page-comments.item",
       "pageKey": "page-comments",
-      "nodeId": "page-comments-hero-banner",
-      "name": "评论区",
-      "sectionKind": "biz-hero-banner",
-      "replaceable": false
-    },
-    {
-      "regionKey": "page-comments.k-128",
-      "pageKey": "page-comments",
-      "nodeId": "comment-header",
-      "name": "评论 (128)",
-      "sectionKind": "panel",
+      "nodeId": "content-reader-grid-40",
+      "name": "湖边，一段没有目的地的散步",
+      "sectionKind": "grid",
       "replaceable": true
     },
     {
       "regionKey": "page-comments.item-2",
       "pageKey": "page-comments",
-      "nodeId": "comment-list",
-      "name": "业务视觉元素",
-      "sectionKind": "stack",
+      "nodeId": "content-reader-row-43",
+      "name": "读者留言",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-comments.item-3",
       "pageKey": "page-comments",
-      "nodeId": "comment-input",
-      "name": "写下你的评论...",
-      "sectionKind": "panel",
+      "nodeId": "content-reader-row-48",
+      "name": "海盐",
+      "sectionKind": "row",
       "replaceable": true
+    },
+    {
+      "regionKey": "page-comments.item-4",
+      "pageKey": "page-comments",
+      "nodeId": "content-reader-row-53",
+      "name": "阿禾",
+      "sectionKind": "row",
+      "replaceable": true
+    },
+    {
+      "regionKey": "page-comments.item-5",
+      "pageKey": "page-comments",
+      "nodeId": "content-reader-input-54",
+      "name": "写留言",
+      "sectionKind": "input",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-comments.item-6",
+      "pageKey": "page-comments",
+      "nodeId": "content-reader-button-55",
+      "name": "返回文章",
+      "sectionKind": "button",
+      "replaceable": false
     }
   ],
   "slots": [
     {
       "slotKey": "page-list.page-list-screen.screen",
       "pageKey": "page-list",
+      "regionKey": "page-list",
       "nodeId": "page-list-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "阅读首页"
+      "aiRole": "page_header",
+      "label": "日常来信"
     },
     {
-      "slotKey": "page-list.reader-daily-cover.panel",
+      "slotKey": "page-list.content-reader-row-3.row",
       "pageKey": "page-list",
       "regionKey": "page-list.item",
-      "nodeId": "reader-daily-cover",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "今日精选"
-    },
-    {
-      "slotKey": "page-list.reader-daily-tag.tag",
-      "pageKey": "page-list",
-      "regionKey": "page-list.item",
-      "nodeId": "reader-daily-tag",
-      "component": "core.tag",
-      "editableProps": [
-        "label",
-        "tone"
-      ],
-      "label": "今日精选"
-    },
-    {
-      "slotKey": "page-list.reader-daily-title.text",
-      "pageKey": "page-list",
-      "regionKey": "page-list.item",
-      "nodeId": "reader-daily-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "把碎片时间变成一本杂志"
-    },
-    {
-      "slotKey": "page-list.reader-daily-desc.text",
-      "pageKey": "page-list",
-      "regionKey": "page-list.item",
-      "nodeId": "reader-daily-desc",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "三篇深度长文 · 预计阅读 18 分钟"
-    },
-    {
-      "slotKey": "page-list.reader-daily-action.button",
-      "pageKey": "page-list",
-      "regionKey": "page-list.item",
-      "nodeId": "reader-daily-action",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "开始阅读"
-    },
-    {
-      "slotKey": "page-list.reader-chip-row.row",
-      "pageKey": "page-list",
-      "regionKey": "page-list.item-2",
-      "nodeId": "reader-chip-row",
+      "nodeId": "content-reader-row-3",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -241,253 +226,42 @@
         "align",
         "tone"
       ],
-      "label": "推荐"
+      "aiRole": "row",
+      "label": "周末读物"
     },
     {
-      "slotKey": "page-list.reader-chip-0.button",
+      "slotKey": "page-list.content-reader-text-1.text",
       "pageKey": "page-list",
-      "regionKey": "page-list.item-2",
-      "nodeId": "reader-chip-0",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "推荐"
-    },
-    {
-      "slotKey": "page-list.reader-chip-1.button",
-      "pageKey": "page-list",
-      "regionKey": "page-list.item-2",
-      "nodeId": "reader-chip-1",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "商业"
-    },
-    {
-      "slotKey": "page-list.reader-chip-2.button",
-      "pageKey": "page-list",
-      "regionKey": "page-list.item-2",
-      "nodeId": "reader-chip-2",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "科技"
-    },
-    {
-      "slotKey": "page-list.reader-chip-3.button",
-      "pageKey": "page-list",
-      "regionKey": "page-list.item-2",
-      "nodeId": "reader-chip-3",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "生活"
-    },
-    {
-      "slotKey": "page-list.reader-chip-4.button",
-      "pageKey": "page-list",
-      "regionKey": "page-list.item-2",
-      "nodeId": "reader-chip-4",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "设计"
-    },
-    {
-      "slotKey": "page-list.reader-book-shelf.panel",
-      "pageKey": "page-list",
-      "regionKey": "page-list.item-3",
-      "nodeId": "reader-book-shelf",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "书架式阅读"
-    },
-    {
-      "slotKey": "page-list.reader-shelf-head.row",
-      "pageKey": "page-list",
-      "regionKey": "page-list.item-3",
-      "nodeId": "reader-shelf-head",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "书架式阅读"
-    },
-    {
-      "slotKey": "page-list.reader-shelf-title.text",
-      "pageKey": "page-list",
-      "nodeId": "reader-shelf-title",
+      "regionKey": "page-list.item",
+      "nodeId": "content-reader-text-1",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "书架式阅读"
+      "aiRole": "section_header",
+      "label": "周末读物"
     },
     {
-      "slotKey": "page-list.reader-shelf-count.text",
+      "slotKey": "page-list.content-reader-text-2.text",
       "pageKey": "page-list",
-      "nodeId": "reader-shelf-count",
+      "regionKey": "page-list.item",
+      "nodeId": "content-reader-text-2",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "12 篇"
+      "aiRole": "text",
+      "label": "第 028 期"
     },
     {
-      "slotKey": "page-list.reader-shelf-row.row",
+      "slotKey": "page-list.content-reader-image-4.image",
       "pageKey": "page-list",
-      "regionKey": "page-list.item-3",
-      "nodeId": "reader-shelf-row",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "城市更新"
-    },
-    {
-      "slotKey": "page-list.reader-book-0.panel",
-      "pageKey": "page-list",
-      "nodeId": "reader-book-0",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "城市更新"
-    },
-    {
-      "slotKey": "page-list.reader-book-title-0.text",
-      "pageKey": "page-list",
-      "nodeId": "reader-book-title-0",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "城市更新"
-    },
-    {
-      "slotKey": "page-list.reader-book-1.panel",
-      "pageKey": "page-list",
-      "nodeId": "reader-book-1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "产品增长"
-    },
-    {
-      "slotKey": "page-list.reader-book-title-1.text",
-      "pageKey": "page-list",
-      "nodeId": "reader-book-title-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "产品增长"
-    },
-    {
-      "slotKey": "page-list.reader-book-2.panel",
-      "pageKey": "page-list",
-      "nodeId": "reader-book-2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "长期主义"
-    },
-    {
-      "slotKey": "page-list.reader-book-title-2.text",
-      "pageKey": "page-list",
-      "nodeId": "reader-book-title-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "长期主义"
-    },
-    {
-      "slotKey": "page-list.reader-news-list.stack",
-      "pageKey": "page-list",
-      "regionKey": "page-list.item-4",
-      "nodeId": "reader-news-list",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "文章封面"
-    },
-    {
-      "slotKey": "page-list.reader-article-0.row",
-      "pageKey": "page-list",
-      "regionKey": "page-list.item-4",
-      "nodeId": "reader-article-0",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "文章封面"
-    },
-    {
-      "slotKey": "page-list.reader-article-img-0.image",
-      "pageKey": "page-list",
-      "nodeId": "reader-article-img-0",
+      "regionKey": "page-list.content-reader-image-4",
+      "nodeId": "content-reader-image-4",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -496,48 +270,69 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "文章封面"
+      "aiRole": "image",
+      "label": "content-reader-image-4"
     },
     {
-      "slotKey": "page-list.reader-article-copy-0.stack",
+      "slotKey": "page-list.content-reader-stack-11.stack",
       "pageKey": "page-list",
-      "nodeId": "reader-article-copy-0",
+      "regionKey": "page-list.item-2",
+      "nodeId": "content-reader-stack-11",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "早报：消费品牌的新渠道"
+      "aiRole": "stack",
+      "label": "旅行手记     /     沈青"
     },
     {
-      "slotKey": "page-list.reader-article-title-0.text",
+      "slotKey": "page-list.content-reader-text-5.text",
       "pageKey": "page-list",
-      "nodeId": "reader-article-title-0",
+      "regionKey": "page-list.item-2",
+      "nodeId": "content-reader-text-5",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "早报：消费品牌的新渠道"
+      "aiRole": "text",
+      "label": "旅行手记     /     沈青"
     },
     {
-      "slotKey": "page-list.reader-article-meta-0.text",
+      "slotKey": "page-list.content-reader-text-6.text",
       "pageKey": "page-list",
-      "nodeId": "reader-article-meta-0",
+      "regionKey": "page-list.item-2",
+      "nodeId": "content-reader-text-6",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "8 分钟 · 2 个章节"
+      "aiRole": "section_header",
+      "label": "湖边，一段没有目的地的散步"
     },
     {
-      "slotKey": "page-list.reader-article-1.row",
+      "slotKey": "page-list.content-reader-text-7.text",
       "pageKey": "page-list",
-      "regionKey": "page-list.item-4",
-      "nodeId": "reader-article-1",
+      "regionKey": "page-list.item-2",
+      "nodeId": "content-reader-text-7",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "离开熟悉的街区，沿着水边一直走。"
+    },
+    {
+      "slotKey": "page-list.content-reader-row-10.row",
+      "pageKey": "page-list",
+      "regionKey": "page-list.item-2",
+      "nodeId": "content-reader-row-10",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -546,62 +341,44 @@
         "align",
         "tone"
       ],
-      "label": "文章封面"
+      "aiRole": "row",
+      "label": "阅读约 6 分钟"
     },
     {
-      "slotKey": "page-list.reader-article-img-1.image",
+      "slotKey": "page-list.content-reader-text-8.text",
       "pageKey": "page-list",
-      "nodeId": "reader-article-img-1",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "文章封面"
-    },
-    {
-      "slotKey": "page-list.reader-article-copy-1.stack",
-      "pageKey": "page-list",
-      "nodeId": "reader-article-copy-1",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "访谈：从编辑视角看内容产品"
-    },
-    {
-      "slotKey": "page-list.reader-article-title-1.text",
-      "pageKey": "page-list",
-      "nodeId": "reader-article-title-1",
+      "regionKey": "page-list.item-2",
+      "nodeId": "content-reader-text-8",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "访谈：从编辑视角看内容产品"
+      "aiRole": "text",
+      "label": "阅读约 6 分钟"
     },
     {
-      "slotKey": "page-list.reader-article-meta-1.text",
+      "slotKey": "page-list.content-reader-button-9.button",
       "pageKey": "page-list",
-      "nodeId": "reader-article-meta-1",
-      "component": "core.text",
+      "regionKey": "page-list.item-2",
+      "nodeId": "content-reader-button-9",
+      "component": "core.button",
       "editableProps": [
-        "text",
+        "label",
         "variant",
-        "as"
+        "active",
+        "disabled",
+        "icon"
       ],
-      "label": "11 分钟 · 3 个章节"
+      "aiRole": "secondary_action",
+      "label": "阅读全文  ›"
     },
     {
-      "slotKey": "page-list.reader-article-2.row",
+      "slotKey": "page-list.content-reader-row-14.row",
       "pageKey": "page-list",
-      "regionKey": "page-list.item-4",
-      "nodeId": "reader-article-2",
+      "regionKey": "page-list.item-3",
+      "nodeId": "content-reader-row-14",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -610,12 +387,58 @@
         "align",
         "tone"
       ],
-      "label": "文章封面"
+      "aiRole": "row",
+      "label": "往期来信"
     },
     {
-      "slotKey": "page-list.reader-article-img-2.image",
+      "slotKey": "page-list.content-reader-text-12.text",
       "pageKey": "page-list",
-      "nodeId": "reader-article-img-2",
+      "regionKey": "page-list.item-3",
+      "nodeId": "content-reader-text-12",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "往期来信"
+    },
+    {
+      "slotKey": "page-list.content-reader-text-13.text",
+      "pageKey": "page-list",
+      "regionKey": "page-list.item-3",
+      "nodeId": "content-reader-text-13",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "自然笔记"
+    },
+    {
+      "slotKey": "page-list.content-reader-row-19.row",
+      "pageKey": "page-list",
+      "regionKey": "page-list.item-4",
+      "nodeId": "content-reader-row-19",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "从山谷寄来的明信片"
+    },
+    {
+      "slotKey": "page-list.content-reader-image-15.image",
+      "pageKey": "page-list",
+      "regionKey": "page-list.item-4",
+      "nodeId": "content-reader-image-15",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -624,111 +447,186 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "文章封面"
+      "aiRole": "image",
+      "label": "content-reader-image-15"
     },
     {
-      "slotKey": "page-list.reader-article-copy-2.stack",
+      "slotKey": "page-list.content-reader-stack-18.stack",
       "pageKey": "page-list",
-      "nodeId": "reader-article-copy-2",
+      "regionKey": "page-list.item-4",
+      "nodeId": "content-reader-stack-18",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "收藏：适合通勤阅读的专题"
+      "aiRole": "stack",
+      "label": "从山谷寄来的明信片"
     },
     {
-      "slotKey": "page-list.reader-article-title-2.text",
+      "slotKey": "page-list.content-reader-text-16.text",
       "pageKey": "page-list",
-      "nodeId": "reader-article-title-2",
+      "regionKey": "page-list.item-4",
+      "nodeId": "content-reader-text-16",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "收藏：适合通勤阅读的专题"
+      "aiRole": "text",
+      "label": "从山谷寄来的明信片"
     },
     {
-      "slotKey": "page-list.reader-article-meta-2.text",
+      "slotKey": "page-list.content-reader-text-17.text",
       "pageKey": "page-list",
-      "nodeId": "reader-article-meta-2",
+      "regionKey": "page-list.item-4",
+      "nodeId": "content-reader-text-17",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "14 分钟 · 4 个章节"
+      "aiRole": "text",
+      "label": "第 027 期"
     },
     {
-      "slotKey": "page-list.page-list-bottom-tabs.tabs",
+      "slotKey": "page-list.content-reader-row-24.row",
       "pageKey": "page-list",
-      "nodeId": "page-list-bottom-tabs",
-      "component": "core.tabs",
+      "regionKey": "page-list.item-5",
+      "nodeId": "content-reader-row-24",
+      "component": "core.row",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
       ],
-      "label": "page-list-bottom-tabs"
+      "aiRole": "row",
+      "label": "一座城的清晨"
+    },
+    {
+      "slotKey": "page-list.content-reader-image-20.image",
+      "pageKey": "page-list",
+      "regionKey": "page-list.item-5",
+      "nodeId": "content-reader-image-20",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "content-reader-image-20"
+    },
+    {
+      "slotKey": "page-list.content-reader-stack-23.stack",
+      "pageKey": "page-list",
+      "regionKey": "page-list.item-5",
+      "nodeId": "content-reader-stack-23",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "一座城的清晨"
+    },
+    {
+      "slotKey": "page-list.content-reader-text-21.text",
+      "pageKey": "page-list",
+      "regionKey": "page-list.item-5",
+      "nodeId": "content-reader-text-21",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "一座城的清晨"
+    },
+    {
+      "slotKey": "page-list.content-reader-text-22.text",
+      "pageKey": "page-list",
+      "regionKey": "page-list.item-5",
+      "nodeId": "content-reader-text-22",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "第 026 期"
     },
     {
       "slotKey": "page-detail.page-detail-screen.screen",
       "pageKey": "page-detail",
+      "regionKey": "page-detail",
       "nodeId": "page-detail-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "文章详情"
+      "aiRole": "page_header",
+      "label": "旅行手记"
     },
     {
-      "slotKey": "page-detail.detail-header.panel",
+      "slotKey": "page-detail.content-reader-text-26.text",
       "pageKey": "page-detail",
-      "regionKey": "page-detail.k-2024",
-      "nodeId": "detail-header",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "2024年最值得关注的技术趋势"
-    },
-    {
-      "slotKey": "page-detail.detail-title.text",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-2024",
-      "nodeId": "detail-title",
+      "regionKey": "page-detail.k-028",
+      "nodeId": "content-reader-text-26",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "2024年最值得关注的技术趋势"
+      "aiRole": "text",
+      "label": "日常来信   /   第 028 期"
     },
     {
-      "slotKey": "page-detail.detail-meta.row",
+      "slotKey": "page-detail.content-reader-text-27.text",
       "pageKey": "page-detail",
-      "regionKey": "page-detail.k-2024",
-      "nodeId": "detail-meta",
-      "component": "core.row",
+      "regionKey": "page-detail.item",
+      "nodeId": "content-reader-text-27",
+      "component": "core.text",
       "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
+        "text",
+        "variant",
+        "as"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "section_header",
+      "label": "湖边，一段没有目的地的散步"
     },
     {
-      "slotKey": "page-detail.detail-avatar.image",
+      "slotKey": "page-detail.content-reader-text-28.text",
       "pageKey": "page-detail",
-      "nodeId": "detail-avatar",
+      "regionKey": "page-detail.k-6",
+      "nodeId": "content-reader-text-28",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "沈青   ·   6 分钟阅读"
+    },
+    {
+      "slotKey": "page-detail.content-reader-image-29.image",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.content-reader-image-29",
+      "nodeId": "content-reader-image-29",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -737,240 +635,72 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "image",
+      "label": "content-reader-image-29"
     },
     {
-      "slotKey": "page-detail.detail-author-info.stack",
-      "pageKey": "page-detail",
-      "nodeId": "detail-author-info",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "科技观察"
-    },
-    {
-      "slotKey": "page-detail.detail-author.text",
-      "pageKey": "page-detail",
-      "nodeId": "detail-author",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "科技观察"
-    },
-    {
-      "slotKey": "page-detail.detail-date.text",
-      "pageKey": "page-detail",
-      "nodeId": "detail-date",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "2024-01-15 阅读 1.2k"
-    },
-    {
-      "slotKey": "page-detail.detail-cover.image",
+      "slotKey": "page-detail.content-reader-text-30.text",
       "pageKey": "page-detail",
       "regionKey": "page-detail.item-2",
-      "nodeId": "detail-cover",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-detail.detail-content.panel",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-2024-2",
-      "nodeId": "detail-content",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "在快速发展的科技领域，每年都会出现新的技术趋势和创新。2024年，我们见证了人工智能、边缘计算、第三代互联网等技术的快速发展，这些技术正在深刻改变着我们的生活方"
-    },
-    {
-      "slotKey": "page-detail.detail-p1.text",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-2024-2",
-      "nodeId": "detail-p1",
+      "nodeId": "content-reader-text-30",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "在快速发展的科技领域，每年都会出现新的技术趋势和创新。2024年，我们见证了人工智能、边缘计算、第三代互联网等技术的快速发展，这些技术正在深刻改变着我们的生活方"
+      "aiRole": "text",
+      "label": "沿着湖岸走到尽头，城市的声音慢慢低了下去。风从水面吹过来，帆船在远处转了一个弯。"
     },
     {
-      "slotKey": "page-detail.detail-p2.text",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-2024-2",
-      "nodeId": "detail-p2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "人工智能已经从实验室走向了实际应用。从智能助手到自动驾驶，从医疗诊断到金融风控，智能正在各个领域展现出巨大的潜力。特别是大语言模型的突破，让智能的理解和生成能力"
-    },
-    {
-      "slotKey": "page-detail.detail-actions.row",
+      "slotKey": "page-detail.content-reader-text-31.text",
       "pageKey": "page-detail",
       "regionKey": "page-detail.item-3",
-      "nodeId": "detail-actions",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-detail.action-like.row",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-3",
-      "nodeId": "action-like",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-detail.like-icon.image",
-      "pageKey": "page-detail",
-      "nodeId": "like-icon",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-detail.like-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "like-text",
+      "nodeId": "content-reader-text-31",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "点赞"
+      "aiRole": "text",
+      "label": "码头旁的小店还开着，老板把两把藤椅搬到了门外。我买了杯热茶，坐下来等最后一班渡船。"
     },
     {
-      "slotKey": "page-detail.action-fav.row",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-3",
-      "nodeId": "action-fav",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-detail.fav-icon.image",
-      "pageKey": "page-detail",
-      "nodeId": "fav-icon",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-detail.fav-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "fav-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "收藏"
-    },
-    {
-      "slotKey": "page-detail.action-share.row",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.item-3",
-      "nodeId": "action-share",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-detail.share-icon.image",
-      "pageKey": "page-detail",
-      "nodeId": "share-icon",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-detail.share-text.text",
-      "pageKey": "page-detail",
-      "nodeId": "share-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "分享"
-    },
-    {
-      "slotKey": "page-detail.page-detail-primary-action.button",
+      "slotKey": "page-detail.content-reader-text-32.text",
       "pageKey": "page-detail",
       "regionKey": "page-detail.item-4",
-      "nodeId": "page-detail-primary-action",
+      "nodeId": "content-reader-text-32",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "有时候，一天里最值得记住的，恰好是没有安排的那几个小时。"
+    },
+    {
+      "slotKey": "page-detail.content-reader-row-35.row",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item-5",
+      "nodeId": "content-reader-row-35",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "返回书架"
+    },
+    {
+      "slotKey": "page-detail.content-reader-button-33.button",
+      "pageKey": "page-detail",
+      "regionKey": "page-detail.item-5",
+      "nodeId": "content-reader-button-33",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -979,86 +709,102 @@
         "disabled",
         "icon"
       ],
-      "label": "继续阅读"
+      "aiRole": "secondary_action",
+      "label": "返回书架"
     },
     {
-      "slotKey": "page-detail.page-detail-bottom-tabs.tabs",
+      "slotKey": "page-detail.content-reader-button-34.button",
       "pageKey": "page-detail",
-      "nodeId": "page-detail-bottom-tabs",
-      "component": "core.tabs",
+      "regionKey": "page-detail.item-5",
+      "nodeId": "content-reader-button-34",
+      "component": "core.button",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "label",
+        "variant",
+        "active",
+        "disabled",
+        "icon"
       ],
-      "label": "page-detail-bottom-tabs"
+      "aiRole": "secondary_action",
+      "label": "读者留言  2"
     },
     {
       "slotKey": "page-comments.page-comments-screen.screen",
       "pageKey": "page-comments",
+      "regionKey": "page-comments",
       "nodeId": "page-comments-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "评论区"
+      "aiRole": "page_header",
+      "label": "读者留言"
     },
     {
-      "slotKey": "page-comments.comment-header.panel",
+      "slotKey": "page-comments.content-reader-grid-40.grid",
       "pageKey": "page-comments",
-      "regionKey": "page-comments.k-128",
-      "nodeId": "comment-header",
-      "component": "core.panel",
+      "regionKey": "page-comments.item",
+      "nodeId": "content-reader-grid-40",
+      "component": "core.grid",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "columns"
       ],
-      "label": "评论 (128)"
+      "aiRole": "grid",
+      "label": "湖边，一段没有目的地的散步"
     },
     {
-      "slotKey": "page-comments.comment-title.text",
+      "slotKey": "page-comments.content-reader-image-38.image",
       "pageKey": "page-comments",
-      "regionKey": "page-comments.k-128",
-      "nodeId": "comment-title",
-      "component": "core.text",
+      "regionKey": "page-comments.item",
+      "nodeId": "content-reader-image-38",
+      "component": "core.image",
       "editableProps": [
-        "text",
-        "variant",
-        "as"
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
       ],
-      "label": "评论 (128)"
+      "aiRole": "image",
+      "label": "content-reader-image-38"
     },
     {
-      "slotKey": "page-comments.comment-list.stack",
+      "slotKey": "page-comments.content-reader-stack-39.stack",
       "pageKey": "page-comments",
-      "regionKey": "page-comments.item-2",
-      "nodeId": "comment-list",
+      "regionKey": "page-comments.item",
+      "nodeId": "content-reader-stack-39",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "stack",
+      "label": "湖边，一段没有目的地的散步"
     },
     {
-      "slotKey": "page-comments.comment-1.panel",
+      "slotKey": "page-comments.content-reader-text-37.text",
+      "pageKey": "page-comments",
+      "regionKey": "page-comments.item",
+      "nodeId": "content-reader-text-37",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "湖边，一段没有目的地的散步"
+    },
+    {
+      "slotKey": "page-comments.content-reader-row-43.row",
       "pageKey": "page-comments",
       "regionKey": "page-comments.item-2",
-      "nodeId": "comment-1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-comments.c1-header.row",
-      "pageKey": "page-comments",
-      "nodeId": "c1-header",
+      "nodeId": "content-reader-row-43",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1067,75 +813,42 @@
         "align",
         "tone"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "row",
+      "label": "读者留言"
     },
     {
-      "slotKey": "page-comments.c1-avatar.image",
-      "pageKey": "page-comments",
-      "nodeId": "c1-avatar",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-comments.c1-name.text",
-      "pageKey": "page-comments",
-      "nodeId": "c1-name",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "热心网友"
-    },
-    {
-      "slotKey": "page-comments.c1-time.text",
-      "pageKey": "page-comments",
-      "nodeId": "c1-time",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "30分钟前"
-    },
-    {
-      "slotKey": "page-comments.c1-content.text",
-      "pageKey": "page-comments",
-      "nodeId": "c1-content",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "写得非常详细，对技术趋势的分析很到位！"
-    },
-    {
-      "slotKey": "page-comments.comment-2.panel",
+      "slotKey": "page-comments.content-reader-text-41.text",
       "pageKey": "page-comments",
       "regionKey": "page-comments.item-2",
-      "nodeId": "comment-2",
-      "component": "core.panel",
+      "nodeId": "content-reader-text-41",
+      "component": "core.text",
       "editableProps": [
-        "tone",
-        "gap",
-        "title"
+        "text",
+        "variant",
+        "as"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "text",
+      "label": "读者留言"
     },
     {
-      "slotKey": "page-comments.c2-header.row",
+      "slotKey": "page-comments.content-reader-text-42.text",
       "pageKey": "page-comments",
-      "nodeId": "c2-header",
+      "regionKey": "page-comments.item-2",
+      "nodeId": "content-reader-text-42",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "共 2 条"
+    },
+    {
+      "slotKey": "page-comments.content-reader-row-48.row",
+      "pageKey": "page-comments",
+      "regionKey": "page-comments.item-3",
+      "nodeId": "content-reader-row-48",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1144,12 +857,14 @@
         "align",
         "tone"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "row",
+      "label": "海盐"
     },
     {
-      "slotKey": "page-comments.c2-avatar.image",
+      "slotKey": "page-comments.content-reader-image-44.image",
       "pageKey": "page-comments",
-      "nodeId": "c2-avatar",
+      "regionKey": "page-comments.item-3",
+      "nodeId": "content-reader-image-44",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -1158,87 +873,144 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "image",
+      "label": "content-reader-image-44"
     },
     {
-      "slotKey": "page-comments.c2-name.text",
-      "pageKey": "page-comments",
-      "nodeId": "c2-name",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "技术爱好者"
-    },
-    {
-      "slotKey": "page-comments.c2-time.text",
-      "pageKey": "page-comments",
-      "nodeId": "c2-time",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "1小时前"
-    },
-    {
-      "slotKey": "page-comments.c2-content.text",
-      "pageKey": "page-comments",
-      "nodeId": "c2-content",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "期待更多关于智能应用的深度文章！"
-    },
-    {
-      "slotKey": "page-comments.comment-input.panel",
+      "slotKey": "page-comments.content-reader-stack-47.stack",
       "pageKey": "page-comments",
       "regionKey": "page-comments.item-3",
-      "nodeId": "comment-input",
-      "component": "core.panel",
+      "nodeId": "content-reader-stack-47",
+      "component": "core.stack",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "写下你的评论..."
+      "aiRole": "stack",
+      "label": "海盐"
     },
     {
-      "slotKey": "page-comments.input-box.panel",
+      "slotKey": "page-comments.content-reader-text-45.text",
       "pageKey": "page-comments",
       "regionKey": "page-comments.item-3",
-      "nodeId": "input-box",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "写下你的评论..."
-    },
-    {
-      "slotKey": "page-comments.input-placeholder.text",
-      "pageKey": "page-comments",
-      "nodeId": "input-placeholder",
+      "nodeId": "content-reader-text-45",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "写下你的评论..."
+      "aiRole": "text",
+      "label": "海盐"
     },
     {
-      "slotKey": "page-comments.send-btn.button",
+      "slotKey": "page-comments.content-reader-text-46.text",
       "pageKey": "page-comments",
       "regionKey": "page-comments.item-3",
-      "nodeId": "send-btn",
+      "nodeId": "content-reader-text-46",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "上周也去了，日落时的湖面特别美。"
+    },
+    {
+      "slotKey": "page-comments.content-reader-row-53.row",
+      "pageKey": "page-comments",
+      "regionKey": "page-comments.item-4",
+      "nodeId": "content-reader-row-53",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "阿禾"
+    },
+    {
+      "slotKey": "page-comments.content-reader-image-49.image",
+      "pageKey": "page-comments",
+      "regionKey": "page-comments.item-4",
+      "nodeId": "content-reader-image-49",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "content-reader-image-49"
+    },
+    {
+      "slotKey": "page-comments.content-reader-stack-52.stack",
+      "pageKey": "page-comments",
+      "regionKey": "page-comments.item-4",
+      "nodeId": "content-reader-stack-52",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "阿禾"
+    },
+    {
+      "slotKey": "page-comments.content-reader-text-50.text",
+      "pageKey": "page-comments",
+      "regionKey": "page-comments.item-4",
+      "nodeId": "content-reader-text-50",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "阿禾"
+    },
+    {
+      "slotKey": "page-comments.content-reader-text-51.text",
+      "pageKey": "page-comments",
+      "regionKey": "page-comments.item-4",
+      "nodeId": "content-reader-text-51",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "想知道最后一班渡船几点开。"
+    },
+    {
+      "slotKey": "page-comments.content-reader-input-54.input",
+      "pageKey": "page-comments",
+      "regionKey": "page-comments.item-5",
+      "nodeId": "content-reader-input-54",
+      "component": "core.input",
+      "editableProps": [
+        "placeholder",
+        "label",
+        "type",
+        "value",
+        "disabled"
+      ],
+      "aiRole": "form_field",
+      "label": "写留言"
+    },
+    {
+      "slotKey": "page-comments.content-reader-button-55.button",
+      "pageKey": "page-comments",
+      "regionKey": "page-comments.item-6",
+      "nodeId": "content-reader-button-55",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -1247,18 +1019,8 @@
         "disabled",
         "icon"
       ],
-      "label": "发送"
-    },
-    {
-      "slotKey": "page-comments.page-comments-bottom-tabs.tabs",
-      "pageKey": "page-comments",
-      "nodeId": "page-comments-bottom-tabs",
-      "component": "core.tabs",
-      "editableProps": [
-        "tabs",
-        "activeTab"
-      ],
-      "label": "page-comments-bottom-tabs"
+      "aiRole": "secondary_action",
+      "label": "返回文章"
     }
   ],
   "patterns": [
@@ -1266,14 +1028,14 @@
       "patternKey": "page-list.item.pattern",
       "pageKey": "page-list",
       "regionKey": "page-list.item",
-      "sourceRootNodeId": "reader-daily-tag",
-      "parentNodeId": "reader-daily-cover",
-      "itemAlias": "core.tag",
+      "sourceRootNodeId": "content-reader-text-1",
+      "parentNodeId": "content-reader-row-3",
+      "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "label",
-          "slotKey": "page-list.reader-daily-tag.tag",
-          "prop": "label"
+          "fieldKey": "content-reader-text-1",
+          "slotKey": "page-list.content-reader-text-1.text",
+          "prop": "text"
         }
       ],
       "minItems": 0,
@@ -1283,13 +1045,18 @@
       "patternKey": "page-list.item.pattern-2",
       "pageKey": "page-list",
       "regionKey": "page-list.item-2",
-      "sourceRootNodeId": "reader-chip-0",
-      "parentNodeId": "reader-chip-row",
-      "itemAlias": "core.button",
+      "sourceRootNodeId": "content-reader-row-10",
+      "parentNodeId": "content-reader-stack-11",
+      "itemAlias": "core.row",
       "fields": [
         {
+          "fieldKey": "content-reader-text-8",
+          "slotKey": "page-list.content-reader-text-8.text",
+          "prop": "text"
+        },
+        {
           "fieldKey": "label",
-          "slotKey": "page-list.reader-chip-0.button",
+          "slotKey": "page-list.content-reader-button-9.button",
           "prop": "label"
         }
       ],
@@ -1300,18 +1067,13 @@
       "patternKey": "page-list.item.pattern-3",
       "pageKey": "page-list",
       "regionKey": "page-list.item-3",
-      "sourceRootNodeId": "reader-shelf-head",
-      "parentNodeId": "reader-book-shelf",
-      "itemAlias": "core.row",
+      "sourceRootNodeId": "content-reader-text-12",
+      "parentNodeId": "content-reader-row-14",
+      "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "reader-shelf-title",
-          "slotKey": "page-list.reader-shelf-title.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "reader-shelf-count",
-          "slotKey": "page-list.reader-shelf-count.text",
+          "fieldKey": "content-reader-text-12",
+          "slotKey": "page-list.content-reader-text-12.text",
           "prop": "text"
         }
       ],
@@ -1322,23 +1084,18 @@
       "patternKey": "page-list.item.pattern-4",
       "pageKey": "page-list",
       "regionKey": "page-list.item-4",
-      "sourceRootNodeId": "reader-article-0",
-      "parentNodeId": "reader-news-list",
-      "itemAlias": "core.row",
+      "sourceRootNodeId": "content-reader-stack-18",
+      "parentNodeId": "content-reader-row-19",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-list.reader-article-img-0.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "reader-article-title-0",
-          "slotKey": "page-list.reader-article-title-0.text",
+          "fieldKey": "content-reader-text-16",
+          "slotKey": "page-list.content-reader-text-16.text",
           "prop": "text"
         },
         {
-          "fieldKey": "reader-article-meta-0",
-          "slotKey": "page-list.reader-article-meta-0.text",
+          "fieldKey": "content-reader-text-17",
+          "slotKey": "page-list.content-reader-text-17.text",
           "prop": "text"
         }
       ],
@@ -1346,43 +1103,21 @@
       "maxItems": 50
     },
     {
-      "patternKey": "page-detail.k-2024.pattern",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-2024",
-      "sourceRootNodeId": "detail-meta",
-      "parentNodeId": "detail-header",
-      "itemAlias": "core.row",
+      "patternKey": "page-list.item.pattern-5",
+      "pageKey": "page-list",
+      "regionKey": "page-list.item-5",
+      "sourceRootNodeId": "content-reader-stack-23",
+      "parentNodeId": "content-reader-row-24",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-detail.detail-avatar.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "detail-author",
-          "slotKey": "page-detail.detail-author.text",
+          "fieldKey": "content-reader-text-21",
+          "slotKey": "page-list.content-reader-text-21.text",
           "prop": "text"
         },
         {
-          "fieldKey": "detail-date",
-          "slotKey": "page-detail.detail-date.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-detail.k-2024.pattern-2",
-      "pageKey": "page-detail",
-      "regionKey": "page-detail.k-2024-2",
-      "sourceRootNodeId": "detail-p1",
-      "parentNodeId": "detail-content",
-      "itemAlias": "core.text",
-      "fields": [
-        {
-          "fieldKey": "detail-p1",
-          "slotKey": "page-detail.detail-p1.text",
+          "fieldKey": "content-reader-text-22",
+          "slotKey": "page-list.content-reader-text-22.text",
           "prop": "text"
         }
       ],
@@ -1392,37 +1127,15 @@
     {
       "patternKey": "page-detail.item.pattern",
       "pageKey": "page-detail",
-      "regionKey": "page-detail.item-3",
-      "sourceRootNodeId": "action-like",
-      "parentNodeId": "detail-actions",
-      "itemAlias": "core.row",
+      "regionKey": "page-detail.item-5",
+      "sourceRootNodeId": "content-reader-button-33",
+      "parentNodeId": "content-reader-row-35",
+      "itemAlias": "core.button",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-detail.like-icon.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "like-text",
-          "slotKey": "page-detail.like-text.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-comments.k-128.pattern",
-      "pageKey": "page-comments",
-      "regionKey": "page-comments.k-128",
-      "sourceRootNodeId": "comment-title",
-      "parentNodeId": "comment-header",
-      "itemAlias": "core.text",
-      "fields": [
-        {
-          "fieldKey": "comment-title",
-          "slotKey": "page-comments.comment-title.text",
-          "prop": "text"
+          "fieldKey": "label",
+          "slotKey": "page-detail.content-reader-button-33.button",
+          "prop": "label"
         }
       ],
       "minItems": 0,
@@ -1431,29 +1144,14 @@
     {
       "patternKey": "page-comments.item.pattern",
       "pageKey": "page-comments",
-      "regionKey": "page-comments.item-2",
-      "sourceRootNodeId": "comment-1",
-      "parentNodeId": "comment-list",
-      "itemAlias": "core.panel",
+      "regionKey": "page-comments.item",
+      "sourceRootNodeId": "content-reader-stack-39",
+      "parentNodeId": "content-reader-grid-40",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-comments.c1-avatar.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "c1-name",
-          "slotKey": "page-comments.c1-name.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "c1-time",
-          "slotKey": "page-comments.c1-time.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "c1-content",
-          "slotKey": "page-comments.c1-content.text",
+          "fieldKey": "content-reader-text-37",
+          "slotKey": "page-comments.content-reader-text-37.text",
           "prop": "text"
         }
       ],
@@ -1463,14 +1161,58 @@
     {
       "patternKey": "page-comments.item.pattern-2",
       "pageKey": "page-comments",
-      "regionKey": "page-comments.item-3",
-      "sourceRootNodeId": "input-box",
-      "parentNodeId": "comment-input",
-      "itemAlias": "core.panel",
+      "regionKey": "page-comments.item-2",
+      "sourceRootNodeId": "content-reader-text-41",
+      "parentNodeId": "content-reader-row-43",
+      "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "input-placeholder",
-          "slotKey": "page-comments.input-placeholder.text",
+          "fieldKey": "content-reader-text-41",
+          "slotKey": "page-comments.content-reader-text-41.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-comments.item.pattern-3",
+      "pageKey": "page-comments",
+      "regionKey": "page-comments.item-3",
+      "sourceRootNodeId": "content-reader-stack-47",
+      "parentNodeId": "content-reader-row-48",
+      "itemAlias": "core.stack",
+      "fields": [
+        {
+          "fieldKey": "content-reader-text-45",
+          "slotKey": "page-comments.content-reader-text-45.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "content-reader-text-46",
+          "slotKey": "page-comments.content-reader-text-46.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-comments.item.pattern-4",
+      "pageKey": "page-comments",
+      "regionKey": "page-comments.item-4",
+      "sourceRootNodeId": "content-reader-stack-52",
+      "parentNodeId": "content-reader-row-53",
+      "itemAlias": "core.stack",
+      "fields": [
+        {
+          "fieldKey": "content-reader-text-50",
+          "slotKey": "page-comments.content-reader-text-50.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "content-reader-text-51",
+          "slotKey": "page-comments.content-reader-text-51.text",
           "prop": "text"
         }
       ],
@@ -1483,19 +1225,19 @@
     "items": [
       {
         "key": "page-list",
-        "label": "阅读首页",
+        "label": "日常来信",
         "pageKey": "page-list",
         "pageId": "page-list"
       },
       {
         "key": "page-detail",
-        "label": "文章详情",
+        "label": "旅行手记",
         "pageKey": "page-detail",
         "pageId": "page-detail"
       },
       {
         "key": "page-comments",
-        "label": "评论区",
+        "label": "读者留言",
         "pageKey": "page-comments",
         "pageId": "page-comments"
       }
@@ -1503,33 +1245,52 @@
   },
   "constraints": {
     "devices": [
-      "miniapp",
       "mobile"
     ]
   },
   "styleProfile": {
     "colors": [
-      "#0369a1",
-      "#075985",
-      "#7dd3fc",
-      "#0f172a",
-      "#55626e",
-      "#dde5ec",
-      "#e8eef3",
+      "#18232e",
+      "#647182",
+      "#855030",
+      "#fcf9f4",
       "#ffffff"
     ],
-    "fontSizes": [],
-    "fontWeights": [],
-    "spacing": [],
-    "radius": [],
-    "shadows": [],
+    "fontSizes": [
+      "10px"
+    ],
+    "fontWeights": [
+      "var(--app-font-weight-regular)",
+      "var(--app-font-weight-medium)",
+      "var(--app-font-weight-bold)"
+    ],
+    "spacing": [
+      "var(--app-space-1)",
+      "var(--app-space-2)",
+      "var(--app-space-3)",
+      "var(--app-space-4)",
+      "var(--app-space-6)",
+      "var(--app-space-8)",
+      "var(--app-space-12)"
+    ],
+    "radius": [
+      "10px"
+    ],
+    "shadows": [
+      "var(--app-shadow-xs)",
+      "var(--app-shadow-sm)",
+      "var(--app-shadow-md)",
+      "var(--app-shadow-lg)",
+      "var(--app-shadow-brand-md)"
+    ],
     "commonLayoutPatterns": [
-      "panel",
+      "button",
+      "grid",
+      "image",
+      "input",
       "row",
       "stack",
-      "biz-hero-banner",
-      "image",
-      "button"
+      "text"
     ]
   }
 }

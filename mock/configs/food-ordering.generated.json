@@ -1,25 +1,24 @@
 {
   "templateId": "food-ordering",
-  "templateVersion": "1",
+  "templateVersion": "2",
   "profileVersion": "1.0.0",
   "devices": [
-    "miniapp",
     "mobile"
   ],
   "pages": [
     {
       "pageKey": "page-menu",
       "pageId": "page-menu",
-      "pageKind": "home",
-      "name": "点餐首页",
-      "description": "美味餐厅",
+      "pageKind": "product",
+      "name": "巷口面馆",
+      "description": "巷口面馆",
       "rootNodeId": "page-menu-screen",
       "isDefault": true
     },
     {
       "pageKey": "page-cart",
       "pageId": "page-cart",
-      "pageKind": "unknown",
+      "pageKind": "product",
       "name": "购物车",
       "description": "购物车",
       "rootNodeId": "page-cart-screen",
@@ -38,8 +37,8 @@
       "pageKey": "page-tracking",
       "pageId": "page-tracking",
       "pageKind": "order",
-      "name": "配送追踪",
-      "description": "配送追踪",
+      "name": "配送进度",
+      "description": "配送进度",
       "rootNodeId": "page-tracking-screen",
       "isDefault": false
     }
@@ -48,160 +47,168 @@
     {
       "regionKey": "page-menu.item",
       "pageKey": "page-menu",
-      "nodeId": "food-store-status",
-      "name": "店铺标识",
-      "sectionKind": "panel",
+      "nodeId": "food-ordering-row-5",
+      "name": "巷口面馆 · 南街店",
+      "sectionKind": "row",
+      "replaceable": true
+    },
+    {
+      "regionKey": "page-menu.k-40-6",
+      "pageKey": "page-menu",
+      "nodeId": "food-ordering-row-8",
+      "name": "新客满 40 减 6 元",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-menu.item-2",
       "pageKey": "page-menu",
-      "nodeId": "food-order-layout",
-      "name": "热销",
+      "nodeId": "food-ordering-row-11",
+      "name": "招牌面食",
       "sectionKind": "row",
       "replaceable": true
     },
     {
-      "regionKey": "page-menu.k-3-76",
+      "regionKey": "page-menu.item-3",
       "pageKey": "page-menu",
-      "nodeId": "food-cart-dock",
-      "name": "已选 3 件 · ¥76",
-      "sectionKind": "panel",
+      "nodeId": "food-ordering-row-19",
+      "name": "招牌牛肉面",
+      "sectionKind": "row",
+      "replaceable": true
+    },
+    {
+      "regionKey": "page-menu.item-4",
+      "pageKey": "page-menu",
+      "nodeId": "food-ordering-row-27",
+      "name": "菌菇鸡汤面",
+      "sectionKind": "row",
+      "replaceable": true
+    },
+    {
+      "regionKey": "page-menu.item-5",
+      "pageKey": "page-menu",
+      "nodeId": "food-ordering-row-35",
+      "name": "红油拌面",
+      "sectionKind": "row",
+      "replaceable": true
+    },
+    {
+      "regionKey": "page-menu.k-49",
+      "pageKey": "page-menu",
+      "nodeId": "food-ordering-row-40",
+      "name": "¥49",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-cart.item",
       "pageKey": "page-cart",
-      "nodeId": "page-cart-hero-banner",
-      "name": "购物车",
-      "sectionKind": "biz-hero-banner",
-      "replaceable": false
+      "nodeId": "food-ordering-row-44",
+      "name": "已选餐品",
+      "sectionKind": "row",
+      "replaceable": true
     },
     {
       "regionKey": "page-cart.item-2",
       "pageKey": "page-cart",
-      "nodeId": "cart-header",
-      "name": "购物车",
-      "sectionKind": "panel",
+      "nodeId": "food-ordering-stack-57",
+      "name": "招牌牛肉面",
+      "sectionKind": "stack",
       "replaceable": true
     },
     {
       "regionKey": "page-cart.item-3",
       "pageKey": "page-cart",
-      "nodeId": "cart-items",
-      "name": "业务视觉元素",
+      "nodeId": "food-ordering-stack-70",
+      "name": "餐品小计",
       "sectionKind": "stack",
       "replaceable": true
     },
     {
       "regionKey": "page-cart.item-4",
       "pageKey": "page-cart",
-      "nodeId": "cart-summary",
-      "name": "商品小计",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-cart.item-5",
-      "pageKey": "page-cart",
-      "nodeId": "checkout-btn",
-      "name": "提交订单",
+      "nodeId": "food-ordering-button-71",
+      "name": "确认餐品",
       "sectionKind": "button",
       "replaceable": false
     },
     {
+      "regionKey": "page-confirm.k-12-20",
+      "pageKey": "page-confirm",
+      "nodeId": "food-ordering-stack-76",
+      "name": "预计 12:20 送达",
+      "sectionKind": "stack",
+      "replaceable": true
+    },
+    {
       "regionKey": "page-confirm.item",
       "pageKey": "page-confirm",
-      "nodeId": "page-confirm-hero-banner",
-      "name": "确认订单",
-      "sectionKind": "biz-hero-banner",
-      "replaceable": false
+      "nodeId": "food-ordering-stack-89",
+      "name": "招牌牛肉面",
+      "sectionKind": "stack",
+      "replaceable": true
     },
     {
       "regionKey": "page-confirm.item-2",
       "pageKey": "page-confirm",
-      "nodeId": "confirm-header",
-      "name": "确认订单",
-      "sectionKind": "panel",
+      "nodeId": "food-ordering-row-92",
+      "name": "餐具数量",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-confirm.item-3",
       "pageKey": "page-confirm",
-      "nodeId": "delivery-address",
-      "name": "图标",
-      "sectionKind": "panel",
+      "nodeId": "food-ordering-row-95",
+      "name": "实付金额",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-confirm.item-4",
       "pageKey": "page-confirm",
-      "nodeId": "order-items",
-      "name": "美味餐厅",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-confirm.item-5",
-      "pageKey": "page-confirm",
-      "nodeId": "order-remark",
-      "name": "备注",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-confirm.k-60",
-      "pageKey": "page-confirm",
-      "nodeId": "order-submit",
-      "name": "提交订单 ¥60",
+      "nodeId": "food-ordering-button-96",
+      "name": "返回购物车",
       "sectionKind": "button",
       "replaceable": false
     },
     {
+      "regionKey": "page-confirm.k-49",
+      "pageKey": "page-confirm",
+      "nodeId": "food-ordering-button-97",
+      "name": "提交订单 · ¥49",
+      "sectionKind": "button",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-tracking.k-12-20",
+      "pageKey": "page-tracking",
+      "nodeId": "food-ordering-grid-104",
+      "name": "预计 12:20 送达",
+      "sectionKind": "grid",
+      "replaceable": true
+    },
+    {
+      "regionKey": "page-tracking.k-12-03",
+      "pageKey": "page-tracking",
+      "nodeId": "food-ordering-stack-115",
+      "name": "12:03",
+      "sectionKind": "stack",
+      "replaceable": true
+    },
+    {
       "regionKey": "page-tracking.item",
       "pageKey": "page-tracking",
-      "nodeId": "page-tracking-hero-banner",
-      "name": "配送追踪",
-      "sectionKind": "biz-hero-banner",
-      "replaceable": false
+      "nodeId": "food-ordering-stack-128",
+      "name": "招牌牛肉面",
+      "sectionKind": "stack",
+      "replaceable": true
     },
     {
       "regionKey": "page-tracking.item-2",
       "pageKey": "page-tracking",
-      "nodeId": "tracking-header",
-      "name": "配送追踪",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-tracking.item-3",
-      "pageKey": "page-tracking",
-      "nodeId": "tracking-map",
-      "name": "地图区域",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-tracking.item-4",
-      "pageKey": "page-tracking",
-      "nodeId": "tracking-status",
-      "name": "骑手正在赶往商家",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-tracking.item-5",
-      "pageKey": "page-tracking",
-      "nodeId": "tracking-timeline",
-      "name": "订单状态",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-tracking.item-6",
-      "pageKey": "page-tracking",
-      "nodeId": "page-tracking-primary-action",
-      "name": "继续下单",
+      "nodeId": "food-ordering-button-129",
+      "name": "返回菜单",
       "sectionKind": "button",
       "replaceable": false
     }
@@ -210,33 +217,24 @@
     {
       "slotKey": "page-menu.page-menu-screen.screen",
       "pageKey": "page-menu",
+      "regionKey": "page-menu",
       "nodeId": "page-menu-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "点餐首页"
+      "aiRole": "page_header",
+      "label": "巷口面馆"
     },
     {
-      "slotKey": "page-menu.food-store-status.panel",
+      "slotKey": "page-menu.food-ordering-row-5.row",
       "pageKey": "page-menu",
       "regionKey": "page-menu.item",
-      "nodeId": "food-store-status",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "店铺标识"
-    },
-    {
-      "slotKey": "page-menu.food-store-top.row",
-      "pageKey": "page-menu",
-      "regionKey": "page-menu.item",
-      "nodeId": "food-store-top",
+      "nodeId": "food-ordering-row-5",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -245,12 +243,14 @@
         "align",
         "tone"
       ],
-      "label": "店铺标识"
+      "aiRole": "row",
+      "label": "巷口面馆 · 南街店"
     },
     {
-      "slotKey": "page-menu.food-store-logo.image",
+      "slotKey": "page-menu.food-ordering-image-1.image",
       "pageKey": "page-menu",
-      "nodeId": "food-store-logo",
+      "regionKey": "page-menu.item",
+      "nodeId": "food-ordering-image-1",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -259,254 +259,55 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "店铺标识"
+      "aiRole": "image",
+      "label": "food-ordering-image-1"
     },
     {
-      "slotKey": "page-menu.food-store-copy.stack",
-      "pageKey": "page-menu",
-      "nodeId": "food-store-copy",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "巷口热食铺"
-    },
-    {
-      "slotKey": "page-menu.food-store-name.text",
-      "pageKey": "page-menu",
-      "nodeId": "food-store-name",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "巷口热食铺"
-    },
-    {
-      "slotKey": "page-menu.food-store-meta.text",
-      "pageKey": "page-menu",
-      "nodeId": "food-store-meta",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "30 分钟送达 · 月售 2480"
-    },
-    {
-      "slotKey": "page-menu.food-store-open.tag",
-      "pageKey": "page-menu",
-      "nodeId": "food-store-open",
-      "component": "core.tag",
-      "editableProps": [
-        "label",
-        "tone"
-      ],
-      "label": "营业中"
-    },
-    {
-      "slotKey": "page-menu.food-promo-row.row",
+      "slotKey": "page-menu.food-ordering-stack-4.stack",
       "pageKey": "page-menu",
       "regionKey": "page-menu.item",
-      "nodeId": "food-promo-row",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "满 60 减 12"
-    },
-    {
-      "slotKey": "page-menu.food-promo-1.tag",
-      "pageKey": "page-menu",
-      "nodeId": "food-promo-1",
-      "component": "core.tag",
-      "editableProps": [
-        "label",
-        "tone"
-      ],
-      "label": "满 60 减 12"
-    },
-    {
-      "slotKey": "page-menu.food-promo-2.tag",
-      "pageKey": "page-menu",
-      "nodeId": "food-promo-2",
-      "component": "core.tag",
-      "editableProps": [
-        "label",
-        "tone"
-      ],
-      "label": "招牌套餐 8 折"
-    },
-    {
-      "slotKey": "page-menu.food-order-layout.row",
-      "pageKey": "page-menu",
-      "regionKey": "page-menu.item-2",
-      "nodeId": "food-order-layout",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "热销"
-    },
-    {
-      "slotKey": "page-menu.food-category-rail.stack",
-      "pageKey": "page-menu",
-      "regionKey": "page-menu.item-2",
-      "nodeId": "food-category-rail",
+      "nodeId": "food-ordering-stack-4",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "热销"
+      "aiRole": "stack",
+      "label": "巷口面馆 · 南街店"
     },
     {
-      "slotKey": "page-menu.food-cat-0.panel",
+      "slotKey": "page-menu.food-ordering-text-2.text",
       "pageKey": "page-menu",
-      "nodeId": "food-cat-0",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "热销"
-    },
-    {
-      "slotKey": "page-menu.food-cat-text-0.text",
-      "pageKey": "page-menu",
-      "nodeId": "food-cat-text-0",
+      "regionKey": "page-menu.item",
+      "nodeId": "food-ordering-text-2",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "热销"
+      "aiRole": "section_header",
+      "label": "巷口面馆 · 南街店"
     },
     {
-      "slotKey": "page-menu.food-cat-1.panel",
+      "slotKey": "page-menu.food-ordering-text-3.text",
       "pageKey": "page-menu",
-      "nodeId": "food-cat-1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "套餐"
-    },
-    {
-      "slotKey": "page-menu.food-cat-text-1.text",
-      "pageKey": "page-menu",
-      "nodeId": "food-cat-text-1",
+      "regionKey": "page-menu.item",
+      "nodeId": "food-ordering-text-3",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "套餐"
+      "aiRole": "text",
+      "label": "4.9 分   ·   月售 826   ·   25 分钟达"
     },
     {
-      "slotKey": "page-menu.food-cat-2.panel",
+      "slotKey": "page-menu.food-ordering-row-8.row",
       "pageKey": "page-menu",
-      "nodeId": "food-cat-2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "主食"
-    },
-    {
-      "slotKey": "page-menu.food-cat-text-2.text",
-      "pageKey": "page-menu",
-      "nodeId": "food-cat-text-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "主食"
-    },
-    {
-      "slotKey": "page-menu.food-cat-3.panel",
-      "pageKey": "page-menu",
-      "nodeId": "food-cat-3",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "饮品"
-    },
-    {
-      "slotKey": "page-menu.food-cat-text-3.text",
-      "pageKey": "page-menu",
-      "nodeId": "food-cat-text-3",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "饮品"
-    },
-    {
-      "slotKey": "page-menu.food-cat-4.panel",
-      "pageKey": "page-menu",
-      "nodeId": "food-cat-4",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "甜点"
-    },
-    {
-      "slotKey": "page-menu.food-cat-text-4.text",
-      "pageKey": "page-menu",
-      "nodeId": "food-cat-text-4",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "甜点"
-    },
-    {
-      "slotKey": "page-menu.food-dish-list.stack",
-      "pageKey": "page-menu",
-      "regionKey": "page-menu.item-2",
-      "nodeId": "food-dish-list",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "招牌牛肉饭图片"
-    },
-    {
-      "slotKey": "page-menu.food-dish-0.row",
-      "pageKey": "page-menu",
-      "nodeId": "food-dish-0",
+      "regionKey": "page-menu.k-40-6",
+      "nodeId": "food-ordering-row-8",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -515,12 +316,102 @@
         "align",
         "tone"
       ],
-      "label": "招牌牛肉饭图片"
+      "aiRole": "row",
+      "label": "新客满 40 减 6 元"
     },
     {
-      "slotKey": "page-menu.food-dish-img-0.image",
+      "slotKey": "page-menu.food-ordering-text-6.text",
       "pageKey": "page-menu",
-      "nodeId": "food-dish-img-0",
+      "regionKey": "page-menu.k-40-6",
+      "nodeId": "food-ordering-text-6",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "新客满 40 减 6 元"
+    },
+    {
+      "slotKey": "page-menu.food-ordering-text-7.text",
+      "pageKey": "page-menu",
+      "regionKey": "page-menu.k-40-6",
+      "nodeId": "food-ordering-text-7",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "配送费 ¥3"
+    },
+    {
+      "slotKey": "page-menu.food-ordering-row-11.row",
+      "pageKey": "page-menu",
+      "regionKey": "page-menu.item-2",
+      "nodeId": "food-ordering-row-11",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "招牌面食"
+    },
+    {
+      "slotKey": "page-menu.food-ordering-text-9.text",
+      "pageKey": "page-menu",
+      "regionKey": "page-menu.item-2",
+      "nodeId": "food-ordering-text-9",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "招牌面食"
+    },
+    {
+      "slotKey": "page-menu.food-ordering-text-10.text",
+      "pageKey": "page-menu",
+      "regionKey": "page-menu.item-2",
+      "nodeId": "food-ordering-text-10",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "每日现做"
+    },
+    {
+      "slotKey": "page-menu.food-ordering-row-19.row",
+      "pageKey": "page-menu",
+      "regionKey": "page-menu.item-3",
+      "nodeId": "food-ordering-row-19",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "招牌牛肉面"
+    },
+    {
+      "slotKey": "page-menu.food-ordering-image-12.image",
+      "pageKey": "page-menu",
+      "regionKey": "page-menu.item-3",
+      "nodeId": "food-ordering-image-12",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -529,47 +420,55 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "招牌牛肉饭图片"
+      "aiRole": "image",
+      "label": "food-ordering-image-12"
     },
     {
-      "slotKey": "page-menu.food-dish-copy-0.stack",
+      "slotKey": "page-menu.food-ordering-stack-18.stack",
       "pageKey": "page-menu",
-      "nodeId": "food-dish-copy-0",
+      "regionKey": "page-menu.item-3",
+      "nodeId": "food-ordering-stack-18",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "招牌牛肉饭"
+      "aiRole": "stack",
+      "label": "招牌牛肉面"
     },
     {
-      "slotKey": "page-menu.food-dish-name-0.text",
+      "slotKey": "page-menu.food-ordering-text-13.text",
       "pageKey": "page-menu",
-      "nodeId": "food-dish-name-0",
+      "regionKey": "page-menu.item-3",
+      "nodeId": "food-ordering-text-13",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "招牌牛肉饭"
+      "aiRole": "text",
+      "label": "招牌牛肉面"
     },
     {
-      "slotKey": "page-menu.food-dish-sales-0.text",
+      "slotKey": "page-menu.food-ordering-text-14.text",
       "pageKey": "page-menu",
-      "nodeId": "food-dish-sales-0",
+      "regionKey": "page-menu.item-3",
+      "nodeId": "food-ordering-text-14",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "月售 300"
+      "aiRole": "text",
+      "label": "慢炖牛腩 · 溏心蛋"
     },
     {
-      "slotKey": "page-menu.food-dish-price-row-0.row",
+      "slotKey": "page-menu.food-ordering-row-17.row",
       "pageKey": "page-menu",
-      "nodeId": "food-dish-price-row-0",
+      "regionKey": "page-menu.item-3",
+      "nodeId": "food-ordering-row-17",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -578,38 +477,42 @@
         "align",
         "tone"
       ],
+      "aiRole": "row",
       "label": "¥28"
     },
     {
-      "slotKey": "page-menu.food-dish-price-0.text",
+      "slotKey": "page-menu.food-ordering-text-15.text",
       "pageKey": "page-menu",
-      "nodeId": "food-dish-price-0",
+      "regionKey": "page-menu.item-3",
+      "nodeId": "food-ordering-text-15",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
+      "aiRole": "product_price",
       "label": "¥28"
     },
     {
-      "slotKey": "page-menu.food-add-0.button",
+      "slotKey": "page-menu.food-ordering-text-16.text",
       "pageKey": "page-menu",
-      "nodeId": "food-add-0",
-      "component": "core.button",
+      "regionKey": "page-menu.item-3",
+      "nodeId": "food-ordering-text-16",
+      "component": "core.text",
       "editableProps": [
-        "label",
+        "text",
         "variant",
-        "active",
-        "disabled",
-        "icon"
+        "as"
       ],
-      "label": "+"
+      "aiRole": "text",
+      "label": "已选 1 份"
     },
     {
-      "slotKey": "page-menu.food-dish-1.row",
+      "slotKey": "page-menu.food-ordering-row-27.row",
       "pageKey": "page-menu",
-      "nodeId": "food-dish-1",
+      "regionKey": "page-menu.item-4",
+      "nodeId": "food-ordering-row-27",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -618,12 +521,14 @@
         "align",
         "tone"
       ],
-      "label": "双拼小食盒图片"
+      "aiRole": "row",
+      "label": "菌菇鸡汤面"
     },
     {
-      "slotKey": "page-menu.food-dish-img-1.image",
+      "slotKey": "page-menu.food-ordering-image-20.image",
       "pageKey": "page-menu",
-      "nodeId": "food-dish-img-1",
+      "regionKey": "page-menu.item-4",
+      "nodeId": "food-ordering-image-20",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -632,47 +537,55 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "双拼小食盒图片"
+      "aiRole": "image",
+      "label": "food-ordering-image-20"
     },
     {
-      "slotKey": "page-menu.food-dish-copy-1.stack",
+      "slotKey": "page-menu.food-ordering-stack-26.stack",
       "pageKey": "page-menu",
-      "nodeId": "food-dish-copy-1",
+      "regionKey": "page-menu.item-4",
+      "nodeId": "food-ordering-stack-26",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "双拼小食盒"
+      "aiRole": "stack",
+      "label": "菌菇鸡汤面"
     },
     {
-      "slotKey": "page-menu.food-dish-name-1.text",
+      "slotKey": "page-menu.food-ordering-text-21.text",
       "pageKey": "page-menu",
-      "nodeId": "food-dish-name-1",
+      "regionKey": "page-menu.item-4",
+      "nodeId": "food-ordering-text-21",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "双拼小食盒"
+      "aiRole": "text",
+      "label": "菌菇鸡汤面"
     },
     {
-      "slotKey": "page-menu.food-dish-sales-1.text",
+      "slotKey": "page-menu.food-ordering-text-22.text",
       "pageKey": "page-menu",
-      "nodeId": "food-dish-sales-1",
+      "regionKey": "page-menu.item-4",
+      "nodeId": "food-ordering-text-22",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "月售 240"
+      "aiRole": "text",
+      "label": "鲜香清汤 · 不辣"
     },
     {
-      "slotKey": "page-menu.food-dish-price-row-1.row",
+      "slotKey": "page-menu.food-ordering-row-25.row",
       "pageKey": "page-menu",
-      "nodeId": "food-dish-price-row-1",
+      "regionKey": "page-menu.item-4",
+      "nodeId": "food-ordering-row-25",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -681,38 +594,42 @@
         "align",
         "tone"
       ],
-      "label": "¥34"
+      "aiRole": "row",
+      "label": "¥24"
     },
     {
-      "slotKey": "page-menu.food-dish-price-1.text",
+      "slotKey": "page-menu.food-ordering-text-23.text",
       "pageKey": "page-menu",
-      "nodeId": "food-dish-price-1",
+      "regionKey": "page-menu.item-4",
+      "nodeId": "food-ordering-text-23",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "¥34"
+      "aiRole": "product_price",
+      "label": "¥24"
     },
     {
-      "slotKey": "page-menu.food-add-1.button",
+      "slotKey": "page-menu.food-ordering-text-24.text",
       "pageKey": "page-menu",
-      "nodeId": "food-add-1",
-      "component": "core.button",
+      "regionKey": "page-menu.item-4",
+      "nodeId": "food-ordering-text-24",
+      "component": "core.text",
       "editableProps": [
-        "label",
+        "text",
         "variant",
-        "active",
-        "disabled",
-        "icon"
+        "as"
       ],
-      "label": "+"
+      "aiRole": "text",
+      "label": "已选 1 份"
     },
     {
-      "slotKey": "page-menu.food-dish-2.row",
+      "slotKey": "page-menu.food-ordering-row-35.row",
       "pageKey": "page-menu",
-      "nodeId": "food-dish-2",
+      "regionKey": "page-menu.item-5",
+      "nodeId": "food-ordering-row-35",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -721,12 +638,14 @@
         "align",
         "tone"
       ],
-      "label": "鲜榨柠檬茶图片"
+      "aiRole": "row",
+      "label": "红油拌面"
     },
     {
-      "slotKey": "page-menu.food-dish-img-2.image",
+      "slotKey": "page-menu.food-ordering-image-28.image",
       "pageKey": "page-menu",
-      "nodeId": "food-dish-img-2",
+      "regionKey": "page-menu.item-5",
+      "nodeId": "food-ordering-image-28",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -735,47 +654,55 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "鲜榨柠檬茶图片"
+      "aiRole": "image",
+      "label": "food-ordering-image-28"
     },
     {
-      "slotKey": "page-menu.food-dish-copy-2.stack",
+      "slotKey": "page-menu.food-ordering-stack-34.stack",
       "pageKey": "page-menu",
-      "nodeId": "food-dish-copy-2",
+      "regionKey": "page-menu.item-5",
+      "nodeId": "food-ordering-stack-34",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "鲜榨柠檬茶"
+      "aiRole": "stack",
+      "label": "红油拌面"
     },
     {
-      "slotKey": "page-menu.food-dish-name-2.text",
+      "slotKey": "page-menu.food-ordering-text-29.text",
       "pageKey": "page-menu",
-      "nodeId": "food-dish-name-2",
+      "regionKey": "page-menu.item-5",
+      "nodeId": "food-ordering-text-29",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "鲜榨柠檬茶"
+      "aiRole": "text",
+      "label": "红油拌面"
     },
     {
-      "slotKey": "page-menu.food-dish-sales-2.text",
+      "slotKey": "page-menu.food-ordering-text-30.text",
       "pageKey": "page-menu",
-      "nodeId": "food-dish-sales-2",
+      "regionKey": "page-menu.item-5",
+      "nodeId": "food-ordering-text-30",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "月售 180"
+      "aiRole": "text",
+      "label": "手工宽面 · 微辣"
     },
     {
-      "slotKey": "page-menu.food-dish-price-row-2.row",
+      "slotKey": "page-menu.food-ordering-row-33.row",
       "pageKey": "page-menu",
-      "nodeId": "food-dish-price-row-2",
+      "regionKey": "page-menu.item-5",
+      "nodeId": "food-ordering-row-33",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -784,52 +711,42 @@
         "align",
         "tone"
       ],
-      "label": "¥40"
+      "aiRole": "row",
+      "label": "¥19"
     },
     {
-      "slotKey": "page-menu.food-dish-price-2.text",
+      "slotKey": "page-menu.food-ordering-text-31.text",
       "pageKey": "page-menu",
-      "nodeId": "food-dish-price-2",
+      "regionKey": "page-menu.item-5",
+      "nodeId": "food-ordering-text-31",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "¥40"
+      "aiRole": "product_price",
+      "label": "¥19"
     },
     {
-      "slotKey": "page-menu.food-add-2.button",
+      "slotKey": "page-menu.food-ordering-text-32.text",
       "pageKey": "page-menu",
-      "nodeId": "food-add-2",
-      "component": "core.button",
+      "regionKey": "page-menu.item-5",
+      "nodeId": "food-ordering-text-32",
+      "component": "core.text",
       "editableProps": [
-        "label",
+        "text",
         "variant",
-        "active",
-        "disabled",
-        "icon"
+        "as"
       ],
-      "label": "+"
+      "aiRole": "text",
+      "label": "已售罄"
     },
     {
-      "slotKey": "page-menu.food-cart-dock.panel",
+      "slotKey": "page-menu.food-ordering-row-40.row",
       "pageKey": "page-menu",
-      "regionKey": "page-menu.k-3-76",
-      "nodeId": "food-cart-dock",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "已选 3 件 · ¥76"
-    },
-    {
-      "slotKey": "page-menu.food-cart-dock-row.row",
-      "pageKey": "page-menu",
-      "regionKey": "page-menu.k-3-76",
-      "nodeId": "food-cart-dock-row",
+      "regionKey": "page-menu.k-49",
+      "nodeId": "food-ordering-row-40",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -838,24 +755,55 @@
         "align",
         "tone"
       ],
-      "label": "已选 3 件 · ¥76"
+      "aiRole": "row",
+      "label": "¥49"
     },
     {
-      "slotKey": "page-menu.food-cart-summary.text",
+      "slotKey": "page-menu.food-ordering-stack-38.stack",
       "pageKey": "page-menu",
-      "nodeId": "food-cart-summary",
+      "regionKey": "page-menu.k-49",
+      "nodeId": "food-ordering-stack-38",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "¥49"
+    },
+    {
+      "slotKey": "page-menu.food-ordering-text-36.text",
+      "pageKey": "page-menu",
+      "regionKey": "page-menu.k-49",
+      "nodeId": "food-ordering-text-36",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "已选 3 件 · ¥76"
+      "aiRole": "product_price",
+      "label": "¥49"
     },
     {
-      "slotKey": "page-menu.food-cart-submit.button",
+      "slotKey": "page-menu.food-ordering-text-37.text",
       "pageKey": "page-menu",
-      "nodeId": "food-cart-submit",
+      "regionKey": "page-menu.k-49",
+      "nodeId": "food-ordering-text-37",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "共 2 份  ·  已减 ¥6"
+    },
+    {
+      "slotKey": "page-menu.food-ordering-button-39.button",
+      "pageKey": "page-menu",
+      "regionKey": "page-menu.k-49",
+      "nodeId": "food-ordering-button-39",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -864,74 +812,30 @@
         "disabled",
         "icon"
       ],
+      "aiRole": "primary_cta",
       "label": "去结算"
-    },
-    {
-      "slotKey": "page-menu.page-menu-bottom-tabs.tabs",
-      "pageKey": "page-menu",
-      "nodeId": "page-menu-bottom-tabs",
-      "component": "core.tabs",
-      "editableProps": [
-        "tabs",
-        "activeTab"
-      ],
-      "label": "page-menu-bottom-tabs"
     },
     {
       "slotKey": "page-cart.page-cart-screen.screen",
       "pageKey": "page-cart",
+      "regionKey": "page-cart",
       "nodeId": "page-cart-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
+      "aiRole": "page_header",
       "label": "购物车"
     },
     {
-      "slotKey": "page-cart.cart-header.panel",
+      "slotKey": "page-cart.food-ordering-row-44.row",
       "pageKey": "page-cart",
-      "regionKey": "page-cart.item-2",
-      "nodeId": "cart-header",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "购物车"
-    },
-    {
-      "slotKey": "page-cart.cart-title.text",
-      "pageKey": "page-cart",
-      "regionKey": "page-cart.item-2",
-      "nodeId": "cart-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "购物车"
-    },
-    {
-      "slotKey": "page-cart.cart-items.stack",
-      "pageKey": "page-cart",
-      "regionKey": "page-cart.item-3",
-      "nodeId": "cart-items",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-cart.cart-item-1.row",
-      "pageKey": "page-cart",
-      "regionKey": "page-cart.item-3",
-      "nodeId": "cart-item-1",
+      "regionKey": "page-cart.item",
+      "nodeId": "food-ordering-row-44",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -940,270 +844,28 @@
         "align",
         "tone"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "row",
+      "label": "已选餐品"
     },
     {
-      "slotKey": "page-cart.ci1-img.image",
+      "slotKey": "page-cart.food-ordering-text-42.text",
       "pageKey": "page-cart",
-      "nodeId": "ci1-img",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-cart.ci1-info.stack",
-      "pageKey": "page-cart",
-      "nodeId": "ci1-info",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "招牌红烧肉饭"
-    },
-    {
-      "slotKey": "page-cart.ci1-name.text",
-      "pageKey": "page-cart",
-      "nodeId": "ci1-name",
+      "regionKey": "page-cart.item",
+      "nodeId": "food-ordering-text-42",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "招牌红烧肉饭"
+      "aiRole": "section_header",
+      "label": "已选餐品"
     },
     {
-      "slotKey": "page-cart.ci1-price.text",
+      "slotKey": "page-cart.food-ordering-button-43.button",
       "pageKey": "page-cart",
-      "nodeId": "ci1-price",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "¥28"
-    },
-    {
-      "slotKey": "page-cart.ci1-qty.row",
-      "pageKey": "page-cart",
-      "nodeId": "ci1-qty",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-cart.ci1-minus.panel",
-      "pageKey": "page-cart",
-      "nodeId": "ci1-minus",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-cart.minus-icon.image",
-      "pageKey": "page-cart",
-      "nodeId": "minus-icon",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-cart.ci1-num.text",
-      "pageKey": "page-cart",
-      "nodeId": "ci1-num",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "1"
-    },
-    {
-      "slotKey": "page-cart.ci1-plus.panel",
-      "pageKey": "page-cart",
-      "nodeId": "ci1-plus",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-cart.plus-icon.image",
-      "pageKey": "page-cart",
-      "nodeId": "plus-icon",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-cart.cart-summary.panel",
-      "pageKey": "page-cart",
-      "regionKey": "page-cart.item-4",
-      "nodeId": "cart-summary",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "商品小计"
-    },
-    {
-      "slotKey": "page-cart.summary-row1.row",
-      "pageKey": "page-cart",
-      "regionKey": "page-cart.item-4",
-      "nodeId": "summary-row1",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "商品小计"
-    },
-    {
-      "slotKey": "page-cart.s1-label.text",
-      "pageKey": "page-cart",
-      "nodeId": "s1-label",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "商品小计"
-    },
-    {
-      "slotKey": "page-cart.s1-value.text",
-      "pageKey": "page-cart",
-      "nodeId": "s1-value",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "¥56"
-    },
-    {
-      "slotKey": "page-cart.summary-row2.row",
-      "pageKey": "page-cart",
-      "regionKey": "page-cart.item-4",
-      "nodeId": "summary-row2",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "配送费"
-    },
-    {
-      "slotKey": "page-cart.s2-label.text",
-      "pageKey": "page-cart",
-      "nodeId": "s2-label",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "配送费"
-    },
-    {
-      "slotKey": "page-cart.s2-value.text",
-      "pageKey": "page-cart",
-      "nodeId": "s2-value",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "¥4"
-    },
-    {
-      "slotKey": "page-cart.summary-total.row",
-      "pageKey": "page-cart",
-      "regionKey": "page-cart.item-4",
-      "nodeId": "summary-total",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "合计"
-    },
-    {
-      "slotKey": "page-cart.total-label.text",
-      "pageKey": "page-cart",
-      "nodeId": "total-label",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "合计"
-    },
-    {
-      "slotKey": "page-cart.total-value.text",
-      "pageKey": "page-cart",
-      "nodeId": "total-value",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "¥60"
-    },
-    {
-      "slotKey": "page-cart.checkout-btn.button",
-      "pageKey": "page-cart",
-      "regionKey": "page-cart.item-5",
-      "nodeId": "checkout-btn",
+      "regionKey": "page-cart.item",
+      "nodeId": "food-ordering-button-43",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -1212,75 +874,490 @@
         "disabled",
         "icon"
       ],
-      "label": "提交订单"
+      "aiRole": "secondary_action",
+      "label": "继续点餐  ›"
     },
     {
-      "slotKey": "page-cart.page-cart-bottom-tabs.tabs",
+      "slotKey": "page-cart.food-ordering-stack-57.stack",
       "pageKey": "page-cart",
-      "nodeId": "page-cart-bottom-tabs",
-      "component": "core.tabs",
+      "regionKey": "page-cart.item-2",
+      "nodeId": "food-ordering-stack-57",
+      "component": "core.stack",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "gap",
+        "alignItems"
       ],
-      "label": "page-cart-bottom-tabs"
+      "aiRole": "stack",
+      "label": "招牌牛肉面"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-row-50.row",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-2",
+      "nodeId": "food-ordering-row-50",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "招牌牛肉面"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-image-45.image",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-2",
+      "nodeId": "food-ordering-image-45",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "food-ordering-image-45"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-stack-48.stack",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-2",
+      "nodeId": "food-ordering-stack-48",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "招牌牛肉面"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-text-46.text",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-2",
+      "nodeId": "food-ordering-text-46",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "招牌牛肉面"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-text-47.text",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-2",
+      "nodeId": "food-ordering-text-47",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "标准份  × 1"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-text-49.text",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-2",
+      "nodeId": "food-ordering-text-49",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥28"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-row-56.row",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-2",
+      "nodeId": "food-ordering-row-56",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "菌菇鸡汤面"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-image-51.image",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-2",
+      "nodeId": "food-ordering-image-51",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "food-ordering-image-51"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-stack-54.stack",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-2",
+      "nodeId": "food-ordering-stack-54",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "菌菇鸡汤面"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-text-52.text",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-2",
+      "nodeId": "food-ordering-text-52",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "菌菇鸡汤面"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-text-53.text",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-2",
+      "nodeId": "food-ordering-text-53",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "标准份  × 1"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-text-55.text",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-2",
+      "nodeId": "food-ordering-text-55",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥24"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-stack-70.stack",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-3",
+      "nodeId": "food-ordering-stack-70",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "餐品小计"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-row-60.row",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-3",
+      "nodeId": "food-ordering-row-60",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "餐品小计"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-text-58.text",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-3",
+      "nodeId": "food-ordering-text-58",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "餐品小计"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-text-59.text",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-3",
+      "nodeId": "food-ordering-text-59",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥52"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-row-63.row",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-3",
+      "nodeId": "food-ordering-row-63",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "配送费"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-text-61.text",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-3",
+      "nodeId": "food-ordering-text-61",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "配送费"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-text-62.text",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-3",
+      "nodeId": "food-ordering-text-62",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥3"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-row-66.row",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-3",
+      "nodeId": "food-ordering-row-66",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "新客优惠"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-text-64.text",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-3",
+      "nodeId": "food-ordering-text-64",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "新客优惠"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-text-65.text",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-3",
+      "nodeId": "food-ordering-text-65",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "− ¥6"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-row-69.row",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-3",
+      "nodeId": "food-ordering-row-69",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "合计"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-text-67.text",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-3",
+      "nodeId": "food-ordering-text-67",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "合计"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-text-68.text",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-3",
+      "nodeId": "food-ordering-text-68",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥49"
+    },
+    {
+      "slotKey": "page-cart.food-ordering-button-71.button",
+      "pageKey": "page-cart",
+      "regionKey": "page-cart.item-4",
+      "nodeId": "food-ordering-button-71",
+      "component": "core.button",
+      "editableProps": [
+        "label",
+        "variant",
+        "active",
+        "disabled",
+        "icon"
+      ],
+      "aiRole": "primary_cta",
+      "label": "确认餐品"
     },
     {
       "slotKey": "page-confirm.page-confirm-screen.screen",
       "pageKey": "page-confirm",
+      "regionKey": "page-confirm",
       "nodeId": "page-confirm-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
+      "aiRole": "page_header",
       "label": "确认订单"
     },
     {
-      "slotKey": "page-confirm.confirm-header.panel",
+      "slotKey": "page-confirm.food-ordering-stack-76.stack",
       "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-2",
-      "nodeId": "confirm-header",
-      "component": "core.panel",
+      "regionKey": "page-confirm.k-12-20",
+      "nodeId": "food-ordering-stack-76",
+      "component": "core.stack",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "确认订单"
+      "aiRole": "stack",
+      "label": "预计 12:20 送达"
     },
     {
-      "slotKey": "page-confirm.confirm-title.text",
+      "slotKey": "page-confirm.food-ordering-text-73.text",
       "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-2",
-      "nodeId": "confirm-title",
+      "regionKey": "page-confirm.k-12-20",
+      "nodeId": "food-ordering-text-73",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "确认订单"
+      "aiRole": "text",
+      "label": "预计 12:20 送达"
     },
     {
-      "slotKey": "page-confirm.delivery-address.panel",
+      "slotKey": "page-confirm.food-ordering-text-74.text",
       "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-3",
-      "nodeId": "delivery-address",
-      "component": "core.panel",
+      "regionKey": "page-confirm.k-12-20",
+      "nodeId": "food-ordering-text-74",
+      "component": "core.text",
       "editableProps": [
-        "tone",
-        "gap",
-        "title"
+        "text",
+        "variant",
+        "as"
       ],
-      "label": "图标"
+      "aiRole": "section_header",
+      "label": "湖畔花园 3 栋 1202"
     },
     {
-      "slotKey": "page-confirm.addr-row.row",
+      "slotKey": "page-confirm.food-ordering-text-75.text",
       "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-3",
-      "nodeId": "addr-row",
+      "regionKey": "page-confirm.k-12-20",
+      "nodeId": "food-ordering-text-75",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "林女士   138 **** 5678"
+    },
+    {
+      "slotKey": "page-confirm.food-ordering-stack-89.stack",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item",
+      "nodeId": "food-ordering-stack-89",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "招牌牛肉面"
+    },
+    {
+      "slotKey": "page-confirm.food-ordering-row-82.row",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item",
+      "nodeId": "food-ordering-row-82",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1289,12 +1366,14 @@
         "align",
         "tone"
       ],
-      "label": "图标"
+      "aiRole": "row",
+      "label": "招牌牛肉面"
     },
     {
-      "slotKey": "page-confirm.addr-icon.image",
+      "slotKey": "page-confirm.food-ordering-image-77.image",
       "pageKey": "page-confirm",
-      "nodeId": "addr-icon",
+      "regionKey": "page-confirm.item",
+      "nodeId": "food-ordering-image-77",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -1303,189 +1382,244 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "图标"
+      "aiRole": "image",
+      "label": "food-ordering-image-77"
     },
     {
-      "slotKey": "page-confirm.addr-info.stack",
+      "slotKey": "page-confirm.food-ordering-stack-80.stack",
       "pageKey": "page-confirm",
-      "nodeId": "addr-info",
+      "regionKey": "page-confirm.item",
+      "nodeId": "food-ordering-stack-80",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "张三 138****8888"
+      "aiRole": "stack",
+      "label": "招牌牛肉面"
     },
     {
-      "slotKey": "page-confirm.addr-name.text",
+      "slotKey": "page-confirm.food-ordering-text-78.text",
       "pageKey": "page-confirm",
-      "nodeId": "addr-name",
+      "regionKey": "page-confirm.item",
+      "nodeId": "food-ordering-text-78",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "张三 138****8888"
+      "aiRole": "text",
+      "label": "招牌牛肉面"
     },
     {
-      "slotKey": "page-confirm.addr-detail.text",
+      "slotKey": "page-confirm.food-ordering-text-79.text",
       "pageKey": "page-confirm",
-      "nodeId": "addr-detail",
+      "regionKey": "page-confirm.item",
+      "nodeId": "food-ordering-text-79",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "北京市朝阳区示例路示例号"
+      "aiRole": "text",
+      "label": "标准份  × 1"
     },
     {
-      "slotKey": "page-confirm.addr-arrow.text",
+      "slotKey": "page-confirm.food-ordering-text-81.text",
       "pageKey": "page-confirm",
-      "nodeId": "addr-arrow",
+      "regionKey": "page-confirm.item",
+      "nodeId": "food-ordering-text-81",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": ">"
-    },
-    {
-      "slotKey": "page-confirm.order-items.panel",
-      "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-4",
-      "nodeId": "order-items",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "美味餐厅"
-    },
-    {
-      "slotKey": "page-confirm.order-shop.text",
-      "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-4",
-      "nodeId": "order-shop",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "美味餐厅"
-    },
-    {
-      "slotKey": "page-confirm.order-item.row",
-      "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-4",
-      "nodeId": "order-item",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-confirm.oi-img.image",
-      "pageKey": "page-confirm",
-      "nodeId": "oi-img",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "业务视觉元素"
-    },
-    {
-      "slotKey": "page-confirm.oi-info.stack",
-      "pageKey": "page-confirm",
-      "nodeId": "oi-info",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "招牌红烧肉饭 ×1"
-    },
-    {
-      "slotKey": "page-confirm.oi-name.text",
-      "pageKey": "page-confirm",
-      "nodeId": "oi-name",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "招牌红烧肉饭 ×1"
-    },
-    {
-      "slotKey": "page-confirm.oi-price.text",
-      "pageKey": "page-confirm",
-      "nodeId": "oi-price",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
+      "aiRole": "product_price",
       "label": "¥28"
     },
     {
-      "slotKey": "page-confirm.order-remark.panel",
+      "slotKey": "page-confirm.food-ordering-row-88.row",
       "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-5",
-      "nodeId": "order-remark",
-      "component": "core.panel",
+      "regionKey": "page-confirm.item",
+      "nodeId": "food-ordering-row-88",
+      "component": "core.row",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "wrap",
+        "justify",
+        "align",
+        "tone"
       ],
-      "label": "备注"
+      "aiRole": "row",
+      "label": "菌菇鸡汤面"
     },
     {
-      "slotKey": "page-confirm.remark-label.text",
+      "slotKey": "page-confirm.food-ordering-image-83.image",
       "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-5",
-      "nodeId": "remark-label",
+      "regionKey": "page-confirm.item",
+      "nodeId": "food-ordering-image-83",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "food-ordering-image-83"
+    },
+    {
+      "slotKey": "page-confirm.food-ordering-stack-86.stack",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item",
+      "nodeId": "food-ordering-stack-86",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "菌菇鸡汤面"
+    },
+    {
+      "slotKey": "page-confirm.food-ordering-text-84.text",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item",
+      "nodeId": "food-ordering-text-84",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "备注"
+      "aiRole": "text",
+      "label": "菌菇鸡汤面"
     },
     {
-      "slotKey": "page-confirm.remark-input.text",
+      "slotKey": "page-confirm.food-ordering-text-85.text",
       "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-5",
-      "nodeId": "remark-input",
+      "regionKey": "page-confirm.item",
+      "nodeId": "food-ordering-text-85",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "请填写备注信息..."
+      "aiRole": "text",
+      "label": "标准份  × 1"
     },
     {
-      "slotKey": "page-confirm.order-submit.button",
+      "slotKey": "page-confirm.food-ordering-text-87.text",
       "pageKey": "page-confirm",
-      "regionKey": "page-confirm.k-60",
-      "nodeId": "order-submit",
+      "regionKey": "page-confirm.item",
+      "nodeId": "food-ordering-text-87",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥24"
+    },
+    {
+      "slotKey": "page-confirm.food-ordering-row-92.row",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item-2",
+      "nodeId": "food-ordering-row-92",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "餐具数量"
+    },
+    {
+      "slotKey": "page-confirm.food-ordering-text-90.text",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item-2",
+      "nodeId": "food-ordering-text-90",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "餐具数量"
+    },
+    {
+      "slotKey": "page-confirm.food-ordering-text-91.text",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item-2",
+      "nodeId": "food-ordering-text-91",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "2 份"
+    },
+    {
+      "slotKey": "page-confirm.food-ordering-row-95.row",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item-3",
+      "nodeId": "food-ordering-row-95",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "实付金额"
+    },
+    {
+      "slotKey": "page-confirm.food-ordering-text-93.text",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item-3",
+      "nodeId": "food-ordering-text-93",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "实付金额"
+    },
+    {
+      "slotKey": "page-confirm.food-ordering-text-94.text",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item-3",
+      "nodeId": "food-ordering-text-94",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥49"
+    },
+    {
+      "slotKey": "page-confirm.food-ordering-button-96.button",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.item-4",
+      "nodeId": "food-ordering-button-96",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -1494,128 +1628,59 @@
         "disabled",
         "icon"
       ],
-      "label": "提交订单 ¥60"
+      "aiRole": "secondary_action",
+      "label": "返回购物车"
     },
     {
-      "slotKey": "page-confirm.page-confirm-bottom-tabs.tabs",
+      "slotKey": "page-confirm.food-ordering-button-97.button",
       "pageKey": "page-confirm",
-      "nodeId": "page-confirm-bottom-tabs",
-      "component": "core.tabs",
+      "regionKey": "page-confirm.k-49",
+      "nodeId": "food-ordering-button-97",
+      "component": "core.button",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "label",
+        "variant",
+        "active",
+        "disabled",
+        "icon"
       ],
-      "label": "page-confirm-bottom-tabs"
+      "aiRole": "primary_cta",
+      "label": "提交订单 · ¥49"
     },
     {
       "slotKey": "page-tracking.page-tracking-screen.screen",
       "pageKey": "page-tracking",
+      "regionKey": "page-tracking",
       "nodeId": "page-tracking-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "配送追踪"
+      "aiRole": "page_header",
+      "label": "配送进度"
     },
     {
-      "slotKey": "page-tracking.tracking-header.panel",
+      "slotKey": "page-tracking.food-ordering-grid-104.grid",
       "pageKey": "page-tracking",
-      "regionKey": "page-tracking.item-2",
-      "nodeId": "tracking-header",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "配送追踪"
-    },
-    {
-      "slotKey": "page-tracking.tracking-title.text",
-      "pageKey": "page-tracking",
-      "regionKey": "page-tracking.item-2",
-      "nodeId": "tracking-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "配送追踪"
-    },
-    {
-      "slotKey": "page-tracking.tracking-map.panel",
-      "pageKey": "page-tracking",
-      "regionKey": "page-tracking.item-3",
-      "nodeId": "tracking-map",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "地图区域"
-    },
-    {
-      "slotKey": "page-tracking.map-text.text",
-      "pageKey": "page-tracking",
-      "regionKey": "page-tracking.item-3",
-      "nodeId": "map-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "地图区域"
-    },
-    {
-      "slotKey": "page-tracking.tracking-status.panel",
-      "pageKey": "page-tracking",
-      "regionKey": "page-tracking.item-4",
-      "nodeId": "tracking-status",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "骑手正在赶往商家"
-    },
-    {
-      "slotKey": "page-tracking.status-title.text",
-      "pageKey": "page-tracking",
-      "regionKey": "page-tracking.item-4",
-      "nodeId": "status-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "骑手正在赶往商家"
-    },
-    {
-      "slotKey": "page-tracking.rider-info.row",
-      "pageKey": "page-tracking",
-      "regionKey": "page-tracking.item-4",
-      "nodeId": "rider-info",
-      "component": "core.row",
+      "regionKey": "page-tracking.k-12-20",
+      "nodeId": "food-ordering-grid-104",
+      "component": "core.grid",
       "editableProps": [
         "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
+        "columns"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "grid",
+      "label": "预计 12:20 送达"
     },
     {
-      "slotKey": "page-tracking.rider-avatar.image",
+      "slotKey": "page-tracking.food-ordering-image-102.image",
       "pageKey": "page-tracking",
-      "nodeId": "rider-avatar",
+      "regionKey": "page-tracking.k-12-20",
+      "nodeId": "food-ordering-image-102",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -1624,24 +1689,257 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "image",
+      "label": "food-ordering-image-102"
     },
     {
-      "slotKey": "page-tracking.rider-name.text",
+      "slotKey": "page-tracking.food-ordering-stack-103.stack",
       "pageKey": "page-tracking",
-      "nodeId": "rider-name",
+      "regionKey": "page-tracking.k-12-20",
+      "nodeId": "food-ordering-stack-103",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "预计 12:20 送达"
+    },
+    {
+      "slotKey": "page-tracking.food-ordering-text-99.text",
+      "pageKey": "page-tracking",
+      "regionKey": "page-tracking.k-12-20",
+      "nodeId": "food-ordering-text-99",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "骑手 王师傅"
+      "aiRole": "text",
+      "label": "预计 12:20 送达"
     },
     {
-      "slotKey": "page-tracking.rider-call.image",
+      "slotKey": "page-tracking.food-ordering-text-100.text",
       "pageKey": "page-tracking",
-      "nodeId": "rider-call",
+      "regionKey": "page-tracking.k-12-20",
+      "nodeId": "food-ordering-text-100",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "骑手正在配送"
+    },
+    {
+      "slotKey": "page-tracking.food-ordering-text-101.text",
+      "pageKey": "page-tracking",
+      "regionKey": "page-tracking.k-12-20",
+      "nodeId": "food-ordering-text-101",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "距离你还有 1.2 公里"
+    },
+    {
+      "slotKey": "page-tracking.food-ordering-stack-115.stack",
+      "pageKey": "page-tracking",
+      "regionKey": "page-tracking.k-12-03",
+      "nodeId": "food-ordering-stack-115",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "12:03"
+    },
+    {
+      "slotKey": "page-tracking.food-ordering-progress-105.progress",
+      "pageKey": "page-tracking",
+      "regionKey": "page-tracking.k-12-03",
+      "nodeId": "food-ordering-progress-105",
+      "component": "core.progress",
+      "editableProps": [
+        "value",
+        "max",
+        "tone"
+      ],
+      "aiRole": "progress",
+      "label": "food-ordering-progress-105"
+    },
+    {
+      "slotKey": "page-tracking.food-ordering-row-108.row",
+      "pageKey": "page-tracking",
+      "regionKey": "page-tracking.k-12-03",
+      "nodeId": "food-ordering-row-108",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "12:03"
+    },
+    {
+      "slotKey": "page-tracking.food-ordering-text-106.text",
+      "pageKey": "page-tracking",
+      "regionKey": "page-tracking.k-12-03",
+      "nodeId": "food-ordering-text-106",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "12:03"
+    },
+    {
+      "slotKey": "page-tracking.food-ordering-text-107.text",
+      "pageKey": "page-tracking",
+      "regionKey": "page-tracking.k-12-03",
+      "nodeId": "food-ordering-text-107",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "骑手已取餐"
+    },
+    {
+      "slotKey": "page-tracking.food-ordering-row-111.row",
+      "pageKey": "page-tracking",
+      "regionKey": "page-tracking.k-12-03",
+      "nodeId": "food-ordering-row-111",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "11:54"
+    },
+    {
+      "slotKey": "page-tracking.food-ordering-text-109.text",
+      "pageKey": "page-tracking",
+      "regionKey": "page-tracking.k-12-03",
+      "nodeId": "food-ordering-text-109",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "11:54"
+    },
+    {
+      "slotKey": "page-tracking.food-ordering-text-110.text",
+      "pageKey": "page-tracking",
+      "regionKey": "page-tracking.k-12-03",
+      "nodeId": "food-ordering-text-110",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "商家开始制作"
+    },
+    {
+      "slotKey": "page-tracking.food-ordering-row-114.row",
+      "pageKey": "page-tracking",
+      "regionKey": "page-tracking.k-12-03",
+      "nodeId": "food-ordering-row-114",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "11:52"
+    },
+    {
+      "slotKey": "page-tracking.food-ordering-text-112.text",
+      "pageKey": "page-tracking",
+      "regionKey": "page-tracking.k-12-03",
+      "nodeId": "food-ordering-text-112",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "11:52"
+    },
+    {
+      "slotKey": "page-tracking.food-ordering-text-113.text",
+      "pageKey": "page-tracking",
+      "regionKey": "page-tracking.k-12-03",
+      "nodeId": "food-ordering-text-113",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "订单已提交"
+    },
+    {
+      "slotKey": "page-tracking.food-ordering-stack-128.stack",
+      "pageKey": "page-tracking",
+      "regionKey": "page-tracking.item",
+      "nodeId": "food-ordering-stack-128",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "招牌牛肉面"
+    },
+    {
+      "slotKey": "page-tracking.food-ordering-row-121.row",
+      "pageKey": "page-tracking",
+      "regionKey": "page-tracking.item",
+      "nodeId": "food-ordering-row-121",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "招牌牛肉面"
+    },
+    {
+      "slotKey": "page-tracking.food-ordering-image-116.image",
+      "pageKey": "page-tracking",
+      "regionKey": "page-tracking.item",
+      "nodeId": "food-ordering-image-116",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -1650,39 +1948,69 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "图标"
+      "aiRole": "image",
+      "label": "food-ordering-image-116"
     },
     {
-      "slotKey": "page-tracking.tracking-timeline.panel",
+      "slotKey": "page-tracking.food-ordering-stack-119.stack",
       "pageKey": "page-tracking",
-      "regionKey": "page-tracking.item-5",
-      "nodeId": "tracking-timeline",
-      "component": "core.panel",
+      "regionKey": "page-tracking.item",
+      "nodeId": "food-ordering-stack-119",
+      "component": "core.stack",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "订单状态"
+      "aiRole": "stack",
+      "label": "招牌牛肉面"
     },
     {
-      "slotKey": "page-tracking.timeline-title.text",
+      "slotKey": "page-tracking.food-ordering-text-117.text",
       "pageKey": "page-tracking",
-      "regionKey": "page-tracking.item-5",
-      "nodeId": "timeline-title",
+      "regionKey": "page-tracking.item",
+      "nodeId": "food-ordering-text-117",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "订单状态"
+      "aiRole": "text",
+      "label": "招牌牛肉面"
     },
     {
-      "slotKey": "page-tracking.timeline-1.row",
+      "slotKey": "page-tracking.food-ordering-text-118.text",
       "pageKey": "page-tracking",
-      "regionKey": "page-tracking.item-5",
-      "nodeId": "timeline-1",
+      "regionKey": "page-tracking.item",
+      "nodeId": "food-ordering-text-118",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "标准份  × 1"
+    },
+    {
+      "slotKey": "page-tracking.food-ordering-text-120.text",
+      "pageKey": "page-tracking",
+      "regionKey": "page-tracking.item",
+      "nodeId": "food-ordering-text-120",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "product_price",
+      "label": "¥28"
+    },
+    {
+      "slotKey": "page-tracking.food-ordering-row-127.row",
+      "pageKey": "page-tracking",
+      "regionKey": "page-tracking.item",
+      "nodeId": "food-ordering-row-127",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1691,110 +2019,85 @@
         "align",
         "tone"
       ],
-      "label": "骑手已接单"
+      "aiRole": "row",
+      "label": "菌菇鸡汤面"
     },
     {
-      "slotKey": "page-tracking.t1-dot.panel",
+      "slotKey": "page-tracking.food-ordering-image-122.image",
       "pageKey": "page-tracking",
-      "nodeId": "t1-dot",
-      "component": "core.panel",
+      "regionKey": "page-tracking.item",
+      "nodeId": "food-ordering-image-122",
+      "component": "core.image",
       "editableProps": [
-        "tone",
-        "gap",
-        "title"
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
       ],
-      "label": "t1-dot"
+      "aiRole": "image",
+      "label": "food-ordering-image-122"
     },
     {
-      "slotKey": "page-tracking.t1-content.stack",
+      "slotKey": "page-tracking.food-ordering-stack-125.stack",
       "pageKey": "page-tracking",
-      "nodeId": "t1-content",
+      "regionKey": "page-tracking.item",
+      "nodeId": "food-ordering-stack-125",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "骑手已接单"
+      "aiRole": "stack",
+      "label": "菌菇鸡汤面"
     },
     {
-      "slotKey": "page-tracking.t1-text.text",
+      "slotKey": "page-tracking.food-ordering-text-123.text",
       "pageKey": "page-tracking",
-      "nodeId": "t1-text",
+      "regionKey": "page-tracking.item",
+      "nodeId": "food-ordering-text-123",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "骑手已接单"
+      "aiRole": "text",
+      "label": "菌菇鸡汤面"
     },
     {
-      "slotKey": "page-tracking.t1-time.text",
+      "slotKey": "page-tracking.food-ordering-text-124.text",
       "pageKey": "page-tracking",
-      "nodeId": "t1-time",
+      "regionKey": "page-tracking.item",
+      "nodeId": "food-ordering-text-124",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "14:30"
+      "aiRole": "text",
+      "label": "标准份  × 1"
     },
     {
-      "slotKey": "page-tracking.timeline-2.row",
+      "slotKey": "page-tracking.food-ordering-text-126.text",
       "pageKey": "page-tracking",
-      "regionKey": "page-tracking.item-5",
-      "nodeId": "timeline-2",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "订单已送达"
-    },
-    {
-      "slotKey": "page-tracking.t2-dot.panel",
-      "pageKey": "page-tracking",
-      "nodeId": "t2-dot",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "t2-dot"
-    },
-    {
-      "slotKey": "page-tracking.t2-content.stack",
-      "pageKey": "page-tracking",
-      "nodeId": "t2-content",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "订单已送达"
-    },
-    {
-      "slotKey": "page-tracking.t2-text.text",
-      "pageKey": "page-tracking",
-      "nodeId": "t2-text",
+      "regionKey": "page-tracking.item",
+      "nodeId": "food-ordering-text-126",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "订单已送达"
+      "aiRole": "product_price",
+      "label": "¥24"
     },
     {
-      "slotKey": "page-tracking.page-tracking-primary-action.button",
+      "slotKey": "page-tracking.food-ordering-button-129.button",
       "pageKey": "page-tracking",
-      "regionKey": "page-tracking.item-6",
-      "nodeId": "page-tracking-primary-action",
+      "regionKey": "page-tracking.item-2",
+      "nodeId": "food-ordering-button-129",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -1803,18 +2106,8 @@
         "disabled",
         "icon"
       ],
-      "label": "继续下单"
-    },
-    {
-      "slotKey": "page-tracking.page-tracking-bottom-tabs.tabs",
-      "pageKey": "page-tracking",
-      "nodeId": "page-tracking-bottom-tabs",
-      "component": "core.tabs",
-      "editableProps": [
-        "tabs",
-        "activeTab"
-      ],
-      "label": "page-tracking-bottom-tabs"
+      "aiRole": "secondary_action",
+      "label": "返回菜单"
     }
   ],
   "patterns": [
@@ -1822,29 +2115,36 @@
       "patternKey": "page-menu.item.pattern",
       "pageKey": "page-menu",
       "regionKey": "page-menu.item",
-      "sourceRootNodeId": "food-store-top",
-      "parentNodeId": "food-store-status",
-      "itemAlias": "core.row",
+      "sourceRootNodeId": "food-ordering-stack-4",
+      "parentNodeId": "food-ordering-row-5",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-menu.food-store-logo.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "food-store-name",
-          "slotKey": "page-menu.food-store-name.text",
+          "fieldKey": "food-ordering-text-2",
+          "slotKey": "page-menu.food-ordering-text-2.text",
           "prop": "text"
         },
         {
-          "fieldKey": "food-store-meta",
-          "slotKey": "page-menu.food-store-meta.text",
+          "fieldKey": "food-ordering-text-3",
+          "slotKey": "page-menu.food-ordering-text-3.text",
           "prop": "text"
-        },
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-menu.k-40-6.pattern",
+      "pageKey": "page-menu",
+      "regionKey": "page-menu.k-40-6",
+      "sourceRootNodeId": "food-ordering-text-6",
+      "parentNodeId": "food-ordering-row-8",
+      "itemAlias": "core.text",
+      "fields": [
         {
-          "fieldKey": "label",
-          "slotKey": "page-menu.food-store-open.tag",
-          "prop": "label"
+          "fieldKey": "food-ordering-text-6",
+          "slotKey": "page-menu.food-ordering-text-6.text",
+          "prop": "text"
         }
       ],
       "minItems": 0,
@@ -1854,33 +2154,13 @@
       "patternKey": "page-menu.item.pattern-2",
       "pageKey": "page-menu",
       "regionKey": "page-menu.item-2",
-      "sourceRootNodeId": "food-category-rail",
-      "parentNodeId": "food-order-layout",
-      "itemAlias": "core.stack",
+      "sourceRootNodeId": "food-ordering-text-9",
+      "parentNodeId": "food-ordering-row-11",
+      "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "food-cat-text-0",
-          "slotKey": "page-menu.food-cat-text-0.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "food-cat-text-1",
-          "slotKey": "page-menu.food-cat-text-1.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "food-cat-text-2",
-          "slotKey": "page-menu.food-cat-text-2.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "food-cat-text-3",
-          "slotKey": "page-menu.food-cat-text-3.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "food-cat-text-4",
-          "slotKey": "page-menu.food-cat-text-4.text",
+          "fieldKey": "food-ordering-text-9",
+          "slotKey": "page-menu.food-ordering-text-9.text",
           "prop": "text"
         }
       ],
@@ -1888,22 +2168,118 @@
       "maxItems": 50
     },
     {
-      "patternKey": "page-menu.k-3-76.pattern",
+      "patternKey": "page-menu.item.pattern-3",
       "pageKey": "page-menu",
-      "regionKey": "page-menu.k-3-76",
-      "sourceRootNodeId": "food-cart-dock-row",
-      "parentNodeId": "food-cart-dock",
-      "itemAlias": "core.row",
+      "regionKey": "page-menu.item-3",
+      "sourceRootNodeId": "food-ordering-stack-18",
+      "parentNodeId": "food-ordering-row-19",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "food-cart-summary",
-          "slotKey": "page-menu.food-cart-summary.text",
+          "fieldKey": "food-ordering-text-13",
+          "slotKey": "page-menu.food-ordering-text-13.text",
           "prop": "text"
         },
         {
-          "fieldKey": "label",
-          "slotKey": "page-menu.food-cart-submit.button",
-          "prop": "label"
+          "fieldKey": "food-ordering-text-14",
+          "slotKey": "page-menu.food-ordering-text-14.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "food-ordering-text-15",
+          "slotKey": "page-menu.food-ordering-text-15.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "food-ordering-text-16",
+          "slotKey": "page-menu.food-ordering-text-16.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-menu.item.pattern-4",
+      "pageKey": "page-menu",
+      "regionKey": "page-menu.item-4",
+      "sourceRootNodeId": "food-ordering-stack-26",
+      "parentNodeId": "food-ordering-row-27",
+      "itemAlias": "core.stack",
+      "fields": [
+        {
+          "fieldKey": "food-ordering-text-21",
+          "slotKey": "page-menu.food-ordering-text-21.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "food-ordering-text-22",
+          "slotKey": "page-menu.food-ordering-text-22.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "food-ordering-text-23",
+          "slotKey": "page-menu.food-ordering-text-23.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "food-ordering-text-24",
+          "slotKey": "page-menu.food-ordering-text-24.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-menu.item.pattern-5",
+      "pageKey": "page-menu",
+      "regionKey": "page-menu.item-5",
+      "sourceRootNodeId": "food-ordering-stack-34",
+      "parentNodeId": "food-ordering-row-35",
+      "itemAlias": "core.stack",
+      "fields": [
+        {
+          "fieldKey": "food-ordering-text-29",
+          "slotKey": "page-menu.food-ordering-text-29.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "food-ordering-text-30",
+          "slotKey": "page-menu.food-ordering-text-30.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "food-ordering-text-31",
+          "slotKey": "page-menu.food-ordering-text-31.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "food-ordering-text-32",
+          "slotKey": "page-menu.food-ordering-text-32.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-menu.k-49.pattern",
+      "pageKey": "page-menu",
+      "regionKey": "page-menu.k-49",
+      "sourceRootNodeId": "food-ordering-stack-38",
+      "parentNodeId": "food-ordering-row-40",
+      "itemAlias": "core.stack",
+      "fields": [
+        {
+          "fieldKey": "food-ordering-text-36",
+          "slotKey": "page-menu.food-ordering-text-36.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "food-ordering-text-37",
+          "slotKey": "page-menu.food-ordering-text-37.text",
+          "prop": "text"
         }
       ],
       "minItems": 0,
@@ -1912,14 +2288,14 @@
     {
       "patternKey": "page-cart.item.pattern",
       "pageKey": "page-cart",
-      "regionKey": "page-cart.item-2",
-      "sourceRootNodeId": "cart-title",
-      "parentNodeId": "cart-header",
+      "regionKey": "page-cart.item",
+      "sourceRootNodeId": "food-ordering-text-42",
+      "parentNodeId": "food-ordering-row-44",
       "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "cart-title",
-          "slotKey": "page-cart.cart-title.text",
+          "fieldKey": "food-ordering-text-42",
+          "slotKey": "page-cart.food-ordering-text-42.text",
           "prop": "text"
         }
       ],
@@ -1929,40 +2305,30 @@
     {
       "patternKey": "page-cart.item.pattern-2",
       "pageKey": "page-cart",
-      "regionKey": "page-cart.item-3",
-      "sourceRootNodeId": "cart-item-1",
-      "parentNodeId": "cart-items",
+      "regionKey": "page-cart.item-2",
+      "sourceRootNodeId": "food-ordering-row-50",
+      "parentNodeId": "food-ordering-stack-57",
       "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-cart.ci1-img.image",
-          "prop": "alt"
+          "fieldKey": "src",
+          "slotKey": "page-cart.food-ordering-image-45.image",
+          "prop": "src"
         },
         {
-          "fieldKey": "ci1-name",
-          "slotKey": "page-cart.ci1-name.text",
+          "fieldKey": "food-ordering-text-46",
+          "slotKey": "page-cart.food-ordering-text-46.text",
           "prop": "text"
         },
         {
-          "fieldKey": "ci1-price",
-          "slotKey": "page-cart.ci1-price.text",
+          "fieldKey": "food-ordering-text-47",
+          "slotKey": "page-cart.food-ordering-text-47.text",
           "prop": "text"
         },
         {
-          "fieldKey": "alt",
-          "slotKey": "page-cart.minus-icon.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "ci1-num",
-          "slotKey": "page-cart.ci1-num.text",
+          "fieldKey": "food-ordering-text-49",
+          "slotKey": "page-cart.food-ordering-text-49.text",
           "prop": "text"
-        },
-        {
-          "fieldKey": "alt",
-          "slotKey": "page-cart.plus-icon.image",
-          "prop": "alt"
         }
       ],
       "minItems": 0,
@@ -1971,19 +2337,36 @@
     {
       "patternKey": "page-cart.item.pattern-3",
       "pageKey": "page-cart",
-      "regionKey": "page-cart.item-4",
-      "sourceRootNodeId": "summary-row1",
-      "parentNodeId": "cart-summary",
+      "regionKey": "page-cart.item-3",
+      "sourceRootNodeId": "food-ordering-row-60",
+      "parentNodeId": "food-ordering-stack-70",
       "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "s1-label",
-          "slotKey": "page-cart.s1-label.text",
+          "fieldKey": "food-ordering-text-58",
+          "slotKey": "page-cart.food-ordering-text-58.text",
           "prop": "text"
         },
         {
-          "fieldKey": "s1-value",
-          "slotKey": "page-cart.s1-value.text",
+          "fieldKey": "food-ordering-text-59",
+          "slotKey": "page-cart.food-ordering-text-59.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-confirm.k-12-20.pattern",
+      "pageKey": "page-confirm",
+      "regionKey": "page-confirm.k-12-20",
+      "sourceRootNodeId": "food-ordering-text-73",
+      "parentNodeId": "food-ordering-stack-76",
+      "itemAlias": "core.text",
+      "fields": [
+        {
+          "fieldKey": "food-ordering-text-73",
+          "slotKey": "page-confirm.food-ordering-text-73.text",
           "prop": "text"
         }
       ],
@@ -1993,14 +2376,29 @@
     {
       "patternKey": "page-confirm.item.pattern",
       "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-2",
-      "sourceRootNodeId": "confirm-title",
-      "parentNodeId": "confirm-header",
-      "itemAlias": "core.text",
+      "regionKey": "page-confirm.item",
+      "sourceRootNodeId": "food-ordering-row-82",
+      "parentNodeId": "food-ordering-stack-89",
+      "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "confirm-title",
-          "slotKey": "page-confirm.confirm-title.text",
+          "fieldKey": "src",
+          "slotKey": "page-confirm.food-ordering-image-77.image",
+          "prop": "src"
+        },
+        {
+          "fieldKey": "food-ordering-text-78",
+          "slotKey": "page-confirm.food-ordering-text-78.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "food-ordering-text-79",
+          "slotKey": "page-confirm.food-ordering-text-79.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "food-ordering-text-81",
+          "slotKey": "page-confirm.food-ordering-text-81.text",
           "prop": "text"
         }
       ],
@@ -2010,29 +2408,14 @@
     {
       "patternKey": "page-confirm.item.pattern-2",
       "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-3",
-      "sourceRootNodeId": "addr-row",
-      "parentNodeId": "delivery-address",
-      "itemAlias": "core.row",
+      "regionKey": "page-confirm.item-2",
+      "sourceRootNodeId": "food-ordering-text-90",
+      "parentNodeId": "food-ordering-row-92",
+      "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-confirm.addr-icon.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "addr-name",
-          "slotKey": "page-confirm.addr-name.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "addr-detail",
-          "slotKey": "page-confirm.addr-detail.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "addr-arrow",
-          "slotKey": "page-confirm.addr-arrow.text",
+          "fieldKey": "food-ordering-text-90",
+          "slotKey": "page-confirm.food-ordering-text-90.text",
           "prop": "text"
         }
       ],
@@ -2042,24 +2425,14 @@
     {
       "patternKey": "page-confirm.item.pattern-3",
       "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-4",
-      "sourceRootNodeId": "order-item",
-      "parentNodeId": "order-items",
-      "itemAlias": "core.row",
+      "regionKey": "page-confirm.item-3",
+      "sourceRootNodeId": "food-ordering-text-93",
+      "parentNodeId": "food-ordering-row-95",
+      "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-confirm.oi-img.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "oi-name",
-          "slotKey": "page-confirm.oi-name.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "oi-price",
-          "slotKey": "page-confirm.oi-price.text",
+          "fieldKey": "food-ordering-text-93",
+          "slotKey": "page-confirm.food-ordering-text-93.text",
           "prop": "text"
         }
       ],
@@ -2067,16 +2440,48 @@
       "maxItems": 50
     },
     {
-      "patternKey": "page-confirm.item.pattern-4",
-      "pageKey": "page-confirm",
-      "regionKey": "page-confirm.item-5",
-      "sourceRootNodeId": "remark-label",
-      "parentNodeId": "order-remark",
-      "itemAlias": "core.text",
+      "patternKey": "page-tracking.k-12-20.pattern",
+      "pageKey": "page-tracking",
+      "regionKey": "page-tracking.k-12-20",
+      "sourceRootNodeId": "food-ordering-stack-103",
+      "parentNodeId": "food-ordering-grid-104",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "remark-label",
-          "slotKey": "page-confirm.remark-label.text",
+          "fieldKey": "food-ordering-text-99",
+          "slotKey": "page-tracking.food-ordering-text-99.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "food-ordering-text-100",
+          "slotKey": "page-tracking.food-ordering-text-100.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "food-ordering-text-101",
+          "slotKey": "page-tracking.food-ordering-text-101.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-tracking.k-12-03.pattern",
+      "pageKey": "page-tracking",
+      "regionKey": "page-tracking.k-12-03",
+      "sourceRootNodeId": "food-ordering-row-108",
+      "parentNodeId": "food-ordering-stack-115",
+      "itemAlias": "core.row",
+      "fields": [
+        {
+          "fieldKey": "food-ordering-text-106",
+          "slotKey": "page-tracking.food-ordering-text-106.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "food-ordering-text-107",
+          "slotKey": "page-tracking.food-ordering-text-107.text",
           "prop": "text"
         }
       ],
@@ -2086,80 +2491,29 @@
     {
       "patternKey": "page-tracking.item.pattern",
       "pageKey": "page-tracking",
-      "regionKey": "page-tracking.item-2",
-      "sourceRootNodeId": "tracking-title",
-      "parentNodeId": "tracking-header",
-      "itemAlias": "core.text",
-      "fields": [
-        {
-          "fieldKey": "tracking-title",
-          "slotKey": "page-tracking.tracking-title.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-tracking.item.pattern-2",
-      "pageKey": "page-tracking",
-      "regionKey": "page-tracking.item-3",
-      "sourceRootNodeId": "map-text",
-      "parentNodeId": "tracking-map",
-      "itemAlias": "core.text",
-      "fields": [
-        {
-          "fieldKey": "map-text",
-          "slotKey": "page-tracking.map-text.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-tracking.item.pattern-3",
-      "pageKey": "page-tracking",
-      "regionKey": "page-tracking.item-4",
-      "sourceRootNodeId": "rider-info",
-      "parentNodeId": "tracking-status",
+      "regionKey": "page-tracking.item",
+      "sourceRootNodeId": "food-ordering-row-121",
+      "parentNodeId": "food-ordering-stack-128",
       "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-tracking.rider-avatar.image",
-          "prop": "alt"
+          "fieldKey": "src",
+          "slotKey": "page-tracking.food-ordering-image-116.image",
+          "prop": "src"
         },
         {
-          "fieldKey": "rider-name",
-          "slotKey": "page-tracking.rider-name.text",
+          "fieldKey": "food-ordering-text-117",
+          "slotKey": "page-tracking.food-ordering-text-117.text",
           "prop": "text"
         },
         {
-          "fieldKey": "alt",
-          "slotKey": "page-tracking.rider-call.image",
-          "prop": "alt"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-tracking.item.pattern-4",
-      "pageKey": "page-tracking",
-      "regionKey": "page-tracking.item-5",
-      "sourceRootNodeId": "timeline-1",
-      "parentNodeId": "tracking-timeline",
-      "itemAlias": "core.row",
-      "fields": [
-        {
-          "fieldKey": "t1-text",
-          "slotKey": "page-tracking.t1-text.text",
+          "fieldKey": "food-ordering-text-118",
+          "slotKey": "page-tracking.food-ordering-text-118.text",
           "prop": "text"
         },
         {
-          "fieldKey": "t1-time",
-          "slotKey": "page-tracking.t1-time.text",
+          "fieldKey": "food-ordering-text-120",
+          "slotKey": "page-tracking.food-ordering-text-120.text",
           "prop": "text"
         }
       ],
@@ -2172,7 +2526,7 @@
     "items": [
       {
         "key": "page-menu",
-        "label": "点餐首页",
+        "label": "巷口面馆",
         "pageKey": "page-menu",
         "pageId": "page-menu"
       },
@@ -2190,7 +2544,7 @@
       },
       {
         "key": "page-tracking",
-        "label": "配送追踪",
+        "label": "配送进度",
         "pageKey": "page-tracking",
         "pageId": "page-tracking"
       }
@@ -2198,32 +2552,49 @@
   },
   "constraints": {
     "devices": [
-      "miniapp",
       "mobile"
     ]
   },
   "styleProfile": {
     "colors": [
-      "#b45309",
-      "#92400e",
-      "#fcd34d",
-      "#2b2013",
-      "#6b5f51",
-      "#ece2d3",
-      "#fdf9f0",
+      "#18232e",
+      "#647182",
+      "#bc390f",
+      "#fffdfa",
       "#ffffff"
     ],
-    "fontSizes": [],
-    "fontWeights": [],
-    "spacing": [],
-    "radius": [],
-    "shadows": [],
+    "fontSizes": [
+      "10px"
+    ],
+    "fontWeights": [
+      "var(--app-font-weight-regular)",
+      "var(--app-font-weight-medium)",
+      "var(--app-font-weight-bold)"
+    ],
+    "spacing": [
+      "var(--app-space-1)",
+      "var(--app-space-2)",
+      "var(--app-space-3)",
+      "var(--app-space-4)",
+      "var(--app-space-6)",
+      "var(--app-space-8)",
+      "var(--app-space-12)"
+    ],
+    "radius": [
+      "10px"
+    ],
+    "shadows": [
+      "var(--app-shadow-xs)",
+      "var(--app-shadow-sm)",
+      "var(--app-shadow-md)",
+      "var(--app-shadow-lg)",
+      "var(--app-shadow-brand-md)"
+    ],
     "commonLayoutPatterns": [
-      "panel",
+      "button",
+      "grid",
       "row",
-      "biz-hero-banner",
-      "stack",
-      "button"
+      "stack"
     ]
   }
 }

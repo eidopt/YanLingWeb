@@ -1,5 +1,6 @@
 import { applyVisualAssetsToLayoutDocument } from '@shared/theme-layout/visualAssets';
 import { type CSSProperties, useEffect, useMemo, useState } from 'react';
+import { Box } from 'ui/base';
 import type { ThemeLayoutDocument, ThemeLayoutDocumentSource } from 'ui/layout/types';
 import { normalizeThemeLayoutDocument } from 'ui/layout/types';
 import { DynamicThemeRenderer, type DynamicThemeScreenPreset, useDynamicThemeRendererController } from 'ui/renderer';
@@ -128,9 +129,9 @@ function TemplatePreviewRenderer({
   });
 
   return (
-    <div style={template.runtime.cssVars} data-template-preview-renderer="true">
+    <Box style={template.runtime.cssVars} data-template-preview-renderer="true">
       <DynamicThemeRenderer controller={controller} />
-    </div>
+    </Box>
   );
 }
 
@@ -189,16 +190,16 @@ export function TemplatePreview({ file, device }: Props) {
   const error = state.file === file ? state.error : null;
 
   if (error) {
-    return <div style={{ padding: 20, color: '#c2410c', fontSize: 13 }}>Load failed: {error}</div>;
+    return <Box style={{ padding: 20, color: '#c2410c', fontSize: 13 }}>Load failed: {error}</Box>;
   }
 
   if (!template) {
-    return <div style={{ padding: 20, color: '#64748b', fontSize: 13 }}>Loading...</div>;
+    return <Box style={{ padding: 20, color: '#64748b', fontSize: 13 }}>Loading...</Box>;
   }
 
   return (
-    <div style={style}>
+    <Box style={style}>
       <TemplatePreviewRenderer template={template} device={device} />
-    </div>
+    </Box>
   );
 }

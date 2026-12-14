@@ -5,6 +5,7 @@ import type { AvatarProps } from '../propsTypes';
 import type { CoreNodeProps } from '../types';
 import styles from './AvatarNode.module.css';
 import { cx } from 'base/classname';
+import { Box, Image, Text } from 'ui/base';
 
 const sizeClassMap: Record<string, string> = {
   small: styles.avatarSmall,
@@ -27,11 +28,13 @@ export function AvatarNode({ props, nodeLayoutStyle }: CoreNodeProps<AvatarProps
   const fallbackChar = text.trim().charAt(0);
 
   return (
-    <div className={cx(styles.avatar, sizeClass, shapeClass)} style={nodeLayoutStyle}>
+    <Box className={cx(styles.avatar, sizeClass, shapeClass)} style={nodeLayoutStyle}>
       {src ? (
-        <img className={styles.img} src={src} alt={text || '头像'} />
+        <Image className={styles.img} src={src} alt={text || '头像'} />
       ) : fallbackChar ? (
-        <span className={styles.fallback}>{fallbackChar}</span>
+        <Text as="span" className={styles.fallback}>
+          {fallbackChar}
+        </Text>
       ) : (
         <svg
           className={styles.fallback}
@@ -49,6 +52,6 @@ export function AvatarNode({ props, nodeLayoutStyle }: CoreNodeProps<AvatarProps
           <circle cx="12" cy="8" r="4" />
         </svg>
       )}
-    </div>
+    </Box>
   );
 }

@@ -5,6 +5,7 @@ import { ConfigService } from '../config/config.service';
 import { AgentEvalController } from './agentEval.controller';
 import { AgentRunnerService } from './agentRunner.service';
 import type { AiService } from './ai.service';
+import type { AgentEvalRequestDto } from './dto/aiRequest.dto';
 
 const unusedAiService = {} as unknown as AiService;
 
@@ -54,7 +55,7 @@ function createHarness(): AgentEvalHarness {
   };
 }
 
-function createScenario(overrides: Partial<AgentEvalScenario> = {}): AgentEvalScenario {
+function createScenario(overrides: Partial<AgentEvalRequestDto> = {}): AgentEvalRequestDto {
   return {
     id: 'scenario-1',
     group: 'smoke',

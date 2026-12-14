@@ -8,12 +8,13 @@ import {
   sanitizeLayoutPatch,
 } from './aiEditInstructions.sanitize';
 import type { ApplyOneResult, EditorAiEditInstruction } from './aiEditInstructions.types';
+import { applyMobileNodeDefaults } from '@shared/agent/browser/editorInstructions';
+import { mergeNodeProps } from '@shared/theme-layout/mobileLayout';
 import {
   buildNodeFromDraft,
   cloneDocument,
   CONTAINER_ALIASES,
   createDraft,
-  createLibrarySampleChildren,
   descriptorForAlias,
   findNode,
   findParentId,
@@ -68,37 +69,6 @@ function canInsertIntoParent(document: ThemeLayoutDocument, parentId: string) {
   return Boolean(parent && CONTAINER_ALIASES.has(parent.alias));
 }
 
-function resolveInsertionParentId(
-  document: ThemeLayoutDocument,
-  instruction: Extract<EditorAiEditInstruction, { type: 'insert_node' }>,
-) {
-  if (
-    instruction.position === 'inside_end' &&
-    instruction.targetId &&
-    canInsertIntoParent(document, instruction.targetId)
-  ) {
-    return instruction.targetId;
-  }
-
-  if (instruction.parentId) {
-    return instruction.parentId;
-  }
-
-  if (instruction.targetId && instruction.position && instruction.position !== 'inside_end') {
-    const targetParentId = findParentId(document.layout, instruction.targetId);
-    if (targetParentId && canInsertIntoParent(document, targetParentId)) {
-      return targetParentId;
-    }
-  }
-
-  const requestedParentId = instruction.parentId ?? document.layout.id;
-  if (canInsertIntoParent(document, requestedParentId)) {
-    return requestedParentId;
-  }
-
-  return requestedParentId;
-}
-
 function buildInsertedNode(
   document: ThemeLayoutDocument,
   instruction: Extract<EditorAiEditInstruction, { type: 'insert_node' }>,
@@ -124,7 +94,17 @@ function buildInsertedNode(
     };
   }
 
-  const parentId = resolveInsertionParentId(document, instruction);
+  if (!instruction.parentId) {
+    return { error: '缺少唯一的插入容器，请选择明确的父节点。' };
+  }
+  const parentId = instruction.parentId;
+  if (
+    instruction.targetId &&
+    (instruction.position === 'before' || instruction.position === 'after') &&
+    findParentId(document.layout, instruction.targetId) !== parentId
+  ) {
+    return { error: c.missingTargetId(instruction.targetId) };
+  }
   if (!canInsertIntoParent(document, parentId)) {
     return { error: c.parentCannotReceiveChildren(parentId) };
   }
@@ -140,11 +120,7 @@ function buildInsertedNode(
   );
   draft.nodeId = instruction.nodeId;
 
-  const sampleChildren =
-    descriptor.alias === 'core.panel' || descriptor.alias === 'core.stack'
-      ? createLibrarySampleChildren(document, descriptor.alias)
-      : undefined;
-  const nextNode = buildNodeFromDraft(descriptor, draft, sampleChildren);
+  const nextNode = buildNodeFromDraft(descriptor, draft);
   const coerced = coerceProps(descriptor, instruction.props);
   if (coerced.errors.length) {
     return { error: coerced.errors.join(c.errorDelimiter) };
@@ -165,51 +141,8 @@ function buildInsertedNode(
     };
   }
 
+  applyMobileNodeDefaults(document.layout, nextNode, findNode(document.layout, parentId) ?? undefined);
   return { node: nextNode, parentId };
-}
-
-function applyRootScreenInsert(
-  document: ThemeLayoutDocument,
-  instruction: Extract<EditorAiEditInstruction, { type: 'insert_node' }>,
-): ApplyOneResult {
-  const descriptor = descriptorForAlias(document, 'core.screen');
-  if (!descriptor) {
-    return { document, error: c.missingComponentDescriptor('core.screen') };
-  }
-
-  const coerced = coerceProps(descriptor, instruction.props);
-  if (coerced.errors.length) {
-    return { document, error: coerced.errors.join(c.errorDelimiter) };
-  }
-
-  const nextDocument = cloneDocument(document);
-  nextDocument.layout.props = {
-    ...(nextDocument.layout.props ?? {}),
-    ...coerced.props,
-  };
-  nextDocument.layout.layout = {
-    ...nextDocument.layout.layout,
-    ...sanitizeLayoutPatch(instruction.layout),
-  };
-
-  const framePatch = sanitizeFramePatch(instruction.frame);
-  if (Object.keys(framePatch).length > 0) {
-    nextDocument.layout.layout.mode = 'absolute';
-    nextDocument.layout.frame = {
-      position: 'absolute',
-      ...nextDocument.layout.frame,
-      ...framePatch,
-    };
-  }
-
-  nextDocument.layout.children = [];
-  normalizeRootRows(nextDocument.layout);
-
-  return {
-    document: nextDocument,
-    message: c.updateCurrentCanvasWithNewPage,
-    selectedNodeId: instruction.select === false ? undefined : nextDocument.layout.id,
-  };
 }
 
 function applyInsertNode(
@@ -217,7 +150,7 @@ function applyInsertNode(
   instruction: Extract<EditorAiEditInstruction, { type: 'insert_node' }>,
 ): ApplyOneResult {
   if (instruction.alias === 'core.screen') {
-    return applyRootScreenInsert(document, instruction);
+    return { document, error: '新建页面请使用 create_page，无法向当前页面插入屏幕。' };
   }
 
   const built = buildInsertedNode(document, instruction);
@@ -269,7 +202,7 @@ function applyUpdateProps(
   }
 
   const nextDocument = updateNodeInDocument(document, instruction.nodeId, (draft) => {
-    draft.props = { ...(draft.props ?? {}), ...coerced.props };
+    draft.props = mergeNodeProps(draft.props, coerced.props);
   });
   if (!nextDocument) {
     return { document, error: c.cannotUpdateNode(instruction.nodeId) };
@@ -343,7 +276,7 @@ function moveNodeToParentEnd(document: ThemeLayoutDocument, nodeId: string, pare
   if (!currentParentId || !movingNode || !targetParent) {
     return null;
   }
-  if (!CONTAINER_ALIASES.has(targetParent.alias)) {
+  if (findNode(movingNode, parentId) || !CONTAINER_ALIASES.has(targetParent.alias)) {
     return null;
   }
 

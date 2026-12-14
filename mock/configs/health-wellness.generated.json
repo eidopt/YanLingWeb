@@ -1,27 +1,26 @@
 {
   "templateId": "health-wellness",
-  "templateVersion": "1",
+  "templateVersion": "2",
   "profileVersion": "1.0.0",
   "devices": [
-    "miniapp",
-    "mobile"
+    "desktop"
   ],
   "pages": [
     {
       "pageKey": "page-home",
       "pageId": "page-home",
       "pageKind": "home",
-      "name": "健康首页",
-      "description": "健康中心",
+      "name": "健康日记",
+      "description": "健康日记",
       "rootNodeId": "page-home-screen",
       "isDefault": true
     },
     {
       "pageKey": "page-trends",
       "pageId": "page-trends",
-      "pageKind": "detail",
-      "name": "趋势详情",
-      "description": "健康趋势",
+      "pageKind": "unknown",
+      "name": "步数趋势",
+      "description": "步数趋势",
       "rootNodeId": "page-trends-screen",
       "isDefault": false
     },
@@ -29,8 +28,8 @@
       "pageKey": "page-exercise",
       "pageId": "page-exercise",
       "pageKind": "unknown",
-      "name": "运动计划",
-      "description": "运动计划",
+      "name": "运动安排",
+      "description": "运动安排",
       "rootNodeId": "page-exercise-screen",
       "isDefault": false
     },
@@ -48,179 +47,162 @@
     {
       "regionKey": "page-home.item",
       "pageKey": "page-home",
-      "nodeId": "health-ring-summary",
-      "name": "今日健康环",
-      "sectionKind": "panel",
+      "nodeId": "health-wellness-row-3",
+      "name": "今日活动",
+      "sectionKind": "row",
+      "replaceable": true
+    },
+    {
+      "regionKey": "page-home.k-80",
+      "pageKey": "page-home",
+      "nodeId": "health-wellness-row-12",
+      "name": "80%",
+      "sectionKind": "row",
       "replaceable": true
     },
     {
       "regionKey": "page-home.item-2",
       "pageKey": "page-home",
-      "nodeId": "health-plan-card",
-      "name": "今天的计划",
-      "sectionKind": "panel",
+      "nodeId": "health-wellness-grid-21",
+      "name": "昨夜睡眠",
+      "sectionKind": "grid",
       "replaceable": true
     },
     {
       "regionKey": "page-home.item-3",
       "pageKey": "page-home",
-      "nodeId": "health-consult-row",
-      "name": "医生头像",
-      "sectionKind": "row",
+      "nodeId": "health-wellness-stack-31",
+      "name": "运动安排",
+      "sectionKind": "stack",
       "replaceable": true
     },
     {
       "regionKey": "page-home.item-4",
       "pageKey": "page-home",
-      "nodeId": "health-main-action",
-      "name": "开始今日计划",
-      "sectionKind": "button",
-      "replaceable": false
-    },
-    {
-      "regionKey": "page-trends.item",
-      "pageKey": "page-trends",
-      "nodeId": "page-trends-hero-banner",
-      "name": "趋势详情",
-      "sectionKind": "biz-hero-banner",
-      "replaceable": false
-    },
-    {
-      "regionKey": "page-trends.item-2",
-      "pageKey": "page-trends",
-      "nodeId": "trends-header",
-      "name": "健康趋势",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-trends.item-3",
-      "pageKey": "page-trends",
-      "nodeId": "trends-tabs",
-      "name": "本周",
+      "nodeId": "health-wellness-row-37",
+      "name": "健康咨询",
       "sectionKind": "row",
       "replaceable": true
     },
     {
-      "regionKey": "page-trends.item-4",
+      "regionKey": "page-home.health-wellness-tabbar-38",
+      "pageKey": "page-home",
+      "nodeId": "health-wellness-tabbar-38",
+      "name": "health-wellness-tabbar-38",
+      "sectionKind": "tabbar",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-trends.k-7",
       "pageKey": "page-trends",
-      "nodeId": "trends-chart",
-      "name": "步数趋势",
-      "sectionKind": "panel",
+      "nodeId": "health-wellness-stack-43",
+      "name": "近 7 天平均",
+      "sectionKind": "stack",
       "replaceable": true
     },
     {
-      "regionKey": "page-trends.k-7-856",
+      "regionKey": "page-trends.item",
       "pageKey": "page-trends",
-      "nodeId": "trends-summary",
-      "name": "7,856",
+      "nodeId": "health-wellness-stack-73",
+      "name": "本周步数",
+      "sectionKind": "stack",
+      "replaceable": true
+    },
+    {
+      "regionKey": "page-trends.health-wellness-tabbar-74",
+      "pageKey": "page-trends",
+      "nodeId": "health-wellness-tabbar-74",
+      "name": "health-wellness-tabbar-74",
+      "sectionKind": "tabbar",
+      "replaceable": false
+    },
+    {
+      "regionKey": "page-exercise.k-2-3",
+      "pageKey": "page-exercise",
+      "nodeId": "health-wellness-grid-80",
+      "name": "已完成 2 项   /   共 3 项",
       "sectionKind": "grid",
       "replaceable": true
     },
     {
-      "regionKey": "page-trends.item-5",
-      "pageKey": "page-trends",
-      "nodeId": "page-trends-primary-action",
-      "name": "查看计划",
-      "sectionKind": "button",
-      "replaceable": false
-    },
-    {
       "regionKey": "page-exercise.item",
       "pageKey": "page-exercise",
-      "nodeId": "page-exercise-hero-banner",
-      "name": "运动计划",
-      "sectionKind": "biz-hero-banner",
+      "nodeId": "health-wellness-stack-96",
+      "name": "晨间拉伸",
+      "sectionKind": "stack",
+      "replaceable": true
+    },
+    {
+      "regionKey": "page-exercise.health-wellness-tabbar-97",
+      "pageKey": "page-exercise",
+      "nodeId": "health-wellness-tabbar-97",
+      "name": "health-wellness-tabbar-97",
+      "sectionKind": "tabbar",
       "replaceable": false
-    },
-    {
-      "regionKey": "page-exercise.item-2",
-      "pageKey": "page-exercise",
-      "nodeId": "exercise-header",
-      "name": "运动计划",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-exercise.item-3",
-      "pageKey": "page-exercise",
-      "nodeId": "exercise-today",
-      "name": "今日计划",
-      "sectionKind": "panel",
-      "replaceable": true
-    },
-    {
-      "regionKey": "page-exercise.item-4",
-      "pageKey": "page-exercise",
-      "nodeId": "exercise-weekly",
-      "name": "本周运动",
-      "sectionKind": "panel",
-      "replaceable": true
     },
     {
       "regionKey": "page-consult.item",
       "pageKey": "page-consult",
-      "nodeId": "page-consult-hero-banner",
-      "name": "健康咨询",
-      "sectionKind": "biz-hero-banner",
+      "nodeId": "health-wellness-text-99",
+      "name": "我的预约",
+      "sectionKind": "text",
       "replaceable": false
     },
     {
       "regionKey": "page-consult.item-2",
       "pageKey": "page-consult",
-      "nodeId": "consult-header",
-      "name": "健康咨询",
-      "sectionKind": "panel",
+      "nodeId": "health-wellness-stack-111",
+      "name": "全科门诊",
+      "sectionKind": "stack",
       "replaceable": true
     },
     {
       "regionKey": "page-consult.item-3",
       "pageKey": "page-consult",
-      "nodeId": "consult-categories",
-      "name": "图标",
-      "sectionKind": "grid",
-      "replaceable": true
+      "nodeId": "health-wellness-text-112",
+      "name": "历史记录",
+      "sectionKind": "text",
+      "replaceable": false
     },
     {
       "regionKey": "page-consult.item-4",
       "pageKey": "page-consult",
-      "nodeId": "consult-doctors",
-      "name": "推荐医生",
-      "sectionKind": "panel",
+      "nodeId": "health-wellness-stack-125",
+      "name": "口腔科",
+      "sectionKind": "stack",
       "replaceable": true
+    },
+    {
+      "regionKey": "page-consult.health-wellness-tabbar-126",
+      "pageKey": "page-consult",
+      "nodeId": "health-wellness-tabbar-126",
+      "name": "health-wellness-tabbar-126",
+      "sectionKind": "tabbar",
+      "replaceable": false
     }
   ],
   "slots": [
     {
       "slotKey": "page-home.page-home-screen.screen",
       "pageKey": "page-home",
+      "regionKey": "page-home",
       "nodeId": "page-home-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "健康首页"
+      "aiRole": "page_header",
+      "label": "健康日记"
     },
     {
-      "slotKey": "page-home.health-ring-summary.panel",
+      "slotKey": "page-home.health-wellness-row-3.row",
       "pageKey": "page-home",
       "regionKey": "page-home.item",
-      "nodeId": "health-ring-summary",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "今日健康环"
-    },
-    {
-      "slotKey": "page-home.health-ring-top.row",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item",
-      "nodeId": "health-ring-top",
+      "nodeId": "health-wellness-row-3",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -229,329 +211,303 @@
         "align",
         "tone"
       ],
-      "label": "今日健康环"
+      "aiRole": "row",
+      "label": "今日活动"
     },
     {
-      "slotKey": "page-home.health-ring-title.text",
+      "slotKey": "page-home.health-wellness-text-1.text",
       "pageKey": "page-home",
-      "nodeId": "health-ring-title",
+      "regionKey": "page-home.item",
+      "nodeId": "health-wellness-text-1",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "今日健康环"
+      "aiRole": "section_header",
+      "label": "今日活动"
     },
     {
-      "slotKey": "page-home.health-ring-tag.tag",
-      "pageKey": "page-home",
-      "nodeId": "health-ring-tag",
-      "component": "core.tag",
-      "editableProps": [
-        "label",
-        "tone"
-      ],
-      "label": "良好"
-    },
-    {
-      "slotKey": "page-home.health-ring-grid.grid",
+      "slotKey": "page-home.health-wellness-text-2.text",
       "pageKey": "page-home",
       "regionKey": "page-home.item",
-      "nodeId": "health-ring-grid",
+      "nodeId": "health-wellness-text-2",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "06 月 13 日   周日"
+    },
+    {
+      "slotKey": "page-home.health-wellness-row-12.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.k-80",
+      "nodeId": "health-wellness-row-12",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "80%"
+    },
+    {
+      "slotKey": "page-home.health-wellness-stack-6.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.k-80",
+      "nodeId": "health-wellness-stack-6",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "80%"
+    },
+    {
+      "slotKey": "page-home.health-wellness-stack-5.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.k-80",
+      "nodeId": "health-wellness-stack-5",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "80%"
+    },
+    {
+      "slotKey": "page-home.health-wellness-text-4.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.k-80",
+      "nodeId": "health-wellness-text-4",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "80%"
+    },
+    {
+      "slotKey": "page-home.health-wellness-stack-11.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.k-80",
+      "nodeId": "health-wellness-stack-11",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "步数   /   步"
+    },
+    {
+      "slotKey": "page-home.health-wellness-text-7.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.k-80",
+      "nodeId": "health-wellness-text-7",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "步数   /   步"
+    },
+    {
+      "slotKey": "page-home.health-wellness-text-8.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.k-80",
+      "nodeId": "health-wellness-text-8",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "6,420"
+    },
+    {
+      "slotKey": "page-home.health-wellness-text-9.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.k-80",
+      "nodeId": "health-wellness-text-9",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "目标 8,000 步"
+    },
+    {
+      "slotKey": "page-home.health-wellness-text-10.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.k-80",
+      "nodeId": "health-wellness-text-10",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "查看趋势  ›"
+    },
+    {
+      "slotKey": "page-home.health-wellness-grid-21.grid",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "health-wellness-grid-21",
       "component": "core.grid",
       "editableProps": [
         "gap",
         "columns"
       ],
-      "label": "8420"
+      "aiRole": "grid",
+      "label": "昨夜睡眠"
     },
     {
-      "slotKey": "page-home.health-ring-0.panel",
-      "pageKey": "page-home",
-      "nodeId": "health-ring-0",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "8420"
-    },
-    {
-      "slotKey": "page-home.health-ring-num-0.text",
-      "pageKey": "page-home",
-      "nodeId": "health-ring-num-0",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "8420"
-    },
-    {
-      "slotKey": "page-home.health-ring-label-0.text",
-      "pageKey": "page-home",
-      "nodeId": "health-ring-label-0",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "步数"
-    },
-    {
-      "slotKey": "page-home.health-ring-1.panel",
-      "pageKey": "page-home",
-      "nodeId": "health-ring-1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "6杯"
-    },
-    {
-      "slotKey": "page-home.health-ring-num-1.text",
-      "pageKey": "page-home",
-      "nodeId": "health-ring-num-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "6杯"
-    },
-    {
-      "slotKey": "page-home.health-ring-label-1.text",
-      "pageKey": "page-home",
-      "nodeId": "health-ring-label-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "饮水"
-    },
-    {
-      "slotKey": "page-home.health-ring-2.panel",
-      "pageKey": "page-home",
-      "nodeId": "health-ring-2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "7.5时"
-    },
-    {
-      "slotKey": "page-home.health-ring-num-2.text",
-      "pageKey": "page-home",
-      "nodeId": "health-ring-num-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "7.5时"
-    },
-    {
-      "slotKey": "page-home.health-ring-label-2.text",
-      "pageKey": "page-home",
-      "nodeId": "health-ring-label-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "睡眠"
-    },
-    {
-      "slotKey": "page-home.health-plan-card.panel",
+      "slotKey": "page-home.health-wellness-stack-16.stack",
       "pageKey": "page-home",
       "regionKey": "page-home.item-2",
-      "nodeId": "health-plan-card",
-      "component": "core.panel",
+      "nodeId": "health-wellness-stack-16",
+      "component": "core.stack",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "今天的计划"
+      "aiRole": "stack",
+      "label": "昨夜睡眠"
     },
     {
-      "slotKey": "page-home.health-plan-head.row",
+      "slotKey": "page-home.health-wellness-text-13.text",
       "pageKey": "page-home",
       "regionKey": "page-home.item-2",
-      "nodeId": "health-plan-head",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "今天的计划"
-    },
-    {
-      "slotKey": "page-home.health-plan-title.text",
-      "pageKey": "page-home",
-      "nodeId": "health-plan-title",
+      "nodeId": "health-wellness-text-13",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "今天的计划"
+      "aiRole": "text",
+      "label": "昨夜睡眠"
     },
     {
-      "slotKey": "page-home.health-plan-count.text",
+      "slotKey": "page-home.health-wellness-text-14.text",
       "pageKey": "page-home",
-      "nodeId": "health-plan-count",
+      "regionKey": "page-home.item-2",
+      "nodeId": "health-wellness-text-14",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "2/4 完成"
+      "aiRole": "text",
+      "label": "7 小时 24 分"
     },
     {
-      "slotKey": "page-home.health-plan-progress.progress",
+      "slotKey": "page-home.health-wellness-text-15.text",
       "pageKey": "page-home",
       "regionKey": "page-home.item-2",
-      "nodeId": "health-plan-progress",
+      "nodeId": "health-wellness-text-15",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "比昨天多 16 分"
+    },
+    {
+      "slotKey": "page-home.health-wellness-stack-20.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "health-wellness-stack-20",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "活动时长"
+    },
+    {
+      "slotKey": "page-home.health-wellness-text-17.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "health-wellness-text-17",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "活动时长"
+    },
+    {
+      "slotKey": "page-home.health-wellness-text-18.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "health-wellness-text-18",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "32 分钟"
+    },
+    {
+      "slotKey": "page-home.health-wellness-progress-19.progress",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-2",
+      "nodeId": "health-wellness-progress-19",
       "component": "core.progress",
       "editableProps": [
         "value",
         "max",
         "tone"
       ],
-      "label": "health-plan-progress"
+      "aiRole": "progress",
+      "label": "health-wellness-progress-19"
     },
     {
-      "slotKey": "page-home.health-plan-grid.grid",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-2",
-      "nodeId": "health-plan-grid",
-      "component": "core.grid",
-      "editableProps": [
-        "gap",
-        "columns"
-      ],
-      "label": "晨间拉伸"
-    },
-    {
-      "slotKey": "page-home.health-plan-0.panel",
-      "pageKey": "page-home",
-      "nodeId": "health-plan-0",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "晨间拉伸"
-    },
-    {
-      "slotKey": "page-home.health-plan-text-0.text",
-      "pageKey": "page-home",
-      "nodeId": "health-plan-text-0",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "晨间拉伸"
-    },
-    {
-      "slotKey": "page-home.health-plan-1.panel",
-      "pageKey": "page-home",
-      "nodeId": "health-plan-1",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "低糖午餐"
-    },
-    {
-      "slotKey": "page-home.health-plan-text-1.text",
-      "pageKey": "page-home",
-      "nodeId": "health-plan-text-1",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "低糖午餐"
-    },
-    {
-      "slotKey": "page-home.health-plan-2.panel",
-      "pageKey": "page-home",
-      "nodeId": "health-plan-2",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "冥想 10 分钟"
-    },
-    {
-      "slotKey": "page-home.health-plan-text-2.text",
-      "pageKey": "page-home",
-      "nodeId": "health-plan-text-2",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "冥想 10 分钟"
-    },
-    {
-      "slotKey": "page-home.health-plan-3.panel",
-      "pageKey": "page-home",
-      "nodeId": "health-plan-3",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "晚间快走"
-    },
-    {
-      "slotKey": "page-home.health-plan-text-3.text",
-      "pageKey": "page-home",
-      "nodeId": "health-plan-text-3",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "晚间快走"
-    },
-    {
-      "slotKey": "page-home.health-consult-row.row",
+      "slotKey": "page-home.health-wellness-stack-31.stack",
       "pageKey": "page-home",
       "regionKey": "page-home.item-3",
-      "nodeId": "health-consult-row",
+      "nodeId": "health-wellness-stack-31",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "运动安排"
+    },
+    {
+      "slotKey": "page-home.health-wellness-row-24.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-3",
+      "nodeId": "health-wellness-row-24",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -560,115 +516,28 @@
         "align",
         "tone"
       ],
-      "label": "医生头像"
+      "aiRole": "row",
+      "label": "运动安排"
     },
     {
-      "slotKey": "page-home.health-doctor-card.panel",
+      "slotKey": "page-home.health-wellness-text-22.text",
       "pageKey": "page-home",
       "regionKey": "page-home.item-3",
-      "nodeId": "health-doctor-card",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "医生头像"
-    },
-    {
-      "slotKey": "page-home.health-doctor-img.image",
-      "pageKey": "page-home",
-      "nodeId": "health-doctor-img",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "医生头像"
-    },
-    {
-      "slotKey": "page-home.health-doctor-title.text",
-      "pageKey": "page-home",
-      "nodeId": "health-doctor-title",
+      "nodeId": "health-wellness-text-22",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "医生问诊"
+      "aiRole": "section_header",
+      "label": "运动安排"
     },
     {
-      "slotKey": "page-home.health-doctor-desc.text",
-      "pageKey": "page-home",
-      "nodeId": "health-doctor-desc",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "3 位在线"
-    },
-    {
-      "slotKey": "page-home.health-report-card.panel",
+      "slotKey": "page-home.health-wellness-button-23.button",
       "pageKey": "page-home",
       "regionKey": "page-home.item-3",
-      "nodeId": "health-report-card",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "报告图标"
-    },
-    {
-      "slotKey": "page-home.health-report-img.image",
-      "pageKey": "page-home",
-      "nodeId": "health-report-img",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "报告图标"
-    },
-    {
-      "slotKey": "page-home.health-report-title.text",
-      "pageKey": "page-home",
-      "nodeId": "health-report-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "健康报告"
-    },
-    {
-      "slotKey": "page-home.health-report-desc.text",
-      "pageKey": "page-home",
-      "nodeId": "health-report-desc",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "本周已更新"
-    },
-    {
-      "slotKey": "page-home.health-main-action.button",
-      "pageKey": "page-home",
-      "regionKey": "page-home.item-4",
-      "nodeId": "health-main-action",
+      "nodeId": "health-wellness-button-23",
       "component": "core.button",
       "editableProps": [
         "label",
@@ -677,62 +546,593 @@
         "disabled",
         "icon"
       ],
-      "label": "开始今日计划"
+      "aiRole": "secondary_action",
+      "label": "全部  ›"
     },
     {
-      "slotKey": "page-home.page-home-bottom-tabs.tabs",
+      "slotKey": "page-home.health-wellness-row-30.row",
       "pageKey": "page-home",
-      "nodeId": "page-home-bottom-tabs",
-      "component": "core.tabs",
+      "regionKey": "page-home.item-3",
+      "nodeId": "health-wellness-row-30",
+      "component": "core.row",
       "editableProps": [
-        "tabs",
-        "activeTab"
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
       ],
-      "label": "page-home-bottom-tabs"
+      "aiRole": "row",
+      "label": "傍晚散步"
+    },
+    {
+      "slotKey": "page-home.health-wellness-image-25.image",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-3",
+      "nodeId": "health-wellness-image-25",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "health-wellness-image-25"
+    },
+    {
+      "slotKey": "page-home.health-wellness-stack-28.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-3",
+      "nodeId": "health-wellness-stack-28",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "傍晚散步"
+    },
+    {
+      "slotKey": "page-home.health-wellness-text-26.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-3",
+      "nodeId": "health-wellness-text-26",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "傍晚散步"
+    },
+    {
+      "slotKey": "page-home.health-wellness-text-27.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-3",
+      "nodeId": "health-wellness-text-27",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "18:30 · 湖畔公园"
+    },
+    {
+      "slotKey": "page-home.health-wellness-text-29.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-3",
+      "nodeId": "health-wellness-text-29",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "›"
+    },
+    {
+      "slotKey": "page-home.health-wellness-row-37.row",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "health-wellness-row-37",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "健康咨询"
+    },
+    {
+      "slotKey": "page-home.health-wellness-image-32.image",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "health-wellness-image-32",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "health-wellness-image-32"
+    },
+    {
+      "slotKey": "page-home.health-wellness-stack-35.stack",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "health-wellness-stack-35",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "健康咨询"
+    },
+    {
+      "slotKey": "page-home.health-wellness-text-33.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "health-wellness-text-33",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "健康咨询"
+    },
+    {
+      "slotKey": "page-home.health-wellness-text-34.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "health-wellness-text-34",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "查看预约记录"
+    },
+    {
+      "slotKey": "page-home.health-wellness-text-36.text",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "nodeId": "health-wellness-text-36",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "›"
+    },
+    {
+      "slotKey": "page-home.health-wellness-tabbar-38.tabbar",
+      "pageKey": "page-home",
+      "regionKey": "page-home.health-wellness-tabbar-38",
+      "nodeId": "health-wellness-tabbar-38",
+      "component": "core.tabbar",
+      "editableProps": [
+        "items",
+        "active",
+        "icons"
+      ],
+      "aiRole": "page_footer_nav",
+      "label": "health-wellness-tabbar-38"
     },
     {
       "slotKey": "page-trends.page-trends-screen.screen",
       "pageKey": "page-trends",
+      "regionKey": "page-trends",
       "nodeId": "page-trends-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "趋势详情"
+      "aiRole": "page_header",
+      "label": "步数趋势"
     },
     {
-      "slotKey": "page-trends.trends-header.panel",
+      "slotKey": "page-trends.health-wellness-stack-43.stack",
       "pageKey": "page-trends",
-      "regionKey": "page-trends.item-2",
-      "nodeId": "trends-header",
-      "component": "core.panel",
+      "regionKey": "page-trends.k-7",
+      "nodeId": "health-wellness-stack-43",
+      "component": "core.stack",
       "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "健康趋势"
+      "aiRole": "stack",
+      "label": "近 7 天平均"
     },
     {
-      "slotKey": "page-trends.trends-title.text",
+      "slotKey": "page-trends.health-wellness-text-40.text",
       "pageKey": "page-trends",
-      "regionKey": "page-trends.item-2",
-      "nodeId": "trends-title",
+      "regionKey": "page-trends.k-7",
+      "nodeId": "health-wellness-text-40",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "健康趋势"
+      "aiRole": "text",
+      "label": "近 7 天平均"
     },
     {
-      "slotKey": "page-trends.trends-tabs.row",
+      "slotKey": "page-trends.health-wellness-text-41.text",
       "pageKey": "page-trends",
-      "regionKey": "page-trends.item-3",
-      "nodeId": "trends-tabs",
+      "regionKey": "page-trends.k-7",
+      "nodeId": "health-wellness-text-41",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "6,217 步"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-text-42.text",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.k-7",
+      "nodeId": "health-wellness-text-42",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "较上周增加 428 步"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-stack-73.stack",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-stack-73",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "本周步数"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-text-44.text",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-text-44",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "本周步数"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-grid-66.grid",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-grid-66",
+      "component": "core.grid",
+      "editableProps": [
+        "gap",
+        "columns"
+      ],
+      "aiRole": "grid",
+      "label": "一"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-stack-47.stack",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-stack-47",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "一"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-stack-45.stack",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-stack-45",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "health-wellness-stack-45"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-text-46.text",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-text-46",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "一"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-stack-50.stack",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-stack-50",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "二"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-stack-48.stack",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-stack-48",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "health-wellness-stack-48"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-text-49.text",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-text-49",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "二"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-stack-53.stack",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-stack-53",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "三"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-stack-51.stack",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-stack-51",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "health-wellness-stack-51"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-text-52.text",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-text-52",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "三"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-stack-56.stack",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-stack-56",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "四"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-stack-54.stack",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-stack-54",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "health-wellness-stack-54"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-text-55.text",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-text-55",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "四"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-stack-59.stack",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-stack-59",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "五"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-stack-57.stack",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-stack-57",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "health-wellness-stack-57"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-text-58.text",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-text-58",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "五"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-stack-62.stack",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-stack-62",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "六"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-stack-60.stack",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-stack-60",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "health-wellness-stack-60"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-text-61.text",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-text-61",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "六"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-stack-65.stack",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-stack-65",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "日"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-stack-63.stack",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-stack-63",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "health-wellness-stack-63"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-text-64.text",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-text-64",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "日"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-row-69.row",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-row-69",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -741,778 +1141,129 @@
         "align",
         "tone"
       ],
-      "label": "本周"
-    },
-    {
-      "slotKey": "page-trends.tab-week.text",
-      "pageKey": "page-trends",
-      "regionKey": "page-trends.item-3",
-      "nodeId": "tab-week",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "本周"
-    },
-    {
-      "slotKey": "page-trends.tab-month.text",
-      "pageKey": "page-trends",
-      "regionKey": "page-trends.item-3",
-      "nodeId": "tab-month",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "本月"
-    },
-    {
-      "slotKey": "page-trends.tab-year.text",
-      "pageKey": "page-trends",
-      "regionKey": "page-trends.item-3",
-      "nodeId": "tab-year",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "本年"
-    },
-    {
-      "slotKey": "page-trends.trends-chart.panel",
-      "pageKey": "page-trends",
-      "regionKey": "page-trends.item-4",
-      "nodeId": "trends-chart",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "步数趋势"
-    },
-    {
-      "slotKey": "page-trends.chart-title.text",
-      "pageKey": "page-trends",
-      "regionKey": "page-trends.item-4",
-      "nodeId": "chart-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "步数趋势"
-    },
-    {
-      "slotKey": "page-trends.chart-placeholder.panel",
-      "pageKey": "page-trends",
-      "regionKey": "page-trends.item-4",
-      "nodeId": "chart-placeholder",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "图表区域"
-    },
-    {
-      "slotKey": "page-trends.chart-text.text",
-      "pageKey": "page-trends",
-      "nodeId": "chart-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "图表区域"
-    },
-    {
-      "slotKey": "page-trends.trends-summary.grid",
-      "pageKey": "page-trends",
-      "regionKey": "page-trends.k-7-856",
-      "nodeId": "trends-summary",
-      "component": "core.grid",
-      "editableProps": [
-        "gap",
-        "columns"
-      ],
-      "label": "7,856"
-    },
-    {
-      "slotKey": "page-trends.summary-avg.panel",
-      "pageKey": "page-trends",
-      "regionKey": "page-trends.k-7-856",
-      "nodeId": "summary-avg",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "7,856"
-    },
-    {
-      "slotKey": "page-trends.avg-num.text",
-      "pageKey": "page-trends",
-      "nodeId": "avg-num",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "7,856"
-    },
-    {
-      "slotKey": "page-trends.avg-label.text",
-      "pageKey": "page-trends",
-      "nodeId": "avg-label",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "日均步数"
-    },
-    {
-      "slotKey": "page-trends.summary-max.panel",
-      "pageKey": "page-trends",
-      "regionKey": "page-trends.k-7-856",
-      "nodeId": "summary-max",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "12,340"
-    },
-    {
-      "slotKey": "page-trends.max-num.text",
-      "pageKey": "page-trends",
-      "nodeId": "max-num",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "12,340"
-    },
-    {
-      "slotKey": "page-trends.max-label.text",
-      "pageKey": "page-trends",
-      "nodeId": "max-label",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
+      "aiRole": "row",
       "label": "最高步数"
     },
     {
-      "slotKey": "page-trends.summary-goal.panel",
+      "slotKey": "page-trends.health-wellness-text-67.text",
       "pageKey": "page-trends",
-      "regionKey": "page-trends.k-7-856",
-      "nodeId": "summary-goal",
-      "component": "core.panel",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-text-67",
+      "component": "core.text",
       "editableProps": [
-        "tone",
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "最高步数"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-text-68.text",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-text-68",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "周五  9,200 步"
+    },
+    {
+      "slotKey": "page-trends.health-wellness-row-72.row",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-row-72",
+      "component": "core.row",
+      "editableProps": [
         "gap",
-        "title"
+        "wrap",
+        "justify",
+        "align",
+        "tone"
       ],
-      "label": "5/7"
+      "aiRole": "row",
+      "label": "累计步数"
     },
     {
-      "slotKey": "page-trends.goal-num.text",
+      "slotKey": "page-trends.health-wellness-text-70.text",
       "pageKey": "page-trends",
-      "nodeId": "goal-num",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-text-70",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "5/7"
+      "aiRole": "text",
+      "label": "累计步数"
     },
     {
-      "slotKey": "page-trends.goal-label.text",
+      "slotKey": "page-trends.health-wellness-text-71.text",
       "pageKey": "page-trends",
-      "nodeId": "goal-label",
+      "regionKey": "page-trends.item",
+      "nodeId": "health-wellness-text-71",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "达标天数"
+      "aiRole": "text",
+      "label": "43,520 步"
     },
     {
-      "slotKey": "page-trends.page-trends-primary-action.button",
+      "slotKey": "page-trends.health-wellness-tabbar-74.tabbar",
       "pageKey": "page-trends",
-      "regionKey": "page-trends.item-5",
-      "nodeId": "page-trends-primary-action",
-      "component": "core.button",
+      "regionKey": "page-trends.health-wellness-tabbar-74",
+      "nodeId": "health-wellness-tabbar-74",
+      "component": "core.tabbar",
       "editableProps": [
-        "label",
-        "variant",
+        "items",
         "active",
-        "disabled",
-        "icon"
+        "icons"
       ],
-      "label": "查看计划"
-    },
-    {
-      "slotKey": "page-trends.page-trends-bottom-tabs.tabs",
-      "pageKey": "page-trends",
-      "nodeId": "page-trends-bottom-tabs",
-      "component": "core.tabs",
-      "editableProps": [
-        "tabs",
-        "activeTab"
-      ],
-      "label": "page-trends-bottom-tabs"
+      "aiRole": "page_footer_nav",
+      "label": "health-wellness-tabbar-74"
     },
     {
       "slotKey": "page-exercise.page-exercise-screen.screen",
       "pageKey": "page-exercise",
+      "regionKey": "page-exercise",
       "nodeId": "page-exercise-screen",
       "component": "core.screen",
       "editableProps": [
         "title",
         "statusTime",
-        "headerActionLabel"
+        "headerActionLabel",
+        "surface",
+        "chrome"
       ],
-      "label": "运动计划"
+      "aiRole": "page_header",
+      "label": "运动安排"
     },
     {
-      "slotKey": "page-exercise.exercise-header.panel",
+      "slotKey": "page-exercise.health-wellness-grid-80.grid",
       "pageKey": "page-exercise",
-      "regionKey": "page-exercise.item-2",
-      "nodeId": "exercise-header",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "运动计划"
-    },
-    {
-      "slotKey": "page-exercise.exercise-title.text",
-      "pageKey": "page-exercise",
-      "regionKey": "page-exercise.item-2",
-      "nodeId": "exercise-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "运动计划"
-    },
-    {
-      "slotKey": "page-exercise.exercise-today.panel",
-      "pageKey": "page-exercise",
-      "regionKey": "page-exercise.item-3",
-      "nodeId": "exercise-today",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "今日计划"
-    },
-    {
-      "slotKey": "page-exercise.today-title.text",
-      "pageKey": "page-exercise",
-      "regionKey": "page-exercise.item-3",
-      "nodeId": "today-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "今日计划"
-    },
-    {
-      "slotKey": "page-exercise.exercise-card.panel",
-      "pageKey": "page-exercise",
-      "regionKey": "page-exercise.item-3",
-      "nodeId": "exercise-card",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "晨跑"
-    },
-    {
-      "slotKey": "page-exercise.ec-header.row",
-      "pageKey": "page-exercise",
-      "nodeId": "ec-header",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "晨跑"
-    },
-    {
-      "slotKey": "page-exercise.ec-name.text",
-      "pageKey": "page-exercise",
-      "nodeId": "ec-name",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "晨跑"
-    },
-    {
-      "slotKey": "page-exercise.ec-duration.text",
-      "pageKey": "page-exercise",
-      "nodeId": "ec-duration",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "30分钟"
-    },
-    {
-      "slotKey": "page-exercise.ec-meta.row",
-      "pageKey": "page-exercise",
-      "nodeId": "ec-meta",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "消耗 280千卡"
-    },
-    {
-      "slotKey": "page-exercise.ec-cal.text",
-      "pageKey": "page-exercise",
-      "nodeId": "ec-cal",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "消耗 280千卡"
-    },
-    {
-      "slotKey": "page-exercise.ec-time.text",
-      "pageKey": "page-exercise",
-      "nodeId": "ec-time",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "07:00-07:30"
-    },
-    {
-      "slotKey": "page-exercise.ec-btn.button",
-      "pageKey": "page-exercise",
-      "nodeId": "ec-btn",
-      "component": "core.button",
-      "editableProps": [
-        "label",
-        "variant",
-        "active",
-        "disabled",
-        "icon"
-      ],
-      "label": "开始运动"
-    },
-    {
-      "slotKey": "page-exercise.exercise-weekly.panel",
-      "pageKey": "page-exercise",
-      "regionKey": "page-exercise.item-4",
-      "nodeId": "exercise-weekly",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "本周运动"
-    },
-    {
-      "slotKey": "page-exercise.weekly-title.text",
-      "pageKey": "page-exercise",
-      "regionKey": "page-exercise.item-4",
-      "nodeId": "weekly-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "本周运动"
-    },
-    {
-      "slotKey": "page-exercise.weekly-row.row",
-      "pageKey": "page-exercise",
-      "regionKey": "page-exercise.item-4",
-      "nodeId": "weekly-row",
-      "component": "core.row",
-      "editableProps": [
-        "gap",
-        "wrap",
-        "justify",
-        "align",
-        "tone"
-      ],
-      "label": "一"
-    },
-    {
-      "slotKey": "page-exercise.day-mon.stack",
-      "pageKey": "page-exercise",
-      "nodeId": "day-mon",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "一"
-    },
-    {
-      "slotKey": "page-exercise.mon-dot.panel",
-      "pageKey": "page-exercise",
-      "nodeId": "mon-dot",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "mon-dot"
-    },
-    {
-      "slotKey": "page-exercise.mon-text.text",
-      "pageKey": "page-exercise",
-      "nodeId": "mon-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "一"
-    },
-    {
-      "slotKey": "page-exercise.day-tue.stack",
-      "pageKey": "page-exercise",
-      "nodeId": "day-tue",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "二"
-    },
-    {
-      "slotKey": "page-exercise.tue-dot.panel",
-      "pageKey": "page-exercise",
-      "nodeId": "tue-dot",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "tue-dot"
-    },
-    {
-      "slotKey": "page-exercise.tue-text.text",
-      "pageKey": "page-exercise",
-      "nodeId": "tue-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "二"
-    },
-    {
-      "slotKey": "page-exercise.day-wed.stack",
-      "pageKey": "page-exercise",
-      "nodeId": "day-wed",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "三"
-    },
-    {
-      "slotKey": "page-exercise.wed-dot.panel",
-      "pageKey": "page-exercise",
-      "nodeId": "wed-dot",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "wed-dot"
-    },
-    {
-      "slotKey": "page-exercise.wed-text.text",
-      "pageKey": "page-exercise",
-      "nodeId": "wed-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "三"
-    },
-    {
-      "slotKey": "page-exercise.day-thu.stack",
-      "pageKey": "page-exercise",
-      "nodeId": "day-thu",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "四"
-    },
-    {
-      "slotKey": "page-exercise.thu-dot.panel",
-      "pageKey": "page-exercise",
-      "nodeId": "thu-dot",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "thu-dot"
-    },
-    {
-      "slotKey": "page-exercise.thu-text.text",
-      "pageKey": "page-exercise",
-      "nodeId": "thu-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "四"
-    },
-    {
-      "slotKey": "page-exercise.day-fri.stack",
-      "pageKey": "page-exercise",
-      "nodeId": "day-fri",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "五"
-    },
-    {
-      "slotKey": "page-exercise.fri-dot.panel",
-      "pageKey": "page-exercise",
-      "nodeId": "fri-dot",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "fri-dot"
-    },
-    {
-      "slotKey": "page-exercise.fri-text.text",
-      "pageKey": "page-exercise",
-      "nodeId": "fri-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "五"
-    },
-    {
-      "slotKey": "page-exercise.day-sat.stack",
-      "pageKey": "page-exercise",
-      "nodeId": "day-sat",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "六"
-    },
-    {
-      "slotKey": "page-exercise.sat-dot.panel",
-      "pageKey": "page-exercise",
-      "nodeId": "sat-dot",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "sat-dot"
-    },
-    {
-      "slotKey": "page-exercise.sat-text.text",
-      "pageKey": "page-exercise",
-      "nodeId": "sat-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "六"
-    },
-    {
-      "slotKey": "page-exercise.day-sun.stack",
-      "pageKey": "page-exercise",
-      "nodeId": "day-sun",
-      "component": "core.stack",
-      "editableProps": [
-        "gap",
-        "alignItems"
-      ],
-      "label": "日"
-    },
-    {
-      "slotKey": "page-exercise.sun-dot.panel",
-      "pageKey": "page-exercise",
-      "nodeId": "sun-dot",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "sun-dot"
-    },
-    {
-      "slotKey": "page-exercise.sun-text.text",
-      "pageKey": "page-exercise",
-      "nodeId": "sun-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "日"
-    },
-    {
-      "slotKey": "page-exercise.page-exercise-bottom-tabs.tabs",
-      "pageKey": "page-exercise",
-      "nodeId": "page-exercise-bottom-tabs",
-      "component": "core.tabs",
-      "editableProps": [
-        "tabs",
-        "activeTab"
-      ],
-      "label": "page-exercise-bottom-tabs"
-    },
-    {
-      "slotKey": "page-consult.page-consult-screen.screen",
-      "pageKey": "page-consult",
-      "nodeId": "page-consult-screen",
-      "component": "core.screen",
-      "editableProps": [
-        "title",
-        "statusTime",
-        "headerActionLabel"
-      ],
-      "label": "健康咨询"
-    },
-    {
-      "slotKey": "page-consult.consult-header.panel",
-      "pageKey": "page-consult",
-      "regionKey": "page-consult.item-2",
-      "nodeId": "consult-header",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "健康咨询"
-    },
-    {
-      "slotKey": "page-consult.consult-title.text",
-      "pageKey": "page-consult",
-      "regionKey": "page-consult.item-2",
-      "nodeId": "consult-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "健康咨询"
-    },
-    {
-      "slotKey": "page-consult.consult-categories.grid",
-      "pageKey": "page-consult",
-      "regionKey": "page-consult.item-3",
-      "nodeId": "consult-categories",
+      "regionKey": "page-exercise.k-2-3",
+      "nodeId": "health-wellness-grid-80",
       "component": "core.grid",
       "editableProps": [
         "gap",
         "columns"
       ],
-      "label": "图标"
+      "aiRole": "grid",
+      "label": "已完成 2 项   /   共 3 项"
     },
     {
-      "slotKey": "page-consult.cat-general.panel",
-      "pageKey": "page-consult",
-      "regionKey": "page-consult.item-3",
-      "nodeId": "cat-general",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-consult.general-icon.image",
-      "pageKey": "page-consult",
-      "nodeId": "general-icon",
+      "slotKey": "page-exercise.health-wellness-image-78.image",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.k-2-3",
+      "nodeId": "health-wellness-image-78",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -1521,129 +1272,68 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "图标"
+      "aiRole": "image",
+      "label": "health-wellness-image-78"
     },
     {
-      "slotKey": "page-consult.general-text.text",
-      "pageKey": "page-consult",
-      "nodeId": "general-text",
-      "component": "core.text",
+      "slotKey": "page-exercise.health-wellness-stack-79.stack",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.k-2-3",
+      "nodeId": "health-wellness-stack-79",
+      "component": "core.stack",
       "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "全科"
-    },
-    {
-      "slotKey": "page-consult.cat-dental.panel",
-      "pageKey": "page-consult",
-      "regionKey": "page-consult.item-3",
-      "nodeId": "cat-dental",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "图标"
+      "aiRole": "stack",
+      "label": "已完成 2 项   /   共 3 项"
     },
     {
-      "slotKey": "page-consult.dental-icon.image",
-      "pageKey": "page-consult",
-      "nodeId": "dental-icon",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-consult.dental-text.text",
-      "pageKey": "page-consult",
-      "nodeId": "dental-text",
+      "slotKey": "page-exercise.health-wellness-text-76.text",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.k-2-3",
+      "nodeId": "health-wellness-text-76",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "口腔"
+      "aiRole": "text",
+      "label": "已完成 2 项   /   共 3 项"
     },
     {
-      "slotKey": "page-consult.cat-skin.panel",
-      "pageKey": "page-consult",
-      "regionKey": "page-consult.item-3",
-      "nodeId": "cat-skin",
-      "component": "core.panel",
+      "slotKey": "page-exercise.health-wellness-text-77.text",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.k-2-3",
+      "nodeId": "health-wellness-text-77",
+      "component": "core.text",
       "editableProps": [
-        "tone",
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "周日轻运动"
+    },
+    {
+      "slotKey": "page-exercise.health-wellness-stack-96.stack",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.item",
+      "nodeId": "health-wellness-stack-96",
+      "component": "core.stack",
+      "editableProps": [
         "gap",
-        "title"
+        "alignItems"
       ],
-      "label": "图标"
+      "aiRole": "stack",
+      "label": "晨间拉伸"
     },
     {
-      "slotKey": "page-consult.skin-icon.image",
-      "pageKey": "page-consult",
-      "nodeId": "skin-icon",
-      "component": "core.image",
-      "editableProps": [
-        "src",
-        "alt",
-        "title",
-        "iconColor",
-        "objectFit"
-      ],
-      "label": "图标"
-    },
-    {
-      "slotKey": "page-consult.skin-text.text",
-      "pageKey": "page-consult",
-      "nodeId": "skin-text",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "皮肤"
-    },
-    {
-      "slotKey": "page-consult.consult-doctors.panel",
-      "pageKey": "page-consult",
-      "regionKey": "page-consult.item-4",
-      "nodeId": "consult-doctors",
-      "component": "core.panel",
-      "editableProps": [
-        "tone",
-        "gap",
-        "title"
-      ],
-      "label": "推荐医生"
-    },
-    {
-      "slotKey": "page-consult.doctors-title.text",
-      "pageKey": "page-consult",
-      "regionKey": "page-consult.item-4",
-      "nodeId": "doctors-title",
-      "component": "core.text",
-      "editableProps": [
-        "text",
-        "variant",
-        "as"
-      ],
-      "label": "推荐医生"
-    },
-    {
-      "slotKey": "page-consult.doctor-card.row",
-      "pageKey": "page-consult",
-      "regionKey": "page-consult.item-4",
-      "nodeId": "doctor-card",
+      "slotKey": "page-exercise.health-wellness-row-85.row",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.item",
+      "nodeId": "health-wellness-row-85",
       "component": "core.row",
       "editableProps": [
         "gap",
@@ -1652,12 +1342,284 @@
         "align",
         "tone"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "row",
+      "label": "晨间拉伸"
     },
     {
-      "slotKey": "page-consult.doctor-avatar.image",
+      "slotKey": "page-exercise.health-wellness-stack-83.stack",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.item",
+      "nodeId": "health-wellness-stack-83",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "晨间拉伸"
+    },
+    {
+      "slotKey": "page-exercise.health-wellness-text-81.text",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.item",
+      "nodeId": "health-wellness-text-81",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "晨间拉伸"
+    },
+    {
+      "slotKey": "page-exercise.health-wellness-text-82.text",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.item",
+      "nodeId": "health-wellness-text-82",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "08:00   ·   12 分钟"
+    },
+    {
+      "slotKey": "page-exercise.health-wellness-text-84.text",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.item",
+      "nodeId": "health-wellness-text-84",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "完成"
+    },
+    {
+      "slotKey": "page-exercise.health-wellness-row-90.row",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.item",
+      "nodeId": "health-wellness-row-90",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "午间步行"
+    },
+    {
+      "slotKey": "page-exercise.health-wellness-stack-88.stack",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.item",
+      "nodeId": "health-wellness-stack-88",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "午间步行"
+    },
+    {
+      "slotKey": "page-exercise.health-wellness-text-86.text",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.item",
+      "nodeId": "health-wellness-text-86",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "午间步行"
+    },
+    {
+      "slotKey": "page-exercise.health-wellness-text-87.text",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.item",
+      "nodeId": "health-wellness-text-87",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "12:30   ·   20 分钟"
+    },
+    {
+      "slotKey": "page-exercise.health-wellness-text-89.text",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.item",
+      "nodeId": "health-wellness-text-89",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "完成"
+    },
+    {
+      "slotKey": "page-exercise.health-wellness-row-95.row",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.item",
+      "nodeId": "health-wellness-row-95",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "傍晚散步"
+    },
+    {
+      "slotKey": "page-exercise.health-wellness-stack-93.stack",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.item",
+      "nodeId": "health-wellness-stack-93",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "傍晚散步"
+    },
+    {
+      "slotKey": "page-exercise.health-wellness-text-91.text",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.item",
+      "nodeId": "health-wellness-text-91",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "傍晚散步"
+    },
+    {
+      "slotKey": "page-exercise.health-wellness-text-92.text",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.item",
+      "nodeId": "health-wellness-text-92",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "18:30   ·   20 分钟"
+    },
+    {
+      "slotKey": "page-exercise.health-wellness-text-94.text",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.item",
+      "nodeId": "health-wellness-text-94",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "待开始"
+    },
+    {
+      "slotKey": "page-exercise.health-wellness-tabbar-97.tabbar",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.health-wellness-tabbar-97",
+      "nodeId": "health-wellness-tabbar-97",
+      "component": "core.tabbar",
+      "editableProps": [
+        "items",
+        "active",
+        "icons"
+      ],
+      "aiRole": "page_footer_nav",
+      "label": "health-wellness-tabbar-97"
+    },
+    {
+      "slotKey": "page-consult.page-consult-screen.screen",
       "pageKey": "page-consult",
-      "nodeId": "doctor-avatar",
+      "regionKey": "page-consult",
+      "nodeId": "page-consult-screen",
+      "component": "core.screen",
+      "editableProps": [
+        "title",
+        "statusTime",
+        "headerActionLabel",
+        "surface",
+        "chrome"
+      ],
+      "aiRole": "page_header",
+      "label": "健康咨询"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-text-99.text",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item",
+      "nodeId": "health-wellness-text-99",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "我的预约"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-stack-111.stack",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item-2",
+      "nodeId": "health-wellness-stack-111",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "全科门诊"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-row-104.row",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item-2",
+      "nodeId": "health-wellness-row-104",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "全科门诊"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-image-100.image",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item-2",
+      "nodeId": "health-wellness-image-100",
       "component": "core.image",
       "editableProps": [
         "src",
@@ -1666,79 +1628,352 @@
         "iconColor",
         "objectFit"
       ],
-      "label": "业务视觉元素"
+      "aiRole": "image",
+      "label": "health-wellness-image-100"
     },
     {
-      "slotKey": "page-consult.doctor-info.stack",
+      "slotKey": "page-consult.health-wellness-stack-103.stack",
       "pageKey": "page-consult",
-      "nodeId": "doctor-info",
+      "regionKey": "page-consult.item-2",
+      "nodeId": "health-wellness-stack-103",
       "component": "core.stack",
       "editableProps": [
         "gap",
         "alignItems"
       ],
-      "label": "李医生"
+      "aiRole": "stack",
+      "label": "全科门诊"
     },
     {
-      "slotKey": "page-consult.doctor-name.text",
+      "slotKey": "page-consult.health-wellness-text-101.text",
       "pageKey": "page-consult",
-      "nodeId": "doctor-name",
+      "regionKey": "page-consult.item-2",
+      "nodeId": "health-wellness-text-101",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "李医生"
+      "aiRole": "text",
+      "label": "全科门诊"
     },
     {
-      "slotKey": "page-consult.doctor-title.text",
+      "slotKey": "page-consult.health-wellness-text-102.text",
       "pageKey": "page-consult",
-      "nodeId": "doctor-title",
+      "regionKey": "page-consult.item-2",
+      "nodeId": "health-wellness-text-102",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "主任医师 · 全科"
+      "aiRole": "text",
+      "label": "林医生   ·   社区医院"
     },
     {
-      "slotKey": "page-consult.doctor-rating.text",
+      "slotKey": "page-consult.health-wellness-row-107.row",
       "pageKey": "page-consult",
-      "nodeId": "doctor-rating",
+      "regionKey": "page-consult.item-2",
+      "nodeId": "health-wellness-row-107",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "预约日期"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-text-105.text",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item-2",
+      "nodeId": "health-wellness-text-105",
       "component": "core.text",
       "editableProps": [
         "text",
         "variant",
         "as"
       ],
-      "label": "4.9分 · 1.2万次咨询"
+      "aiRole": "text",
+      "label": "预约日期"
     },
     {
-      "slotKey": "page-consult.consult-btn.button",
+      "slotKey": "page-consult.health-wellness-text-106.text",
       "pageKey": "page-consult",
-      "nodeId": "consult-btn",
-      "component": "core.button",
+      "regionKey": "page-consult.item-2",
+      "nodeId": "health-wellness-text-106",
+      "component": "core.text",
       "editableProps": [
-        "label",
+        "text",
         "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "06 月 16 日"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-row-110.row",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item-2",
+      "nodeId": "health-wellness-row-110",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "预约时段"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-text-108.text",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item-2",
+      "nodeId": "health-wellness-text-108",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "预约时段"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-text-109.text",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item-2",
+      "nodeId": "health-wellness-text-109",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "10:00 — 10:30"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-text-112.text",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item-3",
+      "nodeId": "health-wellness-text-112",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "section_header",
+      "label": "历史记录"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-stack-125.stack",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item-4",
+      "nodeId": "health-wellness-stack-125",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "口腔科"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-row-118.row",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item-4",
+      "nodeId": "health-wellness-row-118",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "口腔科"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-image-113.image",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item-4",
+      "nodeId": "health-wellness-image-113",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "health-wellness-image-113"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-stack-116.stack",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item-4",
+      "nodeId": "health-wellness-stack-116",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "口腔科"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-text-114.text",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item-4",
+      "nodeId": "health-wellness-text-114",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "口腔科"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-text-115.text",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item-4",
+      "nodeId": "health-wellness-text-115",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "05 月 12 日"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-text-117.text",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item-4",
+      "nodeId": "health-wellness-text-117",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "已结束"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-row-124.row",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item-4",
+      "nodeId": "health-wellness-row-124",
+      "component": "core.row",
+      "editableProps": [
+        "gap",
+        "wrap",
+        "justify",
+        "align",
+        "tone"
+      ],
+      "aiRole": "row",
+      "label": "皮肤科"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-image-119.image",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item-4",
+      "nodeId": "health-wellness-image-119",
+      "component": "core.image",
+      "editableProps": [
+        "src",
+        "alt",
+        "title",
+        "iconColor",
+        "objectFit"
+      ],
+      "aiRole": "image",
+      "label": "health-wellness-image-119"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-stack-122.stack",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item-4",
+      "nodeId": "health-wellness-stack-122",
+      "component": "core.stack",
+      "editableProps": [
+        "gap",
+        "alignItems"
+      ],
+      "aiRole": "stack",
+      "label": "皮肤科"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-text-120.text",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item-4",
+      "nodeId": "health-wellness-text-120",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "皮肤科"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-text-121.text",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item-4",
+      "nodeId": "health-wellness-text-121",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "04 月 28 日"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-text-123.text",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.item-4",
+      "nodeId": "health-wellness-text-123",
+      "component": "core.text",
+      "editableProps": [
+        "text",
+        "variant",
+        "as"
+      ],
+      "aiRole": "text",
+      "label": "已结束"
+    },
+    {
+      "slotKey": "page-consult.health-wellness-tabbar-126.tabbar",
+      "pageKey": "page-consult",
+      "regionKey": "page-consult.health-wellness-tabbar-126",
+      "nodeId": "health-wellness-tabbar-126",
+      "component": "core.tabbar",
+      "editableProps": [
+        "items",
         "active",
-        "disabled",
-        "icon"
+        "icons"
       ],
-      "label": "咨询"
-    },
-    {
-      "slotKey": "page-consult.page-consult-bottom-tabs.tabs",
-      "pageKey": "page-consult",
-      "nodeId": "page-consult-bottom-tabs",
-      "component": "core.tabs",
-      "editableProps": [
-        "tabs",
-        "activeTab"
-      ],
-      "label": "page-consult-bottom-tabs"
+      "aiRole": "page_footer_nav",
+      "label": "health-wellness-tabbar-126"
     }
   ],
   "patterns": [
@@ -1746,19 +1981,31 @@
       "patternKey": "page-home.item.pattern",
       "pageKey": "page-home",
       "regionKey": "page-home.item",
-      "sourceRootNodeId": "health-ring-top",
-      "parentNodeId": "health-ring-summary",
-      "itemAlias": "core.row",
+      "sourceRootNodeId": "health-wellness-text-1",
+      "parentNodeId": "health-wellness-row-3",
+      "itemAlias": "core.text",
       "fields": [
         {
-          "fieldKey": "health-ring-title",
-          "slotKey": "page-home.health-ring-title.text",
+          "fieldKey": "health-wellness-text-1",
+          "slotKey": "page-home.health-wellness-text-1.text",
           "prop": "text"
-        },
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-home.k-80.pattern",
+      "pageKey": "page-home",
+      "regionKey": "page-home.k-80",
+      "sourceRootNodeId": "health-wellness-stack-6",
+      "parentNodeId": "health-wellness-row-12",
+      "itemAlias": "core.stack",
+      "fields": [
         {
-          "fieldKey": "label",
-          "slotKey": "page-home.health-ring-tag.tag",
-          "prop": "label"
+          "fieldKey": "health-wellness-text-4",
+          "slotKey": "page-home.health-wellness-text-4.text",
+          "prop": "text"
         }
       ],
       "minItems": 0,
@@ -1768,18 +2015,23 @@
       "patternKey": "page-home.item.pattern-2",
       "pageKey": "page-home",
       "regionKey": "page-home.item-2",
-      "sourceRootNodeId": "health-plan-head",
-      "parentNodeId": "health-plan-card",
-      "itemAlias": "core.row",
+      "sourceRootNodeId": "health-wellness-stack-16",
+      "parentNodeId": "health-wellness-grid-21",
+      "itemAlias": "core.stack",
       "fields": [
         {
-          "fieldKey": "health-plan-title",
-          "slotKey": "page-home.health-plan-title.text",
+          "fieldKey": "health-wellness-text-13",
+          "slotKey": "page-home.health-wellness-text-13.text",
           "prop": "text"
         },
         {
-          "fieldKey": "health-plan-count",
-          "slotKey": "page-home.health-plan-count.text",
+          "fieldKey": "health-wellness-text-14",
+          "slotKey": "page-home.health-wellness-text-14.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "health-wellness-text-15",
+          "slotKey": "page-home.health-wellness-text-15.text",
           "prop": "text"
         }
       ],
@@ -1790,23 +2042,57 @@
       "patternKey": "page-home.item.pattern-3",
       "pageKey": "page-home",
       "regionKey": "page-home.item-3",
-      "sourceRootNodeId": "health-doctor-card",
-      "parentNodeId": "health-consult-row",
-      "itemAlias": "core.panel",
+      "sourceRootNodeId": "health-wellness-row-24",
+      "parentNodeId": "health-wellness-stack-31",
+      "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-home.health-doctor-img.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "health-doctor-title",
-          "slotKey": "page-home.health-doctor-title.text",
+          "fieldKey": "health-wellness-text-22",
+          "slotKey": "page-home.health-wellness-text-22.text",
           "prop": "text"
         },
         {
-          "fieldKey": "health-doctor-desc",
-          "slotKey": "page-home.health-doctor-desc.text",
+          "fieldKey": "label",
+          "slotKey": "page-home.health-wellness-button-23.button",
+          "prop": "label"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-home.item.pattern-4",
+      "pageKey": "page-home",
+      "regionKey": "page-home.item-4",
+      "sourceRootNodeId": "health-wellness-stack-35",
+      "parentNodeId": "health-wellness-row-37",
+      "itemAlias": "core.stack",
+      "fields": [
+        {
+          "fieldKey": "health-wellness-text-33",
+          "slotKey": "page-home.health-wellness-text-33.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "health-wellness-text-34",
+          "slotKey": "page-home.health-wellness-text-34.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-trends.k-7.pattern",
+      "pageKey": "page-trends",
+      "regionKey": "page-trends.k-7",
+      "sourceRootNodeId": "health-wellness-text-40",
+      "parentNodeId": "health-wellness-stack-43",
+      "itemAlias": "core.text",
+      "fields": [
+        {
+          "fieldKey": "health-wellness-text-40",
+          "slotKey": "page-trends.health-wellness-text-40.text",
           "prop": "text"
         }
       ],
@@ -1816,70 +2102,66 @@
     {
       "patternKey": "page-trends.item.pattern",
       "pageKey": "page-trends",
-      "regionKey": "page-trends.item-2",
-      "sourceRootNodeId": "trends-title",
-      "parentNodeId": "trends-header",
-      "itemAlias": "core.text",
+      "regionKey": "page-trends.item",
+      "sourceRootNodeId": "health-wellness-grid-66",
+      "parentNodeId": "health-wellness-stack-73",
+      "itemAlias": "core.grid",
       "fields": [
         {
-          "fieldKey": "trends-title",
-          "slotKey": "page-trends.trends-title.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-trends.item.pattern-2",
-      "pageKey": "page-trends",
-      "regionKey": "page-trends.item-3",
-      "sourceRootNodeId": "tab-week",
-      "parentNodeId": "trends-tabs",
-      "itemAlias": "core.text",
-      "fields": [
-        {
-          "fieldKey": "tab-week",
-          "slotKey": "page-trends.tab-week.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-trends.item.pattern-3",
-      "pageKey": "page-trends",
-      "regionKey": "page-trends.item-4",
-      "sourceRootNodeId": "chart-placeholder",
-      "parentNodeId": "trends-chart",
-      "itemAlias": "core.panel",
-      "fields": [
-        {
-          "fieldKey": "chart-text",
-          "slotKey": "page-trends.chart-text.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-trends.k-7-856.pattern",
-      "pageKey": "page-trends",
-      "regionKey": "page-trends.k-7-856",
-      "sourceRootNodeId": "summary-avg",
-      "parentNodeId": "trends-summary",
-      "itemAlias": "core.panel",
-      "fields": [
-        {
-          "fieldKey": "avg-num",
-          "slotKey": "page-trends.avg-num.text",
+          "fieldKey": "health-wellness-text-46",
+          "slotKey": "page-trends.health-wellness-text-46.text",
           "prop": "text"
         },
         {
-          "fieldKey": "avg-label",
-          "slotKey": "page-trends.avg-label.text",
+          "fieldKey": "health-wellness-text-49",
+          "slotKey": "page-trends.health-wellness-text-49.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "health-wellness-text-52",
+          "slotKey": "page-trends.health-wellness-text-52.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "health-wellness-text-55",
+          "slotKey": "page-trends.health-wellness-text-55.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "health-wellness-text-58",
+          "slotKey": "page-trends.health-wellness-text-58.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "health-wellness-text-61",
+          "slotKey": "page-trends.health-wellness-text-61.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "health-wellness-text-64",
+          "slotKey": "page-trends.health-wellness-text-64.text",
+          "prop": "text"
+        }
+      ],
+      "minItems": 0,
+      "maxItems": 50
+    },
+    {
+      "patternKey": "page-exercise.k-2-3.pattern",
+      "pageKey": "page-exercise",
+      "regionKey": "page-exercise.k-2-3",
+      "sourceRootNodeId": "health-wellness-stack-79",
+      "parentNodeId": "health-wellness-grid-80",
+      "itemAlias": "core.stack",
+      "fields": [
+        {
+          "fieldKey": "health-wellness-text-76",
+          "slotKey": "page-exercise.health-wellness-text-76.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "health-wellness-text-77",
+          "slotKey": "page-exercise.health-wellness-text-77.text",
           "prop": "text"
         }
       ],
@@ -1889,98 +2171,24 @@
     {
       "patternKey": "page-exercise.item.pattern",
       "pageKey": "page-exercise",
-      "regionKey": "page-exercise.item-2",
-      "sourceRootNodeId": "exercise-title",
-      "parentNodeId": "exercise-header",
-      "itemAlias": "core.text",
-      "fields": [
-        {
-          "fieldKey": "exercise-title",
-          "slotKey": "page-exercise.exercise-title.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-exercise.item.pattern-2",
-      "pageKey": "page-exercise",
-      "regionKey": "page-exercise.item-3",
-      "sourceRootNodeId": "exercise-card",
-      "parentNodeId": "exercise-today",
-      "itemAlias": "core.panel",
-      "fields": [
-        {
-          "fieldKey": "ec-name",
-          "slotKey": "page-exercise.ec-name.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "ec-duration",
-          "slotKey": "page-exercise.ec-duration.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "ec-cal",
-          "slotKey": "page-exercise.ec-cal.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "ec-time",
-          "slotKey": "page-exercise.ec-time.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "label",
-          "slotKey": "page-exercise.ec-btn.button",
-          "prop": "label"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-exercise.item.pattern-3",
-      "pageKey": "page-exercise",
-      "regionKey": "page-exercise.item-4",
-      "sourceRootNodeId": "weekly-row",
-      "parentNodeId": "exercise-weekly",
+      "regionKey": "page-exercise.item",
+      "sourceRootNodeId": "health-wellness-row-85",
+      "parentNodeId": "health-wellness-stack-96",
       "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "mon-text",
-          "slotKey": "page-exercise.mon-text.text",
+          "fieldKey": "health-wellness-text-81",
+          "slotKey": "page-exercise.health-wellness-text-81.text",
           "prop": "text"
         },
         {
-          "fieldKey": "tue-text",
-          "slotKey": "page-exercise.tue-text.text",
+          "fieldKey": "health-wellness-text-82",
+          "slotKey": "page-exercise.health-wellness-text-82.text",
           "prop": "text"
         },
         {
-          "fieldKey": "wed-text",
-          "slotKey": "page-exercise.wed-text.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "thu-text",
-          "slotKey": "page-exercise.thu-text.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "fri-text",
-          "slotKey": "page-exercise.fri-text.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "sat-text",
-          "slotKey": "page-exercise.sat-text.text",
-          "prop": "text"
-        },
-        {
-          "fieldKey": "sun-text",
-          "slotKey": "page-exercise.sun-text.text",
+          "fieldKey": "health-wellness-text-84",
+          "slotKey": "page-exercise.health-wellness-text-84.text",
           "prop": "text"
         }
       ],
@@ -1991,13 +2199,23 @@
       "patternKey": "page-consult.item.pattern",
       "pageKey": "page-consult",
       "regionKey": "page-consult.item-2",
-      "sourceRootNodeId": "consult-title",
-      "parentNodeId": "consult-header",
-      "itemAlias": "core.text",
+      "sourceRootNodeId": "health-wellness-row-104",
+      "parentNodeId": "health-wellness-stack-111",
+      "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "consult-title",
-          "slotKey": "page-consult.consult-title.text",
+          "fieldKey": "src",
+          "slotKey": "page-consult.health-wellness-image-100.image",
+          "prop": "src"
+        },
+        {
+          "fieldKey": "health-wellness-text-101",
+          "slotKey": "page-consult.health-wellness-text-101.text",
+          "prop": "text"
+        },
+        {
+          "fieldKey": "health-wellness-text-102",
+          "slotKey": "page-consult.health-wellness-text-102.text",
           "prop": "text"
         }
       ],
@@ -2007,57 +2225,30 @@
     {
       "patternKey": "page-consult.item.pattern-2",
       "pageKey": "page-consult",
-      "regionKey": "page-consult.item-3",
-      "sourceRootNodeId": "cat-general",
-      "parentNodeId": "consult-categories",
-      "itemAlias": "core.panel",
-      "fields": [
-        {
-          "fieldKey": "alt",
-          "slotKey": "page-consult.general-icon.image",
-          "prop": "alt"
-        },
-        {
-          "fieldKey": "general-text",
-          "slotKey": "page-consult.general-text.text",
-          "prop": "text"
-        }
-      ],
-      "minItems": 0,
-      "maxItems": 50
-    },
-    {
-      "patternKey": "page-consult.item.pattern-3",
-      "pageKey": "page-consult",
       "regionKey": "page-consult.item-4",
-      "sourceRootNodeId": "doctor-card",
-      "parentNodeId": "consult-doctors",
+      "sourceRootNodeId": "health-wellness-row-118",
+      "parentNodeId": "health-wellness-stack-125",
       "itemAlias": "core.row",
       "fields": [
         {
-          "fieldKey": "alt",
-          "slotKey": "page-consult.doctor-avatar.image",
-          "prop": "alt"
+          "fieldKey": "src",
+          "slotKey": "page-consult.health-wellness-image-113.image",
+          "prop": "src"
         },
         {
-          "fieldKey": "doctor-name",
-          "slotKey": "page-consult.doctor-name.text",
+          "fieldKey": "health-wellness-text-114",
+          "slotKey": "page-consult.health-wellness-text-114.text",
           "prop": "text"
         },
         {
-          "fieldKey": "doctor-title",
-          "slotKey": "page-consult.doctor-title.text",
+          "fieldKey": "health-wellness-text-115",
+          "slotKey": "page-consult.health-wellness-text-115.text",
           "prop": "text"
         },
         {
-          "fieldKey": "doctor-rating",
-          "slotKey": "page-consult.doctor-rating.text",
+          "fieldKey": "health-wellness-text-117",
+          "slotKey": "page-consult.health-wellness-text-117.text",
           "prop": "text"
-        },
-        {
-          "fieldKey": "label",
-          "slotKey": "page-consult.consult-btn.button",
-          "prop": "label"
         }
       ],
       "minItems": 0,
@@ -2065,23 +2256,23 @@
     }
   ],
   "navigation": {
-    "type": "bottom_tabs",
+    "type": "top_tabs",
     "items": [
       {
         "key": "page-home",
-        "label": "健康首页",
+        "label": "健康日记",
         "pageKey": "page-home",
         "pageId": "page-home"
       },
       {
         "key": "page-trends",
-        "label": "趋势详情",
+        "label": "步数趋势",
         "pageKey": "page-trends",
         "pageId": "page-trends"
       },
       {
         "key": "page-exercise",
-        "label": "运动计划",
+        "label": "运动安排",
         "pageKey": "page-exercise",
         "pageId": "page-exercise"
       },
@@ -2095,32 +2286,50 @@
   },
   "constraints": {
     "devices": [
-      "miniapp",
-      "mobile"
+      "desktop"
     ]
   },
   "styleProfile": {
     "colors": [
-      "#15803d",
-      "#166534",
-      "#86efac",
-      "#172a20",
-      "#54655c",
-      "#dce8e0",
-      "#f4faf6",
+      "#096e61",
+      "#18232e",
+      "#647182",
+      "#f2f6f5",
       "#ffffff"
     ],
-    "fontSizes": [],
-    "fontWeights": [],
-    "spacing": [],
-    "radius": [],
-    "shadows": [],
+    "fontSizes": [
+      "10px"
+    ],
+    "fontWeights": [
+      "var(--app-font-weight-regular)",
+      "var(--app-font-weight-medium)",
+      "var(--app-font-weight-bold)"
+    ],
+    "spacing": [
+      "var(--app-space-1)",
+      "var(--app-space-2)",
+      "var(--app-space-3)",
+      "var(--app-space-4)",
+      "var(--app-space-6)",
+      "var(--app-space-8)",
+      "var(--app-space-12)"
+    ],
+    "radius": [
+      "10px"
+    ],
+    "shadows": [
+      "var(--app-shadow-xs)",
+      "var(--app-shadow-sm)",
+      "var(--app-shadow-md)",
+      "var(--app-shadow-lg)",
+      "var(--app-shadow-brand-md)"
+    ],
     "commonLayoutPatterns": [
-      "panel",
+      "grid",
       "row",
-      "button",
-      "biz-hero-banner",
-      "grid"
+      "stack",
+      "tabbar",
+      "text"
     ]
   }
 }

@@ -261,8 +261,18 @@ export class QueryLoop {
   private chainCursor = 0;
   private consecutiveNodeNotFoundErrors = 0;
   private nodeNotFoundIds: string[] = [];
+  private hasRetriedInvalidChain = false;
 
-  constructor(private readonly cfg: QueryLoopConfig) {}
+  constructor(private readonly cfg: QueryLoopConfig) {
+    if (
+      this.usesResponseChain() &&
+      cfg.requestCache?.previousResponseId &&
+      typeof cfg.initialChainCursor === 'number'
+    ) {
+      this.chainResponseId = cfg.requestCache.previousResponseId;
+      this.chainCursor = cfg.initialChainCursor;
+    }
+  }
 
   async run(messages: ProviderMessage[]): Promise<QueryResult> {
     let current = [...messages];
@@ -285,7 +295,9 @@ export class QueryLoop {
         };
       }
 
-      current = microcompactMessages(current);
+      if (this.cfg.provider.getCapabilities().cacheStrategy === 'none') {
+        current = microcompactMessages(current);
+      }
 
       // 主动上下文压缩：在调用 API 前预判 token 是否接近上限，避免 PTL 错误。
       // 压缩不计入迭代，且同一轮里上下文仍超阈值时不再重复切，避免空转。
@@ -381,7 +393,19 @@ export class QueryLoop {
       }
 
       if (apiError) {
+        const hadChain = Boolean(this.chainResponseId);
         this.invalidateResponseChain();
+        if (
+          hadChain &&
+          !this.hasRetriedInvalidChain &&
+          !hasText &&
+          pendingCalls.length === 0 &&
+          isInvalidResponseChainError(apiError)
+        ) {
+          this.hasRetriedInvalidChain = true;
+          this.iterations -= 1;
+          continue;
+        }
         this.consecutiveErrors += 1;
         if (this.consecutiveErrors >= MAX_CONSECUTIVE_ERRORS || (!hasText && pendingCalls.length === 0)) {
           const err = `API错误: ${apiError}`;
@@ -404,12 +428,14 @@ export class QueryLoop {
       }
 
       const assistantText = textChunks.join('');
+      let reasoningAttached = false;
       if (assistantText.trim()) {
         current.push({
           role: 'assistant',
           content: assistantText,
           ...(reasoningContent !== undefined && { reasoningContent }),
         });
+        reasoningAttached = true;
       }
 
       if (
@@ -445,15 +471,21 @@ export class QueryLoop {
         break;
       }
 
-      for (const { call, result } of toolResults) {
+      for (const { call } of toolResults) {
+        const shouldAttachReasoning = !reasoningAttached && reasoningContent !== undefined;
         current.push({
           role: 'tool_call',
           content: '',
           toolCallId: call.id,
           toolName: call.name,
           toolArguments: call.arguments,
-          ...(reasoningContent !== undefined && { reasoningContent }),
+          ...(shouldAttachReasoning && { reasoningContent }),
         });
+        if (shouldAttachReasoning) {
+          reasoningAttached = true;
+        }
+      }
+      for (const { call, result } of toolResults) {
         current.push({
           role: 'tool_result',
           content: result.output,
@@ -571,7 +603,7 @@ export class QueryLoop {
               }
               try {
                 // 非贪婪匹配第一个 JSON 对象，避免嵌套对象匹配出错
-                const match = err.match(/\{(?:[^{}]|"(?:\\.|[^"\\])*")*\}/);
+                const match = /\{(?:[^{}]|"(?:\\.|[^"\\])*")*\}/.exec(err);
                 if (match) {
                   const inner: unknown = JSON.parse(match[0]);
                   if (isRecord(inner) && typeof inner.failedId === 'string') {
@@ -677,6 +709,15 @@ export class QueryLoop {
 function isPTLError(msg: string): boolean {
   const lower = msg.toLowerCase();
   return ['prompt_too_long', 'context_length', 'maximum context', 'token limit'].some((p) => lower.includes(p));
+}
+
+function isInvalidResponseChainError(msg: string): boolean {
+  const lower = msg.toLowerCase();
+  return (
+    lower.includes('previous_response_id') ||
+    /response\b.*\bnot found/.test(lower) ||
+    /\b404\b/.test(lower)
+  );
 }
 
 function isRetryableProviderError(message: string): boolean {
