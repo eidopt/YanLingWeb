@@ -77,9 +77,7 @@ const hostedSiteSecurityHeaders = [
 const nextConfig: NextConfig = {
   output: 'standalone',
   images: { unoptimized: true },
-  env: {
-    BACKEND_URL: process.env.BACKEND_URL ?? 'http://localhost:4000',
-  },
+  poweredByHeader: false,
   headers() {
     return Promise.resolve([
       {

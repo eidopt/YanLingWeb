@@ -69,3 +69,11 @@ mock/*.validation.log
 # Superpowers 可视化 brainstorm 临时文件
 .superpowers/
 .playwright-mcp/
+
+# Local credentials. Existing tracked templates are still checked by pre-commit.
+.env
+.env.*
+!.env.example
+*.key
+*.p12
+*.pfx

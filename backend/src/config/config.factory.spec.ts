@@ -1,11 +1,92 @@
 import { ConfigFactory, ConfigValidationError } from './config.factory';
 
+const productionSecret = 'unit-test-only-0123456789abcdef0123456789abcdef';
+
 describe('ConfigFactory validation', () => {
+  const prod = {
+    SERVER_FLAVOR: 'production',
+    JWT_SECRET: productionSecret,
+    CORS_ORIGINS: 'https://app.example.com',
+  };
+
+  it('requires an explicit startup mode and blocks production downgrade', () => {
+    expect(() => ConfigFactory.applyStartupFlavor({}, [])).toThrow();
+    expect(() => ConfigFactory.applyStartupFlavor({ SERVER_FLAVOR: 'typo' }, [])).toThrow();
+    expect(() =>
+      ConfigFactory.applyStartupFlavor({ NODE_ENV: 'production' }, ['--flavor=dev']),
+    ).toThrow();
+    expect(ConfigFactory.applyStartupFlavor({}, ['--flavor=prod'])).toBe('production');
+    expect(ConfigFactory.applyStartupFlavor({}, ['--flavor=dev'])).toBe('development');
+  });
+
+  it.each(['x', 'x'.repeat(64), 'replace-with-a-stable-random-secret'])(
+    'rejects unsafe production JWT settings (%#)',
+    (secret) => {
+      expect(() => ConfigFactory.build({ ...prod, JWT_SECRET: secret }, [])).toThrow(/JWT_SECRET/);
+    },
+  );
+
+  it('does not mix a custom image or embedding endpoint with chat keys', () => {
+    const ai = ConfigFactory.build(
+      {
+        ...prod,
+        OPENAI_API_KEY: 'chat',
+        AI_API_KEY: 'generic',
+        AI_IMAGE_API_URL: 'https://images.example.org',
+        AI_EMBEDDING_BASE_URL: 'https://embedding.example.org',
+        AI_BASE_URL: 'https://generic.example.org',
+      },
+      [],
+    ).ai;
+    expect(ai.apiKey).toBe('chat');
+    expect(ai.baseUrl).toBeUndefined();
+    expect(ai.image.apiKey).toBeUndefined();
+    expect(ai.embedding.apiKey).toBeUndefined();
+  });
+
+  it('pairs generic credentials with their own URL and requires secure transport', () => {
+    const settings = {
+      ...prod,
+      AI_API_KEY: 'generic',
+      OPENAI_BASE_URL: 'https://other.example.org',
+    };
+    expect(() => ConfigFactory.build(settings, [])).toThrow(/AI_BASE_URL/);
+    expect(() =>
+      ConfigFactory.build({ ...settings, AI_BASE_URL: 'http://example.org' }, []),
+    ).toThrow(/HTTPS/);
+    expect(
+      ConfigFactory.build({ ...settings, AI_BASE_URL: 'https://example.org' }, []).ai.baseUrl,
+    ).toBe('https://example.org');
+  });
+
+  it('requires explicit provider destinations and a separate production image key', () => {
+    expect(() =>
+      ConfigFactory.build(
+        { ...prod, AI_PROVIDER: 'openai-compatible', DEEPSEEK_API_KEY: 'dummy' },
+        [],
+      ),
+    ).toThrow(/DEEPSEEK_BASE_URL/);
+    expect(() => ConfigFactory.build({ ...prod, AI_IMAGE_GENERATION: 'dummy' }, [])).toThrow(
+      /AI_IMAGE_API_KEY/,
+    );
+    expect(() => ConfigFactory.build({ ...prod, AI_IMAGE_API_KEY: 'dummy' }, [])).toThrow(
+      /AI_IMAGE_BASE_URL/,
+    );
+    expect(() => ConfigFactory.build({ ...prod, AI_EMBEDDING_API_KEY: 'dummy' }, [])).toThrow(
+      /AI_EMBEDDING_BASE_URL/,
+    );
+  });
+
+  it('trusts a forwarding proxy only when explicitly enabled', () => {
+    expect(ConfigFactory.build(prod, []).trustProxy).toBe(false);
+    expect(ConfigFactory.build({ ...prod, TRUST_PROXY: 'true' }, []).trustProxy).toBe(true);
+  });
+
   it('accepts explicit production-safe configuration', () => {
     const config = ConfigFactory.build(
       {
         SERVER_FLAVOR: 'production',
-        JWT_SECRET: 'stable-production-secret',
+        JWT_SECRET: productionSecret,
         DB_SYNCHRONIZE: 'false',
         CORS_ORIGINS: 'https://app.example.com',
         PORT: '8080',
@@ -23,7 +104,7 @@ describe('ConfigFactory validation', () => {
     const byUrl = ConfigFactory.build(
       {
         SERVER_FLAVOR: 'production',
-        JWT_SECRET: 'stable-production-secret',
+        JWT_SECRET: productionSecret,
         DB_SYNCHRONIZE: 'false',
         CORS_ORIGINS: 'https://app.example.com',
         DATABASE_DRIVER: 'postgres',
@@ -63,7 +144,7 @@ describe('ConfigFactory validation', () => {
       ConfigFactory.build(
         {
           SERVER_FLAVOR: 'production',
-          JWT_SECRET: 'stable-production-secret',
+          JWT_SECRET: productionSecret,
           DB_SYNCHRONIZE: 'true',
         },
         [],
@@ -74,7 +155,7 @@ describe('ConfigFactory validation', () => {
       ConfigFactory.build(
         {
           SERVER_FLAVOR: 'production',
-          JWT_SECRET: 'stable-production-secret',
+          JWT_SECRET: productionSecret,
           DB_SYNCHRONIZE: 'true',
         },
         [],
@@ -84,7 +165,7 @@ describe('ConfigFactory validation', () => {
       ConfigFactory.build(
         {
           SERVER_FLAVOR: 'production',
-          JWT_SECRET: 'stable-production-secret',
+          JWT_SECRET: productionSecret,
           DB_SYNCHRONIZE: 'true',
         },
         [],
@@ -97,7 +178,7 @@ describe('ConfigFactory validation', () => {
       ConfigFactory.build(
         {
           SERVER_FLAVOR: 'production',
-          JWT_SECRET: 'stable-production-secret',
+          JWT_SECRET: productionSecret,
           DB_SYNCHRONIZE: 'false',
           CORS_ORIGINS: '*,https://app.example.com/path',
         },
@@ -109,7 +190,7 @@ describe('ConfigFactory validation', () => {
       ConfigFactory.build(
         {
           SERVER_FLAVOR: 'production',
-          JWT_SECRET: 'stable-production-secret',
+          JWT_SECRET: productionSecret,
           DB_SYNCHRONIZE: 'false',
           CORS_ORIGINS: '*,https://app.example.com/path',
         },
@@ -122,7 +203,7 @@ describe('ConfigFactory validation', () => {
     const config = ConfigFactory.build(
       {
         SERVER_FLAVOR: 'production',
-        JWT_SECRET: 'stable-production-secret',
+        JWT_SECRET: productionSecret,
         DB_SYNCHRONIZE: 'false',
         CORS_ORIGINS: 'https://app.example.com,app://',
       },
@@ -137,7 +218,7 @@ describe('ConfigFactory validation', () => {
       ConfigFactory.build(
         {
           SERVER_FLAVOR: 'production',
-          JWT_SECRET: 'stable-production-secret',
+          JWT_SECRET: productionSecret,
           DB_SYNCHRONIZE: 'false',
           CORS_ORIGINS: 'app://host/path',
         },
@@ -342,7 +423,7 @@ describe('ConfigFactory validation', () => {
     const prodDefault = ConfigFactory.build(
       {
         SERVER_FLAVOR: 'production',
-        JWT_SECRET: 'prod-secret',
+        JWT_SECRET: productionSecret,
         DB_SYNCHRONIZE: 'false',
         CORS_ORIGINS: 'https://app.example.com',
       },

@@ -1,4 +1,5 @@
 #!/bin/sh
 set -eu
 
+node scripts/checkStagedSecrets.cjs
 pnpm precommit

@@ -133,9 +133,7 @@ export class AiService {
       this.logger.warn('AI_API_KEY is not configured. AI stream requests will fail.');
     }
 
-    this.logger.log(
-      `AI provider: ${this.config.ai.provider} (baseUrl: ${this.config.ai.baseUrl ?? 'default'})`,
-    );
+    this.logger.log(`AI provider: ${this.config.ai.provider}`);
 
     if (this.config.ai.provider === 'openaiCompatible') {
       this.provider = new OpenAICompatibleProvider(

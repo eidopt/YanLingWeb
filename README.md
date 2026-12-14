@@ -302,6 +302,15 @@ npm run start:prod
 
 > **注意**: 生产环境 `DB_SYNCHRONIZE=false`，TypeORM 不会自动建表。首次部署或 schema 变更后必须运行 `migration:run:prod`。
 
+### Docker 与二级路径代理
+
+- 根目录和 backend 的 `.dockerignore` 均排除了 `.env*`、Git 历史和数据库。构建前去掉 Dockerfile 中对这些文件的显式 COPY。用 `backend/.env.prod` 作非敏感配置模板，在仓库外准备权限为 600 的运行配置，通过 Docker 的 `--env-file` 或平台密钥管理注入。迁移进程也需要相同的数据库配置，沿用原数据卷与数据库路径。
+- 后端用 `pnpm start:prod`。直接启动 Node 时设置 `NODE_ENV=production` 或传入 `--flavor=prod`。生产 JWT_SECRET 至少 32 个字符，可用 `openssl rand -hex 32` 生成并安全保存。更换后已有用户需要重新登录。
+- 假设入口是 `https://example.com/portal/`，`CORS_ORIGINS` 填 `https://example.com`。外部代理保持原有路径转发。若代理在宿主机，容器仅向宿主机回环地址发布所需端口。若代理在另一个容器，使用 Docker 私有网络。不要直接公开后端端口。
+- 默认 `TRUST_PROXY=false`。仅当后端只能由单层可信代理访问，且该代理覆盖客户端转发头时，才设置为 true。经 Next.js 内置代理时，后端可能按代理 IP 共用限流额度，应在公网入口按来源限流。
+- 聊天使用同组的 `DEEPSEEK_API_KEY` 和 `DEEPSEEK_BASE_URL` 或 `AI_API_KEY` 和 `AI_BASE_URL`。生图和向量服务的独立密钥需配对应的 HTTPS 地址。生产生图密钥填 `AI_IMAGE_API_KEY`，开关填 `AI_IMAGE_GENERATION=on` 或 `off`。避免在 URL 中携带凭据。
+- 新克隆执行一次 `pnpm hooks:install` 启用提交前检查。检查仅覆盖部分常见凭据格式，仍需人工审查暂存差异。
+
 Electron 打包：
 
 ```bash

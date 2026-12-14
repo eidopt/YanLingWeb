@@ -149,7 +149,13 @@ export class ConfigFactory {
     source: EnvSource = process.env,
     argv: CliArgs = process.argv.slice(2),
   ): ServerFlavors {
-    const serverFlavor = this.resolveServerFlavor(source, argv);
+    const requested = this.readCliServerFlavor(argv) ?? source.SERVER_FLAVOR ?? source.NODE_ENV;
+    const serverFlavor = this.normalizeServerFlavor(requested);
+    if (!serverFlavor || (source.NODE_ENV === 'production' && serverFlavor !== 'production')) {
+      throw new Error(
+        'Set an explicit server flavor. Production cannot start in development or test mode.',
+      );
+    }
     source[SERVER_FLAVOR_ENV_NAME] = serverFlavor;
     source.NODE_ENV = serverFlavor;
     return serverFlavor;
@@ -182,18 +188,16 @@ export class ConfigFactory {
       defaultModel;
     const aiLiteModel = this.read(source, serverFlavor, 'AI_LITE_MODEL');
     const aiImageModel = this.read(source, serverFlavor, 'AI_IMAGE_MODEL');
-    // Embedding 独立配置：默认走 OpenAI（与库现有向量同源），不跟随主 chat provider。
-    // model 始终有默认；key/baseUrl 优先专用 AI_EMBEDDING_*，否则回退 OpenAI，再回退通用 AI_*。
+    // Never reuse chat credentials for an independently configured endpoint.
+    const openaiBaseUrl = this.read(source, serverFlavor, 'OPENAI_BASE_URL');
+    const openaiKey = this.read(source, serverFlavor, 'OPENAI_API_KEY');
     const aiEmbeddingModel =
       this.read(source, serverFlavor, 'AI_EMBEDDING_MODEL') ?? 'text-embedding-3-small';
+    const embeddingEndpoint = this.read(source, serverFlavor, 'AI_EMBEDDING_BASE_URL');
+    const aiEmbeddingBaseUrl = embeddingEndpoint ?? openaiBaseUrl;
     const aiEmbeddingApiKey =
       this.read(source, serverFlavor, 'AI_EMBEDDING_API_KEY') ??
-      this.read(source, serverFlavor, 'OPENAI_API_KEY') ??
-      this.read(source, serverFlavor, 'AI_API_KEY');
-    const aiEmbeddingBaseUrl =
-      this.read(source, serverFlavor, 'AI_EMBEDDING_BASE_URL') ??
-      this.read(source, serverFlavor, 'OPENAI_BASE_URL') ??
-      this.read(source, serverFlavor, 'AI_BASE_URL');
+      (embeddingEndpoint ? undefined : openaiKey);
     // 生图开关与独立生图配置：
     // - AI_IMAGE_GENERATION 为 off/false/0/no/placeholder/disabled 时关闭；
     // - 若 AI_IMAGE_GENERATION 直接填写 API Key（非布尔开关值），视为开启并用作生图 key；
@@ -210,17 +214,15 @@ export class ConfigFactory {
       !imageGenEnabledValues.includes(aiImageGenRaw.toLowerCase())
         ? aiImageGenRaw
         : undefined;
+    const imageEndpoint =
+      this.read(source, serverFlavor, 'AI_IMAGE_BASE_URL') ??
+      this.read(source, serverFlavor, 'AI_IMAGE_API_URL');
+    const aiImageProvider = this.read(source, serverFlavor, 'AI_IMAGE_PROVIDER');
     const aiImageApiKey =
       this.read(source, serverFlavor, 'AI_IMAGE_API_KEY') ??
       aiImageGenerationKey ??
-      this.read(source, serverFlavor, 'OPENAI_API_KEY') ??
-      this.read(source, serverFlavor, 'AI_API_KEY');
-    const aiImageBaseUrl =
-      this.read(source, serverFlavor, 'AI_IMAGE_BASE_URL') ??
-      this.read(source, serverFlavor, 'AI_IMAGE_API_URL') ??
-      this.read(source, serverFlavor, 'OPENAI_BASE_URL') ??
-      this.read(source, serverFlavor, 'AI_BASE_URL');
-    const aiImageProvider = this.read(source, serverFlavor, 'AI_IMAGE_PROVIDER');
+      (imageEndpoint || aiImageProvider ? undefined : openaiKey);
+    const aiImageBaseUrl = imageEndpoint ?? openaiBaseUrl;
     const aiImagePublicBaseUrl =
       this.read(source, serverFlavor, 'AI_IMAGE_PUBLIC_BASE_URL') ??
       this.read(source, serverFlavor, 'TEMPLATE_ASSET_PUBLIC_BASE_URL');
@@ -242,6 +244,29 @@ export class ConfigFactory {
         : EDITOR_AGENT_MAX_ITERATIONS_DEFAULT;
     const databaseDriver = this.readDatabaseDriver(source, serverFlavor);
 
+    const providerKey = this.read(source, serverFlavor, `${prefix}_API_KEY`);
+    const providerUrl = this.read(source, serverFlavor, `${prefix}_BASE_URL`);
+    const genericKey = this.read(source, serverFlavor, 'AI_API_KEY');
+    const genericUrl = this.read(source, serverFlavor, 'AI_BASE_URL');
+    if (providerKey && aiProvider === 'openaiCompatible' && !providerUrl) {
+      throw new Error('DEEPSEEK_BASE_URL is required with DEEPSEEK_API_KEY.');
+    }
+    if (serverFlavor === 'production') {
+      if (aiImageGenerationKey && !this.read(source, serverFlavor, 'AI_IMAGE_API_KEY')) {
+        throw new Error(
+          'Use AI_IMAGE_API_KEY for production credentials and AI_IMAGE_GENERATION as a toggle.',
+        );
+      }
+      if (this.read(source, serverFlavor, 'AI_IMAGE_API_KEY') && !imageEndpoint) {
+        throw new Error('Set AI_IMAGE_BASE_URL with AI_IMAGE_API_KEY.');
+      }
+      if (this.read(source, serverFlavor, 'AI_EMBEDDING_API_KEY') && !embeddingEndpoint) {
+        throw new Error('Set AI_EMBEDDING_BASE_URL with AI_EMBEDDING_API_KEY.');
+      }
+    }
+    if (!providerKey && genericKey && !genericUrl) {
+      throw new Error('Set AI_BASE_URL with AI_API_KEY or use provider-specific settings.');
+    }
     const config: ServerConfig = {
       ai: {
         provider: aiProvider,
@@ -266,13 +291,9 @@ export class ConfigFactory {
           ...(aiImageMaxRetries !== undefined ? { maxRetries: aiImageMaxRetries } : {}),
           ...(aiImageOutputFormat ? { outputFormat: aiImageOutputFormat } : {}),
         },
-        // Try provider-specific vars (e.g. OPENAI_API_KEY), fall back to generic AI_*
-        apiKey:
-          this.read(source, serverFlavor, `${prefix}_API_KEY`) ??
-          this.read(source, serverFlavor, 'AI_API_KEY'),
-        baseUrl:
-          this.read(source, serverFlavor, `${prefix}_BASE_URL`) ??
-          this.read(source, serverFlavor, 'AI_BASE_URL'),
+        // Keep each chat key paired with its own provider URL.
+        apiKey: providerKey ?? genericKey,
+        baseUrl: providerKey ? providerUrl : genericUrl,
         imageGenerationEnabled,
         materializeImages,
         editorAgentMaxIterations,
@@ -329,8 +350,7 @@ export class ConfigFactory {
         serverFlavor !== 'production' ||
         this.read(source, serverFlavor, 'ENABLE_AGENT_EVAL_ENDPOINT') === 'true',
       adminUsernames: this.readList(source, serverFlavor, 'ADMIN_USERNAMES'),
-      trustProxy:
-        this.readBoolean(source, serverFlavor, 'TRUST_PROXY') ?? serverFlavor === 'production',
+      trustProxy: this.readBoolean(source, serverFlavor, 'TRUST_PROXY') ?? false,
       enableSwagger:
         serverFlavor !== 'production' ||
         this.read(source, serverFlavor, 'ENABLE_SWAGGER') === 'true',
@@ -366,6 +386,26 @@ export class ConfigFactory {
     }
 
     if (config.serverFlavor === 'production') {
+      if (
+        config.jwt.secret.length < 32 ||
+        /change[-_ ]?me|replace[-_ ]?with|^(.)\1+$/i.test(config.jwt.secret)
+      ) {
+        issues.push('JWT_SECRET must be a random production secret of at least 32 characters.');
+      }
+      for (const endpoint of [config.ai, config.ai.image, config.ai.embedding]) {
+        if (!endpoint.apiKey || !endpoint.baseUrl) {
+          continue;
+        }
+        try {
+          const url = new URL(endpoint.baseUrl);
+          if (url.protocol === 'https:' && !url.username && !url.password) {
+            continue;
+          }
+        } catch {
+          // Do not include a potentially sensitive URL in the error.
+        }
+        issues.push('AI endpoints with credentials require HTTPS without embedded credentials.');
+      }
       if (config.database.synchronize) {
         issues.push('DB_SYNCHRONIZE must be false in production; run migrations instead.');
       }

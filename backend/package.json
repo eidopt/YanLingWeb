@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "build": "nest build",
-    "start": "node dist/backend/src/main",
+    "start": "node dist/backend/src/main --flavor=prod",
     "start:dev": "nest start --watch --entryFile backend/src/main -- --flavor=dev",
     "start:debug": "nest start --debug --watch --entryFile backend/src/main -- --flavor=dev",
     "start:prod": "node dist/backend/src/main --flavor=prod",

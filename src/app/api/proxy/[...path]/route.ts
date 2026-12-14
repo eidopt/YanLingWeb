@@ -45,12 +45,13 @@ async function proxy(req: NextRequest, segments: string[]): Promise<NextResponse
   try {
     upstream = await fetch(url, {
       method: req.method,
+      redirect: 'error',
       headers,
       body: body && body.byteLength > 0 ? body : undefined,
     });
-  } catch (error) {
-    console.error('[api/proxy] upstream fetch failed', url, error);
-    return NextResponse.json({ message: `Backend service is unavailable at ${BACKEND_URL}` }, { status: 502 });
+  } catch {
+    console.error('[api/proxy] upstream fetch failed');
+    return NextResponse.json({ message: 'Backend service is unavailable' }, { status: 502 });
   }
 
   const responseHeaders = {
