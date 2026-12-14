@@ -106,8 +106,8 @@ export function ThemeLayoutBuilder({
     setEditorDocument,
     selectedNode,
     selectedDescriptor,
-    layoutDescriptors,
-    componentDescriptors,
+    libraryItems,
+    addLibraryItem,
     dialogState,
     dialogError,
     isCanvasActive,
@@ -125,7 +125,6 @@ export function ThemeLayoutBuilder({
     handleSaveDraft,
     handleLibraryDragStart,
     handleLibraryDragEnd,
-    createLibraryPreviewDocument,
     handleCanvasDragOver,
     handleCanvasDragLeave,
     handleCanvasDrop,
@@ -363,9 +362,12 @@ export function ThemeLayoutBuilder({
               activeTheme={activeTheme}
               templates={libraryThemes ?? themes}
               activeTemplateId={activeTheme.id}
-              layoutDescriptors={layoutDescriptors}
-              componentDescriptors={componentDescriptors}
-              createLibraryPreviewDocument={createLibraryPreviewDocument}
+              key={activeTheme.id}
+              libraryItems={libraryItems}
+              onAddItem={(key) => {
+                addLibraryItem(key);
+                setLibraryExpanded(false);
+              }}
               onApplyTemplate={handleApplyTemplate}
               onLibraryDragStart={(...args: Parameters<typeof handleLibraryDragStart>) => {
                 // 窄屏悬浮态：拖拽开始时收起面板（移除遮罩），让组件能落到画布上。

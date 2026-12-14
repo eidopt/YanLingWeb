@@ -1,9 +1,7 @@
-import type { ThemeComponentDescriptor } from '../../layout/types';
 import type { LayoutBuilderTheme } from '../types';
 import { useBuilderDocumentState } from './useBuilderDocumentState';
 import { useCanvasDragAndDrop } from './useCanvasDragAndDrop';
 import { useNodeEditDialogController } from './useNodeEditDialogController';
-import { createLibraryPreviewDocument } from 'domain/template';
 
 export function useCanvasEditorController(themes: LayoutBuilderTheme[], initialThemeId?: string) {
   const documentState = useBuilderDocumentState(themes, initialThemeId);
@@ -25,10 +23,6 @@ export function useCanvasEditorController(themes: LayoutBuilderTheme[], initialT
     moveRootNodeToRowBoundary: documentState.moveRootNodeToRowBoundary,
   });
 
-  function getLibraryPreviewDocument(descriptor: ThemeComponentDescriptor) {
-    return createLibraryPreviewDocument(documentState.activeTheme.layoutDocument, descriptor);
-  }
-
   return {
     canvases: documentState.canvases,
     activeCanvas: documentState.activeCanvas,
@@ -41,8 +35,8 @@ export function useCanvasEditorController(themes: LayoutBuilderTheme[], initialT
     selectedNode: documentState.selectedNode,
     selectedDescriptor: documentState.selectedDescriptor,
     selectedContainerId: documentState.selectedContainerId,
-    layoutDescriptors: documentState.layoutDescriptors,
-    componentDescriptors: documentState.componentDescriptors,
+    libraryItems: documentState.libraryItems,
+    addLibraryItem: documentState.addNodeFromAlias,
     screenPreset: documentState.screenPreset,
     setScreenPreset: documentState.setScreenPreset,
     setSelectedNodeId: documentState.setSelectedNodeId,
@@ -65,7 +59,6 @@ export function useCanvasEditorController(themes: LayoutBuilderTheme[], initialT
     handleCanvasDragLeave: dragAndDrop.handleCanvasDragLeave,
     handleCanvasDrop: dragAndDrop.handleCanvasDrop,
     renderBuilderNodeShell: dragAndDrop.renderBuilderNodeShell,
-    createLibraryPreviewDocument: getLibraryPreviewDocument,
     applyTemplateToActiveCanvas: documentState.applyTemplateToActiveCanvas,
     createCanvas: documentState.createCanvas,
     clearActiveCanvas: documentState.clearActiveCanvas,

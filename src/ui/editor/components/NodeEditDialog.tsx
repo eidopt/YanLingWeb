@@ -1,25 +1,13 @@
 'use client';
 
-import { getOptionDisplayName, getPropDisplayName } from '../displayText';
+import { getComponentDisplayName, getOptionDisplayName, getPropDisplayName } from '../displayText';
 import { themeLayoutBuilderContent } from '../ThemeLayoutBuilder.content';
 import styles from '../ThemeLayoutBuilder.module.css';
 import { cx } from 'base/classname';
 import type { DialogState, DraftLayoutMode, FlatNode, NodeDraft } from 'domain/template';
 import { ALIGN_OPTIONS } from 'domain/template';
-import type { ReactNode } from 'react';
-import {
-  Box,
-  Button,
-  Checkbox,
-  Dropdown,
-  type DropdownOption,
-  Heading,
-  Input,
-  Label,
-  Stack,
-  Text,
-  TextArea,
-} from 'ui/base';
+import { type ReactNode, useEffect, useRef } from 'react';
+import { Box, Button, Checkbox, Dropdown, type DropdownOption, Heading, Input, Label, Text, TextArea } from 'ui/base';
 
 interface NodeEditDialogProps {
   dialogState: DialogState | null;
@@ -124,6 +112,7 @@ function TextAreaField({ label, onChange, placeholder, required, value, wide }: 
 }
 
 interface SelectFieldProps {
+  wide?: boolean;
   disabled?: boolean;
   label: ReactNode;
   onChange: (value: string) => void;
@@ -132,9 +121,9 @@ interface SelectFieldProps {
   value: string;
 }
 
-function SelectField({ disabled, label, onChange, options, required, value }: SelectFieldProps) {
+function SelectField({ wide, disabled, label, onChange, options, required, value }: SelectFieldProps) {
   return (
-    <Field label={label} required={required}>
+    <Field label={label} required={required} wide={wide}>
       <Dropdown
         value={value}
         onValueChange={onChange}
@@ -161,304 +150,338 @@ export function NodeEditDialog({
   onUpdateDraftProp,
   onSave,
 }: NodeEditDialogProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const nodeId = dialogState?.draft.nodeId;
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) {
+      return;
+    }
+    dialog.showModal();
+    return () => dialog.close();
+  }, [nodeId]);
+
   if (!dialogState) {
     return null;
   }
 
   const defaultOption = themeLayoutBuilderContent.dialog.defaultOption;
-  const disabledAbsoluteFields = dialogState.draft.layoutMode !== 'absolute';
+  const { draft, descriptor } = dialogState;
+  const isAbsolute = draft.layoutMode === 'absolute';
+  const isRootChild = draft.parentId === rootId && draft.nodeId !== rootId;
+  const alignLabels: Record<string, string> = {
+    auto: '自动',
+    start: '起始',
+    center: '居中',
+    end: '末尾',
+    stretch: '拉伸',
+  };
   const alignOptions = [
     { label: defaultOption, value: '' },
-    ...ALIGN_OPTIONS.map((option) => ({ label: option, value: option })),
+    ...ALIGN_OPTIONS.map((option) => ({ label: alignLabels[option] ?? option, value: option })),
   ];
 
   return (
-    <Box className={styles.overlay}>
-      <Stack className={styles.dialog}>
-        <Box className={styles.dialogHeader}>
-          <Heading as="h3" size="xs" variant="primary" weight="bold">
-            {themeLayoutBuilderContent.dialog.title}
-          </Heading>
-          <Button type="button" onClick={onClose} size="sm" variant="secondary">
-            {themeLayoutBuilderContent.dialog.close}
-          </Button>
-        </Box>
+    <Box
+      as="dialog"
+      ref={dialogRef}
+      className={styles.dialog}
+      aria-labelledby="node-dialog-title"
+      onCancel={onClose}
+      onKeyDown={(event) => event.stopPropagation()}
+    >
+      <Box className={styles.dialogHeader}>
+        <Heading id="node-dialog-title" as="h3" size="sm" variant="primary" weight="bold">
+          {themeLayoutBuilderContent.dialog.title} · {getComponentDisplayName(descriptor.alias, descriptor.name)}
+        </Heading>
+        <Button type="button" onClick={onClose} size="sm" variant="secondary">
+          {themeLayoutBuilderContent.dialog.close}
+        </Button>
+      </Box>
 
-        <Box className={styles.dialogGrid}>
+      <Box className={styles.dialogBody}>
+        {descriptor.props.length > 0 && (
           <Box as="section" className={styles.dialogSection}>
             <Heading as="h4" size="xs" variant="primary" weight="bold">
-              {themeLayoutBuilderContent.dialog.layoutSectionTitle}
+              {themeLayoutBuilderContent.dialog.componentSectionTitle}
             </Heading>
             <Box className={styles.formGrid}>
-              <SelectField
-                label={themeLayoutBuilderContent.dialog.parentLabel}
-                required
-                value={dialogState.draft.parentId}
-                onChange={(value) => onUpdateDraft('parentId', value)}
-                options={containerNodes.map(({ node, depth }) => ({
-                  label: `${'— '.repeat(depth)}${node.id}`,
-                  value: node.id,
-                }))}
-              />
+              {descriptor.props.map((prop) => {
+                const isWide = prop.type === 'string[]' || ['text', 'src', 'href', 'html', 'body'].includes(prop.name);
+                const value = draft.props[prop.name];
+                const label = getPropDisplayName(prop);
 
-              <SelectField
-                label={themeLayoutBuilderContent.dialog.slotLabel}
-                value={dialogState.draft.slot}
-                onChange={(value) => onUpdateDraft('slot', value as NodeDraft['slot'])}
-                disabled={dialogState.draft.parentId !== rootId}
-                options={[
-                  { label: 'body', value: 'body' },
-                  { label: 'footer', value: 'footer' },
-                ]}
-              />
+                if (prop.type === 'boolean') {
+                  return (
+                    <Checkbox
+                      key={prop.name}
+                      checked={Boolean(value)}
+                      label={
+                        <>
+                          {label}
+                          {prop.required ? (
+                            <>
+                              {' '}
+                              <RequiredMark />
+                            </>
+                          ) : null}
+                        </>
+                      }
+                      onCheckedChange={(checked) => onUpdateDraftProp(prop.name, checked)}
+                    />
+                  );
+                }
 
-              <SelectField
-                label="layout.mode"
-                required
-                value={dialogState.draft.layoutMode}
-                onChange={(value) => onUpdateDraft('layoutMode', value as DraftLayoutMode)}
-                options={[
-                  { label: 'flow', value: 'flow' },
-                  { label: 'grid', value: 'grid' },
-                  { label: 'absolute', value: 'absolute' },
-                ]}
-              />
-
-              <TextInputField
-                label="order"
-                value={dialogState.draft.order}
-                onChange={(value) => onUpdateDraft('order', value)}
-                placeholder={themeLayoutBuilderContent.dialog.orderPlaceholder}
-              />
-
-              {dialogState.draft.layoutMode !== 'absolute' ? (
-                <>
-                  {dialogState.draft.parentId === rootId &&
-                  dialogState.draft.nodeId !== rootId &&
-                  dialogState.draft.slot !== 'footer' &&
-                  dialogState.draft.alias !== 'core.tabbar' ? (
+                if (prop.enum?.length) {
+                  return (
                     <SelectField
-                      label="滚动时的位置"
-                      value={dialogState.draft.pin ?? 'none'}
-                      onChange={(value) => onUpdateDraft('pin', value as NodeDraft['pin'])}
+                      key={prop.name}
+                      label={label}
+                      required={prop.required}
+                      value={toPropFieldValue(value)}
+                      onChange={(nextValue) => onUpdateDraftProp(prop.name, nextValue)}
                       options={[
-                        { label: '随页面滚动', value: 'none' },
-                        { label: '吸顶', value: 'sticky' },
-                        { label: '右下角悬浮', value: 'floating' },
+                        {
+                          label: themeLayoutBuilderContent.dialog.emptyOption,
+                          value: '',
+                        },
+                        ...prop.enum.map((option) => ({
+                          label: getOptionDisplayName(option),
+                          value: option,
+                        })),
                       ]}
                     />
-                  ) : null}
-                  {['core.row', 'core.grid', 'core.panel', 'core.stack'].includes(dialogState.draft.alias) ? (
-                    <SelectField
-                      label="容器滚动"
-                      value={dialogState.draft.scroll ?? 'none'}
-                      onChange={(value) => onUpdateDraft('scroll', value as NodeDraft['scroll'])}
-                      options={[
-                        { label: '不单独滚动', value: 'none' },
-                        dialogState.draft.alias === 'core.row'
-                          ? { label: '横向滑动', value: 'x' }
-                          : { label: '纵向滚动', value: 'y' },
-                      ]}
-                    />
-                  ) : null}
-                  <TextInputField
-                    label="width"
-                    value={dialogState.draft.width}
-                    onChange={(value) => onUpdateDraft('width', value)}
-                    placeholder="100% / 240"
-                  />
-                  <TextInputField
-                    label="height"
-                    value={dialogState.draft.height}
-                    onChange={(value) => onUpdateDraft('height', value)}
-                    placeholder={themeLayoutBuilderContent.dialog.sizeOptionalPlaceholder}
-                  />
-                  <TextInputField
-                    label="minWidth"
-                    value={dialogState.draft.minWidth}
-                    onChange={(value) => onUpdateDraft('minWidth', value)}
-                  />
-                  <TextInputField
-                    label="minHeight"
-                    value={dialogState.draft.minHeight}
-                    onChange={(value) => onUpdateDraft('minHeight', value)}
-                  />
-                  <TextInputField
-                    label="maxWidth"
-                    value={dialogState.draft.maxWidth}
-                    onChange={(value) => onUpdateDraft('maxWidth', value)}
-                  />
-                  <TextInputField
-                    label="maxHeight"
-                    value={dialogState.draft.maxHeight}
-                    onChange={(value) => onUpdateDraft('maxHeight', value)}
-                  />
-                  <SelectField
-                    label="alignSelf"
-                    value={dialogState.draft.alignSelf}
-                    onChange={(value) => onUpdateDraft('alignSelf', value)}
-                    options={alignOptions}
-                  />
-                  <SelectField
-                    label="justifySelf"
-                    value={dialogState.draft.justifySelf}
-                    onChange={(value) => onUpdateDraft('justifySelf', value)}
-                    options={alignOptions}
-                  />
-                </>
-              ) : null}
+                  );
+                }
 
-              {dialogState.draft.layoutMode === 'grid' ? (
-                <>
-                  <TextInputField
-                    label="gridColumn"
-                    value={dialogState.draft.gridColumn}
-                    onChange={(value) => onUpdateDraft('gridColumn', value)}
-                    placeholder={themeLayoutBuilderContent.dialog.gridColumnPlaceholder}
+                return prop.type === 'string[]' ? (
+                  <TextAreaField
+                    key={prop.name}
+                    label={label}
+                    required={prop.required}
+                    wide={isWide}
+                    value={toPropFieldValue(value)}
+                    onChange={(nextValue) => onUpdateDraftProp(prop.name, nextValue)}
+                    placeholder={prop.description ?? themeLayoutBuilderContent.dialog.arrayPlaceholder}
                   />
+                ) : (
                   <TextInputField
-                    label="gridRow"
-                    value={dialogState.draft.gridRow}
-                    onChange={(value) => onUpdateDraft('gridRow', value)}
-                    placeholder={themeLayoutBuilderContent.dialog.gridRowPlaceholder}
+                    key={prop.name}
+                    label={label}
+                    required={prop.required}
+                    value={toPropFieldValue(value)}
+                    onChange={(nextValue) => onUpdateDraftProp(prop.name, nextValue)}
+                    wide={isWide}
+                    placeholder={prop.description}
                   />
-                </>
-              ) : null}
+                );
+              })}
             </Box>
           </Box>
+        )}
+        <Box as="section" className={styles.dialogSection}>
+          <Heading as="h4" size="xs" variant="primary" weight="bold">
+            {themeLayoutBuilderContent.dialog.layoutSectionTitle}
+          </Heading>
+          <Box className={styles.formGrid}>
+            <SelectField
+              wide
+              label={themeLayoutBuilderContent.dialog.parentLabel}
+              required
+              value={draft.parentId}
+              onChange={(value) => onUpdateDraft('parentId', value)}
+              options={containerNodes.map(({ node, depth }) => ({
+                label: `${'— '.repeat(depth)}${node.id}`,
+                value: node.id,
+              }))}
+            />
 
+            <SelectField
+              label="布局方式"
+              required
+              value={draft.layoutMode}
+              onChange={(value) => onUpdateDraft('layoutMode', value as DraftLayoutMode)}
+              options={[
+                { label: '流式布局', value: 'flow' },
+                { label: '网格布局', value: 'grid' },
+                { label: '绝对定位', value: 'absolute' },
+              ]}
+            />
+
+            <TextInputField
+              label="排列顺序"
+              value={draft.order}
+              onChange={(value) => onUpdateDraft('order', value)}
+              placeholder={themeLayoutBuilderContent.dialog.orderPlaceholder}
+            />
+
+            {!isAbsolute ? (
+              <>
+                <TextInputField
+                  label="宽度"
+                  value={draft.width}
+                  onChange={(value) => onUpdateDraft('width', value)}
+                  placeholder="100% / 240"
+                />
+                <TextInputField
+                  label="高度"
+                  value={draft.height}
+                  onChange={(value) => onUpdateDraft('height', value)}
+                  placeholder={themeLayoutBuilderContent.dialog.sizeOptionalPlaceholder}
+                />
+              </>
+            ) : null}
+            {draft.layoutMode === 'grid' ? (
+              <>
+                <TextInputField
+                  label="网格列"
+                  value={draft.gridColumn}
+                  onChange={(value) => onUpdateDraft('gridColumn', value)}
+                  placeholder={themeLayoutBuilderContent.dialog.gridColumnPlaceholder}
+                />
+                <TextInputField
+                  label="网格行"
+                  value={draft.gridRow}
+                  onChange={(value) => onUpdateDraft('gridRow', value)}
+                  placeholder={themeLayoutBuilderContent.dialog.gridRowPlaceholder}
+                />
+              </>
+            ) : null}
+            {isRootChild && (
+              <SelectField
+                label={themeLayoutBuilderContent.dialog.slotLabel}
+                value={draft.slot}
+                onChange={(value) => onUpdateDraft('slot', value as NodeDraft['slot'])}
+                options={[
+                  { label: '主体', value: 'body' },
+                  { label: '底部', value: 'footer' },
+                ]}
+              />
+            )}
+            {!isAbsolute && (
+              <>
+                {isRootChild && draft.slot !== 'footer' && draft.alias !== 'core.tabbar' ? (
+                  <SelectField
+                    label="滚动定位"
+                    value={draft.pin ?? 'none'}
+                    onChange={(value) => onUpdateDraft('pin', value as NodeDraft['pin'])}
+                    options={[
+                      { label: '随页面滚动', value: 'none' },
+                      { label: '吸顶', value: 'sticky' },
+                      { label: '右下角悬浮', value: 'floating' },
+                    ]}
+                  />
+                ) : null}
+                {['core.row', 'core.grid', 'core.panel', 'core.stack'].includes(draft.alias) ? (
+                  <SelectField
+                    label="容器滚动"
+                    value={draft.scroll ?? 'none'}
+                    onChange={(value) => onUpdateDraft('scroll', value as NodeDraft['scroll'])}
+                    options={[
+                      { label: '不单独滚动', value: 'none' },
+                      draft.alias === 'core.row'
+                        ? { label: '横向滑动', value: 'x' }
+                        : { label: '纵向滚动', value: 'y' },
+                    ]}
+                  />
+                ) : null}
+              </>
+            )}
+          </Box>
+          {!isAbsolute && (
+            <Box as="details" className={styles.advancedLayout}>
+              <Box as="summary">尺寸限制与对齐</Box>
+              <Box className={styles.formGrid}>
+                <TextInputField
+                  label="最小宽度"
+                  value={draft.minWidth}
+                  onChange={(value) => onUpdateDraft('minWidth', value)}
+                />
+                <TextInputField
+                  label="最小高度"
+                  value={draft.minHeight}
+                  onChange={(value) => onUpdateDraft('minHeight', value)}
+                />
+                <TextInputField
+                  label="最大宽度"
+                  value={draft.maxWidth}
+                  onChange={(value) => onUpdateDraft('maxWidth', value)}
+                />
+                <TextInputField
+                  label="最大高度"
+                  value={draft.maxHeight}
+                  onChange={(value) => onUpdateDraft('maxHeight', value)}
+                />
+                <SelectField
+                  label="交叉轴对齐"
+                  value={draft.alignSelf}
+                  onChange={(value) => onUpdateDraft('alignSelf', value)}
+                  options={alignOptions}
+                />
+                <SelectField
+                  label="行内对齐"
+                  value={draft.justifySelf}
+                  onChange={(value) => onUpdateDraft('justifySelf', value)}
+                  options={alignOptions}
+                />
+              </Box>
+            </Box>
+          )}
+        </Box>
+
+        {isAbsolute && (
           <Box as="section" className={styles.dialogSection}>
             <Heading as="h4" size="xs" variant="primary" weight="bold">
               {themeLayoutBuilderContent.dialog.absoluteSectionTitle}
             </Heading>
             <Box className={styles.formGrid}>
               <SelectField
-                label="frame.unit"
-                value={dialogState.draft.frameUnit}
+                label="单位"
+                value={draft.frameUnit}
                 onChange={(value) => onUpdateDraft('frameUnit', value as NodeDraft['frameUnit'])}
-                disabled={disabledAbsoluteFields}
                 options={[
                   { label: 'px', value: 'px' },
                   { label: '%', value: '%' },
                 ]}
               />
               {[
-                ['zIndex', 'frameZIndex'],
-                ['x', 'frameX'],
-                ['y', 'frameY'],
-                ['left', 'frameLeft'],
-                ['top', 'frameTop'],
-                ['right', 'frameRight'],
-                ['bottom', 'frameBottom'],
-                ['frame.width', 'frameWidth'],
-                ['frame.height', 'frameHeight'],
+                ['层级', 'frameZIndex'],
+                ['X 坐标', 'frameX'],
+                ['Y 坐标', 'frameY'],
+                ['距左', 'frameLeft'],
+                ['距上', 'frameTop'],
+                ['距右', 'frameRight'],
+                ['距下', 'frameBottom'],
+                ['宽度', 'frameWidth'],
+                ['高度', 'frameHeight'],
               ].map(([label, key]) => (
                 <TextInputField
                   key={key}
                   label={label}
-                  value={dialogState.draft[key as keyof NodeDraft] as string}
+                  value={draft[key as keyof NodeDraft] as string}
                   onChange={(value) => onUpdateDraft(key as keyof NodeDraft, value)}
-                  disabled={disabledAbsoluteFields}
                 />
               ))}
             </Box>
           </Box>
+        )}
+      </Box>
+      {dialogError ? (
+        <Box role="alert" className={styles.error}>
+          <Text size="sm" variant="danger" weight="bold">
+            {dialogError}
+          </Text>
         </Box>
+      ) : null}
 
-        <Box as="section" className={styles.dialogSection}>
-          <Heading as="h4" size="xs" variant="primary" weight="bold">
-            {themeLayoutBuilderContent.dialog.componentSectionTitle}
-          </Heading>
-          <Box className={styles.formGrid}>
-            {dialogState.descriptor.props.map((prop) => {
-              const isWide = prop.type === 'string[]';
-              const value = dialogState.draft.props[prop.name];
-              const label = getPropDisplayName(prop);
-
-              if (prop.type === 'boolean') {
-                return (
-                  <Checkbox
-                    key={prop.name}
-                    checked={Boolean(value)}
-                    label={
-                      <>
-                        {label}
-                        {prop.required ? (
-                          <>
-                            {' '}
-                            <RequiredMark />
-                          </>
-                        ) : null}
-                      </>
-                    }
-                    onCheckedChange={(checked) => onUpdateDraftProp(prop.name, checked)}
-                  />
-                );
-              }
-
-              if (prop.enum?.length) {
-                return (
-                  <SelectField
-                    key={prop.name}
-                    label={label}
-                    required={prop.required}
-                    value={toPropFieldValue(value)}
-                    onChange={(nextValue) => onUpdateDraftProp(prop.name, nextValue)}
-                    options={[
-                      {
-                        label: themeLayoutBuilderContent.dialog.emptyOption,
-                        value: '',
-                      },
-                      ...prop.enum.map((option) => ({
-                        label: getOptionDisplayName(option),
-                        value: option,
-                      })),
-                    ]}
-                  />
-                );
-              }
-
-              return prop.type === 'string[]' ? (
-                <TextAreaField
-                  key={prop.name}
-                  label={label}
-                  required={prop.required}
-                  wide={isWide}
-                  value={toPropFieldValue(value)}
-                  onChange={(nextValue) => onUpdateDraftProp(prop.name, nextValue)}
-                  placeholder={prop.description ?? themeLayoutBuilderContent.dialog.arrayPlaceholder}
-                />
-              ) : (
-                <TextInputField
-                  key={prop.name}
-                  label={label}
-                  required={prop.required}
-                  value={toPropFieldValue(value)}
-                  onChange={(nextValue) => onUpdateDraftProp(prop.name, nextValue)}
-                  placeholder={prop.description ?? prop.type}
-                />
-              );
-            })}
-          </Box>
-        </Box>
-
-        {dialogError ? (
-          <Box className={styles.error}>
-            <Text size="sm" variant="danger" weight="bold">
-              {dialogError}
-            </Text>
-          </Box>
-        ) : null}
-
-        <Box className={styles.dialogActions}>
-          <Button type="button" onClick={onClose} size="sm" variant="secondary">
-            {themeLayoutBuilderContent.dialog.cancel}
-          </Button>
-          <Button type="button" onClick={onSave} size="sm" variant="primary">
-            {themeLayoutBuilderContent.dialog.save}
-          </Button>
-        </Box>
-      </Stack>
+      <Box className={styles.dialogActions}>
+        <Button type="button" onClick={onClose} size="sm" variant="secondary">
+          {themeLayoutBuilderContent.dialog.cancel}
+        </Button>
+        <Button type="button" onClick={onSave} size="sm" variant="primary">
+          {themeLayoutBuilderContent.dialog.save}
+        </Button>
+      </Box>
     </Box>
   );
 }

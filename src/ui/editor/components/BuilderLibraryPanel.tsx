@@ -1,14 +1,14 @@
 'use client';
 
-import type { ThemeComponentDescriptor, ThemeLayoutDocument } from '../../layout/types';
 import { DynamicThemeRenderer, RendererErrorBoundary, useDynamicThemeRendererController } from '../../renderer';
 import { getComponentDisplayName } from '../displayText';
 import { themeLayoutBuilderContent } from '../ThemeLayoutBuilder.content';
 import styles from '../ThemeLayoutBuilder.module.css';
 import type { LayoutBuilderTheme } from '../types';
 import { cx } from 'base/classname';
-import { type CSSProperties, type DragEvent, useEffect, useRef } from 'react';
-import { Box, Button, Text } from 'ui/base';
+import { createLibraryPreviewDocument, flattenNodes, type LibraryItem } from 'domain/template';
+import { type CSSProperties, type DragEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { Box, Button, Dropdown, Text } from 'ui/base';
 
 type BuilderSidebarTab = 'components' | 'templates';
 
@@ -18,31 +18,52 @@ interface BuilderLibraryPanelProps {
   activeTheme: LayoutBuilderTheme;
   templates: LayoutBuilderTheme[];
   activeTemplateId: string;
-  layoutDescriptors: ThemeComponentDescriptor[];
-  componentDescriptors: ThemeComponentDescriptor[];
-  createLibraryPreviewDocument: (descriptor: ThemeComponentDescriptor) => ThemeLayoutDocument;
+  libraryItems: LibraryItem[];
+  onAddItem: (key: string) => void;
   onApplyTemplate: (themeId: string) => void;
-  onLibraryDragStart: (alias: string, event: DragEvent<HTMLElement>) => void;
+  onLibraryDragStart: (key: string, event: DragEvent<HTMLElement>) => void;
   onLibraryDragEnd: () => void;
 }
 
+// Light captions are often extracted from a photo overlay or a dark banner.
+function needsDarkBackdrop({ node }: LibraryItem) {
+  const text = flattenNodes(node).find((entry) => entry.node.alias === 'core.text');
+  const style = text?.node.props?.style as CSSProperties | undefined;
+  const color = typeof style?.color === 'string' ? style.color.trim() : undefined;
+  if (!color || !/^#([a-f0-9]{3,4}|[a-f0-9]{6}|[a-f0-9]{8})$/i.test(color)) {
+    return color === 'white';
+  }
+  const rgb =
+    color.length <= 5
+      ? color
+          .slice(1, 4)
+          .split('')
+          .map((digit) => digit + digit)
+          .join('')
+      : color.slice(1, 7);
+  const [red, green, blue] = [0, 2, 4].map((offset) => parseInt(rgb.slice(offset, offset + 2), 16));
+  return red * 0.299 + green * 0.587 + blue * 0.114 > 170;
+}
+
 function LibraryCard({
-  descriptor,
+  item,
   activeTheme,
-  createLibraryPreviewDocument,
+  onAddItem,
   onLibraryDragStart,
   onLibraryDragEnd,
-}: {
-  descriptor: ThemeComponentDescriptor;
-  activeTheme: LayoutBuilderTheme;
-  createLibraryPreviewDocument: (descriptor: ThemeComponentDescriptor) => ThemeLayoutDocument;
-  onLibraryDragStart: (alias: string, event: DragEvent<HTMLElement>) => void;
-  onLibraryDragEnd: () => void;
+}: Pick<BuilderLibraryPanelProps, 'activeTheme' | 'onAddItem' | 'onLibraryDragStart' | 'onLibraryDragEnd'> & {
+  item: LibraryItem;
 }) {
+  const { node } = item;
+  const name = getComponentDisplayName(node.alias, node.meta?.displayName ?? node.alias);
+  const layoutDocument = useMemo(
+    () => createLibraryPreviewDocument(activeTheme.layoutDocument, item),
+    [activeTheme.layoutDocument, item],
+  );
   const previewRef = useRef<HTMLDivElement | null>(null);
   const dragImageRef = useRef<HTMLDivElement | null>(null);
   const rendererController = useDynamicThemeRendererController({
-    layoutDocument: createLibraryPreviewDocument(descriptor),
+    layoutDocument,
     runtime: activeTheme.runtime,
     screenPreset: 'mobile',
   });
@@ -75,7 +96,7 @@ function LibraryCard({
       dragImageRef.current = dragImage;
     }
 
-    onLibraryDragStart(descriptor.alias, event);
+    onLibraryDragStart(item.key, event);
   }
 
   function handleDragEnd() {
@@ -84,20 +105,41 @@ function LibraryCard({
   }
 
   return (
-    <Box as="article" className={styles.libraryCard} draggable onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
+    <Box
+      as="article"
+      role="button"
+      tabIndex={0}
+      aria-label={`添加${name} ${node.meta?.displayName ?? ''}`}
+      onClick={() => onAddItem(item.key)}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          onAddItem(item.key);
+        }
+      }}
+      className={styles.libraryCard}
+      draggable
+      onDragStart={handleDragStart}
+      onDragEnd={handleDragEnd}
+    >
       <Box className={styles.libraryCardHeader}>
         <Text as="strong" size="sm" weight="bold">
-          {getComponentDisplayName(descriptor.alias, descriptor.name)}
+          {name}
         </Text>
+        <Box as="span" aria-hidden="true">
+          ＋
+        </Box>
       </Box>
       <Box
         ref={previewRef}
-        className={cx(styles.libraryPreview, 'app-render-scope')}
+        className={cx(styles.libraryPreview, needsDarkBackdrop(item) && styles.libraryDarkBackdrop, 'app-render-scope')}
         style={activeTheme.runtime.cssVars}
       >
-        <RendererErrorBoundary resetKeys={[descriptor.alias, activeTheme.id]}>
-          <DynamicThemeRenderer controller={rendererController} />
-        </RendererErrorBoundary>
+        <Box inert className={styles.libraryScale}>
+          <RendererErrorBoundary resetKeys={[item.key, activeTheme.id]}>
+            <DynamicThemeRenderer controller={rendererController} />
+          </RendererErrorBoundary>
+        </Box>
       </Box>
     </Box>
   );
@@ -156,19 +198,17 @@ export function BuilderLibraryPanel({
   activeTheme,
   templates,
   activeTemplateId,
-  layoutDescriptors,
-  componentDescriptors,
-  createLibraryPreviewDocument,
+  libraryItems,
+  onAddItem,
   onApplyTemplate,
   onLibraryDragStart,
   onLibraryDragEnd,
 }: BuilderLibraryPanelProps) {
-  const sidebarStyle: CSSProperties & { '--sidebar-accent': string } = {
-    '--sidebar-accent': activeTheme.accent,
-  };
+  const [pageId, setPageId] = useState(activeTheme.layoutDocument.defaultPageId);
+  const items = libraryItems.filter((item) => item.pageId === pageId);
 
   return (
-    <Box as="aside" className={cx(styles.panel, styles.sidebarPanel)} style={sidebarStyle}>
+    <Box as="aside" className={cx(styles.panel, styles.sidebarPanel)}>
       <Box className={styles.sidebarStickyTop}>
         <Box className={styles.sidebarTabs}>
           <Button
@@ -192,7 +232,7 @@ export function BuilderLibraryPanel({
         </Box>
       </Box>
 
-      <Box className={styles.sidebarContent}>
+      <Box className={styles.sidebarContent} key={tab === 'components' ? pageId : 'templates'}>
         {tab === 'templates' ? (
           <Box className={styles.templateList}>
             {templates.map((template) => (
@@ -207,18 +247,26 @@ export function BuilderLibraryPanel({
         ) : (
           <>
             <Box className={styles.componentTabHeader}>
-              <Box as="span" className={styles.sidebarActiveTag} style={{ backgroundColor: activeTheme.accent }}>
-                {activeTheme.tagline}
-              </Box>
+              <Dropdown
+                aria-label="组件来源页面"
+                size="sm"
+                value={pageId}
+                onValueChange={setPageId}
+                options={activeTheme.layoutDocument.pages.map((page) => ({ value: page.id, label: page.name }))}
+              />
+              <Text size="sm">点击添加到当前页，或拖到指定位置</Text>
             </Box>
-
             <Box className={styles.libraryList}>
-              {[...layoutDescriptors, ...componentDescriptors].map((descriptor) => (
+              {!items.length && <Text size="sm">此页暂无组件</Text>}
+              {[
+                ...items.filter(({ node }) => node.children?.length),
+                ...items.filter(({ node }) => !node.children?.length),
+              ].map((item) => (
                 <LibraryCard
-                  key={descriptor.alias}
-                  descriptor={descriptor}
+                  key={item.key}
+                  item={item}
                   activeTheme={activeTheme}
-                  createLibraryPreviewDocument={createLibraryPreviewDocument}
+                  onAddItem={onAddItem}
                   onLibraryDragStart={onLibraryDragStart}
                   onLibraryDragEnd={onLibraryDragEnd}
                 />

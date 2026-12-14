@@ -13,6 +13,7 @@ type BoxElement =
   | 'em'
   | 'label'
   | 'details'
+  | 'dialog'
   | 'summary'
   | 'i'
   | 'small'
@@ -42,6 +43,8 @@ type BoxElement =
   | 'span';
 
 export type BoxProps<TElement extends BoxElement = 'div'> = SystemElementProps<TElement> & {
+  inert?: boolean;
+  onCancel?: TElement extends 'dialog' ? () => void : never;
   open?: TElement extends 'details' ? boolean : never;
   onSubmit?: FormEventHandler<HTMLFormElement>;
 };

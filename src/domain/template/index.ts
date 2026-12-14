@@ -25,10 +25,10 @@ export {
   upsertNode,
 } from './layoutOperations';
 export {
+  collectLibraryItems,
   createLibraryPreviewDocument,
-  createLibraryPreviewNode,
-  createLibrarySampleChildren,
-  createLibrarySampleNode,
+  instantiateLibraryItem,
+  type LibraryItem,
 } from './libraryPreview';
 export {
   canAcceptNestedDrop,

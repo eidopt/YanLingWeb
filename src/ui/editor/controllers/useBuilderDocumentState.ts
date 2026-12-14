@@ -13,26 +13,23 @@ import {
   needsMultiPageContext,
 } from './useBuilderDocumentState.canvasFactory';
 import {
-  buildNodeFromDraft,
   cloneDocument,
+  collectLibraryItems,
   CONTAINER_ALIASES,
   createBlankDocument,
-  createDraft,
-  createLibrarySampleChildren,
   descriptorForAlias,
   type DropIndicatorAxis,
   flattenNodes,
-  FOOTER_ALIASES,
   insertNodeRelativeToTargetInDocument,
+  instantiateLibraryItem,
   moveNodeToParentEndInDocument,
   moveNodeWithinParentInDocument,
   moveRootNodeToRowBoundaryInDocument,
-  nextRootFlowRow,
   removeNode,
   updateNodeInDocument,
   upsertNode,
 } from 'domain/template';
-import { type Dispatch, type SetStateAction, useEffect, useRef } from 'react';
+import { type Dispatch, type SetStateAction, useEffect, useMemo, useRef } from 'react';
 import { editorDocumentStateActions, useEditorDocumentSnapshot } from 'state/editorDocumentState';
 
 export { applyAiEditInstructionsToCanvases } from './useBuilderDocumentState.applyToCanvases';
@@ -81,16 +78,7 @@ export function useBuilderDocumentState(themes: LayoutBuilderTheme[], initialThe
   const selectedDescriptor = selectedNode ? descriptorForAlias(currentDocument, selectedNode.alias) : null;
   const selectedContainerId =
     selectedNode && CONTAINER_ALIASES.has(selectedNode.alias) ? selectedNode.id : currentDocument.layout.id;
-  const layoutDescriptors = activeTheme.layoutDocument.components.filter(
-    (component) =>
-      component.kind === 'layout' &&
-      component.alias !== 'core.screen' &&
-      component.alias !== 'core.row' &&
-      component.alias !== 'core.grid',
-  );
-  const componentDescriptors = activeTheme.layoutDocument.components.filter(
-    (component) => component.kind === 'component',
-  );
+  const libraryItems = useMemo(() => collectLibraryItems(activeTheme.layoutDocument), [activeTheme.layoutDocument]);
 
   function setActiveCanvasId(canvasId: string) {
     activeCanvasIdRef.current = canvasId;
@@ -289,81 +277,46 @@ export function useBuilderDocumentState(themes: LayoutBuilderTheme[], initialThe
     }
   }
 
-  function addNodeFromAlias(alias: string, parentId = currentDocument.layout.id) {
-    const descriptor = descriptorForAlias(currentDocument, alias);
-    if (!descriptor) {
-      return;
-    }
-
-    const slot = parentId === currentDocument.layout.id && FOOTER_ALIASES.has(descriptor.alias) ? 'footer' : 'body';
-    const sampleChildren =
-      descriptor.alias === 'core.panel' || descriptor.alias === 'core.stack'
-        ? createLibrarySampleChildren(currentDocument, descriptor.alias)
-        : undefined;
-    const nextNode = buildNodeFromDraft(
-      descriptor,
-      createDraft(
-        currentDocument.themeId,
-        descriptor,
-        parentId,
-        slot,
-        undefined,
-        parentId === currentDocument.layout.id && slot === 'body' ? nextRootFlowRow(currentDocument.layout) : 0,
-      ),
-      sampleChildren,
-    );
-
-    setEditorDocument((current) => {
-      if (!current) {
-        return current;
-      }
-
-      return upsertNode(current, parentId, nextNode) ?? current;
-    });
-    setSelectedNodeId(nextNode.id);
+  function addNodeFromAlias(key: string, parentId = currentDocument.layout.id) {
+    insertLibraryItem(key, parentId);
   }
 
   function insertNodeFromAliasRelative(
-    alias: string,
+    key: string,
     parentId: string,
     targetId: string,
     position: 'before' | 'after',
     axis: DropIndicatorAxis,
   ) {
-    const descriptor = descriptorForAlias(currentDocument, alias);
-    if (!descriptor) {
+    insertLibraryItem(key, parentId, { targetId, position, axis });
+  }
+
+  function insertLibraryItem(
+    key: string,
+    parentId: string,
+    relative?: { targetId: string; position: 'before' | 'after'; axis: DropIndicatorAxis },
+  ) {
+    const item = libraryItems.find((entry) => entry.key === key);
+    if (!item) {
       return;
     }
-
-    const slot = parentId === currentDocument.layout.id && FOOTER_ALIASES.has(descriptor.alias) ? 'footer' : 'body';
-    if (slot === 'footer') {
-      addNodeFromAlias(alias, parentId);
-      return;
-    }
-
-    const sampleChildren =
-      descriptor.alias === 'core.panel' || descriptor.alias === 'core.stack'
-        ? createLibrarySampleChildren(currentDocument, descriptor.alias)
-        : undefined;
-    const nextNode = buildNodeFromDraft(
-      descriptor,
-      createDraft(
-        currentDocument.themeId,
-        descriptor,
-        parentId,
-        slot,
-        undefined,
-        parentId === currentDocument.layout.id ? nextRootFlowRow(currentDocument.layout) : 0,
-      ),
-      sampleChildren,
-    );
-
+    const nextNode = instantiateLibraryItem(item, currentDocument.layout, parentId);
     setEditorDocument((current) => {
       if (!current) {
         return current;
       }
-
-      return insertNodeRelativeToTargetInDocument(current, parentId, nextNode, targetId, position, axis) ?? current;
+      const result =
+        relative && nextNode.slot !== 'footer'
+          ? insertNodeRelativeToTargetInDocument(
+              current,
+              parentId,
+              nextNode,
+              relative.targetId,
+              relative.position,
+              relative.axis,
+            )
+          : upsertNode(current, parentId, nextNode);
+      return result ?? current;
     });
     setSelectedNodeId(nextNode.id);
   }
@@ -454,8 +407,7 @@ export function useBuilderDocumentState(themes: LayoutBuilderTheme[], initialThe
     selectedNodeId,
     setSelectedNodeId,
     selectedContainerId,
-    layoutDescriptors,
-    componentDescriptors,
+    libraryItems,
     screenPreset,
     setScreenPreset,
     updateNode,
