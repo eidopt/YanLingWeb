@@ -121,6 +121,7 @@ describe('AiTemplatesController', () => {
       platform: 'mini-program',
       displayCategory: '电商',
       materializeImages: true,
+      placeholderImages: true,
     };
 
     await expect(controller.generate(body, createRequest('user-9'))).resolves.toBe(result);
@@ -131,7 +132,7 @@ describe('AiTemplatesController', () => {
         platform: 'mini-program',
         displayCategory: '电商',
       },
-      { materializeImages: true, ownerUserId: 'user-9' },
+      { materializeImages: true, placeholderImages: true, ownerUserId: 'user-9' },
     );
   });
 
@@ -163,6 +164,7 @@ describe('AiTemplatesController', () => {
         durationMs: 120,
         status: 'ok',
       });
+      options.onStageEvent?.('start', { stage: 'verifier', attempt: 1, detail: '正在复检修复项' });
       return Promise.resolve({ ...result, action: 'created' });
     });
 
@@ -194,7 +196,7 @@ describe('AiTemplatesController', () => {
     };
 
     await controller.generateStream(
-      { prompt: '生鲜配送', platform: 'mini-program' },
+      { prompt: '生鲜配送', platform: 'mini-program', libraryImages: true },
       req,
       res as unknown as Response,
     );
@@ -203,9 +205,10 @@ describe('AiTemplatesController', () => {
     expect(service.generateAndSaveMock).toHaveBeenCalledWith(
       'user-1',
       { prompt: '生鲜配送', platform: 'mini-program' },
-      expect.objectContaining({ materializeImages: undefined }),
+      expect.objectContaining({ materializeImages: undefined, libraryImages: true }),
     );
     const body = chunks.join('');
+    expect(body).toContain('正在复检修复项');
     expect(body).toContain('"type":"pipeline_stage_start"');
     expect(body).toContain('"type":"pipeline_stage_end"');
     expect(body).toContain('"type":"template_saved"');

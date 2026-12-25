@@ -1,9 +1,11 @@
 import type { Repository } from 'typeorm';
 
+import { GenerationQueue } from '../common/generationQueue';
 import type { ConfigService } from '../config/config.service';
 import { AssetLibraryService } from './assetLibrary.service';
 import type { AssetLibraryImage } from './entities/assetLibraryImage.entity';
 import { generateImageBytes } from './imageGeneration';
+import { ImageAccountError } from './imageProviders';
 import { TemplateAssetService } from './templateAsset.service';
 import type { TemplateAssetStore } from './templateAssetStore';
 import { embedText } from './textEmbedding';
@@ -51,6 +53,55 @@ describe('TemplateAssetService concurrency & fault isolation', () => {
 
   beforeEach(() => {
     mockedGenerateImageBytes.mockReset();
+  });
+
+  it('uses placeholders without sending a request when the image key is missing', async () => {
+    const config = createFakeConfig();
+    config.ai.image.apiKey = undefined;
+    const service = new TemplateAssetService(config, {
+      findExisting: jest.fn().mockResolvedValue(null),
+      save: jest.fn(),
+    });
+    const { visualAssets, layoutDocument } = await service.resolveVisualAssetsForTemplate(
+      'shop',
+      { layout: { id: 'cover', alias: 'core.image', props: { src: 'stale.png' } } },
+      [{ id: 'cover', nodeId: 'cover', prompt: 'A cake', alt: '蛋糕' }],
+    );
+    expect(mockedGenerateImageBytes).not.toHaveBeenCalled();
+    expect(visualAssets[0]).toMatchObject({ provider: 'placeholder', status: 'fallback' });
+    expect(layoutDocument.layout).not.toHaveProperty('props.src');
+  });
+
+  it('stops queued requests on 402, keeps local hits and retries in a new batch', async () => {
+    const store = {
+      findExisting: jest
+        .fn()
+        .mockImplementation((_: string, id: string) =>
+          Promise.resolve(
+            id === 'cached'
+              ? { url: '/template-assets/cached.png', storageKey: 'cached.png' }
+              : null,
+          ),
+        ),
+      save: jest
+        .fn()
+        .mockResolvedValue({ url: '/template-assets/test.png', storageKey: 'test.png' }),
+    } satisfies TemplateAssetStore;
+    const service = new TemplateAssetService(createFakeConfig(), store, new GenerationQueue(1));
+    mockedGenerateImageBytes
+      .mockRejectedValueOnce(new ImageAccountError(402))
+      .mockResolvedValue(Buffer.from('png'));
+    const assets = ['a', 'b', 'c', 'd', 'e', 'cached'].map((id) => ({ id, prompt: 'cake' }));
+    const { visualAssets } = await service.resolveVisualAssetsForTemplate('shop', {}, assets);
+    expect(mockedGenerateImageBytes).toHaveBeenCalledTimes(1);
+    expect(visualAssets.slice(0, 5).every((a) => a.status === 'fallback')).toBe(true);
+    expect(visualAssets[5].url).toBe('/template-assets/cached.png');
+    const saved = await service.resolveVisualAssetsForTemplate('shop', {}, visualAssets);
+    expect(saved.visualAssets[0].fallbackReason).toContain('402');
+    expect(store.findExisting).toHaveBeenCalledTimes(assets.length);
+    expect(mockedGenerateImageBytes).toHaveBeenCalledTimes(1);
+    const next = await service.resolveVisualAssetsForTemplate('next', {}, assets.slice(0, 1));
+    expect(next.visualAssets[0].status).toBe('generated');
   });
 
   it('caps in-flight assets at 4, keeps order, and isolates failures', async () => {

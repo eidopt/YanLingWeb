@@ -1,5 +1,6 @@
 import { generateImageBytes } from './imageGeneration';
 import {
+  ImageAccountError,
   type ImageProviderAdapter,
   registerImageProviderAdapter,
   resolveImageEndpointUrl,
@@ -27,6 +28,22 @@ describe('imageProviders', () => {
   afterEach(() => {
     globalThis.fetch = originalFetch;
     jest.restoreAllMocks();
+  });
+
+  it.each([401, 402, 403])('recognizes account error %s without retries', async (status) => {
+    const fetch = mockJsonFetch({ message: 'unavailable' }, { ok: false, status });
+    await expect(
+      generateImageBytes(
+        {
+          apiKey: 'fake-key',
+          model: 'MiniMax-H3-Image-Highspeed',
+          baseUrl: 'https://api.minimax.cn/v1',
+          maxRetries: 2,
+        },
+        'cake',
+      ),
+    ).rejects.toBeInstanceOf(ImageAccountError);
+    expect(fetch).toHaveBeenCalledTimes(1);
   });
 
   describe('resolveImageEndpointUrl', () => {

@@ -265,6 +265,8 @@ export function applyVisualAssetsToLayoutDocument<T extends Record<string, unkno
     }
     if (asset.url && isAllowedTemplateImageSrc(asset.url)) {
       node.props.src = asset.url;
+    } else if (asset.status === 'fallback' && typeof node.props.src === 'string') {
+      delete node.props.src;
     }
   };
 

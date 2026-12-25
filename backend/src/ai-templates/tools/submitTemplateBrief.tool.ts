@@ -43,6 +43,7 @@ export const SUBMIT_TEMPLATE_BRIEF_TOOL: ProviderTool = {
       'scenario',
       'audience',
       'pages',
+      'sharedExample',
       'cssVars',
       'bottomTabs',
       'category',
@@ -78,6 +79,23 @@ export const SUBMIT_TEMPLATE_BRIEF_TOOL: ProviderTool = {
       audience: {
         type: 'string',
         description: '一句话目标用户画像（英文）',
+      },
+      sharedExample: {
+        type: 'object',
+        description: '多个页面会显示的同一个业务对象。无此场景时 pageIds 传 []，name 传空串。',
+        required: ['pageIds', 'name'],
+        properties: {
+          pageIds: {
+            type: 'array',
+            items: { type: 'string' },
+            description: '需要显示主对象的页面 id',
+          },
+          name: { type: 'string', description: '主对象的简短中文原名' },
+          time: { type: 'string', description: '选定时间，如 6月18日 19:30，非必要留空' },
+          location: { type: 'string', description: '门店、场馆或地点' },
+          option: { type: 'string', description: '选定规格或档位' },
+          price: { type: 'string', description: '带货币符号的单价，如 ¥128，无价格时留空' },
+        },
       },
       pages: {
         type: 'array',

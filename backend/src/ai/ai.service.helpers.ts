@@ -234,6 +234,19 @@ const COMPLEX_EDITOR_PROMPT_PATTERN =
 const SIMPLE_SINGLE_NODE_EDIT_PATTERN =
   /改|修改|换成|换为|改成|变为|设为|替换文案|文案|标题|文字|按钮|标签|占位|提示|颜色|禁用|启用|删除|删掉|去掉|移除|隐藏|rename|change|update|edit|set|delete|remove|disable|enable/i;
 
+export function selectTemplateGenerationModel(config: {
+  provider: string;
+  models: { pro: string; lite?: string };
+}): string {
+  const { lite, pro } = config.models;
+  if (lite) {
+    return lite;
+  }
+  return config.provider === 'openaiCompatible' && pro === 'deepseek-v4-pro'
+    ? 'deepseek-v4-flash'
+    : pro;
+}
+
 export function selectEditorTurnModel(params: {
   requestedModel?: string;
   models: { pro: string; lite?: string };

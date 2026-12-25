@@ -10,8 +10,16 @@
 
 .stage {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+}
+
+.detail {
+  flex-basis: 100%;
+  padding-left: 18px;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 
 .dot {

@@ -165,13 +165,18 @@ export class VerifierAgent {
     existing: ExistingTemplateSummary[],
   ): string {
     const compactDoc = this.buildCompactDocumentForVerifier(schema.document);
-    const documentSerialized = JSON.stringify(compactDoc);
+    const documentSerialized = JSON.stringify(compactDoc, (key, value: unknown) =>
+      key === 'meta' ? undefined : value,
+    );
     // 控制 prompt 长度 — verifier 不需要看完整 brief，只要关键字段
     const briefDigest = {
       templateId: brief.templateId,
       archetype: brief.archetype,
       heroMode: brief.heroMode,
       platform: brief.platform,
+      chrome: brief.chrome,
+      bottomTabs: brief.bottomTabs,
+      sharedExample: brief.sharedExample,
       scenario: brief.scenario,
       audience: brief.audience,
       diversitySignature: brief.diversitySignature,
@@ -191,13 +196,7 @@ export class VerifierAgent {
     ];
 
     if (lenses.includes('diversity')) {
-      parts.push(
-        '',
-        '已生成模板摘要：',
-        '```json',
-        JSON.stringify(existing, null, 2),
-        '```',
-      );
+      parts.push('', '已生成模板摘要：', '```json', JSON.stringify(existing, null, 2), '```');
     }
 
     parts.push('', `请一次性完成以下审查视角并返回 verdicts：${lenses.join(', ')}。`);
@@ -212,7 +211,13 @@ export class VerifierAgent {
       );
     }
     if (lenses.includes('business-fidelity')) {
-      parts.push('- business-fidelity：审查页面是否真正服务于声称的业务场景（不是套壳）。');
+      parts.push('- business-fidelity：审查页面是否真正服务于声称的业务场景。');
+      if (brief.sharedExample) {
+        parts.push(
+          '仅要求 sharedExample.pageIds 指定的页面展示主对象，核对名称、日期、地点、规格、单价及数量合计。' +
+            '同一主对象信息矛盾须报 error 并指出节点和正确值。其他推荐或历史记录允许不同。',
+        );
+      }
     }
 
     return parts.join('\n');
@@ -329,7 +334,7 @@ export class VerifierAgent {
       };
     });
     const hasError = failures.some((f) => f.severity === 'error');
-    const pass = failures.length > 0 && !hasError ? true : args.pass;
+    const pass = failures.length > 0 ? !hasError : args.pass;
     return { lens, pass, failures, summary: args.summary };
   }
 }

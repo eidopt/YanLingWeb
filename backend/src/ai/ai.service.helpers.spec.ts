@@ -1,7 +1,11 @@
 import type { ThemeComponentDescriptor, ThemeLayoutDocument } from '@shared/agent/contracts/agent';
 import { CORE_COMPONENTS } from '@shared/agent/runtime';
 
-import { buildStructuredEditorMessages, selectEditorTurnModel } from './ai.service.helpers';
+import {
+  buildStructuredEditorMessages,
+  selectEditorTurnModel,
+  selectTemplateGenerationModel,
+} from './ai.service.helpers';
 
 function makeDocument(): ThemeLayoutDocument {
   const root = {
@@ -44,6 +48,17 @@ function makeDocument(): ThemeLayoutDocument {
     layout: root,
   };
 }
+
+describe('selectTemplateGenerationModel', () => {
+  it.each([
+    ['openaiCompatible', 'deepseek-v4-pro', 'deepseek-flash', 'deepseek-flash'],
+    ['openaiCompatible', 'deepseek-v4-pro', undefined, 'deepseek-v4-flash'],
+    ['openai', 'gpt-5.5', undefined, 'gpt-5.5'],
+    ['openaiCompatible', 'custom', 'fast', 'fast'],
+  ])('selects the template model for %s / %s / %s', (provider, pro, lite, expected) => {
+    expect(selectTemplateGenerationModel({ provider, models: { pro, lite } })).toBe(expected);
+  });
+});
 
 describe('selectEditorTurnModel', () => {
   it('routes simple bound single-node edits to liteModel', () => {

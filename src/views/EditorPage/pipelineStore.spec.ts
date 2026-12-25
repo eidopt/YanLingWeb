@@ -96,6 +96,15 @@ void describe('PipelineStore', () => {
     assert.equal(state.stages[0].error, 'bad schema');
   });
 
+  void it('displays the repair reason only while the verifier is working', () => {
+    const store = new PipelineStore();
+    const progress = { stage: 'verifier', attempt: 1 };
+    store.applyEvent(makeEvent({ ...progress, phase: 'start', detail: '正在修复详情页入口' }));
+    assert.equal(store.getSnapshot().stages[0].detail, '正在修复详情页入口');
+    store.applyEvent(makeEvent({ ...progress, phase: 'end', status: 'ok' }));
+    assert.equal(store.getSnapshot().stages[0].detail, undefined);
+  });
+
   void it('multiple stages accumulate independently', () => {
     const store = new PipelineStore();
     store.applyEvent(makeEvent({ phase: 'start', stage: 'designer', attempt: 1 }));

@@ -14,6 +14,7 @@ import type {
 } from '../orchestrator/pipeline.types';
 import { runStructuredStage } from '../orchestrator/runStage';
 import { SUBMIT_TEMPLATE_BRIEF_TOOL } from '../tools/submitTemplateBrief.tool';
+import { parseSharedExample } from './sharedExample';
 
 const VALID_ARCHETYPES = new Set(['fresh', 'immersive', 'editorial', 'vibrant', 'dark-pro']);
 const VALID_VARIANTS = new Set<ArchetypeVariant>([
@@ -65,11 +66,11 @@ export class DesignerAgent {
     signal?: AbortSignal,
   ): Promise<PipelineStageRecord<DesignerOutput>> {
     const start = Date.now();
-    // Designer 出的 brief 是喂给 SchemaGen 的质量关键输入，**必须用 pro**：
-    // 降级 lite 会让 brief 注水 → SchemaGen 反复生成不合法文档、耗尽迭代甚至失败
-    // （实测「驴友」用 lite Designer 三次 attempt 全 schema-gen throw 失败）。
-    // 只有纯审查 stage（Critic/Verifier）才安全降级到 lite。
-    const { provider, model, apiKeyConfigured } = this.aiProvider.getProviderForTemplatePipeline();
+    const {
+      provider,
+      liteModel: model,
+      apiKeyConfigured,
+    } = this.aiProvider.getProviderForTemplatePipeline();
     if (!apiKeyConfigured) {
       throw new Error('AI_API_KEY 未配置 — Designer 无法运行');
     }
@@ -85,6 +86,22 @@ export class DesignerAgent {
       tool: SUBMIT_TEMPLATE_BRIEF_TOOL,
       parse: (args) => {
         const brief = this.parseBrief(args);
+        const ids = new Set(brief.pages.map((page) => page.id));
+        if (ids.size < 3 || ids.size !== brief.pages.length || ids.has('') || ids.size > 6) {
+          throw new Error('请提供 3 至 6 个页面，每页的 id 非空且不可重复');
+        }
+        const example = parseSharedExample(args.sharedExample, ids);
+        if (example) {
+          brief.sharedExample = example;
+        }
+        const labels = new Set(brief.bottomTabs.map((tab) => tab.label));
+        if (
+          labels.size !== brief.bottomTabs.length ||
+          labels.has('') ||
+          brief.bottomTabs.some((tab) => !ids.has(tab.targetPageId))
+        ) {
+          throw new Error('底栏标签必须非空且唯一，每个 targetPageId 必须对应 pages 中的页面');
+        }
         if (attempt < 3 && existing && existing.length > 0) {
           this.assertDiversityQuotaInLoop(brief, seed, existing);
         }
@@ -311,7 +328,8 @@ export class DesignerAgent {
           throw new Error(`Designer brief pages[${i}] 必须是对象`);
         }
         const page = p as Record<string, unknown>;
-        const str = (key: string): string => (typeof page[key] === 'string' ? page[key] : '');
+        const str = (key: string): string =>
+          typeof page[key] === 'string' ? page[key].trim() : '';
         return {
           id: str('id'),
           name: str('name'),
@@ -338,7 +356,7 @@ export class DesignerAgent {
           throw new Error(`Designer brief bottomTabs[${i}] 必须是对象`);
         }
         const tab = t as Record<string, unknown>;
-        const str = (key: string): string => (typeof tab[key] === 'string' ? tab[key] : '');
+        const str = (key: string): string => (typeof tab[key] === 'string' ? tab[key].trim() : '');
         return { targetPageId: str('targetPageId'), label: str('label') };
       }),
       category: requireString('category'),

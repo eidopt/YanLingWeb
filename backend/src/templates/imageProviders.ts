@@ -61,6 +61,12 @@ interface MiniMaxNativeImageResponse {
   };
 }
 
+export class ImageAccountError extends Error {
+  constructor(readonly status: number) {
+    super(`HTTP ${status}: image account unavailable`);
+  }
+}
+
 class RetryableHttpError extends Error {
   constructor(
     message: string,
@@ -256,6 +262,9 @@ async function postJsonWithCarefulRetry<T>(
       });
       const responseText = await response.text();
       if (!response.ok) {
+        if ([401, 402, 403].includes(response.status)) {
+          throw new ImageAccountError(response.status);
+        }
         const message = formatErrorPayload(response.status, responseText);
         if (RETRYABLE_HTTP_STATUSES.has(response.status)) {
           throw new RetryableHttpError(message, response.status);

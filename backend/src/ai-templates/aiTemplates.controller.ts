@@ -63,9 +63,15 @@ export class AiTemplatesController {
         forceHeroMode: { type: 'string' },
         materializeImages: {
           type: 'boolean',
-          description:
-            '是否立即调 OpenAI Images API 生成 ai-image visualAssets 的真实图片' +
-            '（按张计费，~$0.04/张）。默认 false。',
+          description: '未命中素材库时是否调用配置的生图服务，默认使用后端设置。',
+        },
+        placeholderImages: {
+          type: 'boolean',
+          description: '仅使用占位符，优先于其他图片选项。',
+        },
+        libraryImages: {
+          type: 'boolean',
+          description: '只复用素材库图片，未命中时用占位符。',
         },
       },
     },
@@ -74,11 +80,13 @@ export class AiTemplatesController {
     @Body() body: GenerateTemplateDto,
     @Req() req: AuthenticatedRequest,
   ): Promise<PipelineExternalResult | Record<string, unknown>> {
-    const { materializeImages, ...seed } = body;
+    const { materializeImages, placeholderImages, libraryImages, ...seed } = body;
     await this.userQuota?.consumeFreeTemplateGenQuota(req.user.sub);
     try {
       return await this.service.generate(seed as TemplateSeed, {
         materializeImages,
+        placeholderImages,
+        libraryImages,
         ownerUserId: req.user.sub,
       });
     } catch (err: unknown) {
@@ -114,7 +122,7 @@ export class AiTemplatesController {
     @Req() req: AuthenticatedRequest,
     @Res() res: Response,
   ): Promise<void> {
-    const { materializeImages, ...seed } = body;
+    const { materializeImages, placeholderImages, libraryImages, ...seed } = body;
     await this.userQuota?.consumeFreeTemplateGenQuota(req.user.sub);
 
     res.setHeader('content-type', 'text/event-stream; charset=utf-8');
@@ -146,10 +154,13 @@ export class AiTemplatesController {
     void this.service
       .generateAndSave(req.user.sub, seed as TemplateSeed, {
         materializeImages,
+        placeholderImages,
+        libraryImages,
         signal: abortController.signal,
         onStageEvent: (phase, payload) => {
           if (phase === 'start') {
             writeEnvelope('pipeline_stage_start', {
+              ...(payload.detail ? { detail: payload.detail } : {}),
               stage: payload.stage,
               attempt: payload.attempt,
             });

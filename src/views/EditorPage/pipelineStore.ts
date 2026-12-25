@@ -10,6 +10,7 @@ export interface PipelineStagePayload {
   status?: 'ok' | 'failed';
   durationMs?: number;
   error?: string;
+  detail?: string;
 }
 
 export function parsePipelineEvent(event: PipelineStageEvent): PipelineStagePayload | null {
@@ -30,6 +31,7 @@ export function parsePipelineEvent(event: PipelineStageEvent): PipelineStagePayl
       attempt: typeof data.attempt === 'number' ? data.attempt : 0,
       status: data.status === 'ok' || data.status === 'failed' ? data.status : undefined,
       durationMs: typeof data.durationMs === 'number' ? data.durationMs : undefined,
+      detail: typeof data.detail === 'string' ? data.detail : undefined,
       error: typeof data.error === 'string' ? data.error : undefined,
     };
   } catch {
@@ -70,6 +72,7 @@ export class PipelineStore {
       attempt: payload.attempt,
       durationMs: payload.durationMs,
       error: payload.error,
+      detail: payload.detail,
     });
     this.state = { stages: nextStages, currentAttempt: payload.attempt };
     for (const listener of this.listeners) {

@@ -298,8 +298,9 @@ export class AiTemplatesService {
     // 同时把 biz-* 实例 props 中那个 K 字段对应的 string assetId 替换为真实 URL。
     const assetUrlMap = new Map<string, string>();
     for (const asset of assetResolution.visualAssets) {
-      if (asset.url) {
-        assetUrlMap.set(asset.id, asset.url);
+      if (asset.url || asset.status === 'fallback') {
+        // Mixed component lists must never render an unresolved asset ID as a URL.
+        assetUrlMap.set(asset.id, asset.url ?? '');
       }
     }
     if (assetUrlMap.size > 0) {
@@ -374,7 +375,7 @@ export class AiTemplatesService {
           const value = n.props[key];
           if (typeof value === 'string') {
             const url = assetUrlMap.get(value);
-            if (url) {
+            if (url !== undefined) {
               n.props[key] = url;
             }
           }

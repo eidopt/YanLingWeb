@@ -12,6 +12,7 @@ export interface PipelineProgressStage {
   attempt: number;
   durationMs?: number;
   error?: string;
+  detail?: string;
 }
 
 export interface PipelineProgressProps {
@@ -42,7 +43,7 @@ export function PipelineProgress({ stages, currentAttempt }: PipelineProgressPro
             </Text>
             {stage.status === 'running' ? (
               <Text as="span" size="xs" variant="muted">
-                第 {stage.attempt} 轮...
+                {stage.detail ? '处理中' : `第 ${stage.attempt} 轮…`}
               </Text>
             ) : null}
             {stage.status === 'ok' && stage.durationMs != null ? (
@@ -54,6 +55,13 @@ export function PipelineProgress({ stages, currentAttempt }: PipelineProgressPro
               <Text as="span" size="xs" variant="danger">
                 失败
               </Text>
+            ) : null}
+            {stage.detail || (stage.status === 'failed' && stage.error) ? (
+              <Box className={styles.detail} role="status">
+                <Text as="span" size="xs" variant="muted">
+                  {stage.detail ?? stage.error}
+                </Text>
+              </Box>
             ) : null}
           </Box>
         );

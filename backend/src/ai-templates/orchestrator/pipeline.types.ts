@@ -44,6 +44,14 @@ export type HeroMode =
   | 'search-filter';
 
 export interface DesignerOutput {
+  sharedExample?: {
+    pageIds: string[];
+    name: string;
+    time: string;
+    location: string;
+    option: string;
+    price: string;
+  };
   templateId: string;
   name: string;
   tagline: string;
@@ -181,6 +189,7 @@ export interface ExistingTemplateSummary {
 export type PipelineStageName = 'designer' | 'critic' | 'schema' | 'verifier';
 
 export interface PipelineStageEventPayload {
+  detail?: string;
   stage: PipelineStageName;
   attempt: number;
   durationMs?: number;

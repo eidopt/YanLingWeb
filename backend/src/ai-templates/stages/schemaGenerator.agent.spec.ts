@@ -7,7 +7,7 @@ import type {
 
 import type { AiTemplatePipelineProvider } from '../../ai/pipelineProvider.port';
 import type { DesignerOutput } from '../orchestrator/pipeline.types';
-import { SchemaGeneratorAgent } from './schemaGenerator.agent';
+import { SchemaGeneratorAgent, unreachableMiniProgramPages } from './schemaGenerator.agent';
 
 const capabilities: ProviderCapabilities = {
   supportsStreaming: true,
@@ -94,6 +94,96 @@ function createBrief(): DesignerOutput {
 }
 
 describe('SchemaGeneratorAgent', () => {
+  it('corrects a missing sixth page before filling the ticket flow', async () => {
+    const ids = ['home', 'shows', 'detail', 'checkout', 'tickets', 'mine'];
+    const brief = createBrief();
+    brief.pages = ids.map((id, index) => ({
+      id,
+      kind: id,
+      userTask: '演出购票',
+      name: ['首页', '演出', '详情', '下单', '票夹', '我的'][index],
+    }));
+    brief.bottomTabs = brief.pages
+      .filter((page) => !['detail', 'checkout'].includes(page.id))
+      .map((page) => ({ targetPageId: page.id, label: page.name }));
+    brief.sharedExample = {
+      name: '热门演出',
+      pageIds: ['home', 'detail'],
+      time: '',
+      location: '',
+      option: '',
+      price: '',
+    };
+    const provider = new FakeProvider((request, index) => {
+      const name = request.tools?.[0]?.name ?? '';
+      const pageId = ids[index - 2];
+      const args =
+        name === 'submit_page_skeleton'
+          ? {
+              templateId: brief.templateId,
+              pages: brief.pages.slice(0, index === 0 ? 5 : 6).map((page) => ({
+                ...page,
+                layoutTree: 'screen>panel(text,button),tabs',
+              })),
+              componentTemplateAliases: [],
+              cssVars: {},
+            }
+          : {
+              pages: [
+                {
+                  pageId,
+                  nodes: [
+                    { nodeId: pageId + '-text-1', props: { text: '热门演出' } },
+                    {
+                      nodeId: pageId + '-button-1',
+                      props: { label: '立即抢票' },
+                      targetPageId:
+                        pageId === 'home' ? 'detail' : pageId === 'detail' ? 'checkout' : 'unknown',
+                    },
+                  ],
+                },
+              ],
+            };
+      return [
+        { type: 'tool_call', id: 'call-' + index, name, arguments: JSON.stringify(args) },
+        { type: 'done' },
+      ];
+    });
+    const agent = new SchemaGeneratorAgent({
+      getProviderForTemplatePipeline: () => ({
+        provider: new FakeProvider(() => {
+          throw new Error('expected layout provider');
+        }),
+        layoutProvider: provider,
+        liteModel: 'deepseek-v4-flash',
+        apiKeyConfigured: true,
+      }),
+    });
+    const {
+      output: { document },
+    } = await agent.run(brief, 1);
+    expect(provider.requests[2].messages[1].content).toContain('共用业务示例');
+    expect(provider.requests[3].messages[1].content).not.toContain('共用业务示例');
+    expect(provider.requests.map((request) => request.tools?.[0]?.name)).toEqual([
+      'submit_page_skeleton',
+      'submit_page_skeleton',
+      ...ids.map(() => 'submit_node_content'),
+    ]);
+    expect(document.pages).toHaveLength(6);
+    expect(unreachableMiniProgramPages(document)).toEqual([]);
+    const homeTabs = document.pages[0].layout.children?.[1];
+    expect(homeTabs?.interactions?.onTabClick).toMatchObject({ 我的: { targetPageId: 'mine' } });
+    const button = (index: number) => document.pages[index].layout.children?.[0].children?.[1];
+    expect(button(0)?.interactions?.onClick).toEqual({ type: 'navigate', targetPageId: 'detail' });
+    expect(button(1)?.interactions?.onClick).toBeUndefined();
+    expect(button(2)?.interactions?.onClick).toEqual({
+      type: 'navigate',
+      targetPageId: 'checkout',
+    });
+    delete button(0)?.interactions;
+    expect(unreachableMiniProgramPages(document)).toEqual(['detail', 'checkout']);
+  });
+
   it('runs Phase B per-page in parallel using liteModel and binds Phase C assets', async () => {
     const provider = new FakeProvider((req) => {
       const toolName = req.tools?.[0]?.name;
@@ -254,7 +344,7 @@ describe('SchemaGeneratorAgent', () => {
     expect(result.outputTokens).toBe(150);
     expect(result.cacheHitTokens).toBe(35);
     expect(provider.requests).toHaveLength(4);
-    expect(provider.requests[0]?.model).toBe('test-pro');
+    expect(provider.requests[0]?.model).toBe('test-lite');
     expect(provider.requests[1]?.model).toBe('test-lite');
     expect(provider.requests[2]?.model).toBe('test-lite');
     expect(provider.requests[3]?.model).toBe('test-lite');
@@ -266,8 +356,8 @@ describe('SchemaGeneratorAgent', () => {
     ]);
 
     const home = result.output.document.pages[0];
-    const panel1 = home.layout.children?.[1];
-    const panel2 = home.layout.children?.[2];
+    const panel1 = home.layout.children?.[0];
+    const panel2 = home.layout.children?.[1];
     expect(panel1?.layout).toMatchObject({ scroll: 'y', height: '180px', width: '100%' });
     expect(panel1?.props?.gap).toBe('8px');
     expect(panel1?.children?.[1]?.props?.style).toMatchObject({ fontSize: '15px' });
@@ -279,7 +369,7 @@ describe('SchemaGeneratorAgent', () => {
     expect(panel2?.children?.[0]?.props?.assetId).toBe('home-image-2');
     expect(panel2?.children?.[1]?.props?.text).toBe('海南芒果');
 
-    const footerTabs = home.layout.children?.[3];
+    const footerTabs = home.layout.children?.[2];
     expect(footerTabs?.slot).toBe('footer');
     expect(footerTabs?.interactions?.onTabClick).toEqual({
       首页: { type: 'navigate', targetPageId: 'home' },
@@ -289,7 +379,7 @@ describe('SchemaGeneratorAgent', () => {
     expect(result.output.document.componentTemplates).toEqual({});
   });
 
-  it('skips Phase C when Phase B has inline prompts and escalates on previousError', async () => {
+  it('skips Phase C for inline prompts and stays on lite on retry', async () => {
     const briefWithLegacyCss = createBrief();
     briefWithLegacyCss.cssVars = { '--color-primary': '#16A34A' };
 
@@ -407,7 +497,7 @@ describe('SchemaGeneratorAgent', () => {
     const result = await agent.run(briefWithLegacyCss, 1, undefined, 'missing css vars');
 
     expect(provider.requests).toHaveLength(3);
-    expect(provider.requests.every((r) => r.model === 'test-pro')).toBe(true);
+    expect(provider.requests.every((r) => r.model === 'test-lite')).toBe(true);
     expect(provider.requests.some((r) => r.tools?.[0]?.name === 'submit_visual_assets')).toBe(
       false,
     );
@@ -417,7 +507,8 @@ describe('SchemaGeneratorAgent', () => {
     expect(provider.requests[0]?.messages[1]?.content).toContain('missing css vars');
   });
 
-  it('recovers via 1-shot repair when assembleDocument validation fails', async () => {
+  it.each([false, true])('local repair, invalid first patch: %s', async (invalidFirst) => {
+    let repairs = 0;
     const provider = new FakeProvider((req) => {
       const toolName = req.tools?.[0]?.name;
       const userText = typeof req.messages[1]?.content === 'string' ? req.messages[1].content : '';
@@ -461,7 +552,11 @@ describe('SchemaGeneratorAgent', () => {
                 {
                   pageId: 'home',
                   nodes: [
-                    { nodeId: 'home-navbar-1', alias: 'core.navbar', props: { title: '鲜果优选' } },
+                    {
+                      nodeId: 'home-navbar-1',
+                      alias: 'core.navbar',
+                      props: { title: '鲜果优选' },
+                    },
                     { nodeId: 'home-text-1', alias: 'core.text', props: { text: '当日鲜果' } },
                     {
                       nodeId: 'home-button-1',
@@ -513,6 +608,31 @@ describe('SchemaGeneratorAgent', () => {
         ];
       }
       if (toolName === 'submit_schema_repair') {
+        repairs++;
+        if (invalidFirst && repairs === 1) {
+          return [
+            {
+              type: 'tool_call',
+              id: 'bad-patch',
+              name: toolName,
+              arguments: JSON.stringify({
+                pages: [
+                  {
+                    pageId: 'home',
+                    nodes: [
+                      {
+                        nodeId: 'home-button-1',
+                        props: { label: '不应保留' },
+                        layout: { pin: 'sticky' },
+                      },
+                    ],
+                  },
+                ],
+              }),
+            },
+            { type: 'done', usage: { inputTokens: 10, outputTokens: 5 } },
+          ];
+        }
         return [
           {
             type: 'tool_call',
@@ -526,7 +646,11 @@ describe('SchemaGeneratorAgent', () => {
                     {
                       nodeId: 'home-button-1',
                       layout: { width: '100%' },
-                      props: { label: '立即购买', style: { borderRadius: '12px' } },
+                      props: {
+                        label: '立即购买',
+                        style: { borderRadius: '12px' },
+                        interactions: { onClick: { type: 'navigate', targetPageId: 'orders' } },
+                      },
                     },
                   ],
                 },
@@ -551,12 +675,16 @@ describe('SchemaGeneratorAgent', () => {
     const agent = new SchemaGeneratorAgent(pipelineProvider);
     const result = await agent.run(createBrief(), 1);
 
-    expect(result.inputTokens).toBe(240);
-    expect(result.outputTokens).toBe(95);
+    expect(repairs).toBe(invalidFirst ? 2 : 1);
+    expect(result.inputTokens).toBe(invalidFirst ? 250 : 240);
+    expect(result.outputTokens).toBe(invalidFirst ? 100 : 95);
     const home = result.output.document.pages[0];
-    const button = home.layout.children?.[1]?.children?.[1];
+    const button = home.layout.children?.[0]?.children?.[1];
     expect(button?.props?.label).toBe('立即购买');
     expect(button?.layout.width).toBe('100%');
+    expect(button?.props?.interactions).toBeUndefined();
+    expect(button?.interactions?.onClick).toEqual({ type: 'navigate', targetPageId: 'orders' });
+    expect(provider.requests.every((request) => request.model === 'test-lite')).toBe(true);
     expect(button?.props?.style).toMatchObject({
       color: '#fff',
       borderRadius: '12px',

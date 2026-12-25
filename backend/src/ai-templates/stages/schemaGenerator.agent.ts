@@ -37,6 +37,7 @@ import {
   SUBMIT_VISUAL_ASSETS_TOOL,
 } from '../tools/schemaStep.tools';
 import { preValidateAndFix } from './preValidateFix';
+import { exampleInstructions, exampleIssue } from './sharedExample';
 const CONTAINER_ALIASES = new Set([...containers].map((alias) => alias.slice(5)));
 
 /** LLM 常编造的非法 alias → 映射为合法 alias */
@@ -135,9 +136,81 @@ interface BuiltPageSkeleton {
   nodes: SkeletonNodeSpec[];
 }
 
-type RepairNode = Pick<ThemeLayoutNode, 'alias' | 'props' | 'layout' | 'slot'> & { nodeId: string };
+type RepairNode = Pick<ThemeLayoutNode, 'alias' | 'props' | 'layout' | 'slot' | 'interactions'> & {
+  nodeId: string;
+};
+
+const CLICKABLE_ALIASES = new Set(['core.button', 'core.panel', 'core.row']);
+
+/** Only count routes that the generated controls can actually trigger from the entry page. */
+export function unreachableMiniProgramPages(document: ThemeLayoutDocument): string[] {
+  const byId = new Map(document.pages.map((page) => [page.id, page]));
+  const reached = new Set([document.defaultPageId]);
+  for (const pageId of reached) {
+    const page = byId.get(pageId);
+    if (!page) {
+      continue;
+    }
+    for (const { node } of indexPage(page.layout, page.id)) {
+      const click = node.interactions?.onClick;
+      if (
+        CLICKABLE_ALIASES.has(node.alias) &&
+        node.props?.disabled !== true &&
+        click?.type === 'navigate'
+      ) {
+        reached.add(click.targetPageId);
+      }
+      const tabs = node.interactions?.onTabClick;
+      if (!tabs || (node.alias !== 'core.tabs' && node.alias !== 'core.tabbar')) {
+        continue;
+      }
+      const labels = node.alias === 'core.tabs' ? node.props?.tabs : node.props?.items;
+      if (!Array.isArray(labels)) {
+        continue;
+      }
+      const mapping = asRecord(tabs);
+      for (const label of labels) {
+        if (typeof label !== 'string') {
+          continue;
+        }
+        const action = tabs.type === 'navigate' ? tabs : asRecord(mapping?.[label]);
+        if (action?.type === 'navigate' && typeof action.targetPageId === 'string') {
+          reached.add(action.targetPageId);
+        }
+      }
+    }
+  }
+  return document.pages.filter((page) => !reached.has(page.id)).map((page) => page.id);
+}
+
+function checkGeneratedPages(document: ThemeLayoutDocument, brief: DesignerOutput) {
+  const check = validateGeneratedTemplateLayout(document, document.componentTemplates);
+  for (const page of document.pages) {
+    const message = exampleIssue(
+      brief,
+      page.id,
+      indexPage(page.layout, page.id).map((e) => e.node),
+    );
+    if (message) {
+      check.errors.push({ code: 'inconsistent_example', path: page.id, message });
+      check.valid = false;
+    }
+  }
+  if (brief.platform !== 'mini-program') {
+    return check;
+  }
+  for (const id of unreachableMiniProgramPages(document)) {
+    check.errors.push({
+      code: 'navigation_unreachable',
+      path: id,
+      message: `从首页无法到达页面 ${id}，请在相关来源页的按钮或卡片上设置 targetPageId。`,
+    });
+  }
+  return { valid: check.errors.length === 0, errors: check.errors };
+}
 
 interface NodeFill {
+  targetPageId?: string;
   nodeId: string;
   props: Record<string, unknown>;
   layout?: Partial<ThemeLayoutNode['layout']>;
@@ -161,10 +234,32 @@ function readFill(nodeId: string, raw: Record<string, unknown>): NodeFill {
     }
   }
   const slot = raw.slot === 'footer' || raw.slot === 'body' ? raw.slot : undefined;
-  return { nodeId, layout, slot, props: asRecord(raw.props) ?? {} };
+  const props = { ...asRecord(raw.props) };
+  // Some tool responses put navigation in props, which the renderer never reads.
+  const interactions = asRecord(raw.interactions) ?? asRecord(props.interactions);
+  const click = asRecord(interactions?.onClick);
+  const targetPageId =
+    asString(raw.targetPageId) ??
+    (click?.type === 'navigate' ? asString(click.targetPageId) : undefined);
+  delete props.interactions;
+  return { nodeId, layout, slot, props, targetPageId };
 }
 
-function applyFill(node: ThemeLayoutNode, fill: NodeFill): void {
+function applyFill(
+  node: ThemeLayoutNode,
+  fill: NodeFill,
+  pageId: string,
+  pages: readonly { id: string }[],
+): void {
+  const targetPageId = fill.targetPageId;
+  if (
+    targetPageId &&
+    targetPageId !== pageId &&
+    CLICKABLE_ALIASES.has(node.alias) &&
+    pages.some((page) => page.id === targetPageId)
+  ) {
+    node.interactions = { ...node.interactions, onClick: { type: 'navigate', targetPageId } };
+  }
   const style = asRecord(fill.props.style);
   const previous = asRecord(node.props?.style);
   node.props = { ...node.props, ...fill.props };
@@ -267,8 +362,12 @@ export class SchemaGeneratorAgent {
     signal?: AbortSignal,
   ): Promise<PipelineStageRecord<SchemaOutput>> {
     const start = Date.now();
-    const { provider, model, liteModel, apiKeyConfigured } =
-      this.aiProvider.getProviderForTemplatePipeline();
+    const {
+      provider,
+      layoutProvider = provider,
+      liteModel: model,
+      apiKeyConfigured,
+    } = this.aiProvider.getProviderForTemplatePipeline();
     if (!apiKeyConfigured) {
       throw new Error('AI_API_KEY 未配置');
     }
@@ -277,7 +376,7 @@ export class SchemaGeneratorAgent {
 
     // Phase A: 生成页面骨架
     const skeleton = await this.phaseSkeleton(
-      provider,
+      layoutProvider,
       model,
       brief,
       ownerUserId,
@@ -289,11 +388,10 @@ export class SchemaGeneratorAgent {
     // Tree Build: 在 Phase B 之前先展开树并生成全局唯一真实 nodeId
     const builtPages = this.buildSkeletonTrees(skeleton.pages, brief);
 
-    // Phase B: 按页面并发填充所有页面内容（首次用 lite 提速降本，失败重试升级 pro）
-    const phaseBModel = previousError ? model : liteModel;
+    // Phase B: 按页面并发填充所有页面内容
     const contentResult = await this.phaseContent(
-      provider,
-      phaseBModel,
+      layoutProvider,
+      model,
       builtPages,
       brief,
       ownerUserId,
@@ -320,7 +418,7 @@ export class SchemaGeneratorAgent {
       imageNodes.length > 0
         ? await this.phaseAssets(
             provider,
-            liteModel,
+            model,
             skeleton.templateId,
             imageNodes,
             brief,
@@ -376,7 +474,11 @@ export class SchemaGeneratorAgent {
     signal?: AbortSignal,
   ): Promise<PipelineStageRecord<SchemaOutput> | null> {
     const start = Date.now();
-    const { provider, model, apiKeyConfigured } = this.aiProvider.getProviderForTemplatePipeline();
+    const {
+      provider,
+      liteModel: model,
+      apiKeyConfigured,
+    } = this.aiProvider.getProviderForTemplatePipeline();
     if (!apiKeyConfigured) {
       return null;
     }
@@ -411,19 +513,6 @@ export class SchemaGeneratorAgent {
         signal,
       });
 
-      const check = validateGeneratedTemplateLayout(
-        repaired.document,
-        repaired.document.componentTemplates,
-      );
-      if (!check.valid) {
-        const errMessages = check.errors
-          .slice(0, 3)
-          .map((e) => `[${e.code}] ${e.path}: ${e.message}`)
-          .join('; ');
-        this.logger.warn(`verifier 局部修复未通过程序化校验: ${errMessages}`);
-        return null;
-      }
-
       return {
         attempt,
         durationMs: Date.now() - start,
@@ -437,10 +526,14 @@ export class SchemaGeneratorAgent {
         },
       };
     } catch (error) {
+      if (
+        signal?.aborted ||
+        (error instanceof Error && error.message === 'template generation cancelled')
+      ) {
+        throw error;
+      }
       this.logger.warn(
-        `verifier 局部修复异常（退回外层重试）: ${
-          error instanceof Error ? error.message : String(error)
-        }`,
+        `verifier 局部修复异常: ${error instanceof Error ? error.message : String(error)}`,
       );
       return null;
     }
@@ -462,7 +555,7 @@ export class SchemaGeneratorAgent {
       nodes: this.collectRepairNodeDigest(page.layout),
     }));
 
-    const result = await runStructuredStage<Record<string, unknown>>({
+    const result = await runStructuredStage<ThemeLayoutDocument>({
       provider: params.provider,
       model: params.model,
       systemPrompt: STAGE_SCHEMA_GENERATOR_SYSTEM_PROMPT,
@@ -473,13 +566,17 @@ export class SchemaGeneratorAgent {
           `heroMode=${params.brief.heroMode}）`,
         `业务场景：${params.brief.scenario}`,
         '',
+        ...exampleInstructions(params.brief),
         '需要修补的具体问题：',
         ...params.feedbackLines,
         '',
         '请调用 `submit_schema_repair` 输出最小必要补丁：',
+        '- 修复页面不可达时，在来源页的 core.button、core.panel 或 core.row 设置与 props 同级的 targetPageId，' +
+          '填已有页面 id。只需跳转时 props 填 {}。不要在 props 内写 interactions。',
         '- 如缺少主题 cssVars 或对比度不够，填 `cssVars` 键值覆盖；',
         '- 如有多余/冲突节点（例如与无底栏冲突的 footer tabs），将对应 nodeId 填入 `removeNodeIds`；',
         '- 布局修复用 pages[].nodes[].layout 或 slot，与 props 同级。冲突 style 可用 null 清除。',
+        '- footer、绝对定位及嵌套节点禁止设置 sticky 或 floating。若提交被拒，请基于原文档重新提交完整补丁。',
         '- 如某页面文案/按钮/主操作/标签有误，填 `pages[].nodes[].props` 覆盖对应 nodeId；',
         '- 保持所有用户可见文案为简体中文（常见缩写如 PDF/macOS/Windows/iOS 可用），不要编造 nodeId。',
         '',
@@ -502,36 +599,41 @@ export class SchemaGeneratorAgent {
         if (!hasCss && !hasRemovals && !hasPages) {
           throw new Error('submit_schema_repair 必须至少提供 cssVars、removeNodeIds 或 pages 之一');
         }
-        return args;
+        const patched = this.applyRepairPatch(params.document, args);
+        preValidateAndFix(
+          patched as unknown as Record<string, unknown>,
+          patched.componentTemplates,
+          {
+            archetype: params.brief.archetype,
+            ensureThemeContract: true,
+          },
+        );
+        for (const page of patched.pages) {
+          page.layout.props = {
+            ...page.layout.props,
+            surface: params.brief.platform,
+            chrome: params.brief.chrome,
+          };
+        }
+        applyMobileDefaults(patched);
+        const check = checkGeneratedPages(patched, params.brief);
+        if (!check.valid) {
+          throw new Error(
+            check.errors
+              .slice(0, 3)
+              .map((e) => `[${e.code}] ${e.path}: ${e.message}`)
+              .join('; '),
+          );
+        }
+        return patched;
       },
-      maxIterations: 4,
+      maxIterations: 2,
       aiProvider: this.aiProvider,
       ownerUserId: params.ownerUserId,
       cacheKey: 'pipeline-schema-repair',
       signal: params.signal,
     });
-
-    const patched = this.applyRepairPatch(params.document, result.output);
-    const preFixResult = preValidateAndFix(
-      patched as unknown as Record<string, unknown>,
-      patched.componentTemplates,
-      {
-        archetype: params.brief.archetype,
-        ensureThemeContract: true,
-      },
-    );
-    for (const page of patched.pages) {
-      page.layout.props = {
-        ...page.layout.props,
-        surface: params.brief.platform,
-        chrome: params.brief.chrome,
-      };
-    }
-    applyMobileDefaults(patched);
-    return {
-      document: preFixResult.document as unknown as ThemeLayoutDocument,
-      tokens: result.usage,
-    };
+    return { document: result.output, tokens: result.usage };
   }
 
   private collectRepairNodeDigest(root: ThemeLayoutNode): RepairNode[] {
@@ -542,6 +644,7 @@ export class SchemaGeneratorAgent {
         layout: node.layout,
         slot: node.slot,
         alias: node.alias,
+        interactions: node.interactions,
         ...(node.props && Object.keys(node.props).length > 0 ? { props: node.props } : {}),
       });
       for (const child of node.children ?? []) {
@@ -620,23 +723,23 @@ export class SchemaGeneratorAgent {
         }
       }
     }
-    const patchTree = (node: ThemeLayoutNode, nodeMap?: Map<string, NodeFill>) => {
+    const patchTree = (node: ThemeLayoutNode, pageId: string, nodeMap?: Map<string, NodeFill>) => {
       if (removeIds.size > 0 && Array.isArray(node.children)) {
         node.children = node.children.filter((child) => !removeIds.has(child.id));
       }
       const nodePatch = nodeMap?.get(node.id);
       if (nodePatch) {
-        applyFill(node, nodePatch);
+        applyFill(node, nodePatch, pageId, cloned.pages);
       }
       for (const child of node.children ?? []) {
-        patchTree(child, nodeMap);
+        patchTree(child, pageId, nodeMap);
       }
     };
 
     for (const page of cloned.pages) {
       const nodeMap = patchesByPageId.get(page.id);
       if (nodeMap || removeIds.size > 0) {
-        patchTree(page.layout, nodeMap);
+        patchTree(page.layout, page.id, nodeMap);
       }
     }
 
@@ -665,7 +768,7 @@ export class SchemaGeneratorAgent {
       signal,
       systemPrompt: STAGE_SCHEMA_GENERATOR_SYSTEM_PROMPT,
       userMessage: [
-        '**Phase A: 生成页面骨架（3-5 页）**',
+        `**Phase A: 生成页面骨架（共 ${brief.pages.length} 页）**`,
         '',
         ...(previousError
           ? [
@@ -674,24 +777,29 @@ export class SchemaGeneratorAgent {
               '',
             ]
           : []),
-        '基于 brief 输出 3-5 个页面的容器层级。每页用 layoutTree 字符串描述。',
+        `按顺序完整输出这些页面，不得增删或改名：${brief.pages.map((page) => page.id).join(', ')}。每页用 layoutTree。`,
         '',
         '格式：screen>子节点1,子节点2(子节点2的子级)',
-        '示例：screen>search,panel(tag,image,text,text,button),row(tag,tag,tag,tag),' +
-          'grid(panel(image,tag,text,row(text,button)),' +
-          'panel(image,tag,text,row(text,button))),tabs',
+        '示例：screen>search,panel(image,text,button),' +
+          'grid(panel(image,tag,text,text,button),' +
+          'panel(image,tag,text,text,button)),tabs',
         '',
         '约束：',
-        '- 必须 3-5 个页面，页面 id/name/kind 尽量沿用 brief.pages',
+        '- 沿用 brief.pages 的页面 id/name/kind。为不在底栏的页面预留来源页入口（button、panel 或 row）。',
         '- 每页总计 10-16 个节点（容器+叶子），层次丰富、拒绝空洞',
         '- 首屏 Hero 区优先用 panel(tag,image,text,text,button) 承载封面图、角标、主副标题与主 CTA 按钮，避免裸 stack',
-        '- 商品/内容卡片优先用 grid(panel(image,tag,text,row(text,button)),...) 呈现图文+标签+价格/按钮',
-        '- grid/list 必须有 4 个子节点（表示卡片或列表项）',
+        '- 商品/内容卡片优先用 grid(panel(image,tag,text,text,button),...) 呈现图文+标签+价格/按钮',
+        '- grid/list 包含 2-4 个卡片或列表项，优先保证关键操作入口',
         '- stack 2-4 个、panel 2-5 个、row 2-4 个子节点',
         '- 每页 2-3 个 image（全站合计控制在 6-12 个 image，精选关键封面与主卡片图，避免无意义小图标泛滥）',
         '- 每页最多只能有 1 个底部 tabs（放在 screen 最末尾）；页内分类筛选请用 row(tag,tag,tag,tag)，严禁在同一页放两个 tabs',
+        ...(brief.platform === 'web'
+          ? []
+          : [
+              '- 手机 screen 已自带标题栏，不要再放 navbar。双列卡片内的价格与按钮上下排列，不要同行。',
+            ]),
         '- 若 brief.bottomTabs 含 >=2 项则每页末尾配 1 个 tabs；' +
-          '若要求无底栏/抽屉导航则不加 tabs，改用 navbar + drawer',
+          '若要求无底栏/抽屉导航则不加 tabs，使用符合平台规范的导航入口',
         '- layoutTree 直接用以下 core.* alias 组装；' +
           '仅当实际引用 biz-* 时才填 componentTemplateAliases，否则传 []：',
         '- 所有页面的根是 screen',
@@ -709,15 +817,22 @@ export class SchemaGeneratorAgent {
         if (pagesRaw.length === 0) {
           throw new Error('pages 不能为空');
         }
-        const ids = new Set<string>();
+        const planned = brief.pages.map((page) => page.id);
+        if (
+          pagesRaw.length !== planned.length ||
+          pagesRaw.some((entry, index) => asString(asRecord(entry)?.id) !== planned[index])
+        ) {
+          throw new Error(
+            `[page_mismatch] 必须按顺序输出全部 ${planned.length} 页：${planned.join(', ')}`,
+          );
+        }
         for (const entry of pagesRaw) {
           const p = asRecord(entry);
           const id = asString(p?.id),
             tree = asString(p?.layoutTree);
-          if (!id || ids.has(id) || !tree) {
+          if (!id || !tree) {
             throw new Error('[invalid_page] unique page id and layoutTree are required');
           }
-          ids.add(id);
           this.buildLayoutTree(tree, id, asString(p?.name) ?? id, brief, new Map(), new Set(), []);
         }
         return args;
@@ -813,6 +928,7 @@ export class SchemaGeneratorAgent {
         ...(n.slot ? { slot: n.slot } : {}),
       })),
     };
+    const pageBrief = brief.pages.find((page) => page.id === targetPage.id);
     const siblingOverview = allPages.map((p) => `${p.id}: ${p.name}`).join(', ');
 
     const result = await runStructuredStage<NodeFill[]>({
@@ -833,15 +949,22 @@ export class SchemaGeneratorAgent {
             ]
           : []),
         `模板「${brief.name}」（${brief.tagline}，场景：${brief.scenario}）。全站页面：${siblingOverview}。`,
+        `当前页任务：${pageBrief?.userTask ?? targetPage.name}，` +
+          `主操作：${pageBrief?.primaryAction ?? '按页面任务选择'}。首页首屏形式：${brief.heroMode}。`,
+        ...exampleInstructions(brief, targetPage.id),
+        `底栏导航：${JSON.stringify(brief.bottomTabs)}。详情、下单等不在底栏的页面必须从相关按钮或卡片进入。`,
         `请严格按下方提供的真实 nodeId 清单，为页面「${targetPage.id}」的每个节点填充 props。`,
         '',
         '输出格式：调用 submit_node_content，' +
-          '传入 { pages: [{ pageId, nodes: [{ nodeId, alias, props, layout?, slot? }] }] }。',
+          '{pages:[{pageId, nodes:[{nodeId, alias, props, targetPageId?, layout?, slot?}]}]}',
+        '跨页按钮或卡片（仅 core.button、core.panel、core.row）要设置与 props 同级的 targetPageId，填全站其他页面 id。' +
+          '例如列表点进详情、详情进入下单。页内操作不填。',
         'layout 和 slot 与 props 同级。吸顶、悬浮、嵌套滚动按手机布局规范填写。例：layout:{scroll:"y",height:"240px"}。',
         '重要：nodeId 必须原样复制下方清单中的 nodeId，不要自己改写或编造序号！',
         '',
         'Props 要求（所有可见文案必须使用简体中文）：',
-        '  core.screen → { title:"页面中文标题" }',
+        '  core.screen → { title:"页面中文标题" }，不要再用正文首行、面板标题重复页面标题。卡片标题和内部主标题不可重复。',
+        '  双列卡片的价格和按钮分别占一行。按钮使用简短操作词。',
         '  core.text → { text:"中文文案", ' +
           'variant:"eyebrow|heading|title|subtitle|body|price|caption" }',
         '  core.button → { label:"中文按钮名", variant:"primary|secondary|pill" }',
@@ -860,7 +983,7 @@ export class SchemaGeneratorAgent {
         '  core.navbar → { title:"页面标题" }',
         '  core.avatar → { text:"中文姓名或昵称首字", size:"medium", shape:"circle" }',
         '  core.tabbar → { items:["首页","分类","订单"], active:"当前页标签" }',
-        '  core.list-item → { title:"中文标题", description:"中文描述", arrow:true }',
+        '  core.list-item → { title:"中文标题", description:"中文描述", arrow:true }，不重复子节点已有的标题和描述。',
         '  core.statistic → { title:"指标名", value:"128" }',
         '  core.grid → { columns:2, gap:12 }',
         '  core.row → { gap:8, justify:"space-between", align:"center" }',
@@ -884,7 +1007,20 @@ export class SchemaGeneratorAgent {
         if (!items || items.length === 0) {
           throw new Error('submit_node_content 必须提供非空 pages 数组');
         }
-        return this.parsePageFill(items, targetPage);
+        const fills = this.parsePageFill(items, targetPage);
+        const aliases = new Map(targetPage.nodes.map((node) => [node.nodeId, node.alias]));
+        const issue = exampleIssue(
+          brief,
+          targetPage.id,
+          fills.map((fill) => ({
+            alias: aliases.get(fill.nodeId),
+            props: fill.props,
+          })),
+        );
+        if (issue) {
+          throw new Error(issue);
+        }
+        return fills;
       },
       maxIterations: 6,
     });
@@ -1024,16 +1160,9 @@ export class SchemaGeneratorAgent {
     brief: DesignerOutput,
   ): void {
     const tabLabels = this.resolveBottomTabLabels(builtPages, brief);
-    const labelToPageId = new Map<string, string>();
-    builtPages.forEach((page, index) => {
-      const briefTab = brief.bottomTabs.at(index);
-      const label = asString(briefTab?.label) ?? page.name;
-      const targetId =
-        briefTab && builtPages.some((p) => p.id === briefTab.targetPageId)
-          ? briefTab.targetPageId
-          : page.id;
-      labelToPageId.set(label, targetId);
-    });
+    const labelToPageId = new Map(
+      brief.bottomTabs.map((tab) => [tab.label.trim(), tab.targetPageId]),
+    );
 
     const disableFooterTabs =
       brief.bottomTabs.length === 0 ||
@@ -1050,12 +1179,16 @@ export class SchemaGeneratorAgent {
       const patchNode = (node: ThemeLayoutNode): void => {
         if (disableFooterTabs && Array.isArray(node.children)) {
           node.children = node.children.filter(
-            (child) => !(child.alias === 'core.tabs' && child.slot === 'footer'),
+            (child) =>
+              !(
+                (child.alias === 'core.tabs' || child.alias === 'core.tabbar') &&
+                child.slot === 'footer'
+              ),
           );
         }
         const nodeFill = fillById.get(node.id);
         if (nodeFill) {
-          applyFill(node, nodeFill);
+          applyFill(node, nodeFill, page.id, builtPages);
         }
         this.applyStructuralNodeDefaults(node, page, tabLabels, pageTabLabel, labelToPageId);
         node.children?.forEach(patchNode);
@@ -1156,22 +1289,27 @@ export class SchemaGeneratorAgent {
       return;
     }
 
-    if (node.alias === 'core.tabs') {
-      const existingTabs = Array.isArray(node.props.tabs)
-        ? node.props.tabs.filter((t): t is string => typeof t === 'string' && t.trim().length > 0)
+    if (node.alias === 'core.tabs' || node.alias === 'core.tabbar') {
+      const labelsKey = node.alias === 'core.tabs' ? 'tabs' : 'items';
+      const activeKey = node.alias === 'core.tabs' ? 'activeTab' : 'active';
+      const labels = node.props[labelsKey];
+      const existingTabs = Array.isArray(labels)
+        ? labels.filter((t): t is string => typeof t === 'string' && t.trim().length > 0)
         : [];
-      const hasValidMappedTabs =
-        existingTabs.length >= 2 && existingTabs.every((label) => labelToPageId.has(label));
       const effectiveTabs =
-        node.slot === 'footer' && tabLabels.length >= 2 && !hasValidMappedTabs
+        node.slot === 'footer' && tabLabels.length >= 2
           ? [...tabLabels]
           : existingTabs.length > 0
             ? existingTabs
             : [...tabLabels];
-      node.props.tabs = effectiveTabs;
-      const activeTab = asString(node.props.activeTab);
-      if (!activeTab || !effectiveTabs.includes(activeTab)) {
-        node.props.activeTab = effectiveTabs.includes(pageTabLabel)
+      node.props[labelsKey] = effectiveTabs;
+      const activeTab = asString(node.props[activeKey]);
+      if (
+        (node.slot === 'footer' && effectiveTabs.includes(pageTabLabel)) ||
+        !activeTab ||
+        !effectiveTabs.includes(activeTab)
+      ) {
+        node.props[activeKey] = effectiveTabs.includes(pageTabLabel)
           ? pageTabLabel
           : (effectiveTabs[0] ?? page.name);
       }
@@ -1384,12 +1522,12 @@ export class SchemaGeneratorAgent {
     document = preFixResult.document as unknown as ThemeLayoutDocument;
 
     applyMobileDefaults(document);
-    let check = validateGeneratedTemplateLayout(document, document.componentTemplates);
+    let check = checkGeneratedPages(document, brief);
     const repairTokens: StageRunUsage = { inputTokens: 0, outputTokens: 0, cacheHitTokens: 0 };
 
     if (!check.valid) {
       const feedbackLines = check.errors
-        .slice(0, 10)
+        .slice(0, 15)
         .map((e) => `  - [${e.code}] @${e.path}: ${e.message}`);
       try {
         const repaired = await this.repairDocumentWithTool({
@@ -1407,8 +1545,14 @@ export class SchemaGeneratorAgent {
         repairTokens.outputTokens += repaired.tokens.outputTokens;
         repairTokens.cacheHitTokens += repaired.tokens.cacheHitTokens;
         document = repaired.document;
-        check = validateGeneratedTemplateLayout(document, document.componentTemplates);
+        check = checkGeneratedPages(document, brief);
       } catch (error) {
+        if (
+          signal?.aborted ||
+          (error instanceof Error && error.message === 'template generation cancelled')
+        ) {
+          throw error;
+        }
         this.logger.warn(
           `组装后局部修复异常: ${error instanceof Error ? error.message : String(error)}`,
         );

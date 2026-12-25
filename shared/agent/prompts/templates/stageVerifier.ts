@@ -4,7 +4,7 @@ import { TEMPLATE_PIPELINE_SHARED_SPEC } from './sharedSpec';
  * Stage 4 — Verifier（3 个独立视角）
  *
  * 这是单个 system prompt 文件，根据 lens 参数注入不同审查角度。
- * Orchestrator 会用 Promise.all 并发跑 3 个 verifier，共享 sharedSpec 前缀。
+ * 合并验收时一次调用返回所有指定视角的结果。
  *
  * 三个 lens：
  *   - 'spec-compliance'   对照 sharedSpec / README 逐项核
@@ -125,12 +125,12 @@ export function buildCombinedVerifierSystemPrompt(lenses: readonly VerifierLens[
   );
   return [
     TEMPLATE_PIPELINE_SHARED_SPEC,
-    ...sections,
+    ...sections.map((section) => section.replace('调用 `submit_verifier_verdict` 一次：', '此视角的字段：')),
     '',
     '# 合并输出要求',
     '',
     `本次需要一次性完成以下 ${lenses.length} 个审查视角：${lenses.join(', ')}。`,
     '请调用工具 `submit_verifier_verdicts` 一次，在 `verdicts` 数组中为上述每一个 lens 各返回一条完整 verdict（含 lens, pass, failures, summary）。',
-    '不要输出 markdown 或额外解释文字。',
+    '完整列出阻断性错误，附具体节点位置。每个视角最多一条非阻断建议，summary 不超过 40 字，不要输出 markdown 或额外解释文字。',
   ].join('\n');
 }

@@ -65,6 +65,8 @@ function makeBriefArgs(overrides: Record<string, unknown> = {}) {
         userTask: 'browse coffee',
         primaryAction: '下单',
       },
+      { id: 'orders', name: '订单', kind: 'order', userTask: 'check orders' },
+      { id: 'detail', name: '详情', kind: 'detail', userTask: 'view coffee' },
     ],
     cssVars: { '--accent': '#B45309' },
     componentTemplatesDraft: [],
@@ -143,6 +145,7 @@ describe('DesignerAgent in-loop diversity guard', () => {
     const res = await agent.run({ prompt: '精品咖啡' }, undefined, 1, undefined, makeExisting());
 
     expect(provider.requests).toHaveLength(2);
+    expect(provider.requests.every((request) => request.model === 'test-lite')).toBe(true);
     expect(res.output.heroMode).toBe('function-grid');
     expect(res.cacheHitTokens).toBe(90);
   });

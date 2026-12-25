@@ -49,6 +49,8 @@ const STAGE_DESIGNER_TAIL = [
   '   按 archetype 再加 --hero-bg / --metric-card-bg 等场景 token',
   '8. componentTemplates 草案（可选）：纯用 core.* 拼装可传 []；确需复用卡片时列 1-4 个 biz-* alias 和角色',
   '9. 跨页一致性：bottom tabs label、卡片骨架、tag tone 语义',
+  '10. sharedExample：若首页、列表、详情、下单/预约、凭证等页面会展示同一个商品、服务、内容或活动，必须先确定一个贯穿主流程的示例，pageIds 覆盖所有展示该对象的页面。不要包含无关的设置和个人中心。',
+  '    优先使用用户给出的原名、时间、地点、规格与单价。未指定时给出合理的简短示例。非必要字段留空，不要为不相关的页面强行添加商品或价格。',
   '',
   '## 必须给出的理由',
   '',

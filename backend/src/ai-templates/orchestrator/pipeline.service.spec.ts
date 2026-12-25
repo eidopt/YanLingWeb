@@ -445,6 +445,71 @@ describe('TemplatePipelineService', () => {
     expect(result.totalAttempts).toBe(2);
   });
 
+  describe('做一个类似大麦网的小程序', () => {
+    const seed: TemplateSeed = { prompt: '做一个类似大麦网的小程序' };
+    const brief = createBrief({ platform: 'mini-program', chrome: 'wechat' });
+    const rejection: VerifierVerdict = {
+      lens: 'spec-compliance',
+      pass: false,
+      failures: [{ rule: 'navigation', severity: 'error', description: '无法进入选票下单页' }],
+      summary: '导航不完整',
+    };
+    function setup() {
+      const harness = createHarness();
+      harness.designer.runMock.mockResolvedValue(stage(1, brief));
+      harness.critic.runMock.mockResolvedValue(stage(1, { verdict: 'pass', conflicts: [] }));
+      harness.schemaGenerator.runMock.mockResolvedValue(stage(1, createSchema()));
+      return harness;
+    }
+
+    it('keeps the document and reports the issue after two local repairs', async () => {
+      const { service, designer, schemaGenerator, verifier } = setup();
+      verifier.runMock.mockResolvedValue(stage(1, [rejection]));
+      const patched = createSchema('patched');
+      const repair = jest
+        .spyOn(schemaGenerator, 'repairFromVerifierFeedback')
+        .mockResolvedValueOnce(stage(1, patched))
+        .mockResolvedValueOnce(stage(1, createSchema('last')));
+      const events: string[] = [];
+      await expect(
+        service.generate(seed, [], {
+          onStageEvent: (_, payload) => {
+            if (payload.detail) {
+              events.push(payload.detail);
+            }
+          },
+        }),
+      ).rejects.toMatchObject({
+        message: expect.stringContaining('无法进入选票下单页') as string,
+        lastSchema: { totalAttempts: 1 },
+      });
+      expect(events[0]).toContain('无法进入选票下单页');
+      expect(repair).toHaveBeenCalledTimes(2);
+      expect(repair.mock.calls[1][1]).toBe(patched);
+      expect(verifier.runMock).toHaveBeenCalledTimes(3);
+      expect(designer.runMock).toHaveBeenCalledTimes(1);
+      expect(schemaGenerator.runMock).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not reroll a working mini-program for diversity alone', async () => {
+      const { service, designer, verifier, schemaGenerator } = setup();
+      const repair = jest.spyOn(schemaGenerator, 'repairFromVerifierFeedback');
+      verifier.runMock.mockResolvedValue(stage(1, [{ ...rejection, lens: 'diversity' }]));
+      const result = await service.generate(seed, []);
+      expect(result.totalAttempts).toBe(1);
+      expect(repair).not.toHaveBeenCalled();
+      expect(designer.runMock).toHaveBeenCalledTimes(1);
+    });
+
+    it('preserves a schema error without cycling through more designs', async () => {
+      const { service, designer, schemaGenerator } = setup();
+      schemaGenerator.runMock.mockRejectedValue(new Error('没有通往票夹的入口'));
+      await expect(service.generate(seed, [])).rejects.toThrow('没有通往票夹的入口');
+      expect(schemaGenerator.runMock).toHaveBeenCalledTimes(2);
+      expect(designer.runMock).toHaveBeenCalledTimes(1);
+    });
+  });
+
   it('throws with last schema after verifier retry exhaustion', async () => {
     const { service, designer, critic, schemaGenerator, verifier } = createHarness();
     const seed: TemplateSeed = { prompt: 'clinic booking' };

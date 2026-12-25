@@ -159,11 +159,12 @@ export async function runStructuredStage<T>(
   if (result.stopReason === 'error') {
     throw new Error(`stage QueryLoop error: ${result.error ?? 'unknown'}`);
   }
-  if (result.stopReason === 'max_iterations') {
-    throw new Error(`stage QueryLoop exceeded max iterations`);
-  }
+  // Preserve actionable feedback even when the final allowed submission was rejected.
   if (parseError) {
     throw parseError;
+  }
+  if (result.stopReason === 'max_iterations') {
+    throw new Error(`stage QueryLoop exceeded max iterations`);
   }
   if (captured === undefined) {
     throw new Error(

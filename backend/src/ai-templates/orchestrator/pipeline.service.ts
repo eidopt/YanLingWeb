@@ -35,11 +35,10 @@ interface AccumulatedStages {
  *  Stage 1: Designer       — TemplateSeed → DesignerOutput (设计 brief)
  *  Stage 2: Critic         — brief + 已有摘要 → 通过 / 打回（带建议）
  *  Stage 3: Schema Gen     — brief → ThemeLayoutDocument
- *  Stage 4: Verifier (×3)  — schema + brief → 3 个独立审查 verdict
+ *  Stage 4: Verifier — 合并审查，局部修复后仅复检未通过的视角。
  *
- * 回滚策略：Critic 或任意 Verifier lens 判 fail，整条流水线回 Stage 1，
- * 最多 3 次。Designer 在重试时会收到上一轮的 reviseSuggestion，
- * 避免重复出同样的 brief。
+ * 小程序进入页面生成后保留设计方案，验收失败只做有界的局部修复。
+ * 其他平台仍可在修复失败后将建议交给 Designer。
  */
 @Injectable()
 export class TemplatePipelineService {
@@ -113,6 +112,7 @@ export class TemplatePipelineService {
       });
       stages.designer.push(designerRecord);
       const brief = designerRecord.output;
+      const miniProgram = (seed.platform ?? brief.platform) === 'mini-program';
 
       // Stage 2: Diversity Critic
       ensureRunning();
@@ -184,10 +184,13 @@ export class TemplatePipelineService {
             throw err instanceof Error ? err : new Error(msg);
           }
           lastSchemaError = msg;
-          const retryAction =
-            schemaAttempt < MAX_SCHEMA_ATTEMPTS_PER_BRIEF
-              ? 'retrying with same brief and error hint'
-              : 'falling back to Designer';
+          const canRetry = schemaAttempt < MAX_SCHEMA_ATTEMPTS_PER_BRIEF;
+          if (canRetry) {
+            emitStage('start', { stage: 'schema', attempt, detail: '正在按校验结果调整页面' });
+          }
+          const retryAction = canRetry
+            ? 'retrying with same brief and error hint'
+            : 'schema retries exhausted';
           this.logger.warn(
             `attempt ${attempt} schemaGen ${schemaAttempt}/${MAX_SCHEMA_ATTEMPTS_PER_BRIEF}` +
               ` failed (${retryAction}): ${msg}`,
@@ -203,6 +206,9 @@ export class TemplatePipelineService {
           status: 'failed',
           error: lastSchemaError,
         });
+        if (miniProgram) {
+          throw new Error(`页面生成失败：${lastSchemaError}`);
+        }
         reviseSuggestion = `Stage 3 schema generation failed: ${lastSchemaError}`;
         lastError = `schema gen throw: ${lastSchemaError}`;
         continue;
@@ -210,160 +216,115 @@ export class TemplatePipelineService {
       emitStage('end', {
         stage: 'schema',
         attempt,
-        durationMs: schemaRecord.durationMs,
+        durationMs: Date.now() - schemaStart,
         status: 'ok',
       });
       stages.schema.push(schemaRecord);
 
-      // Stage 4: Verifier (3 lenses concurrently inside)
+      // Stage 4: keep the accepted brief and patch the last validated document.
       ensureRunning();
       emitStage('start', { stage: 'verifier', attempt });
       const verifierStart = Date.now();
-      const schemaOutput = schemaRecord.output;
-      let verifierRecord: PipelineStageRecord<VerifierVerdict[]>;
-      try {
-        verifierRecord = await this.verifier.run(
-          brief,
-          schemaOutput,
-          existing,
-          attempt,
-          ownerUserId,
-          undefined,
-          signal,
-        );
-      } catch (err) {
+      const endVerification = (error?: string) =>
         emitStage('end', {
           stage: 'verifier',
           attempt,
           durationMs: Date.now() - verifierStart,
-          status: 'failed',
-          error: err instanceof Error ? err.message : String(err),
+          status: error ? 'failed' : 'ok',
+          ...(error ? { error } : {}),
         });
-        throw err;
-      }
-      stages.verifier.push(verifierRecord);
-
-      const failedLenses = verifierRecord.output.filter((v) => !v.pass);
-      if (failedLenses.length === 0) {
-        emitStage('end', {
-          stage: 'verifier',
-          attempt,
-          durationMs: verifierRecord.durationMs,
-          status: 'ok',
-        });
-        return {
-          templateId: brief.templateId,
-          document: schemaOutput.document,
-          brief,
-          stages,
-          totalDurationMs: Date.now() - pipelineStart,
-          totalAttempts: attempt,
-        };
-      }
-
-      this.logVerifierFailures(attempt, failedLenses);
-
-      // 末次 diversity best-effort：如果前 2 轮已尝试差异化，第 3 轮仅 diversity 未通过
-      // （spec-compliance 与 business-fidelity 均已通过），放行输出合格模板，不浪费整条链路。
-      if (attempt === MAX_PIPELINE_ATTEMPTS && this.isDiversityOnlyFailure(failedLenses)) {
-        this.logger.warn(
-          `attempt ${attempt} verifier 仅 diversity 未通过 — 末次放行（diversity best-effort）`,
-        );
-        emitStage('end', {
-          stage: 'verifier',
-          attempt,
-          durationMs: verifierRecord.durationMs,
-          status: 'ok',
-        });
-        return {
-          templateId: brief.templateId,
-          document: schemaOutput.document,
-          brief,
-          stages,
-          totalDurationMs: Date.now() - pipelineStart,
-          totalAttempts: attempt,
-        };
-      }
-
-      // 分级修复：如果是 spec-compliance / business-fidelity 问题，先尝试对现有 schema 做 1 次
-      // 局部修补并复检，避免每次都直接杀回 Stage 1 从 Designer 重头重跑。
-      ensureRunning();
-      const repairedSchemaRecord = await this.schemaGenerator.repairFromVerifierFeedback(
-        brief,
-        schemaOutput,
-        failedLenses,
-        attempt,
-        ownerUserId,
-        signal,
-      );
-      if (repairedSchemaRecord) {
-        stages.schema.push(repairedSchemaRecord);
-        const lensesToReverify = failedLenses.map((v) => v.lens);
-        ensureRunning();
-        const reverifyRecord = await this.verifier.run(
-          brief,
-          repairedSchemaRecord.output,
-          existing,
-          attempt,
-          ownerUserId,
-          lensesToReverify,
-          signal,
-        );
-        const reverifyByLens = new Map(reverifyRecord.output.map((v) => [v.lens, v]));
-        const mergedVerdicts = verifierRecord.output.map(
-          (prior) => reverifyByLens.get(prior.lens) ?? prior,
-        );
-        for (const v of reverifyRecord.output) {
-          if (!mergedVerdicts.some((m) => m.lens === v.lens)) {
-            mergedVerdicts.push(v);
+      let current = schemaRecord.output;
+      let verdicts: VerifierVerdict[] = [];
+      const repairLimit = miniProgram ? 2 : 1;
+      const advisoryDiversity = miniProgram || attempt === MAX_PIPELINE_ATTEMPTS;
+      try {
+        for (let repair = 0; repair <= repairLimit; repair++) {
+          ensureRunning();
+          const requested =
+            repair === 0
+              ? undefined
+              : verdicts
+                  .filter((v) => !v.pass && !(advisoryDiversity && v.lens === 'diversity'))
+                  .map((v) => v.lens);
+          const record = await this.verifier.run(
+            brief,
+            current,
+            existing,
+            attempt,
+            ownerUserId,
+            requested,
+            signal,
+          );
+          ensureRunning();
+          const merged = new Map(verdicts.map((v) => [v.lens, v]));
+          for (const verdict of record.output) {
+            merged.set(verdict.lens, verdict);
           }
-        }
-        stages.verifier.push({
-          ...reverifyRecord,
-          output: mergedVerdicts,
-        });
-        const remainingFailed = mergedVerdicts.filter((v) => !v.pass);
-        if (
-          remainingFailed.length === 0 ||
-          (attempt === MAX_PIPELINE_ATTEMPTS && this.isDiversityOnlyFailure(remainingFailed))
-        ) {
-          if (remainingFailed.length > 0) {
-            this.logger.warn(
-              `attempt ${attempt} verifier 修复后仅 diversity 未通过 — 末次放行（diversity best-effort）`,
-            );
-          } else {
-            this.logger.log(`attempt ${attempt} verifier 局部修复成功，跳过回退 Stage 1`);
+          verdicts = [...merged.values()];
+          stages.verifier.push({ ...record, output: verdicts });
+          const failed = verdicts.filter((v) => !v.pass);
+          if (failed.length > 0) {
+            this.logVerifierFailures(attempt, failed, repair ? 'after-repair' : 'initial');
           }
-          emitStage('end', {
+          if (!failed.length || (advisoryDiversity && this.isDiversityOnlyFailure(failed))) {
+            endVerification();
+            return {
+              templateId: brief.templateId,
+              document: current.document,
+              brief,
+              stages,
+              totalDurationMs: Date.now() - pipelineStart,
+              totalAttempts: attempt,
+            };
+          }
+          const blocking = failed.filter((v) => v.lens !== 'diversity');
+          if (!blocking.length || repair >= repairLimit) {
+            break;
+          }
+          emitStage('start', {
             stage: 'verifier',
             attempt,
-            durationMs: verifierRecord.durationMs + repairedSchemaRecord.durationMs,
-            status: 'ok',
+            detail: `正在局部修复（${repair + 1}/${repairLimit}） · ${this.describeFailure(blocking)}`,
           });
-          return {
-            templateId: brief.templateId,
-            document: repairedSchemaRecord.output.document,
+          ensureRunning();
+          const patch = await this.schemaGenerator.repairFromVerifierFeedback(
             brief,
-            stages,
-            totalDurationMs: Date.now() - pipelineStart,
-            totalAttempts: attempt,
-          };
+            current,
+            blocking,
+            attempt,
+            ownerUserId,
+            signal,
+          );
+          ensureRunning();
+          if (!patch) {
+            break;
+          }
+          stages.schema.push(patch);
+          current = patch.output;
+          emitStage('start', { stage: 'verifier', attempt, detail: '正在复检修复项' });
         }
-        this.logVerifierFailures(attempt, remainingFailed, 'after-repair');
-        reviseSuggestion = this.formatVerifierSummary(remainingFailed);
-      } else {
-        reviseSuggestion = this.formatVerifierSummary(failedLenses);
+      } catch (err) {
+        endVerification(err instanceof Error ? err.message : String(err));
+        throw err;
       }
 
-      emitStage('end', {
-        stage: 'verifier',
-        attempt,
-        durationMs: verifierRecord.durationMs,
-        status: 'failed',
-        error: reviseSuggestion,
-      });
+      const failed = verdicts.filter((v) => !v.pass);
+      const reason = this.describeFailure(failed);
+      endVerification(reason);
+      if (miniProgram) {
+        const failure: PipelineFailure = new Error(`小程序质量校验未通过：${reason}`);
+        failure.lastSchema = {
+          templateId: brief.templateId,
+          document: current.document,
+          brief,
+          stages,
+          totalDurationMs: Date.now() - pipelineStart,
+          totalAttempts: attempt,
+        };
+        throw failure;
+      }
+      reviseSuggestion = this.formatVerifierSummary(failed);
       lastError = `verifier fail: ${reviseSuggestion}`;
-      this.logger.warn(`attempt ${attempt} verifier fail — retrying (${reviseSuggestion})`);
     }
 
     const issue = lastError ?? 'unknown';
@@ -456,6 +417,14 @@ export class TemplatePipelineService {
 
   private isDiversityOnlyFailure(failedLenses: readonly VerifierVerdict[]): boolean {
     return failedLenses.length > 0 && failedLenses.every((v) => v.lens === 'diversity');
+  }
+
+  private describeFailure(failed: readonly VerifierVerdict[]): string {
+    const verdict = failed.find((v) => v.lens !== 'diversity') ?? failed[0];
+    const cause = verdict.failures.find((item) => item.severity === 'error');
+    return (
+      [cause?.description, verdict.summary].find((text) => text?.trim()) ?? '页面未通过校验'
+    ).slice(0, 160);
   }
 
   private formatVerifierSummary(failedLenses: readonly VerifierVerdict[]): string {

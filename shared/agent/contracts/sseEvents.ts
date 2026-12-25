@@ -57,6 +57,7 @@ export interface SseEventPayloadByType {
   tool_error: { name: string; toolCallId?: string; error: string };
   reasoning_delta: { delta: string };
   pipeline_stage_start: {
+    detail?: string;
     stage: 'designer' | 'critic' | 'schema' | 'verifier';
     attempt: number;
   };

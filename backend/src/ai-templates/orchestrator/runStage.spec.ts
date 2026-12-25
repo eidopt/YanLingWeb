@@ -247,6 +247,18 @@ describe('runStructuredStage', () => {
     );
   });
 
+  it('surfaces the validation reason after the last rejected submission', async () => {
+    const provider = new FakeProvider([
+      [
+        { type: 'tool_call', id: 'call-1', name: 'submit_result', arguments: '{"value":123}' },
+        { type: 'done' },
+      ],
+    ]);
+    await expect(runStructuredStage(createOptions(provider, 1))).rejects.toThrow(
+      'value must be a string',
+    );
+  });
+
   it('throws when QueryLoop exceeds the configured iteration limit', async () => {
     const provider = new FakeProvider([
       [

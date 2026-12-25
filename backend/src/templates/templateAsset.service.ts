@@ -12,6 +12,7 @@ import { GenerationQueue } from '../common/generationQueue';
 import { ConfigService } from '../config/config.service';
 import { appendAssetSignature } from './assetSignature';
 import { generateImageBytes, toImageGenerationConfig } from './imageGeneration';
+import { ImageAccountError } from './imageProviders';
 import {
   type AssetLookupContext,
   TEMPLATE_ASSET_STORE,
@@ -43,33 +44,16 @@ export interface ResolveVisualAssetsOptions {
   signUrls?: boolean;
 }
 
-interface RolePlaceholder {
-  title: string;
-  iconColor: string;
-}
-
-const ROLE_PLACEHOLDERS: Record<string, RolePlaceholder> = {
-  hero: {
-    title: 'Hero image',
-    iconColor: 'linear-gradient(135deg, #0F766E 0%, #F59E0B 100%)',
-  },
-  banner: {
-    title: 'Banner image',
-    iconColor: 'linear-gradient(135deg, #2563EB 0%, #F97316 100%)',
-  },
-  avatar: {
-    title: 'Avatar',
-    iconColor: 'linear-gradient(135deg, #7C3AED 0%, #14B8A6 100%)',
-  },
-  icon: {
-    title: 'Icon',
-    iconColor: 'linear-gradient(135deg, #475569 0%, #22C55E 100%)',
-  },
-  default: {
-    title: 'Template image',
-    iconColor: 'linear-gradient(135deg, #334155 0%, #EAB308 100%)',
-  },
+const PLACEHOLDER_TITLES: Partial<Record<string, string>> = {
+  hero: '封面图',
+  banner: '横幅图',
+  avatar: '头像',
+  icon: '图标',
 };
+
+interface ImageBatch {
+  accountError?: ImageAccountError;
+}
 
 const ASSET_RESOLVE_CONCURRENCY = 4;
 
@@ -124,12 +108,14 @@ export class TemplateAssetService {
         : 'library';
     const strategy: TemplateImageStrategy = options.strategy ?? defaultStrategy;
 
+    // A billing or authentication failure affects this batch, not unrelated requests or cache hits.
+    const batch: ImageBatch = {};
     const resolvedAssets = await runWithConcurrency(
       visualAssets,
       ASSET_RESOLVE_CONCURRENCY,
       async (asset) => {
         try {
-          return await this.resolveVisualAsset(templateId, asset, strategy);
+          return await this.resolveVisualAsset(templateId, asset, strategy, batch);
         } catch (error) {
           const reason = `asset resolution failed: ${this.errorMessage(error)}`;
           this.logger.warn(
@@ -155,7 +141,8 @@ export class TemplateAssetService {
   private async resolveVisualAsset(
     templateId: string,
     asset: VisualAsset,
-    strategy: TemplateImageStrategy = 'generate',
+    strategy: TemplateImageStrategy,
+    batch: ImageBatch,
   ): Promise<VisualAsset> {
     if (asset.url && isAllowedTemplateImageSrc(asset.url)) {
       return {
@@ -164,6 +151,11 @@ export class TemplateAssetService {
           asset.provider ?? (asset.url.startsWith('/template-assets/') ? 'curated' : 'manual'),
         status: asset.status ?? 'generated',
       };
+    }
+
+    // Saving an already resolved document must preserve the fallback reason and skip a second lookup.
+    if (asset.provider === 'placeholder' && asset.status === 'fallback' && !asset.url) {
+      return this.withPlaceholderFallback(asset, asset.fallbackReason ?? 'placeholder');
     }
 
     // 纯占位符策略：跳过一切复用与生图，直接占位。
@@ -209,12 +201,27 @@ export class TemplateAssetService {
       return this.withPlaceholderFallback(asset, 'AI image API key is not configured');
     }
 
+    if (batch.accountError) {
+      return this.withPlaceholderFallback(asset, batch.accountError.message);
+    }
     try {
-      const generate = () =>
-        generateImageBytes(imageConfig, this.buildImagePrompt(asset), {
-          aspectRatio: asset.aspectRatio,
-          outputFormat: imageConfig.outputFormat ?? 'png',
-        });
+      // Also check inside the queue. Other tasks may have failed while this one waited.
+      const generate = async () => {
+        if (batch.accountError) {
+          throw batch.accountError;
+        }
+        try {
+          return await generateImageBytes(imageConfig, this.buildImagePrompt(asset), {
+            aspectRatio: asset.aspectRatio,
+            outputFormat: imageConfig.outputFormat ?? 'png',
+          });
+        } catch (error) {
+          if (error instanceof ImageAccountError) {
+            batch.accountError = error;
+          }
+          throw error;
+        }
+      };
       const imageBytes = this.generationQueue
         ? await this.generationQueue.runImage(generate)
         : await generate();
@@ -271,15 +278,18 @@ export class TemplateAssetService {
   }
 
   private withPlaceholderFallback(asset: VisualAsset, reason: string): VisualAsset {
-    const defaults = ROLE_PLACEHOLDERS[asset.role ?? ''] ?? ROLE_PLACEHOLDERS.default;
     return {
       ...asset,
+      url: undefined,
+      storageKey: undefined,
       provider: 'placeholder',
       status: 'fallback',
       fallbackReason: this.truncateReason(reason),
       placeholder: {
-        title: asset.placeholder?.title ?? asset.alt ?? defaults.title,
-        iconColor: asset.placeholder?.iconColor ?? defaults.iconColor,
+        // Leave the background to the renderer's theme unless the template specifies one.
+        ...asset.placeholder,
+        title:
+          asset.placeholder?.title ?? asset.alt ?? PLACEHOLDER_TITLES[asset.role ?? ''] ?? '图片',
       },
     };
   }

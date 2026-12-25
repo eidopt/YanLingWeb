@@ -16,6 +16,11 @@ const nodeLayout = {
 };
 
 const placement = {
+  targetPageId: {
+    type: 'string',
+    description:
+      '跨页跳转目标，仅 core.button / core.panel / core.row 可填，必须是其他已有页面的 id。',
+  },
   layout: nodeLayout,
   slot: {
     type: 'string',
@@ -73,7 +78,7 @@ export const SUBMIT_PAGE_SKELETON_TOOL: ProviderTool = {
 export const SUBMIT_NODE_CONTENT_TOOL: ProviderTool = {
   name: 'submit_node_content',
   description:
-    '为所有页面填充节点 props 内容。输出 pages 数组，每个元素包含 pageId 和该页面的 node 列表。',
+    '为当前页面填充节点 props 和跨页跳转。输出 pages 数组，每个元素包含 pageId 和该页面的 node 列表。',
   parameters: {
     type: 'object',
     required: ['pages'],
@@ -151,7 +156,7 @@ export const SUBMIT_VISUAL_ASSETS_TOOL: ProviderTool = {
 /** Step 4 (Repair): 针对 Verifier 反馈做局部属性 / cssVars 修补，避免从头重跑 */
 export const SUBMIT_SCHEMA_REPAIR_TOOL: ProviderTool = {
   name: 'submit_schema_repair',
-  description: '根据 Verifier 指出的问题，对现有文档做局部 cssVars 或节点 props 修补。',
+  description: '根据 Verifier 指出的问题，对现有文档做局部导航、布局、cssVars 或节点 props 修补。',
   parameters: {
     type: 'object',
     properties: {

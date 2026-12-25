@@ -38,6 +38,7 @@ import {
   type RateLimitEntry,
   type SaveGeneratedTemplateResult,
   selectEditorTurnModel,
+  selectTemplateGenerationModel,
   type StreamRequest,
   type StreamSseEvent,
   withRequestScopedCache,
@@ -103,6 +104,7 @@ export class AiService {
   readonly aiConfig: AiConfigDto;
   private readonly logger = new Logger(AiService.name);
   private readonly provider: AIProvider;
+  private readonly layoutProvider: AIProvider;
   private readonly apiKeyConfigured: boolean;
 
   constructor(
@@ -152,6 +154,22 @@ export class AiService {
       this.provider = new OpenAIProvider(apiKey, this.config.ai.baseUrl, 'openai');
     }
 
+    const { baseUrl, extraRequestParams } = this.config.ai;
+    const templateModel = selectTemplateGenerationModel(this.aiConfig);
+    // Only use the fast non-thinking default for structured generation on DeepSeek itself.
+    // Keep editor requests, third-party gateways and explicit reasoning settings unchanged.
+    this.layoutProvider =
+      this.config.ai.provider === 'openaiCompatible' &&
+      /^https:\/\/api\.deepseek\.com(?:\/|$)/i.test(baseUrl ?? '') &&
+      /^deepseek-(?:v4(?:\.1)?-)?flash$/i.test(templateModel) &&
+      extraRequestParams?.thinking === undefined &&
+      extraRequestParams?.reasoning_effort === undefined
+        ? new OpenAICompatibleProvider(apiKey, baseUrl, 'openaiCompatible', {
+            ...this.provider.getCapabilities(),
+            reasoningMode: 'none',
+            extraRequestParams: { ...extraRequestParams, thinking: { type: 'disabled' } },
+          })
+        : this.provider;
     this.providerLogCompaction.configure(this.aiConfig, this.provider, this.apiKeyConfigured);
   }
 
@@ -167,22 +185,18 @@ export class AiService {
     return this.provider;
   }
 
-  /**
-   * Public accessor used by the multi-stage template pipeline (`AiTemplatesModule`).
-   * Returns the shared provider + the configured "pro" model, plus a flag indicating
-   * whether the API key is configured (the pipeline aborts gracefully if not).
-   */
+  /** 新建模板整条流水线共用快模型，避免修复或重试时切回编辑器的 Pro。 */
   getProviderForTemplatePipeline(): {
     provider: AIProvider;
-    model: string;
+    /** 页面骨架与并发填充可关闭深度思考，设计、验收与修复保留原配置。 */
+    layoutProvider?: AIProvider;
     liteModel: string;
     apiKeyConfigured: boolean;
   } {
     return {
       provider: this.provider,
-      model: this.aiConfig.models.pro,
-      // 辅助 stage 用 lite 提速；未配 lite 时回退 pro（行为不变）。
-      liteModel: this.aiConfig.models.lite ?? this.aiConfig.models.pro,
+      layoutProvider: this.layoutProvider,
+      liteModel: selectTemplateGenerationModel(this.aiConfig),
       apiKeyConfigured: this.apiKeyConfigured,
     };
   }
